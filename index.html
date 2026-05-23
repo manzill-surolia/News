@@ -537,27 +537,24 @@ footer a { color: var(--brand); }
 
   async function fetchRss(rssLink) {
     const now = Date.now();
-    const sources = [
-      async () => {
-        const u = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssLink)}&count=30&t=${now}`;
-        const txt = await fetchText(u);
-        const d = JSON.parse(txt);
-        if (!d || d.status !== 'ok' || !Array.isArray(d.items)) throw new Error('bad feed');
-        return d.items;
-      },
-      async () => parseRssXml(await fetchText(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssLink)}`)),
-      async () => parseRssXml(await fetchText(`https://corsproxy.io/?${encodeURIComponent(rssLink)}`)),
-      async () => parseRssXml(await fetchText(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rssLink)}`)),
+    const tryRss2Json = async () => {
+      const u = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssLink)}&count=30&t=${now}`;
+      const d = JSON.parse(await fetchText(u, { timeout: 7000 }));
+      if (!d || d.status !== 'ok' || !Array.isArray(d.items) || !d.items.length) throw new Error('bad feed');
+      return d.items;
+    };
+    const tryProxy = (prefix) => async () => {
+      const items = parseRssXml(await fetchText(prefix + encodeURIComponent(rssLink), { timeout: 7000 }));
+      if (!items.length) throw new Error('empty');
+      return items;
+    };
+    const attempts = [
+      tryRss2Json(),
+      tryProxy('https://api.allorigins.win/raw?url=')(),
+      tryProxy('https://corsproxy.io/?')(),
+      tryProxy('https://api.codetabs.com/v1/proxy?quest=')(),
     ];
-    let lastErr;
-    for (const src of sources) {
-      try {
-        const items = await src();
-        if (items && items.length) return items;
-        lastErr = new Error('empty');
-      } catch (e) { lastErr = e; }
-    }
-    throw lastErr || new Error('all feed sources failed');
+    return Promise.any(attempts);
   }
 
   async function fetchFeed(cat, { force = false } = {}) {
