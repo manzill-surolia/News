@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>जयपुर न्यूज़</title>
+        <!-- SEO Meta Tags -->
+    <meta name="description" content="जयपुर न्यूज़: ताज़ा खबरें, राजनीति, खेल, मनोरंजन, और स्थानीय समाचार हिंदी में।">
+    <meta name="keywords" content="जयपुर न्यूज़, राजस्थान खबरें, ताज़ा समाचार">
+    <meta name="author" content="जयपुर न्यूज़">
+    
+    <!-- Open Graph for Social Media -->
+    <meta property="og:title" content="जयपुर न्यूज़">
+    <meta property="og:description" content="जयपुर न्यूज़: ताज़ा खबरें और स्थानीय समाचार हिंदी में।">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://news.manzill.com">
+    <meta property="og:image" content="https://news.manzill.com/logo.png">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="जयपुर न्यूज़">
+    <meta name="twitter:description" content="जयपुर न्यूज़: ताज़ा खबरें और स्थानीय समाचार हिंदी में।">
+    <meta name="twitter:image" content="https://news.manzill.com/logo.png">
+    <style>
+        body {
+            font-size: 0.9em;
+            padding: 10px;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+        h1 {
+            font-size: 1.5em;
+        }
+        h2 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            animation: fadeInSlide 0.5s ease-in-out;
+        }
+        button {
+            font-size: 1em;
+            padding: 5px 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        #news.loading::before {
+            content: 'Loading...';
+            display: block;
+            margin-bottom: 10px;
+            color: gray;
+            animation: fadeIn 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #news {
+            transition: opacity 0.5s ease-in-out;
+        }
+        #news.loading {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <h1>जयपुर न्यूज़</h1>
+    <button onclick="fetchNews()">रिफ्रेश करें</button>
+    <div id="last-updated" style="margin-bottom: 10px; color: gray;"></div>
+    <div id="news"></div>
+
+    <script>
+    const RSS_URL = 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi';
+
+    function fetchNews() {
+      const newsContainer = document.getElementById('news');
+      const lastUpdated = document.getElementById('last-updated');
+      newsContainer.classList.add('loading');
+      newsContainer.innerHTML = '';
+
+      const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}&t=${new Date().getTime()}`;
+      fetch(url)
+        .then(response => response.json())
+        .then(data => {
+          let newsHTML = '';
+          data.items.slice(0, 30).forEach(item => {
+            newsHTML += `<h2>${item.title}</h2>`;
+          });
+          newsContainer.innerHTML = newsHTML;
+          const now = new Date();
+          lastUpdated.textContent = `नवीनतम जानकारी: ${now.toLocaleTimeString()} (${now.toLocaleDateString()})`;
+        })
+        .catch(error => {
+          console.error('Error fetching or parsing:', error);
+          newsContainer.innerHTML = 'समाचार लोड नहीं हो पाए।';
+        })
+        .finally(() => {
+          newsContainer.classList.remove('loading');
+        });
+    }
+
+    fetchNews();
+    setInterval(fetchNews, 60000); // Refresh every 1 minute
+    </script>
+</body>
+</html>
