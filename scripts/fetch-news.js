@@ -2,7 +2,13 @@ const fs = require('fs');
 const { XMLParser } = require('fast-xml-parser');
 
 const SOURCES = [
-  { id: 'jaipur',    label: 'जयपुर',     url: 'https://news.google.com/rss/search?q=जयपुर&hl=hi&gl=IN&ceid=IN:hi' },
+  { id: 'jaipur', label: 'जयपुर', urls: [
+    'https://www.patrika.com/rss/jaipur-news.xml',
+    'https://hindi.news18.com/rss/khabar/rajasthan.xml',
+    'https://www.aajtak.in/rss/state/rajasthan',
+    'https://zeenews.india.com/hindi/rss/rajasthan',
+    'https://feeds.feedburner.com/ndtvkhabar-rajasthan',
+  ] },
   { id: 'rajasthan', label: 'राजस्थान',  url: 'https://news.google.com/rss/search?q=राजस्थान&hl=hi&gl=IN&ceid=IN:hi' },
   { id: 'india',     label: 'भारत',      url: 'https://feeds.bbci.co.uk/hindi/india/rss.xml' },
   { id: 'world',     label: 'विश्व',     url: 'https://feeds.bbci.co.uk/hindi/international/rss.xml' },
@@ -83,9 +89,12 @@ function pickLink(it) {
   return '';
 }
 
-async function fetchSource(src) {
-  const res = await fetch(src.url, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JaipurNewsBot/1.0)' },
+async function fetchOne(url, fallbackLabel) {
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+      'Accept': 'application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5',
+    },
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const xml = await res.text();
@@ -103,11 +112,40 @@ async function fetchSource(src) {
         pubDate: asText(it.pubDate) || asText(it.published) || asText(it.updated) || '',
         description: description.slice(0, 400),
         image: extractImage(it),
-        source: extractSource(it, src.label),
+        source: extractSource(it, fallbackLabel),
       };
     })
-    .filter(x => x.title && x.link)
-    .slice(0, 20);
+    .filter(x => x.title && x.link);
+}
+
+function normalizeTitle(t) {
+  return String(t || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function fetchSource(src) {
+  const urls = src.urls ?? [src.url];
+  const results = await Promise.allSettled(urls.map(u => fetchOne(u, src.label)));
+  const merged = [];
+  const seen = new Set();
+  for (let i = 0; i < results.length; i++) {
+    const r = results[i];
+    if (r.status !== 'fulfilled') {
+      console.error(`    ✗ ${urls[i]}: ${r.reason && r.reason.message || r.reason}`);
+      continue;
+    }
+    for (const item of r.value) {
+      const key = normalizeTitle(item.title);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      merged.push(item);
+    }
+  }
+  merged.sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0));
+  return merged.slice(0, 20);
 }
 
 async function main() {
