@@ -21,6 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://api.rss2json.com" crossorigin>
+<link rel="preconnect" href="https://api.allorigins.win" crossorigin>
+<link rel="preconnect" href="https://corsproxy.io" crossorigin>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23b71c1c%22/><text x=%2250%25%22 y=%2256%25%22 font-size=%2236%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>ज</text></svg>">
 
 <style>
@@ -193,16 +195,73 @@ footer a { color: var(--brand); }
     return h;
   }
 
+  async function fetchText(u, { timeout = 9000 } = {}) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), timeout);
+    try {
+      const r = await fetch(u, { signal: ctl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.text();
+    } finally { clearTimeout(t); }
+  }
+
+  function parseRssXml(xml) {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('parse error');
+    const nodes = doc.querySelectorAll('item, entry');
+    const items = [];
+    nodes.forEach((n) => {
+      const get = (tag) => n.getElementsByTagName(tag)[0]?.textContent?.trim() || '';
+      let link = get('link');
+      if (!link) {
+        const lh = n.querySelector('link[href]');
+        if (lh) link = lh.getAttribute('href') || '';
+      }
+      const title = get('title');
+      const pubDate = get('pubDate') || get('published') || get('updated');
+      const description = get('description') || get('summary') || get('content');
+      const author = get('author') || get('dc:creator');
+      let thumbnail = '';
+      const mt = n.getElementsByTagName('media:thumbnail')[0] || n.getElementsByTagName('media:content')[0];
+      if (mt) thumbnail = mt.getAttribute('url') || '';
+      let enclosure = null;
+      const enc = n.getElementsByTagName('enclosure')[0];
+      if (enc) enclosure = { link: enc.getAttribute('url') || '' };
+      items.push({ title, link, pubDate, description, content: description, author, thumbnail, enclosure });
+    });
+    return items;
+  }
+
+  async function fetchRss(rssLink) {
+    const now = Date.now();
+    const sources = [
+      async () => {
+        const u = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssLink)}&count=30&t=${now}`;
+        const d = JSON.parse(await fetchText(u));
+        if (!d || d.status !== 'ok' || !Array.isArray(d.items)) throw new Error('bad feed');
+        return d.items;
+      },
+      async () => parseRssXml(await fetchText(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssLink)}`)),
+      async () => parseRssXml(await fetchText(`https://corsproxy.io/?${encodeURIComponent(rssLink)}`)),
+      async () => parseRssXml(await fetchText(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rssLink)}`)),
+    ];
+    let lastErr;
+    for (const s of sources) {
+      try {
+        const items = await s();
+        if (items && items.length) return items;
+        lastErr = new Error('empty');
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('all feed sources failed');
+  }
+
   async function fetchFeed(src, { force = false } = {}) {
     const now = Date.now();
     if (!force && cache.has(src.id) && now - cache.get(src.id).ts < TTL) return cache.get(src.id).items;
-    const u = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}&count=30&t=${now}`;
-    const r = await fetch(u);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    if (!d || d.status !== 'ok' || !Array.isArray(d.items)) throw new Error('bad feed');
-    cache.set(src.id, { ts: now, items: d.items });
-    return d.items;
+    const items = await fetchRss(src.url);
+    cache.set(src.id, { ts: now, items });
+    return items;
   }
 
   function buildCats() {
