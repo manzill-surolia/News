@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-23T00:00:00.000Z",
+  "sections": [
+    { "id": "jaipur",    "label": "जयपुर",     "items": [] },
+    { "id": "rajasthan", "label": "राजस्थान",  "items": [] },
+    { "id": "india",     "label": "भारत",      "items": [] },
+    { "id": "world",     "label": "विश्व",     "items": [] },
+    { "id": "sport",     "label": "खेल",       "items": [] },
+    { "id": "business",  "label": "व्यापार",   "items": [] },
+    { "id": "ent",       "label": "मनोरंजन",   "items": [] }
+  ]
+}

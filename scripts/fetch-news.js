@@ -1,0 +1,135 @@
+const fs = require('fs');
+const { XMLParser } = require('fast-xml-parser');
+
+const SOURCES = [
+  { id: 'jaipur',    label: 'जयपुर',     url: 'https://news.google.com/rss/search?q=जयपुर&hl=hi&gl=IN&ceid=IN:hi' },
+  { id: 'rajasthan', label: 'राजस्थान',  url: 'https://news.google.com/rss/search?q=राजस्थान&hl=hi&gl=IN&ceid=IN:hi' },
+  { id: 'india',     label: 'भारत',      url: 'https://feeds.bbci.co.uk/hindi/india/rss.xml' },
+  { id: 'world',     label: 'विश्व',     url: 'https://feeds.bbci.co.uk/hindi/international/rss.xml' },
+  { id: 'sport',     label: 'खेल',       url: 'https://feeds.bbci.co.uk/hindi/sport/rss.xml' },
+  { id: 'business',  label: 'व्यापार',   url: 'https://feeds.bbci.co.uk/hindi/business/rss.xml' },
+  { id: 'ent',       label: 'मनोरंजन',   url: 'https://feeds.bbci.co.uk/hindi/entertainment/rss.xml' },
+];
+
+const parser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: '@_',
+  textNodeName: '#text',
+  cdataPropName: '__cdata',
+});
+
+function asText(v) {
+  if (v == null) return '';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number') return String(v);
+  if (v.__cdata) return String(v.__cdata);
+  if (v['#text']) return String(v['#text']);
+  return '';
+}
+
+function stripHtml(s) {
+  return String(s || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function pickUrl(node) {
+  if (!node) return '';
+  if (Array.isArray(node)) return pickUrl(node[0]);
+  if (typeof node === 'string') return node;
+  return node['@_url'] || node['@_href'] || '';
+}
+
+function extractImage(it) {
+  let url = pickUrl(it['media:thumbnail']) || pickUrl(it['media:content']) || pickUrl(it.enclosure);
+  if (url) return url;
+  const html = asText(it.description) + ' ' + asText(it.content) + ' ' + asText(it['content:encoded']);
+  const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return m ? m[1] : '';
+}
+
+function cleanTitle(t) {
+  return asText(t).replace(/\s+-\s+[^-]+$/, '').trim();
+}
+
+function extractSource(it, fallback) {
+  if (it.source) {
+    const s = asText(it.source);
+    if (s) return s;
+  }
+  if (it.author) {
+    const a = asText(it.author);
+    if (a) return a.replace(/.*?<([^>]+)>.*/, '$1').replace(/\(.*?\)/, '').trim() || a;
+  }
+  const m = asText(it.title).match(/\s+-\s+([^-]+)$/);
+  return m ? m[1].trim() : fallback;
+}
+
+function pickLink(it) {
+  if (typeof it.link === 'string') return it.link;
+  if (Array.isArray(it.link)) {
+    const alt = it.link.find(l => !l['@_rel'] || l['@_rel'] === 'alternate');
+    return (alt && (alt['@_href'] || alt['#text'])) || pickUrl(it.link[0]);
+  }
+  if (it.link) return it.link['@_href'] || it.link['#text'] || '';
+  return '';
+}
+
+async function fetchSource(src) {
+  const res = await fetch(src.url, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; JaipurNewsBot/1.0)' },
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const xml = await res.text();
+  const doc = parser.parse(xml);
+  const channel = doc?.rss?.channel || doc?.feed;
+  if (!channel) throw new Error('no channel');
+  const raw = channel.item || channel.entry || [];
+  const list = Array.isArray(raw) ? raw : [raw];
+  return list
+    .map(it => {
+      const description = stripHtml(asText(it.description) || asText(it.summary) || asText(it['content:encoded']) || asText(it.content));
+      return {
+        title: cleanTitle(it.title),
+        link: pickLink(it),
+        pubDate: asText(it.pubDate) || asText(it.published) || asText(it.updated) || '',
+        description: description.slice(0, 400),
+        image: extractImage(it),
+        source: extractSource(it, src.label),
+      };
+    })
+    .filter(x => x.title && x.link)
+    .slice(0, 20);
+}
+
+async function main() {
+  const sections = [];
+  for (const src of SOURCES) {
+    try {
+      console.log(`Fetching ${src.id}…`);
+      const items = await fetchSource(src);
+      sections.push({ id: src.id, label: src.label, items });
+      console.log(`  ✓ ${items.length} items`);
+    } catch (e) {
+      console.error(`  ✗ ${src.id}: ${e.message}`);
+      sections.push({ id: src.id, label: src.label, items: [] });
+    }
+  }
+  const totalItems = sections.reduce((n, s) => n + s.items.length, 0);
+  if (totalItems === 0) {
+    throw new Error('All sources returned zero items — refusing to overwrite news.json');
+  }
+  const out = { generated_at: new Date().toISOString(), sections };
+  fs.writeFileSync('news.json', JSON.stringify(out, null, 2) + '\n');
+  console.log(`Wrote news.json (${totalItems} items)`);
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
