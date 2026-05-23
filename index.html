@@ -1,119 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>जयपुर न्यूज़</title>
-        <!-- SEO Meta Tags -->
-    <meta name="description" content="जयपुर न्यूज़: ताज़ा खबरें, राजनीति, खेल, मनोरंजन, और स्थानीय समाचार हिंदी में।">
-    <meta name="keywords" content="जयपुर न्यूज़, राजस्थान खबरें, ताज़ा समाचार">
-    <meta name="author" content="जयपुर न्यूज़">
-    
-    <!-- Open Graph for Social Media -->
-    <meta property="og:title" content="जयपुर न्यूज़">
-    <meta property="og:description" content="जयपुर न्यूज़: ताज़ा खबरें और स्थानीय समाचार हिंदी में।">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://news.manzill.com">
-    <meta property="og:image" content="https://news.manzill.com/logo.png">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="जयपुर न्यूज़">
-    <meta name="twitter:description" content="जयपुर न्यूज़: ताज़ा खबरें और स्थानीय समाचार हिंदी में।">
-    <meta name="twitter:image" content="https://news.manzill.com/logo.png">
-    <style>
-        body {
-            font-size: 0.9em;
-            padding: 10px;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f9f9f9;
-            transition: background-color 0.3s ease;
-        }
-        h1 {
-            font-size: 1.5em;
-        }
-        h2 {
-            font-size: 1.2em;
-            margin-bottom: 10px;
-            animation: fadeInSlide 0.5s ease-in-out;
-        }
-        button {
-            font-size: 1em;
-            padding: 5px 10px;
-            margin-bottom: 15px;
-            cursor: pointer;
-            background-color: #f0f0f0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        #news.loading::before {
-            content: 'Loading...';
-            display: block;
-            margin-bottom: 10px;
-            color: gray;
-            animation: fadeIn 0.5s ease-in-out infinite alternate;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0.4; }
-            to { opacity: 1; }
-        }
-        @keyframes fadeInSlide {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        #news {
-            transition: opacity 0.5s ease-in-out;
-        }
-        #news.loading {
-            opacity: 0.5;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#b71c1c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
+<title>जयपुर न्यूज़ — ताज़ा खबरें, राजस्थान, भारत, विश्व</title>
+
+<meta name="description" content="जयपुर न्यूज़ पर पढ़ें जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें — राजनीति, खेल, मनोरंजन, व्यापार और तकनीक। हर मिनट अपडेट।">
+<meta name="keywords" content="जयपुर न्यूज़, जयपुर समाचार, राजस्थान खबरें, हिंदी न्यूज़, ताज़ा समाचार, भारत खबरें, विश्व समाचार">
+<meta name="author" content="जयपुर न्यूज़">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://news.manzill.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="जयपुर न्यूज़">
+<meta property="og:title" content="जयपुर न्यूज़ — ताज़ा खबरें हिंदी में">
+<meta property="og:description" content="जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें — हर मिनट अपडेट।">
+<meta property="og:url" content="https://news.manzill.com/">
+<meta property="og:image" content="https://news.manzill.com/logo.png">
+<meta property="og:locale" content="hi_IN">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="जयपुर न्यूज़ — ताज़ा खबरें हिंदी में">
+<meta name="twitter:description" content="जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें।">
+<meta name="twitter:image" content="https://news.manzill.com/logo.png">
+
+<link rel="preconnect" href="https://api.rss2json.com" crossorigin>
+<link rel="dns-prefetch" href="https://news.google.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23b71c1c%22/><text x=%2250%25%22 y=%2256%25%22 font-size=%2236%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>ज</text></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "name": "जयपुर न्यूज़",
+  "url": "https://news.manzill.com/",
+  "logo": "https://news.manzill.com/logo.png",
+  "inLanguage": "hi-IN",
+  "description": "जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में।"
+}
+</script>
+
+<style>
+:root {
+  --brand: #b71c1c;
+  --brand-dark: #7f0000;
+  --accent: #f5b400;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #e5e5e5;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+  --radius: 10px;
+  --maxw: 1200px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f10;
+    --surface: #18181b;
+    --text: #f1f1f1;
+    --muted: #a1a1aa;
+    --border: #2a2a2e;
+    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+header.site {
+  background: var(--brand);
+  color: #fff;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: var(--shadow);
+}
+.bar {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+.brand .logo {
+  width: 32px; height: 32px;
+  background: #fff;
+  color: var(--brand);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+.date-strip {
+  margin-left: auto;
+  font-size: .8rem;
+  opacity: .9;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.refresh-btn {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.refresh-btn:hover { background: rgba(255,255,255,.25); }
+.refresh-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
+
+nav.cats {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 56px;
+  z-index: 40;
+}
+.cats-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cats-inner::-webkit-scrollbar { display: none; }
+.cat-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.cat-btn:hover { background: var(--border); }
+.cat-btn.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 8px 0 14px;
+}
+.section-head h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  padding-left: 10px;
+  border-left: 4px solid var(--brand);
+}
+.section-head .meta {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* Editor's Pick layout: 1 lead + 2 secondary on desktop */
+.editor-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.editor-grid .lead { grid-row: span 2; }
+@media (max-width: 720px) {
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid .lead { grid-row: auto; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.card .thumb {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #2a2a2a, #555);
+  position: relative;
+  overflow: hidden;
+}
+.card .thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.card .thumb .badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--brand);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  letter-spacing: .3px;
+}
+.card .body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.card h3 {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.lead .card h3 { font-size: 1.3rem; }
+.card .desc {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lead .card .desc { -webkit-line-clamp: 3; }
+.card .info {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: .78rem;
+  color: var(--muted);
+}
+.card .info .src { font-weight: 600; color: var(--brand); }
+.card .info .dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: .5; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.skeleton .card {
+  background: var(--surface);
+  pointer-events: none;
+}
+.skeleton .thumb {
+  background: linear-gradient(90deg, var(--border) 25%, rgba(0,0,0,.04) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+.skeleton .body > * {
+  background: var(--border);
+  border-radius: 4px;
+  height: 12px;
+  animation: shimmer 1.2s infinite;
+  background-size: 200% 100%;
+}
+.skeleton .body h3 { height: 18px; width: 90%; }
+.skeleton .body .desc { height: 12px; width: 75%; }
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.error-box {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--muted);
+}
+.error-box button {
+  margin-top: 12px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  background: var(--surface);
+}
+footer a { color: var(--brand); }
+
+/* Reveal animation */
+.fade-in { animation: fade .35s ease-out both; }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
 </head>
 <body>
-    <h1>जयपुर न्यूज़</h1>
-    <button onclick="fetchNews()">रिफ्रेश करें</button>
-    <div id="last-updated" style="margin-bottom: 10px; color: gray;"></div>
-    <div id="news"></div>
 
-    <script>
-    const RSS_URL = 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0&hl=hi&gl=IN&ceid=IN:hi';
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="जयपुर न्यूज़ — होम">
+      <span class="logo">ज</span>
+      <span>जयपुर न्यूज़</span>
+    </a>
+    <div class="date-strip">
+      <span id="today"></span>
+      <button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button>
+    </div>
+  </div>
+</header>
 
-    function fetchNews() {
-      const newsContainer = document.getElementById('news');
-      const lastUpdated = document.getElementById('last-updated');
-      newsContainer.classList.add('loading');
-      newsContainer.innerHTML = '';
+<nav class="cats" aria-label="श्रेणियाँ">
+  <div class="cats-inner" id="cats"></div>
+</nav>
 
-      const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_URL)}&t=${new Date().getTime()}`;
-      fetch(url)
-        .then(response => response.json())
-        .then(data => {
-          let newsHTML = '';
-          data.items.slice(0, 30).forEach(item => {
-            newsHTML += `<h2>${item.title}</h2>`;
-          });
-          newsContainer.innerHTML = newsHTML;
-          const now = new Date();
-          lastUpdated.textContent = `नवीनतम जानकारी: ${now.toLocaleTimeString()} (${now.toLocaleDateString()})`;
-        })
-        .catch(error => {
-          console.error('Error fetching or parsing:', error);
-          newsContainer.innerHTML = 'समाचार लोड नहीं हो पाए।';
-        })
-        .finally(() => {
-          newsContainer.classList.remove('loading');
-        });
+<main>
+  <section aria-labelledby="ed-title">
+    <div class="section-head">
+      <h2 id="ed-title">संपादक की पसंद</h2>
+      <span class="meta" id="ed-meta"></span>
+    </div>
+    <div class="editor-grid" id="editors"></div>
+  </section>
+
+  <section aria-labelledby="news-title">
+    <div class="section-head">
+      <h2 id="news-title"><span id="cat-label">ताज़ा खबरें</span></h2>
+      <span class="meta" id="news-meta"></span>
+    </div>
+    <div class="grid" id="news"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="yr"></span> जयपुर न्यूज़ · सभी समाचार Google News व अन्य स्रोतों से · <a href="/international.html">विश्व समाचार</a></p>
+</footer>
+
+<script>
+(() => {
+  const CATEGORIES = [
+    { id: 'jaipur',        label: 'जयपुर',     q: 'जयपुर' },
+    { id: 'rajasthan',     label: 'राजस्थान',  q: 'राजस्थान' },
+    { id: 'india',         label: 'भारत',      topic: 'NATION' },
+    { id: 'world',         label: 'विश्व',     topic: 'WORLD' },
+    { id: 'sports',        label: 'खेल',       topic: 'SPORTS' },
+    { id: 'business',      label: 'व्यापार',  topic: 'BUSINESS' },
+    { id: 'entertainment', label: 'मनोरंजन',   topic: 'ENTERTAINMENT' },
+    { id: 'tech',          label: 'तकनीक',     topic: 'TECHNOLOGY' },
+    { id: 'health',        label: 'स्वास्थ्य',  topic: 'HEALTH' },
+  ];
+
+  const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
+
+  const TTL_MS = 60 * 1000;
+  const cache = new Map();
+
+  const $ = (s) => document.querySelector(s);
+  const els = {
+    cats: $('#cats'),
+    editors: $('#editors'),
+    news: $('#news'),
+    catLabel: $('#cat-label'),
+    edMeta: $('#ed-meta'),
+    newsMeta: $('#news-meta'),
+    refresh: $('#refresh'),
+    today: $('#today'),
+    yr: $('#yr'),
+  };
+
+  function rssUrl(cat) {
+    if (cat.q) {
+      return `https://news.google.com/rss/search?q=${encodeURIComponent(cat.q)}&hl=hi&gl=IN&ceid=IN:hi`;
     }
+    return `https://news.google.com/rss/headlines/section/topic/${cat.topic}?hl=hi&gl=IN&ceid=IN:hi`;
+  }
 
-    fetchNews();
-    setInterval(fetchNews, 60000); // Refresh every 1 minute
-    </script>
+  function timeAgo(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    if (isNaN(d)) return '';
+    const s = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (s < 60)        return 'अभी';
+    if (s < 3600)      return Math.floor(s / 60) + ' मिनट पहले';
+    if (s < 86400)     return Math.floor(s / 3600) + ' घंटे पहले';
+    if (s < 86400 * 7) return Math.floor(s / 86400) + ' दिन पहले';
+    return d.toLocaleDateString('hi-IN');
+  }
+
+  function extractSource(item) {
+    if (item.author) return item.author;
+    const m = item.title && item.title.match(/\s-\s([^-]+)$/);
+    return m ? m[1].trim() : '';
+  }
+
+  function cleanTitle(t) {
+    return (t || '').replace(/\s-\s[^-]+$/, '').trim();
+  }
+
+  function extractImage(item) {
+    if (item.thumbnail && /^https?:/.test(item.thumbnail)) return item.thumbnail;
+    if (item.enclosure && item.enclosure.link) return item.enclosure.link;
+    const html = item.content || item.description || '';
+    const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    return m ? m[1] : '';
+  }
+
+  function stripHtml(s) {
+    const d = document.createElement('div');
+    d.innerHTML = s || '';
+    return d.textContent.trim();
+  }
+
+  function card(item, opts = {}) {
+    const img = extractImage(item) || FALLBACK_IMG;
+    const src = extractSource(item);
+    const title = cleanTitle(item.title);
+    const desc = stripHtml(item.description).slice(0, 200);
+    const ago = timeAgo(item.pubDate);
+    const badge = opts.badge ? `<span class="badge">${opts.badge}</span>` : '';
+    return `
+      <article class="card fade-in">
+        <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+          <div class="thumb">
+            ${badge}
+            <img src="${img}" alt="" loading="lazy" decoding="async"
+                 onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
+          </div>
+          <div class="body">
+            <h3>${title}</h3>
+            ${desc ? `<p class="desc">${desc}</p>` : ''}
+            <div class="info">
+              ${src ? `<span class="src">${src}</span><span class="dot"></span>` : ''}
+              <span>${ago}</span>
+            </div>
+          </div>
+        </a>
+      </article>`;
+  }
+
+  function skeleton(n) {
+    let h = '<div class="skeleton" style="display:contents">';
+    for (let i = 0; i < n; i++) {
+      h += `<article class="card"><div class="thumb"></div><div class="body"><h3></h3><p class="desc"></p></div></article>`;
+    }
+    return h + '</div>';
+  }
+
+  async function fetchFeed(cat, { force = false } = {}) {
+    const key = cat.id;
+    const now = Date.now();
+    if (!force && cache.has(key) && now - cache.get(key).ts < TTL_MS) {
+      return cache.get(key).items;
+    }
+    const url = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl(cat))}&count=30&t=${now}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || data.status !== 'ok' || !Array.isArray(data.items)) {
+      throw new Error('Invalid feed');
+    }
+    cache.set(key, { ts: now, items: data.items });
+    return data.items;
+  }
+
+  function buildCats() {
+    els.cats.innerHTML = CATEGORIES.map((c, i) =>
+      `<button class="cat-btn${i === 0 ? ' active' : ''}" data-id="${c.id}" type="button">${c.label}</button>`
+    ).join('');
+    els.cats.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      els.cats.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = CATEGORIES.find(c => c.id === btn.dataset.id);
+      loadCategory(cat);
+    });
+  }
+
+  async function loadEditorsPick() {
+    els.editors.innerHTML = `
+      <div class="lead">${skeleton(1)}</div>
+      ${skeleton(2)}
+    `;
+    try {
+      const items = await fetchFeed(CATEGORIES[0]);
+      const top = items.slice(0, 3);
+      if (!top.length) throw new Error('empty');
+      els.editors.innerHTML = `
+        <div class="lead">${card(top[0], { badge: 'मुख्य' })}</div>
+        ${card(top[1], { badge: 'चर्चा में' })}
+        ${card(top[2], { badge: 'ज़रूर पढ़ें' })}
+      `;
+      els.edMeta.textContent = `अपडेट: ${new Date().toLocaleTimeString('hi-IN')}`;
+    } catch (e) {
+      els.editors.innerHTML = `<div class="error-box">संपादक की पसंद लोड नहीं हो सकी।</div>`;
+    }
+  }
+
+  async function loadCategory(cat, { force = false } = {}) {
+    els.catLabel.textContent = cat.label;
+    els.news.innerHTML = skeleton(8);
+    els.newsMeta.textContent = 'लोड हो रहा है…';
+    try {
+      const items = await fetchFeed(cat, { force });
+      const list = items.slice(0, 24);
+      if (!list.length) throw new Error('empty');
+      els.news.innerHTML = list.map(it => card(it)).join('');
+      els.newsMeta.textContent = `${list.length} खबरें · अपडेट: ${new Date().toLocaleTimeString('hi-IN')}`;
+    } catch (e) {
+      els.news.innerHTML = `
+        <div class="error-box" style="grid-column:1/-1">
+          समाचार लोड नहीं हो पाए। कृपया कुछ देर बाद पुनः प्रयास करें।
+          <br><button id="retry" type="button">पुनः प्रयास</button>
+        </div>`;
+      els.newsMeta.textContent = 'त्रुटि';
+      $('#retry')?.addEventListener('click', () => loadCategory(cat, { force: true }));
+    }
+  }
+
+  function setDate() {
+    const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    els.today.textContent = fmt.format(new Date());
+    els.yr.textContent = new Date().getFullYear();
+  }
+
+  function currentCat() {
+    const id = els.cats.querySelector('.cat-btn.active')?.dataset.id || CATEGORIES[0].id;
+    return CATEGORIES.find(c => c.id === id);
+  }
+
+  async function refreshAll() {
+    els.refresh.setAttribute('aria-busy', 'true');
+    try {
+      await Promise.all([
+        loadEditorsPick(),
+        loadCategory(currentCat(), { force: true }),
+      ]);
+    } finally {
+      els.refresh.removeAttribute('aria-busy');
+    }
+  }
+
+  function init() {
+    setDate();
+    buildCats();
+    loadEditorsPick();
+    loadCategory(CATEGORIES[0]);
+    els.refresh.addEventListener('click', refreshAll);
+    setInterval(() => {
+      if (document.visibilityState === 'visible') refreshAll();
+    }, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const last = cache.get(currentCat().id)?.ts || 0;
+        if (Date.now() - last > 5 * 60 * 1000) refreshAll();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
