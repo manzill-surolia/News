@@ -1,0 +1,40 @@
+name: Fetch news
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch-news.js'
+      - '.github/workflows/fetch-news.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save fast-xml-parser@4
+      - run: node scripts/fetch-news.js
+      - name: Commit updated news.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain news.json)" ]]; then
+            git add news.json
+            git commit -m "chore: refresh news feed"
+            git push
+          else
+            echo "No changes to news.json"
+          fi

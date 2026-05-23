@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
 <title>जयपुर न्यूज़ — ताज़ा खबरें, राजस्थान, भारत, विश्व</title>
 
-<meta name="description" content="जयपुर न्यूज़ पर पढ़ें जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें — राजनीति, खेल, मनोरंजन, व्यापार और तकनीक। हर मिनट अपडेट।">
+<meta name="description" content="जयपुर न्यूज़ — जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में। राजनीति, खेल, मनोरंजन, व्यापार और तकनीक से जुड़े समाचार हर 20 मिनट पर अपडेट।">
 <meta name="keywords" content="जयपुर न्यूज़, जयपुर समाचार, राजस्थान खबरें, हिंदी न्यूज़, ताज़ा समाचार, भारत खबरें, विश्व समाचार">
 <meta name="author" content="जयपुर न्यूज़">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="जयपुर न्यूज़">
 <meta property="og:title" content="जयपुर न्यूज़ — ताज़ा खबरें हिंदी में">
-<meta property="og:description" content="जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें — हर मिनट अपडेट।">
+<meta property="og:description" content="जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें।">
 <meta property="og:url" content="https://news.manzill.com/">
 <meta property="og:image" content="https://news.manzill.com/logo.png">
 <meta property="og:locale" content="hi_IN">
@@ -24,12 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="जयपुर न्यूज़ — ताज़ा खबरें हिंदी में">
 <meta name="twitter:description" content="जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें।">
-<meta name="twitter:image" content="https://news.manzill.com/logo.png">
 
-<link rel="preconnect" href="https://api.rss2json.com" crossorigin>
-<link rel="preconnect" href="https://api.allorigins.win" crossorigin>
-<link rel="preconnect" href="https://corsproxy.io" crossorigin>
-<link rel="dns-prefetch" href="https://news.google.com">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23b71c1c%22/><text x=%2250%25%22 y=%2256%25%22 font-size=%2236%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>ज</text></svg>">
 
 <script type="application/ld+json">
@@ -38,7 +33,6 @@
   "@type": "NewsMediaOrganization",
   "name": "जयपुर न्यूज़",
   "url": "https://news.manzill.com/",
-  "logo": "https://news.manzill.com/logo.png",
   "inLanguage": "hi-IN",
   "description": "जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में।"
 }
@@ -55,8 +49,8 @@
   --muted: #6b6b6b;
   --border: #e5e5e5;
   --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
-  --radius: 10px;
-  --maxw: 1200px;
+  --radius: 12px;
+  --maxw: 1100px;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -75,7 +69,7 @@ body {
   font-family: 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -85,15 +79,12 @@ header.site {
   background: var(--brand);
   color: #fff;
   border-bottom: 3px solid var(--accent);
-  position: sticky;
-  top: 0;
-  z-index: 50;
   box-shadow: var(--shadow);
 }
 .bar {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -103,31 +94,29 @@ header.site {
   align-items: center;
   gap: 10px;
   font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: .2px;
-  white-space: nowrap;
+  font-size: 1.4rem;
 }
 .brand .logo {
-  width: 32px; height: 32px;
+  width: 34px; height: 34px;
   background: #fff;
   color: var(--brand);
   border-radius: 8px;
   display: grid;
   place-items: center;
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 .date-strip {
   margin-left: auto;
-  font-size: .8rem;
-  opacity: .9;
+  font-size: .82rem;
+  opacity: .92;
   display: flex;
   gap: 10px;
   align-items: center;
 }
 .refresh-btn {
   background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255,255,255,.28);
   color: #fff;
   padding: 6px 12px;
   border-radius: 999px;
@@ -138,49 +127,13 @@ header.site {
 .refresh-btn:hover { background: rgba(255,255,255,.25); }
 .refresh-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
 
-nav.cats {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 56px;
-  z-index: 40;
-}
-.cats-inner {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  display: flex;
-  gap: 4px;
-  padding: 6px 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.cats-inner::-webkit-scrollbar { display: none; }
-.cat-btn {
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  background: transparent;
-  border: 0;
-  color: var(--text);
-  font-size: .92rem;
-  font-weight: 600;
-  border-radius: 999px;
-  cursor: pointer;
-  font-family: inherit;
-  white-space: nowrap;
-  transition: background .15s;
-}
-.cat-btn:hover { background: var(--border); }
-.cat-btn.active {
-  background: var(--brand);
-  color: #fff;
-}
-
 main {
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 20px 16px 60px;
 }
 
+section.feed { margin-bottom: 36px; }
 .section-head {
   display: flex;
   align-items: baseline;
@@ -188,27 +141,21 @@ main {
   margin: 8px 0 14px;
 }
 .section-head h2 {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   margin: 0;
-  padding-left: 10px;
+  padding-left: 12px;
   border-left: 4px solid var(--brand);
+  font-weight: 800;
 }
-.section-head .meta {
+.section-head .count {
   color: var(--muted);
-  font-size: .8rem;
+  font-size: .82rem;
 }
 
-/* Editor's Pick layout: 1 lead + 2 secondary on desktop */
-.editor-grid {
+.grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-.editor-grid .lead { grid-row: span 2; }
-@media (max-width: 720px) {
-  .editor-grid { grid-template-columns: 1fr; }
-  .editor-grid .lead { grid-row: auto; }
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
 }
 
 .card {
@@ -221,52 +168,38 @@ main {
   flex-direction: column;
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
 .card .thumb {
   aspect-ratio: 16/9;
   background: linear-gradient(135deg, #2a2a2a, #555);
-  position: relative;
   overflow: hidden;
 }
 .card .thumb img {
   width: 100%; height: 100%;
   object-fit: cover;
 }
-.card .thumb .badge {
-  position: absolute;
-  top: 10px; left: 10px;
-  background: var(--brand);
-  color: #fff;
-  font-size: .7rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  letter-spacing: .3px;
-}
 .card .body {
   padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   flex: 1;
 }
 .card h3 {
-  font-size: 1rem;
+  font-size: 1.04rem;
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.4;
   font-weight: 700;
 }
-.lead .card h3 { font-size: 1.3rem; }
 .card .desc {
-  font-size: .88rem;
+  font-size: .9rem;
   color: var(--muted);
   margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.lead .card .desc { -webkit-line-clamp: 3; }
 .card .info {
   margin-top: auto;
   display: flex;
@@ -274,15 +207,10 @@ main {
   align-items: center;
   font-size: .78rem;
   color: var(--muted);
+  flex-wrap: wrap;
 }
-.card .info .src { font-weight: 600; color: var(--brand); }
+.card .info .src { font-weight: 700; color: var(--brand); }
 .card .info .dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: .5; }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
 
 .skeleton .card {
   background: var(--surface);
@@ -307,8 +235,18 @@ main {
   100% { background-position: -200% 0; }
 }
 
+.empty-note {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: .9rem;
+  grid-column: 1/-1;
+}
+
 .error-box {
-  padding: 20px;
+  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -328,15 +266,13 @@ main {
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 24px 16px;
+  padding: 22px 16px;
   text-align: center;
   color: var(--muted);
   font-size: .85rem;
   background: var(--surface);
 }
-footer a { color: var(--brand); }
 
-/* Reveal animation */
 .fade-in { animation: fade .35s ease-out both; }
 @keyframes fade {
   from { opacity: 0; transform: translateY(6px); }
@@ -362,69 +298,35 @@ footer a { color: var(--brand); }
   </div>
 </header>
 
-<nav class="cats" aria-label="श्रेणियाँ">
-  <div class="cats-inner" id="cats"></div>
-</nav>
-
-<main>
-  <section aria-labelledby="ed-title">
-    <div class="section-head">
-      <h2 id="ed-title">संपादक की पसंद</h2>
-      <span class="meta" id="ed-meta"></span>
-    </div>
-    <div class="editor-grid" id="editors"></div>
-  </section>
-
-  <section aria-labelledby="news-title">
-    <div class="section-head">
-      <h2 id="news-title"><span id="cat-label">ताज़ा खबरें</span></h2>
-      <span class="meta" id="news-meta"></span>
-    </div>
-    <div class="grid" id="news"></div>
-  </section>
+<main id="main">
+  <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span></div>
+  <div id="feeds"></div>
 </main>
 
 <footer>
-  <p>© <span id="yr"></span> जयपुर न्यूज़ · सभी समाचार Google News व अन्य स्रोतों से · <a href="/international.html">विश्व समाचार</a></p>
+  <p>© <span id="yr"></span> जयपुर न्यूज़</p>
 </footer>
 
 <script>
 (() => {
-  const CATEGORIES = [
-    { id: 'jaipur',        label: 'जयपुर',     q: 'जयपुर' },
-    { id: 'rajasthan',     label: 'राजस्थान',  q: 'राजस्थान' },
-    { id: 'india',         label: 'भारत',      topic: 'NATION' },
-    { id: 'world',         label: 'विश्व',     topic: 'WORLD' },
-    { id: 'sports',        label: 'खेल',       topic: 'SPORTS' },
-    { id: 'business',      label: 'व्यापार',  topic: 'BUSINESS' },
-    { id: 'entertainment', label: 'मनोरंजन',   topic: 'ENTERTAINMENT' },
-    { id: 'tech',          label: 'तकनीक',     topic: 'TECHNOLOGY' },
-    { id: 'health',        label: 'स्वास्थ्य',  topic: 'HEALTH' },
-  ];
-
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
-
-  const TTL_MS = 60 * 1000;
-  const cache = new Map();
 
   const $ = (s) => document.querySelector(s);
   const els = {
-    cats: $('#cats'),
-    editors: $('#editors'),
-    news: $('#news'),
-    catLabel: $('#cat-label'),
-    edMeta: $('#ed-meta'),
-    newsMeta: $('#news-meta'),
+    feeds: $('#feeds'),
+    updated: $('#updated'),
     refresh: $('#refresh'),
     today: $('#today'),
     yr: $('#yr'),
   };
 
-  function rssUrl(cat) {
-    if (cat.q) {
-      return `https://news.google.com/rss/search?q=${encodeURIComponent(cat.q)}&hl=hi&gl=IN&ceid=IN:hi`;
-    }
-    return `https://news.google.com/rss/headlines/section/topic/${cat.topic}?hl=hi&gl=IN&ceid=IN:hi`;
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function timeAgo(dateStr) {
@@ -439,43 +341,17 @@ footer a { color: var(--brand); }
     return d.toLocaleDateString('hi-IN');
   }
 
-  function extractSource(item) {
-    if (item.author) return item.author;
-    const m = item.title && item.title.match(/\s-\s([^-]+)$/);
-    return m ? m[1].trim() : '';
-  }
-
-  function cleanTitle(t) {
-    return (t || '').replace(/\s-\s[^-]+$/, '').trim();
-  }
-
-  function extractImage(item) {
-    if (item.thumbnail && /^https?:/.test(item.thumbnail)) return item.thumbnail;
-    if (item.enclosure && item.enclosure.link) return item.enclosure.link;
-    const html = item.content || item.description || '';
-    const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-    return m ? m[1] : '';
-  }
-
-  function stripHtml(s) {
-    const d = document.createElement('div');
-    d.innerHTML = s || '';
-    return d.textContent.trim();
-  }
-
-  function card(item, opts = {}) {
-    const img = extractImage(item) || FALLBACK_IMG;
-    const src = extractSource(item);
-    const title = cleanTitle(item.title);
-    const desc = stripHtml(item.description).slice(0, 200);
+  function cardHtml(item) {
+    const img = item.image || FALLBACK_IMG;
+    const title = escapeHtml(item.title);
+    const desc = escapeHtml(item.description || '');
+    const src = escapeHtml(item.source || '');
     const ago = timeAgo(item.pubDate);
-    const badge = opts.badge ? `<span class="badge">${opts.badge}</span>` : '';
     return `
       <article class="card fade-in">
-        <a href="${item.link}" target="_blank" rel="noopener noreferrer">
+        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
           <div class="thumb">
-            ${badge}
-            <img src="${img}" alt="" loading="lazy" decoding="async"
+            <img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async"
                  onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
           </div>
           <div class="body">
@@ -490,177 +366,87 @@ footer a { color: var(--brand); }
       </article>`;
   }
 
-  function skeleton(n) {
-    let h = '<div class="skeleton" style="display:contents">';
+  function skeletonGrid(n = 6) {
+    let h = '<div class="grid skeleton">';
     for (let i = 0; i < n; i++) {
       h += `<article class="card"><div class="thumb"></div><div class="body"><h3></h3><p class="desc"></p></div></article>`;
     }
     return h + '</div>';
   }
 
-  async function fetchText(u, { timeout = 9000 } = {}) {
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), timeout);
-    try {
-      const r = await fetch(u, { signal: ctl.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return await r.text();
-    } finally { clearTimeout(t); }
-  }
-
-  function parseRssXml(xml) {
-    const doc = new DOMParser().parseFromString(xml, 'application/xml');
-    if (doc.querySelector('parsererror')) throw new Error('parse error');
-    const nodes = doc.querySelectorAll('item, entry');
-    const items = [];
-    nodes.forEach((n) => {
-      const get = (tag) => n.getElementsByTagName(tag)[0]?.textContent?.trim() || '';
-      let link = get('link');
-      if (!link) {
-        const lh = n.querySelector('link[href]');
-        if (lh) link = lh.getAttribute('href') || '';
-      }
-      const title = get('title');
-      const pubDate = get('pubDate') || get('published') || get('updated');
-      const description = get('description') || get('summary') || get('content');
-      const author = get('author') || get('dc:creator');
-      let thumbnail = '';
-      const mt = n.getElementsByTagName('media:thumbnail')[0] || n.getElementsByTagName('media:content')[0];
-      if (mt) thumbnail = mt.getAttribute('url') || '';
-      let enclosure = null;
-      const enc = n.getElementsByTagName('enclosure')[0];
-      if (enc) enclosure = { link: enc.getAttribute('url') || '' };
-      items.push({ title, link, pubDate, description, content: description, author, thumbnail, enclosure });
-    });
-    return items;
-  }
-
-  async function fetchRss(rssLink) {
-    const now = Date.now();
-    const tryRss2Json = async () => {
-      const u = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssLink)}&count=30&t=${now}`;
-      const d = JSON.parse(await fetchText(u, { timeout: 7000 }));
-      if (!d || d.status !== 'ok' || !Array.isArray(d.items) || !d.items.length) throw new Error('bad feed');
-      return d.items;
-    };
-    const tryProxy = (prefix) => async () => {
-      const items = parseRssXml(await fetchText(prefix + encodeURIComponent(rssLink), { timeout: 7000 }));
-      if (!items.length) throw new Error('empty');
-      return items;
-    };
-    const attempts = [
-      tryRss2Json(),
-      tryProxy('https://api.allorigins.win/raw?url=')(),
-      tryProxy('https://corsproxy.io/?')(),
-      tryProxy('https://api.codetabs.com/v1/proxy?quest=')(),
-    ];
-    return Promise.any(attempts);
-  }
-
-  async function fetchFeed(cat, { force = false } = {}) {
-    const key = cat.id;
-    const now = Date.now();
-    if (!force && cache.has(key) && now - cache.get(key).ts < TTL_MS) {
-      return cache.get(key).items;
+  function renderSections(data) {
+    const sections = (data.sections || []).filter(s => s.items && s.items.length);
+    if (!sections.length) {
+      els.feeds.innerHTML = `
+        <div class="error-box">
+          अभी कोई खबर उपलब्ध नहीं है। कुछ मिनटों में फिर देखें।
+          <br><button id="retry" type="button">पुनः प्रयास</button>
+        </div>`;
+      $('#retry')?.addEventListener('click', () => load(true));
+      return;
     }
-    const items = await fetchRss(rssUrl(cat));
-    cache.set(key, { ts: now, items });
-    return items;
+    els.feeds.innerHTML = sections.map(s => `
+      <section class="feed" id="sec-${escapeHtml(s.id)}">
+        <div class="section-head">
+          <h2>${escapeHtml(s.label)}</h2>
+          <span class="count">${s.items.length} खबरें</span>
+        </div>
+        <div class="grid">
+          ${s.items.map(cardHtml).join('')}
+        </div>
+      </section>
+    `).join('');
   }
 
-  function buildCats() {
-    els.cats.innerHTML = CATEGORIES.map((c, i) =>
-      `<button class="cat-btn${i === 0 ? ' active' : ''}" data-id="${c.id}" type="button">${c.label}</button>`
-    ).join('');
-    els.cats.addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-btn');
-      if (!btn) return;
-      els.cats.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = CATEGORIES.find(c => c.id === btn.dataset.id);
-      loadCategory(cat);
-    });
-  }
-
-  async function loadEditorsPick() {
-    els.editors.innerHTML = `
-      <div class="lead">${skeleton(1)}</div>
-      ${skeleton(2)}
-    `;
-    try {
-      const items = await fetchFeed(CATEGORIES[0]);
-      const top = items.slice(0, 3);
-      if (!top.length) throw new Error('empty');
-      els.editors.innerHTML = `
-        <div class="lead">${card(top[0], { badge: 'मुख्य' })}</div>
-        ${card(top[1], { badge: 'चर्चा में' })}
-        ${card(top[2], { badge: 'ज़रूर पढ़ें' })}
-      `;
-      els.edMeta.textContent = `अपडेट: ${new Date().toLocaleTimeString('hi-IN')}`;
-    } catch (e) {
-      els.editors.innerHTML = `<div class="error-box">संपादक की पसंद लोड नहीं हो सकी।</div>`;
+  function setStatus(data) {
+    const gen = data.generated_at ? new Date(data.generated_at) : null;
+    const total = (data.sections || []).reduce((n, s) => n + (s.items?.length || 0), 0);
+    if (gen && !isNaN(gen)) {
+      els.updated.textContent = `कुल ${total} खबरें · अपडेट: ${timeAgo(gen) || gen.toLocaleString('hi-IN')}`;
+    } else {
+      els.updated.textContent = `कुल ${total} खबरें`;
     }
   }
 
-  async function loadCategory(cat, { force = false } = {}) {
-    els.catLabel.textContent = cat.label;
-    els.news.innerHTML = skeleton(8);
-    els.newsMeta.textContent = 'लोड हो रहा है…';
+  function showSkeleton() {
+    els.feeds.innerHTML = `
+      <section class="feed">
+        <div class="section-head"><h2>ताज़ा खबरें</h2></div>
+        ${skeletonGrid(6)}
+      </section>`;
+  }
+
+  async function load(force = false) {
+    els.refresh.setAttribute('aria-busy', 'true');
     try {
-      const items = await fetchFeed(cat, { force });
-      const list = items.slice(0, 24);
-      if (!list.length) throw new Error('empty');
-      els.news.innerHTML = list.map(it => card(it)).join('');
-      els.newsMeta.textContent = `${list.length} खबरें · अपडेट: ${new Date().toLocaleTimeString('hi-IN')}`;
+      const res = await fetch('/news.json?t=' + Date.now(), { cache: force ? 'reload' : 'default' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      setStatus(data);
+      renderSections(data);
     } catch (e) {
-      els.news.innerHTML = `
-        <div class="error-box" style="grid-column:1/-1">
+      els.feeds.innerHTML = `
+        <div class="error-box">
           समाचार लोड नहीं हो पाए। कृपया कुछ देर बाद पुनः प्रयास करें।
           <br><button id="retry" type="button">पुनः प्रयास</button>
         </div>`;
-      els.newsMeta.textContent = 'त्रुटि';
-      $('#retry')?.addEventListener('click', () => loadCategory(cat, { force: true }));
-    }
-  }
-
-  function setDate() {
-    const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    els.today.textContent = fmt.format(new Date());
-    els.yr.textContent = new Date().getFullYear();
-  }
-
-  function currentCat() {
-    const id = els.cats.querySelector('.cat-btn.active')?.dataset.id || CATEGORIES[0].id;
-    return CATEGORIES.find(c => c.id === id);
-  }
-
-  async function refreshAll() {
-    els.refresh.setAttribute('aria-busy', 'true');
-    try {
-      await Promise.all([
-        loadEditorsPick(),
-        loadCategory(currentCat(), { force: true }),
-      ]);
+      els.updated.textContent = 'त्रुटि';
+      $('#retry')?.addEventListener('click', () => load(true));
     } finally {
       els.refresh.removeAttribute('aria-busy');
     }
   }
 
   function init() {
-    setDate();
-    buildCats();
-    loadEditorsPick();
-    loadCategory(CATEGORIES[0]);
-    els.refresh.addEventListener('click', refreshAll);
+    const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    els.today.textContent = fmt.format(new Date());
+    els.yr.textContent = new Date().getFullYear();
+    showSkeleton();
+    load();
+    els.refresh.addEventListener('click', () => load(true));
     setInterval(() => {
-      if (document.visibilityState === 'visible') refreshAll();
+      if (document.visibilityState === 'visible') load(true);
     }, 5 * 60 * 1000);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        const last = cache.get(currentCat().id)?.ts || 0;
-        if (Date.now() - last > 5 * 60 * 1000) refreshAll();
-      }
-    });
   }
 
   if (document.readyState === 'loading') {
