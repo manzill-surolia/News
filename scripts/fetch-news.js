@@ -2,14 +2,7 @@ const fs = require('fs');
 const { XMLParser } = require('fast-xml-parser');
 
 const SOURCES = [
-  { id: 'jaipur', label: 'जयपुर', urls: [
-    'https://www.patrika.com/rss/jaipur-news.xml',
-    'https://hindi.news18.com/rss/khabar/rajasthan.xml',
-    'https://www.aajtak.in/rss/state/rajasthan',
-    'https://zeenews.india.com/hindi/rss/rajasthan',
-    'https://feeds.feedburner.com/ndtvkhabar-rajasthan',
-  ] },
-  { id: 'rajasthan', label: 'राजस्थान',  url: 'https://news.google.com/rss/search?q=राजस्थान&hl=hi&gl=IN&ceid=IN:hi' },
+  { id: 'jaipur',    label: 'जयपुर',     url: 'https://news.google.com/rss/search?q=जयपुर&hl=hi&gl=IN&ceid=IN:hi' },
   { id: 'india',     label: 'भारत',      url: 'https://feeds.bbci.co.uk/hindi/india/rss.xml' },
   { id: 'world',     label: 'विश्व',     url: 'https://feeds.bbci.co.uk/hindi/international/rss.xml' },
   { id: 'sport',     label: 'खेल',       url: 'https://feeds.bbci.co.uk/hindi/sport/rss.xml' },
