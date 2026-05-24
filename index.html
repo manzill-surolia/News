@@ -11,6 +11,7 @@
 <meta name="keywords" content="जयपुर न्यूज़, जयपुर समाचार, राजस्थान खबरें, हिंदी न्यूज़, ताज़ा समाचार, भारत खबरें, विश्व समाचार">
 <meta name="author" content="जयपुर न्यूज़">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://news.manzill.com/">
 
 <meta property="og:type" content="website">
@@ -152,11 +153,104 @@ section.feed { margin-bottom: 36px; }
   font-size: .82rem;
 }
 
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px;
+  margin: 4px 0 22px;
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+.tabs::-webkit-scrollbar { height: 4px; }
+.tab {
+  flex: 0 0 auto;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .15s ease, color .15s ease;
+}
+.tab:hover { background: rgba(183,28,28,.08); }
+.tab[aria-selected="true"] {
+  background: var(--brand);
+  color: #fff;
+}
+.tab .badge {
+  background: rgba(0,0,0,.08);
+  font-size: .72rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.tab[aria-selected="true"] .badge { background: rgba(255,255,255,.22); }
+@media (prefers-color-scheme: dark) {
+  .tab:hover { background: rgba(255,255,255,.06); }
+  .tab .badge { background: rgba(255,255,255,.10); }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 18px;
 }
+.grid-text {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.card-text {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card-text:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+.card-text a { display: block; }
+.card-text h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.card-text .desc {
+  font-size: .88rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-text .info {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: .76rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.card-text .info .src { font-weight: 700; color: var(--brand); }
+.card-text .info .dot { width: 3px; height: 3px; background: currentColor; border-radius: 50%; opacity: .5; }
 
 .card {
   background: var(--surface);
@@ -300,7 +394,8 @@ footer {
 
 <main id="main">
   <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span></div>
-  <div id="feeds"></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ"></nav>
+  <div id="tab-content" aria-live="polite"></div>
 </main>
 
 <footer>
@@ -310,15 +405,20 @@ footer {
 <script>
 (() => {
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
+  const DEFAULT_TAB = 'jaipur';
+  const TEXT_ONLY = new Set(['jaipur', 'rajasthan']);
 
   const $ = (s) => document.querySelector(s);
   const els = {
-    feeds: $('#feeds'),
+    tabs: $('#tabs'),
+    content: $('#tab-content'),
     updated: $('#updated'),
     refresh: $('#refresh'),
     today: $('#today'),
     yr: $('#yr'),
   };
+
+  let state = { data: null, active: DEFAULT_TAB };
 
   function escapeHtml(s) {
     return String(s || '')
@@ -341,7 +441,11 @@ footer {
     return d.toLocaleDateString('hi-IN');
   }
 
-  function cardHtml(item) {
+  function linkAttrs(href) {
+    return `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"`;
+  }
+
+  function imageCard(item) {
     const img = item.image || FALLBACK_IMG;
     const title = escapeHtml(item.title);
     const desc = escapeHtml(item.description || '');
@@ -349,9 +453,9 @@ footer {
     const ago = timeAgo(item.pubDate);
     return `
       <article class="card fade-in">
-        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
+        <a ${linkAttrs(item.link)}>
           <div class="thumb">
-            <img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async"
+            <img src="${escapeHtml(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"
                  onerror="this.onerror=null;this.src='${FALLBACK_IMG}'">
           </div>
           <div class="body">
@@ -366,7 +470,32 @@ footer {
       </article>`;
   }
 
-  function skeletonGrid(n = 6) {
+  function textCard(item) {
+    const title = escapeHtml(item.title);
+    const desc = escapeHtml(item.description || '');
+    const src = escapeHtml(item.source || '');
+    const ago = timeAgo(item.pubDate);
+    return `
+      <article class="card-text fade-in">
+        <a ${linkAttrs(item.link)}>
+          <h3>${title}</h3>
+          ${desc ? `<p class="desc">${desc}</p>` : ''}
+          <div class="info">
+            ${src ? `<span class="src">${src}</span><span class="dot"></span>` : ''}
+            <span>${ago}</span>
+          </div>
+        </a>
+      </article>`;
+  }
+
+  function skeletonGrid(n = 6, text = false) {
+    if (text) {
+      let h = '<div class="grid-text skeleton">';
+      for (let i = 0; i < n; i++) {
+        h += `<article class="card-text"><h3></h3><p class="desc"></p></article>`;
+      }
+      return h + '</div>';
+    }
     let h = '<div class="grid skeleton">';
     for (let i = 0; i < n; i++) {
       h += `<article class="card"><div class="thumb"></div><div class="body"><h3></h3><p class="desc"></p></div></article>`;
@@ -374,10 +503,31 @@ footer {
     return h + '</div>';
   }
 
-  function renderSections(data) {
-    const sections = (data.sections || []).filter(s => s.items && s.items.length);
-    if (!sections.length) {
-      els.feeds.innerHTML = `
+  function renderTabs() {
+    const sections = state.data?.sections || [];
+    if (!sections.length) { els.tabs.innerHTML = ''; return; }
+    els.tabs.innerHTML = sections.map(s => {
+      const active = s.id === state.active;
+      const count = s.items?.length || 0;
+      return `
+        <button class="tab" role="tab" type="button"
+                data-tab="${escapeHtml(s.id)}"
+                aria-selected="${active}"
+                aria-controls="tab-panel">
+          <span>${escapeHtml(s.label)}</span>
+          <span class="badge">${count}</span>
+        </button>`;
+    }).join('');
+    els.tabs.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => setActive(btn.dataset.tab));
+    });
+  }
+
+  function renderPanel() {
+    const sections = state.data?.sections || [];
+    const sec = sections.find(s => s.id === state.active) || sections[0];
+    if (!sec) {
+      els.content.innerHTML = `
         <div class="error-box">
           अभी कोई खबर उपलब्ध नहीं है। कुछ मिनटों में फिर देखें।
           <br><button id="retry" type="button">पुनः प्रयास</button>
@@ -385,17 +535,35 @@ footer {
       $('#retry')?.addEventListener('click', () => load(true));
       return;
     }
-    els.feeds.innerHTML = sections.map(s => `
-      <section class="feed" id="sec-${escapeHtml(s.id)}">
-        <div class="section-head">
-          <h2>${escapeHtml(s.label)}</h2>
-          <span class="count">${s.items.length} खबरें</span>
+    const items = sec.items || [];
+    const textMode = TEXT_ONLY.has(sec.id);
+    const gridClass = textMode ? 'grid-text' : 'grid';
+    const cardFn = textMode ? textCard : imageCard;
+    if (!items.length) {
+      els.content.innerHTML = `
+        <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
+          <div class="empty-note">इस श्रेणी में अभी कोई खबर नहीं है।</div>
+        </section>`;
+      return;
+    }
+    els.content.innerHTML = `
+      <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
+        <div class="${gridClass}">
+          ${items.map(cardFn).join('')}
         </div>
-        <div class="grid">
-          ${s.items.map(cardHtml).join('')}
-        </div>
-      </section>
-    `).join('');
+      </section>`;
+  }
+
+  function setActive(id, opts = {}) {
+    const sections = state.data?.sections || [];
+    if (!sections.some(s => s.id === id)) return;
+    state.active = id;
+    if (!opts.silent) {
+      try { history.replaceState(null, '', '#' + id); } catch {}
+    }
+    renderTabs();
+    renderPanel();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function setStatus(data) {
@@ -409,11 +577,8 @@ footer {
   }
 
   function showSkeleton() {
-    els.feeds.innerHTML = `
-      <section class="feed">
-        <div class="section-head"><h2>ताज़ा खबरें</h2></div>
-        ${skeletonGrid(6)}
-      </section>`;
+    const textMode = TEXT_ONLY.has(state.active);
+    els.content.innerHTML = `<section class="feed">${skeletonGrid(6, textMode)}</section>`;
   }
 
   async function load(force = false) {
@@ -422,10 +587,16 @@ footer {
       const res = await fetch('/news.json?t=' + Date.now(), { cache: force ? 'reload' : 'default' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
+      state.data = data;
       setStatus(data);
-      renderSections(data);
+      const sections = data.sections || [];
+      if (!sections.some(s => s.id === state.active) && sections.length) {
+        state.active = sections[0].id;
+      }
+      renderTabs();
+      renderPanel();
     } catch (e) {
-      els.feeds.innerHTML = `
+      els.content.innerHTML = `
         <div class="error-box">
           समाचार लोड नहीं हो पाए। कृपया कुछ देर बाद पुनः प्रयास करें।
           <br><button id="retry" type="button">पुनः प्रयास</button>
@@ -437,13 +608,20 @@ footer {
     }
   }
 
+  function readHashTab() {
+    const h = (location.hash || '').replace(/^#/, '').trim();
+    return h || DEFAULT_TAB;
+  }
+
   function init() {
     const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     els.today.textContent = fmt.format(new Date());
     els.yr.textContent = new Date().getFullYear();
+    state.active = readHashTab();
     showSkeleton();
     load();
     els.refresh.addEventListener('click', () => load(true));
+    window.addEventListener('hashchange', () => setActive(readHashTab(), { silent: true }));
     setInterval(() => {
       if (document.visibilityState === 'visible') load(true);
     }, 5 * 60 * 1000);
