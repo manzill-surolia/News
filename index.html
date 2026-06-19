@@ -192,6 +192,7 @@ section.feed { margin-bottom: 36px; }
   background: transparent;
   border: 0;
   color: var(--text);
+  text-decoration: none;
   padding: 8px 14px;
   border-radius: 999px;
   font-family: inherit;
@@ -217,6 +218,9 @@ section.feed { margin-bottom: 36px; }
   font-weight: 700;
 }
 .tab[aria-selected="true"] .badge { background: rgba(255,255,255,.22); }
+.tab--cta { color: var(--brand); font-weight: 700; }
+.tab--cta:hover { background: rgba(183,28,28,.12); }
+.tab-ext { font-size: .78em; opacity: .85; }
 @media (prefers-color-scheme: dark) {
   .tab:hover { background: rgba(255,255,255,.06); }
   .tab .badge { background: rgba(255,255,255,.10); }
@@ -440,7 +444,15 @@ footer {
 
 <main id="main">
   <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span></div>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ"></nav>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
+    <span id="tab-list" style="display:contents"></span>
+    <a class="tab tab--cta" id="property-tab"
+       href="https://property.manzill.com/?utm_source=news.manzill.com&utm_medium=referral&utm_campaign=property_tab"
+       referrerpolicy="strict-origin-when-cross-origin"
+       aria-label="प्रॉपर्टीस — property.manzill.com">
+      <span>प्रॉपर्टीस</span><span class="tab-ext" aria-hidden="true">↗</span>
+    </a>
+  </nav>
   <div id="tab-content" aria-live="polite"></div>
 </main>
 
@@ -461,7 +473,7 @@ footer {
 
   const $ = (s) => document.querySelector(s);
   const els = {
-    tabs: $('#tabs'),
+    tabList: $('#tab-list'),
     content: $('#tab-content'),
     updated: $('#updated'),
     refresh: $('#refresh'),
@@ -556,8 +568,8 @@ footer {
 
   function renderTabs() {
     const sections = state.data?.sections || [];
-    if (!sections.length) { els.tabs.innerHTML = ''; return; }
-    els.tabs.innerHTML = sections.map(s => {
+    if (!sections.length) { els.tabList.innerHTML = ''; return; }
+    els.tabList.innerHTML = sections.map(s => {
       const active = s.id === state.active;
       const count = s.items?.length || 0;
       return `
@@ -569,7 +581,7 @@ footer {
           <span class="badge">${count}</span>
         </button>`;
     }).join('');
-    els.tabs.querySelectorAll('.tab').forEach(btn => {
+    els.tabList.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => setActive(btn.dataset.tab));
     });
   }
