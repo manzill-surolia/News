@@ -656,8 +656,12 @@ footer {
       state.data = data;
       setStatus(data);
       const sections = data.sections || [];
-      if (!sections.some(s => s.id === state.active) && sections.length) {
-        state.active = sections[0].id;
+      // Don't land on an empty tab: if the active section is missing or has no items,
+      // switch to the first section that has news (Jaipur stays default when populated).
+      const active = sections.find(s => s.id === state.active);
+      if ((!active || !active.items?.length) && sections.length) {
+        const firstNonEmpty = sections.find(s => s.items?.length);
+        if (firstNonEmpty) state.active = firstNonEmpty.id;
       }
       renderTabs();
       renderPanel();

@@ -2,7 +2,15 @@ const fs = require('fs');
 const { XMLParser } = require('fast-xml-parser');
 
 const SOURCES = [
-  { id: 'jaipur',    label: 'जयपुर',     url: 'https://news.google.com/rss/search?q=जयपुर&hl=hi&gl=IN&ceid=IN:hi' },
+  // Jaipur/Rajasthan local. Google News RSS occasionally returns an empty feed to
+  // datacenter IPs, so we list several sources; fetchSource merges + dedups whatever
+  // responds and silently skips the rest. Prune any that never return items in CI.
+  { id: 'jaipur',    label: 'जयपुर',     urls: [
+    'https://news.google.com/rss/search?q=जयपुर&hl=hi&gl=IN&ceid=IN:hi',
+    'https://news.google.com/rss/search?q=जयपुर+OR+राजस्थान&hl=hi&gl=IN&ceid=IN:hi',
+    'https://navbharattimes.indiatimes.com/state/rajasthan/jaipur/rssfeedstopstories.cms',
+    'https://www.amarujala.com/rss/jaipur.xml',
+  ] },
   { id: 'india',     label: 'भारत',      url: 'https://feeds.bbci.co.uk/hindi/india/rss.xml' },
   { id: 'world',     label: 'विश्व',     url: 'https://feeds.bbci.co.uk/hindi/international/rss.xml' },
   { id: 'sport',     label: 'खेल',       url: 'https://feeds.bbci.co.uk/hindi/sport/rss.xml' },
@@ -119,9 +127,10 @@ function normalizeTitle(t) {
     .trim();
 }
 
-async function fetchSource(src) {
-  const urls = src.urls ?? [src.url];
-  const results = await Promise.allSettled(urls.map(u => fetchOne(u, src.label)));
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function fetchUrls(urls, label) {
+  const results = await Promise.allSettled(urls.map(u => fetchOne(u, label)));
   const merged = [];
   const seen = new Set();
   for (let i = 0; i < results.length; i++) {
@@ -141,18 +150,48 @@ async function fetchSource(src) {
   return merged.slice(0, 20);
 }
 
+async function fetchSource(src) {
+  const urls = src.urls ?? [src.url];
+  let items = await fetchUrls(urls, src.label);
+  // A successful fetch can still return an empty feed (e.g. Google News soft-throttling
+  // a datacenter IP). Retry once before giving up; happy-path runs never retry.
+  if (!items.length) {
+    await sleep(1500);
+    items = await fetchUrls(urls, src.label);
+  }
+  return items;
+}
+
+function loadPrev() {
+  try {
+    const prev = JSON.parse(fs.readFileSync('news.json', 'utf8'));
+    const map = {};
+    for (const s of prev.sections || []) map[s.id] = s.items || [];
+    return map;
+  } catch {
+    return {};
+  }
+}
+
 async function main() {
+  const prev = loadPrev();
   const sections = [];
   for (const src of SOURCES) {
+    let items;
     try {
       console.log(`Fetching ${src.id}…`);
-      const items = await fetchSource(src);
-      sections.push({ id: src.id, label: src.label, items });
+      items = await fetchSource(src);
       console.log(`  ✓ ${items.length} items`);
     } catch (e) {
       console.error(`  ✗ ${src.id}: ${e.message}`);
-      sections.push({ id: src.id, label: src.label, items: [] });
+      items = [];
     }
+    // Don't let a transient empty fetch wipe a previously-populated section.
+    if (!items.length && prev[src.id]?.length) {
+      items = prev[src.id];
+      console.log(`  ↻ ${src.id}: kept ${items.length} previous items (source returned 0)`);
+    }
+    sections.push({ id: src.id, label: src.label, items });
   }
   const totalItems = sections.reduce((n, s) => n + s.items.length, 0);
   if (totalItems === 0) {
