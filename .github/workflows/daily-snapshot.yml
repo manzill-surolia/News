@@ -1,0 +1,41 @@
+name: Daily snapshot
+
+on:
+  schedule:
+    # 06:30 UTC = 12:00 (noon) IST — capture the day's news snapshot.
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/gen-daily.js
+      - name: Commit daily snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git commit -m "chore: daily news snapshot"
+            # Rebase on top of any concurrent fetch-news commit before pushing.
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && exit 0
+              echo "push failed, retrying ($i)…"
+              sleep $((2 ** i))
+            done
+            exit 1
+          else
+            echo "No snapshot changes"
+          fi
