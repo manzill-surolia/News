@@ -27,14 +27,27 @@ jobs:
           node-version: '20'
       - run: npm install --no-save fast-xml-parser@4
       - run: node scripts/fetch-news.js
-      - name: Commit updated news.json
+      # Self-healing daily snapshot: the schedule cron in daily-snapshot.yml is
+      # unreliable (GitHub drops/delays scheduled events), so this reliable
+      # every-20-min job creates today's dated page if it's still missing. It is
+      # a no-op once the page exists, leaving the noon cron as the authority.
+      - run: node scripts/gen-daily.js
+        env:
+          SNAPSHOT_ONLY_IF_MISSING: '1'
+      - name: Commit updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [[ -n "$(git status --porcelain news.json)" ]]; then
-            git add news.json
+          git add -A
+          if [[ -n "$(git status --porcelain)" ]]; then
             git commit -m "chore: refresh news feed"
-            git push
+            # Rebase on top of any concurrent snapshot commit before pushing.
+            for i in 1 2 3 4; do
+              git pull --rebase origin main && git push && exit 0
+              echo "push failed, retrying ($i)…"
+              sleep $((2 ** i))
+            done
+            exit 1
           else
-            echo "No changes to news.json"
+            echo "No changes"
           fi
