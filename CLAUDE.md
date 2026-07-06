@@ -1,0 +1,129 @@
+# CLAUDE.md — जयपुर न्यूज़ (Jaipur News)
+
+Architecture notes for this repo so a fresh session can act without re-exploring.
+
+## Overview
+
+A **static, auto-updating Hindi news aggregator** for Jaipur, hosted on **GitHub Pages**
+at **https://news.manzill.com** (custom domain via `CNAME`). No server, no framework, no
+build tool — just Node scripts that emit HTML/JSON, committed straight to `main`.
+
+There are **two faces** that share one data file (`news.json`) and one visual system:
+
+1. **Live homepage** — `index.html`, a client-side SPA. Fetches `news.json` on load and
+   auto-refreshes every 5 min. News cards are **hyperlinked** to the source.
+2. **Permanent daily archives** — `YYYY/MM/DD/index.html`, frozen noon-IST snapshots,
+   plus browsable listing pages `archive/`, `YYYY/`, `YYYY/MM/`. Archive cards are
+   **plain text (not linked)** so they're immune to link rot.
+
+## Repository layout
+
+```
+index.html                 Live homepage SPA (fetches news.json, tabs, auto-refresh)
+news.json                  Current feed data (regenerated every ~20 min by CI)
+scripts/
+  fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
+  gen-daily.js             Builds dated snapshot + listing pages + both sitemaps
+  gen-assets.py            One-off brand assets (favicons, og-image, manifest) — manual
+YYYY/MM/DD/index.html      Frozen daily snapshot pages (e.g. 2026/07/06/)
+YYYY/index.html            Year listing page  }  rebuilt from disk on every gen-daily run
+YYYY/MM/index.html         Month listing page }
+archive/index.html         "All editions" listing page (rebuilt every run)
+sitemap.xml                Standard sitemap (home + all archive pages)
+news-sitemap.xml           Google News sitemap (news: namespace, last-2-day editions)
+robots.txt                 Points at both sitemaps
+CNAME                      news.manzill.com
+site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
+.github/workflows/
+  fetch-news.yml           Cron */20 min: refresh feed (+ self-heal today's snapshot)
+  daily-snapshot.yml       Cron 06:30 UTC (= noon IST): authoritative daily snapshot
+backup/                    Legacy static HTML — NOT used by the live site, ignore
+```
+
+## Data model — `news.json`
+
+```json
+{ "generated_at": "<ISO>",
+  "sections": [ { "id": "jaipur", "label": "जयपुर",
+                  "items": [ { "title", "link", "pubDate", "description", "image", "source" } ] } ] }
+```
+
+Six sections, each up to 20 items, in this fixed order:
+`jaipur (जयपुर)`, `india (भारत)`, `world (विश्व)`, `sport (खेल)`, `business (व्यापार)`,
+`ent (मनोरंजन)`. Both the homepage and the generator read `id`/`label` straight from
+`news.json`.
+
+## How it updates (data flow)
+
+- **`fetch-news.yml`** — cron `*/20 * * * *` (also on push to `main` that touches the
+  script). Runs `fetch-news.js` → rewrites `news.json`, then runs `gen-daily.js` with
+  `SNAPSHOT_ONLY_IF_MISSING=1` (a self-healing net that creates today's dated page if the
+  noon cron missed it, otherwise a no-op). Commits `chore: refresh news feed`.
+- **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
+  authoritative `gen-daily.js` run: writes today's snapshot and rebuilds all listing
+  pages + both sitemaps. Commits `chore: daily news snapshot`.
+- **Deploy:** every push to `main` triggers GitHub's built-in **"pages build and
+  deployment"** workflow. No custom deploy config.
+- **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
+  (`index.html` `load()` / `setInterval`), so the live page stays fresh between deploys.
+
+`fetch-news.js` is defensive: it dedups items by normalized title, **keeps the previous
+section's items if a source returns empty**, and **refuses to overwrite `news.json` if
+all sources return zero**.
+
+## The generator — `scripts/gen-daily.js`
+
+Pure Node string templating, **no dependencies**. Reads `news.json`, writes HTML.
+
+Key pieces:
+- `pageHead({title, description, canonical, jsonLd})` — shared `<head>` (+ inline
+  `BASE_CSS`); injects optional JSON-LD.
+- `renderSection` / `imageCard` / `textCard` — card rendering. `TEXT_ONLY = {jaipur}`
+  renders as text cards; others get image cards.
+- `buildDailyPage` (adds a `NewsArticle` JSON-LD via `newsArticleJsonLd`),
+  `buildArchivePage`, `buildMonthPage`, `buildYearPage`.
+- `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
+- `scanEditions()` discovers dated pages by walking `YYYY/MM/DD/` folders.
+- Every archive page has a `जयपुर न्यूज़ आर्काइव` eyebrow label; **no editor block and no
+  footer** (those live only on `index.html`).
+
+### ⚠️ Critical invariant: past dated pages are FROZEN
+
+`gen-daily.js` only (re)writes **today's** `YYYY/MM/DD/` page. Older snapshots are frozen
+and **cannot be regenerated from data** — there is no historical `news.json`; each day's
+news is baked into its HTML. **To change an old snapshot you must edit that file directly
+(a backfill).** Listing pages (`archive/`, `YYYY/`, `YYYY/MM/`) and both sitemaps *are*
+rebuilt from disk on every run, so template changes to them apply automatically.
+
+## Conventions
+
+- **Language/brand:** Hindi (`hi-IN`); palette `#b71c1c` (red) + `#f5b400` (gold); "ज"
+  logo. All timestamps/labels are IST; daily snapshots are the "noon 12 बजे" edition.
+- **Intentional duplication:** `index.html` (SPA) and `gen-daily.js` (static) each carry
+  their own copy of the card/section/tab patterns. Homepage cards link out and it keeps
+  its own editorial card + footer; archive pages are plain-text and have neither. When
+  changing shared look-and-feel, update **both**.
+- **SEO surface:** per-page `<title>`/description, `rel=canonical`, OG/Twitter, `robots:
+    index,follow`, two sitemaps, `NewsMediaOrganization` JSON-LD on the homepage +
+  `NewsArticle` on daily pages. Google News inclusion additionally requires claiming the
+  site in **Google Publisher Center** (manual, off-repo).
+
+## Common tasks
+
+- **Change how daily/archive pages look** → edit the builders in `scripts/gen-daily.js`,
+  run `node scripts/gen-daily.js`, then **backfill any existing frozen `YYYY/MM/DD/`
+  pages** by editing them directly (they won't be regenerated).
+- **Add / remove a news category or source** → edit `SOURCES` in `scripts/fetch-news.js`
+  (`id`/`label` flow through `news.json` to both faces). Keep `TEXT_ONLY` in
+  `gen-daily.js` + homepage in sync if a text-only section changes.
+- **Regenerate branding** (icons/og-image/manifest) → `python3 scripts/gen-assets.py`
+  (needs Pillow built with raqm + Noto Sans Devanagari; not run in CI).
+- **Local preview** → `node scripts/gen-daily.js`, then open the emitted HTML files; it's
+  a static site (no server needed).
+
+## Deploy
+
+GitHub Pages serves `main`; custom domain via `CNAME` (news.manzill.com). There is **no
+build step** beyond the scripts — committing to `main` auto-deploys. A transient
+`Deployment failed, try again later.` on the Pages workflow is a known GitHub-side flake:
+**re-run the failed job**, don't change code.
