@@ -136,6 +136,8 @@ header.site { background: var(--brand); color: #fff; border-bottom: 3px solid va
 .bar .home-link:hover { background: rgba(255,255,255,.25); }
 main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
 .hero { margin: 4px 0 22px; }
+.hero .eyebrow { margin: 0 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); display: inline-block; }
+.hero .eyebrow:hover { text-decoration: underline; }
 .hero h1 { font-size: 1.5rem; margin: 0 0 6px; font-weight: 800; }
 .hero .sub { color: var(--muted); font-size: .9rem; margin: 0; }
 .tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
@@ -172,24 +174,12 @@ section.feed { margin-bottom: 36px; }
 .card h3 { font-size: 1.04rem; margin: 0; line-height: 1.4; font-weight: 700; }
 .card .desc { font-size: .9rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .card .info { margin-top: auto; }
-.editorial-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
-.editorial-card h2 { margin: 0 0 10px; font-size: 1.1rem; font-weight: 800; color: var(--brand); }
-.editorial-card .byline { font-size: .85rem; color: var(--muted); }
-.editorial-card .byline strong { color: var(--text); }
 .archive-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .archive-list a { display: block; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); font-weight: 700; }
 .archive-list a:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
 .archive-empty { color: var(--muted); }
-footer { border-top: 1px solid var(--border); padding: 22px 16px; text-align: center; color: var(--muted); font-size: .85rem; background: var(--surface); }
-footer a { color: var(--brand); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 `.trim();
-
-const EDITORIAL_HTML = `
-    <aside class="editorial-card" aria-label="संपादकीय">
-      <h2><a href="https://editor.manzill.com">संपादक की कलम से</a></h2>
-      <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक<br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
-    </aside>`;
 
 // News items are intentionally NOT hyperlinked — these pages are permanent
 // archive snapshots, so headlines render as plain text (immune to link rot).
@@ -232,21 +222,19 @@ function renderSection(sec) {
   const textMode = TEXT_ONLY.has(sec.id);
   const gridClass = textMode ? 'grid-text' : 'grid';
   const cardFn = textMode ? textCard : imageCard;
-  const editorial = sec.id === 'jaipur' ? EDITORIAL_HTML : '';
   return `
     <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel" aria-labelledby="tab-${escapeHtml(sec.id)}">
       <div class="section-head">
         <h2>${escapeHtml(sec.label || sec.id)}</h2>
         <span class="count">${items.length} खबरें</span>
       </div>
-      ${editorial}
       <div class="${gridClass}">
         ${items.map(cardFn).join('')}
       </div>
     </section>`;
 }
 
-function pageHead({ title, description, canonical }) {
+function pageHead({ title, description, canonical, jsonLd }) {
   return `<!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -276,10 +264,35 @@ function pageHead({ title, description, canonical }) {
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<style>
+${jsonLd ? `<script type="application/ld+json">\n${jsonLd}\n</script>\n` : ''}<style>
 ${BASE_CSS}
 </style>
 </head>`;
+}
+
+// NewsArticle structured data for a daily snapshot page — a freshness/eligibility
+// signal for Google News. publication time is fixed to noon IST (the snapshot time).
+function newsArticleJsonLd(e, { title, description, canonical }) {
+  const published = `${e.year}-${pad2(e.month)}-${pad2(e.day)}T12:00:00+05:30`;
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: title,
+    description,
+    inLanguage: 'hi-IN',
+    datePublished: published,
+    dateModified: published,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    image: `${SITE}/og-image.png`,
+    isAccessibleForFree: true,
+    publisher: {
+      '@type': 'NewsMediaOrganization',
+      name: 'जयपुर न्यूज़ | Jaipur News',
+      url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
+    },
+  }, null, 2);
 }
 
 // Category tab bar mirroring the homepage (index.html). Starts `hidden` and is
@@ -326,8 +339,9 @@ function buildDailyPage(e, data) {
   const canonical = `${SITE}/${editionPath(e)}/`;
   const monthUrl = `/${e.year}/${pad2(e.month)}/`;
   const yearUrl = `/${e.year}/`;
-  const title = `जयपुर न्यूज़ — ${shortLabel} | Jaipur News`;
+  const title = `जयपुर न्यूज़ — ${shortLabel}`;
   const description = `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
+  const jsonLd = newsArticleJsonLd(e, { title, description, canonical });
   const secs = (data.sections || []).filter((s) => (s.items || []).length);
   const sections = secs.map(renderSection).join('');
   const body = `
@@ -343,24 +357,22 @@ function buildDailyPage(e, data) {
 </header>
 <main>
   <div class="hero">
+    <a class="eyebrow" href="/archive/">जयपुर न्यूज़ आर्काइव</a>
     <h1>${escapeHtml(label)}</h1>
     <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="${monthUrl}">${escapeHtml(hindiMonthName(e.month))}</a> · <a href="${yearUrl}">${e.year}</a> · <a href="/archive/">सभी अंक</a></p>
   </div>
   ${tabBar(secs)}
   ${sections || '<p class="archive-empty">इस दिन कोई खबर संग्रहीत नहीं है।</p>'}
 </main>
-<footer>
-  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a> · <a href="/archive/">पुराने अंक</a></p>
-</footer>
 ${sections ? TAB_SCRIPT : ''}
 </body>
 </html>`;
-  return pageHead({ title, description, canonical }) + body + '\n';
+  return pageHead({ title, description, canonical, jsonLd }) + body + '\n';
 }
 
 function buildArchivePage(editions) {
   const canonical = `${SITE}/archive/`;
-  const title = 'पुराने अंक — जयपुर न्यूज़ आर्काइव | Jaipur News Archive';
+  const title = 'पुराने अंक — जयपुर न्यूज़ आर्काइव';
   const description = 'जयपुर न्यूज़ के दैनिक समाचार स्नैपशॉट — हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह।';
   const items = editions.length
     ? `<ul class="archive-list">
@@ -380,14 +392,12 @@ function buildArchivePage(editions) {
 </header>
 <main>
   <div class="hero">
+    <span class="eyebrow">जयपुर न्यूज़ आर्काइव</span>
     <h1>पुराने अंक</h1>
     <p class="sub">हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह (${editions.length})</p>
   </div>
   ${items}
 </main>
-<footer>
-  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a></p>
-</footer>
 </body>
 </html>`;
   return pageHead({ title, description, canonical }) + body + '\n';
@@ -397,7 +407,7 @@ function buildArchivePage(editions) {
 function buildMonthPage(year, month, editions) {
   const canonical = `${SITE}/${year}/${pad2(month)}/`;
   const monthLabel = hindiMonthLabel(year, month);
-  const title = `${monthLabel} के अंक — जयपुर न्यूज़ | Jaipur News`;
+  const title = `${monthLabel} के अंक — जयपुर न्यूज़`;
   const description = `${monthLabel} के सभी दैनिक समाचार स्नैपशॉट — जयपुर, राजस्थान और भारत की मुख्य खबरों का स्थायी संग्रह।`;
   const items = editions.length
     ? `<ul class="archive-list">
@@ -417,14 +427,12 @@ function buildMonthPage(year, month, editions) {
 </header>
 <main>
   <div class="hero">
+    <a class="eyebrow" href="/archive/">जयपुर न्यूज़ आर्काइव</a>
     <h1>${escapeHtml(monthLabel)}</h1>
     <p class="sub">इस महीने के दैनिक अंक (${editions.length}) · <a href="/${year}/">${year}</a> · <a href="/archive/">सभी अंक</a></p>
   </div>
   ${items}
 </main>
-<footer>
-  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a> · <a href="/archive/">पुराने अंक</a></p>
-</footer>
 </body>
 </html>`;
   return pageHead({ title, description, canonical }) + body + '\n';
@@ -433,7 +441,7 @@ function buildMonthPage(year, month, editions) {
 // Browsable year landing page (/YYYY/): lists the months that have editions.
 function buildYearPage(year, editions) {
   const canonical = `${SITE}/${year}/`;
-  const title = `${year} के अंक — जयपुर न्यूज़ | Jaipur News`;
+  const title = `${year} के अंक — जयपुर न्यूज़`;
   const description = `${year} के जयपुर न्यूज़ दैनिक समाचार स्नैपशॉट — महीनेवार संग्रह।`;
   const byMonth = groupBy(editions, (e) => e.month);
   const months = [...byMonth.keys()].sort((a, b) => b - a);
@@ -455,14 +463,12 @@ function buildYearPage(year, editions) {
 </header>
 <main>
   <div class="hero">
+    <a class="eyebrow" href="/archive/">जयपुर न्यूज़ आर्काइव</a>
     <h1>${year}</h1>
     <p class="sub">${year} के अंक, महीनेवार · <a href="/archive/">सभी अंक</a></p>
   </div>
   ${items}
 </main>
-<footer>
-  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a> · <a href="/archive/">पुराने अंक</a></p>
-</footer>
 </body>
 </html>`;
   return pageHead({ title, description, canonical }) + body + '\n';
@@ -508,6 +514,34 @@ function buildSitemap(editions) {
   }
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join('\n')}
+</urlset>
+`;
+}
+
+// Google News sitemap: only editions from the last 2 days (today + yesterday),
+// per Google News' 48-hour freshness window. Uses the news: namespace with a
+// per-URL <news:news> block (publication, publication_date, title).
+function buildNewsSitemap(editions, today) {
+  const PUB = 'जयपुर न्यूज़ | Jaipur News';
+  const recent = editions.filter((e) => {
+    const days = Math.round((dateForEdition(today) - dateForEdition(e)) / 86400000);
+    return days >= 0 && days <= 1;
+  });
+  const urls = recent.map((e) => `  <url>
+    <loc>${SITE}/${editionPath(e)}/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>${escapeHtml(PUB)}</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>${e.year}-${pad2(e.month)}-${pad2(e.day)}T12:00:00+05:30</news:publication_date>
+      <news:title>${escapeHtml(`जयपुर न्यूज़ — ${hindiDateLabel(e)}`)}</news:title>
+    </news:news>
+  </url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
 ${urls.join('\n')}
 </urlset>
 `;
@@ -573,7 +607,8 @@ function main() {
   fs.mkdirSync(path.join(ROOT, 'archive'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions));
-  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html and sitemap.xml (${editions.length} editions)`);
+  fs.writeFileSync(path.join(ROOT, 'news-sitemap.xml'), buildNewsSitemap(editions, today));
+  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml and news-sitemap.xml (${editions.length} editions)`);
 }
 
 main();
