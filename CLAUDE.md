@@ -84,16 +84,30 @@ Key pieces:
   `buildArchivePage`, `buildMonthPage`, `buildYearPage`.
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
 - `scanEditions()` discovers dated pages by walking `YYYY/MM/DD/` folders.
-- Every archive page has a `जयपुर न्यूज़ आर्काइव` eyebrow label; **no editor block and no
-  footer** (those live only on `index.html`).
+- `dayNavBlock` / `patchDayNav` — the daily pages' header edition nav (`← पिछला अंक` /
+  `अगला अंक →`), wrapped in `<!-- day-nav:start/end -->` markers. `patchDayNav` rewrites
+  just that strip on an already-written (frozen) page from the editions list, so the
+  forward arrow gains the real next edition once it exists (home is only the latest
+  page's fallback). See the invariant below.
+- **Listing** pages (`archive/`, `YYYY/`, `YYYY/MM/`) carry the `जयपुर न्यूज़ आर्काइव`
+  eyebrow label; **daily** pages do not (they use the prev/next nav instead). All archive
+  pages have **no editor block and no footer** (those live only on `index.html`).
 
 ### ⚠️ Critical invariant: past dated pages are FROZEN
 
 `gen-daily.js` only (re)writes **today's** `YYYY/MM/DD/` page. Older snapshots are frozen
-and **cannot be regenerated from data** — there is no historical `news.json`; each day's
-news is baked into its HTML. **To change an old snapshot you must edit that file directly
-(a backfill).** Listing pages (`archive/`, `YYYY/`, `YYYY/MM/`) and both sitemaps *are*
-rebuilt from disk on every run, so template changes to them apply automatically.
+and their **news content cannot be regenerated from data** — there is no historical
+`news.json`; each day's news is baked into its HTML. **To change an old snapshot's content
+you must edit that file directly (a backfill).** Listing pages (`archive/`, `YYYY/`,
+`YYYY/MM/`) and both sitemaps *are* rebuilt from disk on every run, so template changes to
+them apply automatically.
+
+**One exception:** the header edition-nav strip (between `<!-- day-nav:start/end -->`) of
+*every* daily page is re-derived from the editions list and re-patched on each run by
+`patchDayNav` (this is how a page's `अगला अंक →` starts as home and later points to the
+real next edition). Pages predating this feature lack the markers, so `patchDayNav` skips
+them — they need a one-time backfill (add the markers + nav + `.day-nav`/`.nav-link` CSS)
+before the auto-patcher can maintain them.
 
 ## Conventions
 
