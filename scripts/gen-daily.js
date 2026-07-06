@@ -1,10 +1,13 @@
 // Generates a permanent, fully-static daily snapshot of the news feed.
 //
-// Reads the current news.json and writes <slug>/index.html for "today" in IST
-// (e.g. 5-july-2026/index.html, served at https://news.manzill.com/5-july-2026/).
-// Then rebuilds archive/index.html and sitemap.xml by scanning every dated
-// folder that already exists in the repo. Re-running on the same day simply
-// overwrites that day's snapshot, so the daily cron is idempotent.
+// Reads the current news.json and writes <year>/<mm>/<dd>/index.html for "today"
+// in IST (e.g. 2026/07/06/index.html, served at
+// https://news.manzill.com/2026/07/06/). Then rebuilds the browsable year
+// (/YYYY/) and month (/YYYY/MM/) landing pages, archive/index.html and
+// sitemap.xml by scanning every dated folder in the repo. Re-running on the same
+// day overwrites that day's snapshot, so the daily cron is idempotent. Set
+// SNAPSHOT_ONLY_IF_MISSING to make it a no-op once today's page already exists
+// (used by the reliable every-20-min fetch-news job as a self-healing net).
 //
 // No external dependencies — pure string templating, mirroring fetch-news.js.
 
@@ -14,11 +17,11 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const TZ = 'Asia/Kolkata';
 const SITE = 'https://news.manzill.com';
-const MONTHS = [
-  'january', 'february', 'march', 'april', 'may', 'june',
-  'july', 'august', 'september', 'october', 'november', 'december',
-];
-const SLUG_RE = /^\d{1,2}-[a-z]+-\d{4}$/;
+// Dated snapshots live in nested, zero-padded folders: <year>/<mm>/<dd>/,
+// e.g. 2026/07/06/index.html, served at https://news.manzill.com/2026/07/06/.
+const YEAR_RE = /^\d{4}$/;
+const DAY_MONTH_RE = /^\d{2}$/;
+const pad2 = (n) => String(n).padStart(2, '0');
 // Sections rendered as text-only cards (Google News items rarely carry images).
 const TEXT_ONLY = new Set(['jaipur']);
 
@@ -33,49 +36,62 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-// "5-july-2026" for a given Date, in IST.
-function slugForDate(date) {
+// An "edition" is a snapshot day: { year, month, day } as numbers (month 1-12).
+// { year:2026, month:7, day:6 } -> "2026/07/06"
+function editionPath(e) {
+  return `${e.year}/${pad2(e.month)}/${pad2(e.day)}`;
+}
+
+// Today's edition, in IST.
+function editionForDate(date) {
   const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric',
+    timeZone: TZ, day: 'numeric', month: 'numeric', year: 'numeric',
   }).formatToParts(date);
-  const get = (t) => parts.find((p) => p.type === t)?.value || '';
-  return `${get('day')}-${get('month').toLowerCase()}-${get('year')}`;
+  const get = (t) => parseInt(parts.find((p) => p.type === t)?.value, 10);
+  return { year: get('year'), month: get('month'), day: get('day') };
 }
 
-// "5-july-2026" -> { year, monthIdx, day } or null when it isn't a valid date.
-function parseSlug(slug) {
-  const m = /^(\d{1,2})-([a-z]+)-(\d{4})$/.exec(slug);
-  if (!m) return null;
-  const day = parseInt(m[1], 10);
-  const monthIdx = MONTHS.indexOf(m[2]);
-  const year = parseInt(m[3], 10);
-  if (monthIdx < 0 || day < 1 || day > 31) return null;
-  return { year, monthIdx, day };
+// Fixed to noon UTC so the calendar date never rolls over when formatted.
+function dateForEdition(e) {
+  return new Date(Date.UTC(e.year, e.month - 1, e.day, 12, 0, 0));
 }
 
-function dateForSlug(slug) {
-  const p = parseSlug(slug);
-  if (!p) return null;
-  // Fixed to noon UTC so the calendar date never rolls over when formatted.
-  return new Date(Date.UTC(p.year, p.monthIdx, p.day, 12, 0, 0));
-}
-
-function hindiDateLabel(slug, opts = {}) {
-  const d = dateForSlug(slug);
-  if (!d) return slug;
+// "शनिवार, 5 जुलाई 2026" (weekday) or "5 जुलाई 2026".
+function hindiDateLabel(e, opts = {}) {
   return new Intl.DateTimeFormat('hi-IN', {
     timeZone: 'UTC',
     weekday: opts.weekday ? 'long' : undefined,
     day: 'numeric', month: 'long', year: 'numeric',
-  }).format(d);
+  }).format(dateForEdition(e));
 }
 
-function lastmod(slug) {
-  const p = parseSlug(slug);
-  if (!p) return '';
-  const mm = String(p.monthIdx + 1).padStart(2, '0');
-  const dd = String(p.day).padStart(2, '0');
-  return `${p.year}-${mm}-${dd}`;
+// "जुलाई 2026"
+function hindiMonthLabel(year, month) {
+  return new Intl.DateTimeFormat('hi-IN', {
+    timeZone: 'UTC', month: 'long', year: 'numeric',
+  }).format(new Date(Date.UTC(year, month - 1, 1, 12, 0, 0)));
+}
+
+// "जुलाई" (month name only, for breadcrumbs / year-page rows).
+function hindiMonthName(month) {
+  return new Intl.DateTimeFormat('hi-IN', {
+    timeZone: 'UTC', month: 'long',
+  }).format(new Date(Date.UTC(2000, month - 1, 1, 12, 0, 0)));
+}
+
+function lastmod(e) {
+  return `${e.year}-${pad2(e.month)}-${pad2(e.day)}`;
+}
+
+// Group editions into a Map, preserving the input order within each bucket.
+function groupBy(editions, keyFn) {
+  const map = new Map();
+  for (const e of editions) {
+    const k = keyFn(e);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(e);
+  }
+  return map;
 }
 
 // Absolute publish time in IST — appropriate for a frozen archive page
@@ -304,10 +320,12 @@ const TAB_SCRIPT = `<script>
 })();
 </script>`;
 
-function buildDailyPage(slug, data) {
-  const label = hindiDateLabel(slug, { weekday: true });
-  const shortLabel = hindiDateLabel(slug);
-  const canonical = `${SITE}/${slug}/`;
+function buildDailyPage(e, data) {
+  const label = hindiDateLabel(e, { weekday: true });
+  const shortLabel = hindiDateLabel(e);
+  const canonical = `${SITE}/${editionPath(e)}/`;
+  const monthUrl = `/${e.year}/${pad2(e.month)}/`;
+  const yearUrl = `/${e.year}/`;
   const title = `जयपुर न्यूज़ — ${shortLabel} | Jaipur News`;
   const description = `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
   const secs = (data.sections || []).filter((s) => (s.items || []).length);
@@ -326,7 +344,7 @@ function buildDailyPage(slug, data) {
 <main>
   <div class="hero">
     <h1>${escapeHtml(label)}</h1>
-    <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="/archive/">पुराने अंक</a></p>
+    <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="${monthUrl}">${escapeHtml(hindiMonthName(e.month))}</a> · <a href="${yearUrl}">${e.year}</a> · <a href="/archive/">सभी अंक</a></p>
   </div>
   ${tabBar(secs)}
   ${sections || '<p class="archive-empty">इस दिन कोई खबर संग्रहीत नहीं है।</p>'}
@@ -340,13 +358,13 @@ ${sections ? TAB_SCRIPT : ''}
   return pageHead({ title, description, canonical }) + body + '\n';
 }
 
-function buildArchivePage(slugs) {
+function buildArchivePage(editions) {
   const canonical = `${SITE}/archive/`;
   const title = 'पुराने अंक — जयपुर न्यूज़ आर्काइव | Jaipur News Archive';
   const description = 'जयपुर न्यूज़ के दैनिक समाचार स्नैपशॉट — हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह।';
-  const items = slugs.length
+  const items = editions.length
     ? `<ul class="archive-list">
-      ${slugs.map((s) => `<li><a href="/${escapeHtml(s)}/">${escapeHtml(hindiDateLabel(s, { weekday: true }))}</a></li>`).join('\n      ')}
+      ${editions.map((e) => `<li><a href="/${editionPath(e)}/">${escapeHtml(hindiDateLabel(e, { weekday: true }))}</a></li>`).join('\n      ')}
     </ul>`
     : '<p class="archive-empty">अभी कोई अंक संग्रहीत नहीं है।</p>';
   const body = `
@@ -363,7 +381,7 @@ function buildArchivePage(slugs) {
 <main>
   <div class="hero">
     <h1>पुराने अंक</h1>
-    <p class="sub">हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह (${slugs.length})</p>
+    <p class="sub">हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह (${editions.length})</p>
   </div>
   ${items}
 </main>
@@ -375,7 +393,82 @@ function buildArchivePage(slugs) {
   return pageHead({ title, description, canonical }) + body + '\n';
 }
 
-function buildSitemap(slugs) {
+// Browsable month landing page (/YYYY/MM/): lists that month's day editions.
+function buildMonthPage(year, month, editions) {
+  const canonical = `${SITE}/${year}/${pad2(month)}/`;
+  const monthLabel = hindiMonthLabel(year, month);
+  const title = `${monthLabel} के अंक — जयपुर न्यूज़ | Jaipur News`;
+  const description = `${monthLabel} के सभी दैनिक समाचार स्नैपशॉट — जयपुर, राजस्थान और भारत की मुख्य खबरों का स्थायी संग्रह।`;
+  const items = editions.length
+    ? `<ul class="archive-list">
+      ${editions.map((e) => `<li><a href="/${editionPath(e)}/">${escapeHtml(hindiDateLabel(e, { weekday: true }))}</a></li>`).join('\n      ')}
+    </ul>`
+    : '<p class="archive-empty">इस महीने कोई अंक संग्रहीत नहीं है।</p>';
+  const body = `
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="जयपुर न्यूज़ — होम">
+      <span class="logo">ज</span>
+      <span>जयपुर न्यूज़</span>
+    </a>
+    <a class="home-link" href="/">← होम</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>${escapeHtml(monthLabel)}</h1>
+    <p class="sub">इस महीने के दैनिक अंक (${editions.length}) · <a href="/${year}/">${year}</a> · <a href="/archive/">सभी अंक</a></p>
+  </div>
+  ${items}
+</main>
+<footer>
+  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a> · <a href="/archive/">पुराने अंक</a></p>
+</footer>
+</body>
+</html>`;
+  return pageHead({ title, description, canonical }) + body + '\n';
+}
+
+// Browsable year landing page (/YYYY/): lists the months that have editions.
+function buildYearPage(year, editions) {
+  const canonical = `${SITE}/${year}/`;
+  const title = `${year} के अंक — जयपुर न्यूज़ | Jaipur News`;
+  const description = `${year} के जयपुर न्यूज़ दैनिक समाचार स्नैपशॉट — महीनेवार संग्रह।`;
+  const byMonth = groupBy(editions, (e) => e.month);
+  const months = [...byMonth.keys()].sort((a, b) => b - a);
+  const items = months.length
+    ? `<ul class="archive-list">
+      ${months.map((m) => `<li><a href="/${year}/${pad2(m)}/">${escapeHtml(hindiMonthName(m))} <span style="color:var(--muted);font-weight:400">(${byMonth.get(m).length})</span></a></li>`).join('\n      ')}
+    </ul>`
+    : '<p class="archive-empty">इस वर्ष कोई अंक संग्रहीत नहीं है।</p>';
+  const body = `
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="जयपुर न्यूज़ — होम">
+      <span class="logo">ज</span>
+      <span>जयपुर न्यूज़</span>
+    </a>
+    <a class="home-link" href="/">← होम</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>${year}</h1>
+    <p class="sub">${year} के अंक, महीनेवार · <a href="/archive/">सभी अंक</a></p>
+  </div>
+  ${items}
+</main>
+<footer>
+  <p>© ${new Date().getUTCFullYear()} जयपुर न्यूज़ · <a href="/">आज की ताज़ा खबरें</a> · <a href="/archive/">पुराने अंक</a></p>
+</footer>
+</body>
+</html>`;
+  return pageHead({ title, description, canonical }) + body + '\n';
+}
+
+function buildSitemap(editions) {
   const urls = [`  <url>
     <loc>${SITE}/</loc>
     <changefreq>hourly</changefreq>
@@ -386,10 +479,29 @@ function buildSitemap(slugs) {
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>`];
-  for (const s of slugs) {
+  // Year landing pages (editions is newest-first, so group[0] is the newest).
+  for (const [year, yEds] of groupBy(editions, (e) => e.year)) {
     urls.push(`  <url>
-    <loc>${SITE}/${s}/</loc>
-    <lastmod>${lastmod(s)}</lastmod>
+    <loc>${SITE}/${year}/</loc>
+    <lastmod>${lastmod(yEds[0])}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`);
+  }
+  // Month landing pages.
+  for (const [ym, mEds] of groupBy(editions, (e) => `${e.year}/${pad2(e.month)}`)) {
+    urls.push(`  <url>
+    <loc>${SITE}/${ym}/</loc>
+    <lastmod>${lastmod(mEds[0])}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`);
+  }
+  // Day snapshot pages (permanent, frozen).
+  for (const e of editions) {
+    urls.push(`  <url>
+    <loc>${SITE}/${editionPath(e)}/</loc>
+    <lastmod>${lastmod(e)}</lastmod>
     <changefreq>never</changefreq>
     <priority>0.5</priority>
   </url>`);
@@ -401,29 +513,67 @@ ${urls.join('\n')}
 `;
 }
 
-// All dated snapshot folders in the repo, newest first.
-function scanSlugs() {
-  return fs.readdirSync(ROOT, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && SLUG_RE.test(d.name) && parseSlug(d.name)
-      && fs.existsSync(path.join(ROOT, d.name, 'index.html')))
-    .map((d) => d.name)
-    .sort((a, b) => dateForSlug(b) - dateForSlug(a));
+// All dated snapshot editions in the repo (<year>/<mm>/<dd>/index.html), newest first.
+function scanEditions() {
+  const dirs = (dir) => fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory());
+  const editions = [];
+  for (const yd of dirs(ROOT)) {
+    if (!YEAR_RE.test(yd.name)) continue;
+    const yearDir = path.join(ROOT, yd.name);
+    for (const md of dirs(yearDir)) {
+      if (!DAY_MONTH_RE.test(md.name)) continue;
+      const monthDir = path.join(yearDir, md.name);
+      for (const dd of dirs(monthDir)) {
+        if (!DAY_MONTH_RE.test(dd.name)) continue;
+        if (!fs.existsSync(path.join(monthDir, dd.name, 'index.html'))) continue;
+        const year = parseInt(yd.name, 10);
+        const month = parseInt(md.name, 10);
+        const day = parseInt(dd.name, 10);
+        if (month < 1 || month > 12 || day < 1 || day > 31) continue;
+        editions.push({ year, month, day });
+      }
+    }
+  }
+  return editions.sort((a, b) => dateForEdition(b) - dateForEdition(a));
 }
 
 function main() {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'news.json'), 'utf8'));
-  const slug = slugForDate(new Date());
+  const today = editionForDate(new Date());
+  const dayDir = path.join(ROOT, String(today.year), pad2(today.month), pad2(today.day));
+  const dayIndex = path.join(dayDir, 'index.html');
 
-  const dir = path.join(ROOT, slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), buildDailyPage(slug, data));
-  console.log(`Wrote ${slug}/index.html`);
+  // Self-heal mode (SNAPSHOT_ONLY_IF_MISSING): the every-20-min fetch-news job
+  // calls this only to guarantee today's page exists. Once it does, bail out so
+  // the noon cron stays the authoritative snapshot and repeat runs are no-ops.
+  if (process.env.SNAPSHOT_ONLY_IF_MISSING && fs.existsSync(dayIndex)) {
+    console.log(`Snapshot ${editionPath(today)}/index.html already exists — skipping.`);
+    return;
+  }
 
-  const slugs = scanSlugs();
+  fs.mkdirSync(dayDir, { recursive: true });
+  fs.writeFileSync(dayIndex, buildDailyPage(today, data));
+  console.log(`Wrote ${editionPath(today)}/index.html`);
+
+  const editions = scanEditions();
+
+  // Rebuild browsable year (/YYYY/) and month (/YYYY/MM/) landing pages.
+  const byYear = groupBy(editions, (e) => e.year);
+  for (const [year, yearEditions] of byYear) {
+    const yearDir = path.join(ROOT, String(year));
+    fs.mkdirSync(yearDir, { recursive: true });
+    fs.writeFileSync(path.join(yearDir, 'index.html'), buildYearPage(year, yearEditions));
+    for (const [month, monthEditions] of groupBy(yearEditions, (e) => e.month)) {
+      const monthDir = path.join(yearDir, pad2(month));
+      fs.mkdirSync(monthDir, { recursive: true });
+      fs.writeFileSync(path.join(monthDir, 'index.html'), buildMonthPage(year, month, monthEditions));
+    }
+  }
+
   fs.mkdirSync(path.join(ROOT, 'archive'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(slugs));
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(slugs));
-  console.log(`Rebuilt archive/index.html and sitemap.xml (${slugs.length} editions)`);
+  fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions));
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions));
+  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html and sitemap.xml (${editions.length} editions)`);
 }
 
 main();
