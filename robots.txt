@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://news.manzill.com/sitemap.xml
+Sitemap: https://news.manzill.com/news-sitemap.xml
