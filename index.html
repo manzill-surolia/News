@@ -132,18 +132,27 @@ header.site {
   gap: 10px;
   align-items: center;
 }
-.refresh-btn {
+.date-strip .archive-link {
   background: rgba(255,255,255,.15);
   border: 1px solid rgba(255,255,255,.28);
   color: #fff;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: .8rem;
+}
+.date-strip .archive-link:hover { background: rgba(255,255,255,.25); }
+.refresh-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--brand);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .76rem;
   cursor: pointer;
   font-family: inherit;
 }
-.refresh-btn:hover { background: rgba(255,255,255,.25); }
+.refresh-btn:hover { background: rgba(183,28,28,.08); border-color: var(--brand); }
 .refresh-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
+#status { align-items: center; }
 
 main {
   max-width: var(--maxw);
@@ -408,15 +417,6 @@ section.feed { margin-bottom: 36px; }
   font-family: inherit;
 }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding: 22px 16px;
-  text-align: center;
-  color: var(--muted);
-  font-size: .85rem;
-  background: var(--surface);
-}
-
 .fade-in { animation: fade .35s ease-out both; }
 @keyframes fade {
   from { opacity: 0; transform: translateY(6px); }
@@ -437,13 +437,13 @@ footer {
     </a>
     <div class="date-strip">
       <span id="today"></span>
-      <button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button>
+      <a class="archive-link" href="/archive/">पुराने अंक</a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span></div>
+  <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span><button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
     <span id="tab-list" style="display:contents"></span>
     <a class="tab tab--cta" id="property-tab"
@@ -455,10 +455,6 @@ footer {
   </nav>
   <div id="tab-content" aria-live="polite"></div>
 </main>
-
-<footer>
-  <p>© <span id="yr"></span> जयपुर न्यूज़ · <a href="/archive/" style="color:var(--brand);font-weight:600">पुराने अंक</a></p>
-</footer>
 
 <script>
 (() => {
@@ -478,7 +474,6 @@ footer {
     updated: $('#updated'),
     refresh: $('#refresh'),
     today: $('#today'),
-    yr: $('#yr'),
   };
 
   let state = { data: null, active: DEFAULT_TAB };
@@ -686,7 +681,6 @@ footer {
   function init() {
     const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     els.today.textContent = fmt.format(new Date());
-    els.yr.textContent = new Date().getFullYear();
     state.active = readHashTab();
     showSkeleton();
     load();
