@@ -134,6 +134,9 @@ header.site { background: var(--brand); color: #fff; border-bottom: 3px solid va
 .brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; }
 .bar .home-link { margin-left: auto; font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; }
 .bar .home-link:hover { background: rgba(255,255,255,.25); }
+.bar .day-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.bar .nav-link { font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.bar .nav-link:hover { background: rgba(255,255,255,.25); }
 main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
 .hero { margin: 4px 0 22px; }
 .hero .eyebrow { margin: 0 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); display: inline-block; }
@@ -333,6 +336,34 @@ const TAB_SCRIPT = `<script>
 })();
 </script>`;
 
+// Header edition nav for a daily page: "← पिछला अंक" (older edition, if any) and
+// "अगला अंक →" (newer edition, or home on the latest page). Wrapped in stable
+// comment markers so patchDayNav() can refresh it on a frozen page without
+// touching that day's news content. Visible text is generic; the aria-label
+// carries the real date (or a home hint on the latest page).
+function dayNavBlock(e, prevE, nextE) {
+  const prev = prevE
+    ? `<a class="nav-link nav-prev" href="/${editionPath(prevE)}/" rel="prev" aria-label="पिछला अंक — ${escapeHtml(hindiDateLabel(prevE))}">← पिछला अंक</a>`
+    : '';
+  const nextHref = nextE ? `/${editionPath(nextE)}/` : '/';
+  const nextAria = nextE ? `अगला अंक — ${hindiDateLabel(nextE)}` : 'होम — नवीनतम खबरें';
+  const next = `<a class="nav-link nav-next" href="${nextHref}"${nextE ? ' rel="next"' : ''} aria-label="${escapeHtml(nextAria)}">अगला अंक →</a>`;
+  return `<!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन">${prev}${next}</nav><!-- day-nav:end -->`;
+}
+
+// Refresh the marker-delimited nav strip of an already-written daily page in
+// place. Only the nav is rewritten (derived from the editions list) — the day's
+// news content stays frozen. No-op if the markers are absent (legacy page) or the
+// nav is unchanged, so re-runs produce no git churn.
+function patchDayNav(e, prevE, nextE) {
+  const f = path.join(ROOT, String(e.year), pad2(e.month), pad2(e.day), 'index.html');
+  const re = /<!-- day-nav:start -->[\s\S]*?<!-- day-nav:end -->/;
+  const html = fs.readFileSync(f, 'utf8');
+  if (!re.test(html)) return;
+  const updated = html.replace(re, dayNavBlock(e, prevE, nextE));
+  if (updated !== html) fs.writeFileSync(f, updated);
+}
+
 function buildDailyPage(e, data) {
   const label = hindiDateLabel(e, { weekday: true });
   const shortLabel = hindiDateLabel(e);
@@ -352,12 +383,11 @@ function buildDailyPage(e, data) {
       <span class="logo">ज</span>
       <span>जयपुर न्यूज़</span>
     </a>
-    <a class="home-link" href="/">← होम</a>
+    ${dayNavBlock(e, null, null)}
   </div>
 </header>
 <main>
   <div class="hero">
-    <a class="eyebrow" href="/archive/">जयपुर न्यूज़ आर्काइव</a>
     <h1>${escapeHtml(label)}</h1>
     <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="${monthUrl}">${escapeHtml(hindiMonthName(e.month))}</a> · <a href="${yearUrl}">${e.year}</a> · <a href="/archive/">सभी अंक</a></p>
   </div>
@@ -608,6 +638,16 @@ function main() {
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions));
   fs.writeFileSync(path.join(ROOT, 'news-sitemap.xml'), buildNewsSitemap(editions, today));
+
+  // Refresh each daily page's prev/next edition nav from the (newest-first)
+  // editions list: older neighbor is i+1, newer neighbor is i-1. This fills
+  // today's "पिछला अंक" link and repoints the previously-latest page's "अगला अंक"
+  // from home to the now-existing next edition. Only the nav strip changes; the
+  // news content of past days stays frozen.
+  for (let i = 0; i < editions.length; i++) {
+    patchDayNav(editions[i], editions[i + 1], editions[i - 1]);
+  }
+
   console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml and news-sitemap.xml (${editions.length} editions)`);
 }
 

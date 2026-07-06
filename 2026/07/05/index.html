@@ -85,6 +85,9 @@ header.site { background: var(--brand); color: #fff; border-bottom: 3px solid va
 .brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; }
 .bar .home-link { margin-left: auto; font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; }
 .bar .home-link:hover { background: rgba(255,255,255,.25); }
+.bar .day-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.bar .nav-link { font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.bar .nav-link:hover { background: rgba(255,255,255,.25); }
 main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
 .hero { margin: 4px 0 22px; }
 .hero .eyebrow { margin: 0 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); display: inline-block; }
@@ -139,12 +142,11 @@ section.feed { margin-bottom: 36px; }
       <span class="logo">ज</span>
       <span>जयपुर न्यूज़</span>
     </a>
-    <a class="home-link" href="/">← होम</a>
+    <!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन"><a class="nav-link nav-next" href="/2026/07/06/" rel="next" aria-label="अगला अंक — 6 जुलाई 2026">अगला अंक →</a></nav><!-- day-nav:end -->
   </div>
 </header>
 <main>
   <div class="hero">
-    <a class="eyebrow" href="/archive/">जयपुर न्यूज़ आर्काइव</a>
     <h1>रविवार, 5 जुलाई 2026</h1>
     <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="/archive/">पुराने अंक</a></p>
   </div>
