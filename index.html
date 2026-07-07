@@ -154,6 +154,9 @@ header.site {
 .refresh-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
 #status { align-items: center; }
 
+.hero { margin: 8px 0 4px; }
+.hero h1 { font-size: 1.5rem; margin: 0; font-weight: 800; }
+
 main {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -436,13 +439,15 @@ section.feed { margin-bottom: 36px; }
       <span>जयपुर न्यूज़</span>
     </a>
     <div class="date-strip">
-      <span id="today"></span>
       <a class="archive-link" href="/archive/">पुराने अंक</a>
     </div>
   </div>
 </header>
 
 <main id="main">
+  <div class="hero">
+    <h1 id="today"></h1>
+  </div>
   <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span><button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
     <span id="tab-list" style="display:contents"></span>
