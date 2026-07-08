@@ -364,14 +364,36 @@ function patchDayNav(e, prevE, nextE) {
   if (updated !== html) fs.writeFileSync(f, updated);
 }
 
+// Clip to a word boundary within max chars (+ ellipsis) so a headline fits a
+// <title>/description without a mid-word cut.
+function clip(s, max) {
+  s = String(s || '').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim() + '…';
+}
+
 function buildDailyPage(e, data) {
   const label = hindiDateLabel(e, { weekday: true });
   const shortLabel = hindiDateLabel(e);
   const canonical = `${SITE}/${editionPath(e)}/`;
   const monthUrl = `/${e.year}/${pad2(e.month)}/`;
   const yearUrl = `/${e.year}/`;
-  const title = `जयपुर न्यूज़ — ${shortLabel}`;
-  const description = `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
+  // Lead the title/description with the day's top Jaipur headline (falls back to the
+  // first non-empty section, then to date-only boilerplate on an empty feed). Headline
+  // first for click-through; the brand keyword stays in the tag for SEO. Since
+  // newsArticleJsonLd reuses these strings, the NewsArticle headline updates too.
+  const jaipur = (data.sections || []).find((s) => s.id === 'jaipur' && (s.items || []).length)
+    || (data.sections || []).find((s) => (s.items || []).length);
+  const stripPrefix = (t) => String(t || '').replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '').trim();
+  const leads = (jaipur?.items || []).map((it) => stripPrefix(it.title)).filter(Boolean);
+  const title = leads[0]
+    ? `${clip(leads[0], 60)} — जयपुर न्यूज़ हिंदी में, ${shortLabel}`
+    : `जयपुर न्यूज़ — ${shortLabel}`;
+  const description = leads.length
+    ? clip(`${shortLabel} की मुख्य खबरें: ${leads.slice(0, 3).map((t) => clip(t, 46)).join('; ')}`, 165)
+    : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
   const jsonLd = newsArticleJsonLd(e, { title, description, canonical });
   const secs = (data.sections || []).filter((s) => (s.items || []).length);
   const sections = secs.map(renderSection).join('');
