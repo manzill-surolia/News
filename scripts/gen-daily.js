@@ -374,6 +374,18 @@ function clip(s, max) {
   return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim() + '…';
 }
 
+// Word-boundary clip for a <title> lead: no ellipsis, and any trailing dangling
+// punctuation (comma/dash/semicolon/danda) trimmed so it ends on a clean word.
+function clipTitle(s, max) {
+  s = String(s || '').trim();
+  if (s.length > max) {
+    const cut = s.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    s = (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim();
+  }
+  return s.replace(/[\s,;:।\-–—]+$/u, '');
+}
+
 function buildDailyPage(e, data) {
   const label = hindiDateLabel(e, { weekday: true });
   const shortLabel = hindiDateLabel(e);
@@ -389,8 +401,8 @@ function buildDailyPage(e, data) {
   const stripPrefix = (t) => String(t || '').replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '').trim();
   const leads = (jaipur?.items || []).map((it) => stripPrefix(it.title)).filter(Boolean);
   const title = leads[0]
-    ? `${clip(leads[0], 60)} — जयपुर न्यूज़ हिंदी में, ${shortLabel}`
-    : `जयपुर न्यूज़ — ${shortLabel}`;
+    ? `${clipTitle(leads[0], 60)} | जयपुर न्यूज़ हिंदी में, ${shortLabel}`
+    : `जयपुर न्यूज़ हिंदी में, ${shortLabel}`;
   const description = leads.length
     ? clip(`${shortLabel} की मुख्य खबरें: ${leads.slice(0, 3).map((t) => clip(t, 46)).join('; ')}`, 165)
     : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
