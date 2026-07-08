@@ -386,16 +386,13 @@ function clipTitle(s, max) {
   return s.replace(/[\s,;:।\-–—]+$/u, '');
 }
 
-function buildDailyPage(e, data) {
-  const label = hindiDateLabel(e, { weekday: true });
+// Title + meta description for a daily snapshot: lead with the day's top Jaipur
+// headline (fall back to the first non-empty section, then to date-only boilerplate
+// on an empty feed). Headline first for click-through; the brand keyword stays in the
+// tag for SEO. Shared by buildDailyPage and the one-off head backfill so frozen and
+// freshly-generated pages produce identical metadata.
+function dailyMeta(e, data) {
   const shortLabel = hindiDateLabel(e);
-  const canonical = `${SITE}/${editionPath(e)}/`;
-  const monthUrl = `/${e.year}/${pad2(e.month)}/`;
-  const yearUrl = `/${e.year}/`;
-  // Lead the title/description with the day's top Jaipur headline (falls back to the
-  // first non-empty section, then to date-only boilerplate on an empty feed). Headline
-  // first for click-through; the brand keyword stays in the tag for SEO. Since
-  // newsArticleJsonLd reuses these strings, the NewsArticle headline updates too.
   const jaipur = (data.sections || []).find((s) => s.id === 'jaipur' && (s.items || []).length)
     || (data.sections || []).find((s) => (s.items || []).length);
   const stripPrefix = (t) => String(t || '').replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '').trim();
@@ -406,6 +403,15 @@ function buildDailyPage(e, data) {
   const description = leads.length
     ? clip(`${shortLabel} की मुख्य खबरें: ${leads.slice(0, 3).map((t) => clip(t, 46)).join('; ')}`, 165)
     : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
+  return { title, description };
+}
+
+function buildDailyPage(e, data) {
+  const label = hindiDateLabel(e, { weekday: true });
+  const canonical = `${SITE}/${editionPath(e)}/`;
+  const monthUrl = `/${e.year}/${pad2(e.month)}/`;
+  const yearUrl = `/${e.year}/`;
+  const { title, description } = dailyMeta(e, data);
   const jsonLd = newsArticleJsonLd(e, { title, description, canonical });
   const secs = (data.sections || []).filter((s) => (s.items || []).length);
   const sections = secs.map(renderSection).join('');
@@ -685,4 +691,8 @@ function main() {
   console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml and news-sitemap.xml (${editions.length} editions)`);
 }
 
-main();
+if (require.main === module) main();
+
+// Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
+// the exact daily metadata logic instead of duplicating it.
+module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, SITE };
