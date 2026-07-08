@@ -401,7 +401,7 @@ function dailyMeta(e, data) {
     ? `${clipTitle(leads[0], 60)} | जयपुर न्यूज़ हिंदी में, ${shortLabel}`
     : `जयपुर न्यूज़ हिंदी में, ${shortLabel}`;
   const description = leads.length
-    ? clip(`${shortLabel} की मुख्य खबरें: ${leads.slice(0, 3).map((t) => clip(t, 46)).join('; ')}`, 165)
+    ? clip(`${shortLabel} की मुख्य खबरें: ${leads[0]}`, 165)
     : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
   return { title, description };
 }
