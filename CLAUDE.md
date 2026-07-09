@@ -23,7 +23,7 @@ index.html                 Live homepage SPA (fetches news.json, tabs, auto-refr
 news.json                  Current feed data (regenerated every ~20 min by CI)
 scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
-  gen-daily.js             Builds dated snapshot + listing pages + both sitemaps
+  gen-daily.js             Builds dated snapshot + listing pages + both sitemaps + both RSS feeds
   gen-assets.py            One-off brand assets (favicons, og-image, manifest) — manual
 YYYY/MM/DD/index.html      Frozen daily snapshot pages (e.g. 2026/07/06/)
 YYYY/index.html            Year listing page  }  rebuilt from disk on every gen-daily run
@@ -31,6 +31,8 @@ YYYY/MM/index.html         Month listing page }
 archive/index.html         "All editions" listing page (rebuilt every run)
 sitemap.xml                Standard sitemap (home + all archive pages)
 news-sitemap.xml           Google News sitemap (news: namespace, last-2-day editions)
+feed.xml                   RSS 2.0 headlines feed (all news.json items; refreshed every run)
+editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, newest 50)
 robots.txt                 Points at both sitemaps
 CNAME                      news.manzill.com
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
@@ -61,7 +63,12 @@ Six sections, each up to 20 items, in this fixed order:
   noon cron missed it, otherwise a no-op). Commits `chore: refresh news feed`.
 - **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
   authoritative `gen-daily.js` run: writes today's snapshot and rebuilds all listing
-  pages + both sitemaps. Commits `chore: daily news snapshot`.
+  pages + both sitemaps + `editions.xml`. Commits `chore: daily news snapshot`.
+- **RSS feeds** — `feed.xml` (combined live headlines, all `news.json` items) is written on
+  **every** `gen-daily.js` run, *before* the `SNAPSHOT_ONLY_IF_MISSING` early-return, so it
+  refreshes with the every-20-min feed job. `editions.xml` (one item per daily snapshot,
+  newest 50) is rebuilt with the sitemaps in the full run. Both are committed by the same
+  `git add -A` step — no workflow changes needed. Advertised via `<link rel="alternate">`.
 - **Deploy:** every push to `main` triggers GitHub's built-in **"pages build and
   deployment"** workflow. No custom deploy config.
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
@@ -83,6 +90,8 @@ Key pieces:
 - `buildDailyPage` (adds a `NewsArticle` JSON-LD via `newsArticleJsonLd`),
   `buildArchivePage`, `buildMonthPage`, `buildYearPage`.
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
+- `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
+  (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.
 - `scanEditions()` discovers dated pages by walking `YYYY/MM/DD/` folders.
 - `dayNavBlock` / `patchDayNav` — the daily pages' header edition nav (`← पिछला अंक` /
   `अगला अंक →`), wrapped in `<!-- day-nav:start/end -->` markers. `patchDayNav` rewrites
@@ -118,9 +127,11 @@ before the auto-patcher can maintain them.
   its own editorial card + footer; archive pages are plain-text and have neither. When
   changing shared look-and-feel, update **both**.
 - **SEO surface:** per-page `<title>`/description, `rel=canonical`, OG/Twitter, `robots:
-    index,follow`, two sitemaps, `NewsMediaOrganization` JSON-LD on the homepage +
-  `NewsArticle` on daily pages. Google News inclusion additionally requires claiming the
-  site in **Google Publisher Center** (manual, off-repo).
+    index,follow`, two sitemaps, two RSS feeds (`feed.xml`, `editions.xml`) advertised via
+  `<link rel="alternate" type="application/rss+xml">` in both `index.html` and `pageHead`,
+  `NewsMediaOrganization` JSON-LD on the homepage + `NewsArticle` on daily pages. Google News
+  inclusion additionally requires claiming the site in **Google Publisher Center** (manual,
+  off-repo).
 
 ## Common tasks
 
