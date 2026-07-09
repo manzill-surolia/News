@@ -105,6 +105,21 @@ function formatPub(dateStr) {
   }).format(d);
 }
 
+// RSS 2.0 <pubDate>/<lastBuildDate> must be RFC-822. news.json item pubDates
+// already are; this also normalizes generated_at's ISO-8601. toUTCString() emits
+// e.g. "Thu, 09 Jul 2026 08:44:00 GMT". Returns '' for missing/invalid input.
+function rfc822(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr);
+  return isNaN(d) ? '' : d.toUTCString();
+}
+
+// An edition's publish instant as RFC-822: noon IST = 06:30 UTC (the snapshot
+// time, matching news-sitemap.xml's <news:publication_date> ...T12:00:00+05:30).
+function editionPubDate(e) {
+  return new Date(Date.UTC(e.year, e.month - 1, e.day, 6, 30, 0)).toUTCString();
+}
+
 const BASE_CSS = `
 :root {
   --brand: #b71c1c; --brand-dark: #7f0000; --accent: #f5b400;
@@ -267,6 +282,8 @@ function pageHead({ title, description, canonical, jsonLd }) {
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — ताज़ा खबरें (RSS)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — दैनिक अंक (RSS)" href="/editions.xml">
 ${jsonLd ? `<script type="application/ld+json">\n${jsonLd}\n</script>\n` : ''}<style>
 ${BASE_CSS}
 </style>
@@ -617,6 +634,73 @@ ${urls.join('\n')}
 `;
 }
 
+// Combined live-headlines RSS 2.0 feed (feed.xml) from the current news.json —
+// one <item> per article across all sections, sorted globally newest-first so
+// subscribers read live news in a reader. Items link to the source article.
+// Tracks news.json's 20-min refresh, so main() (re)writes it on every run.
+function buildRssFeed(data) {
+  const SELF = `${SITE}/feed.xml`;
+  const built = rfc822(data.generated_at);
+  const items = (data.sections || [])
+    .flatMap((s) => (s.items || []).map((it) => ({ ...it, sectionLabel: s.label })))
+    .sort((a, b) => (Date.parse(b.pubDate) || 0) - (Date.parse(a.pubDate) || 0))
+    .map((it) => {
+      const pub = rfc822(it.pubDate);
+      return `    <item>
+      <title>${escapeHtml(it.title)}</title>
+      <link>${escapeHtml(it.link)}</link>
+      <guid isPermaLink="false">${escapeHtml(it.link)}</guid>${pub ? `\n      <pubDate>${pub}</pubDate>` : ''}
+      <category>${escapeHtml(it.sectionLabel)}</category>
+      <description>${escapeHtml(it.description)}</description>
+    </item>`;
+    });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>जयपुर न्यूज़ | Jaipur News</title>
+    <link>${SITE}/</link>
+    <atom:link href="${SELF}" rel="self" type="application/rss+xml"/>
+    <description>जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में — हर 20 मिनट पर अपडेट।</description>
+    <language>hi</language>
+    <ttl>20</ttl>${built ? `\n    <lastBuildDate>${built}</lastBuildDate>` : ''}
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
+// Daily-editions RSS 2.0 feed (editions.xml) — one <item> per frozen daily
+// snapshot page (/YYYY/MM/DD/), newest-first, capped so the file stays bounded
+// as the archive grows. Metadata only (no per-day news history exists).
+function buildEditionsFeed(editions, limit = 50) {
+  const SELF = `${SITE}/editions.xml`;
+  const recent = editions.slice(0, limit);
+  const items = recent.map((e) => {
+    const url = `${SITE}/${editionPath(e)}/`;
+    const title = `जयपुर न्यूज़ — ${hindiDateLabel(e, { weekday: true })}`;
+    const desc = `${hindiDateLabel(e)} का जयपुर न्यूज़ दैनिक अंक — जयपुर, भारत, विश्व, खेल, व्यापार और मनोरंजन की मुख्य खबरें।`;
+    return `    <item>
+      <title>${escapeHtml(title)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${editionPubDate(e)}</pubDate>
+      <description>${escapeHtml(desc)}</description>
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>जयपुर न्यूज़ — दैनिक अंक | Jaipur News Daily Editions</title>
+    <link>${SITE}/archive/</link>
+    <atom:link href="${SELF}" rel="self" type="application/rss+xml"/>
+    <description>जयपुर न्यूज़ का रोज़ाना दोपहर 12 बजे प्रकाशित दैनिक अंक — स्थायी संग्रह।</description>
+    <language>hi</language>${recent.length ? `\n    <lastBuildDate>${editionPubDate(recent[0])}</lastBuildDate>` : ''}
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
 // All dated snapshot editions in the repo (<year>/<mm>/<dd>/index.html), newest first.
 function scanEditions() {
   const dirs = (dir) => fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory());
@@ -646,6 +730,11 @@ function main() {
   const today = editionForDate(new Date());
   const dayDir = path.join(ROOT, String(today.year), pad2(today.month), pad2(today.day));
   const dayIndex = path.join(dayDir, 'index.html');
+
+  // The combined headlines feed mirrors news.json's 20-min refresh, so write it
+  // on EVERY run — before the self-heal early-return below, which otherwise skips
+  // the rest once today's page exists.
+  fs.writeFileSync(path.join(ROOT, 'feed.xml'), buildRssFeed(data));
 
   // Self-heal mode (SNAPSHOT_ONLY_IF_MISSING): the every-20-min fetch-news job
   // calls this only to guarantee today's page exists. Once it does, bail out so
@@ -678,6 +767,7 @@ function main() {
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions));
   fs.writeFileSync(path.join(ROOT, 'news-sitemap.xml'), buildNewsSitemap(editions, today));
+  fs.writeFileSync(path.join(ROOT, 'editions.xml'), buildEditionsFeed(editions));
 
   // Refresh each daily page's prev/next edition nav from the (newest-first)
   // editions list: older neighbor is i+1, newer neighbor is i-1. This fills
@@ -688,7 +778,7 @@ function main() {
     patchDayNav(editions[i], editions[i + 1], editions[i - 1]);
   }
 
-  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml and news-sitemap.xml (${editions.length} editions)`);
+  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml, news-sitemap.xml, feed.xml and editions.xml (${editions.length} editions)`);
 }
 
 if (require.main === module) main();
