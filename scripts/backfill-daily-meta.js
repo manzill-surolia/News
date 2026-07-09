@@ -13,19 +13,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, SITE } = require('./gen-daily.js');
+const { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE } = require('./gen-daily.js');
 
 const ROOT = path.resolve(__dirname, '..');
-
-// Reverse escapeHtml() to recover raw card titles (order matters: &amp; last).
-function decodeHtml(s) {
-  return String(s)
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&gt;/g, '>')
-    .replace(/&lt;/g, '<')
-    .replace(/&amp;/g, '&');
-}
 
 // Rebuild a news.json-shaped { sections } from a frozen page's rendered panels, in
 // document order (jaipur first), so dailyMeta's "jaipur, else first non-empty" holds.

@@ -36,6 +36,17 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
+// Reverse of escapeHtml — turn the entities back into raw text. Used to lift a
+// frozen page's already-escaped <title>/description out of its HTML. `&amp;` last.
+function decodeHtml(s) {
+  return String(s)
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&');
+}
+
 // An "edition" is a snapshot day: { year, month, day } as numbers (month 1-12).
 // { year:2026, month:7, day:6 } -> "2026/07/06"
 function editionPath(e) {
@@ -672,13 +683,32 @@ ${items.join('\n')}
 // Daily-editions RSS 2.0 feed (editions.xml) — one <item> per frozen daily
 // snapshot page (/YYYY/MM/DD/), newest-first, capped so the file stays bounded
 // as the archive grows. Metadata only (no per-day news history exists).
+// Lift a snapshot page's already-rendered <title> and meta description straight
+// from its HTML <head>, decoding entities back to raw text. This is the only
+// uniform source for the editions feed: past pages are FROZEN with no historical
+// news.json to recompute from, and today's page is written to disk before this
+// runs, so every edition in the feed reflects exactly what its page shows.
+function editionHeadMeta(e) {
+  try {
+    const html = fs.readFileSync(path.join(ROOT, editionPath(e), 'index.html'), 'utf8');
+    const t = html.match(/<title>([\s\S]*?)<\/title>/);
+    const d = html.match(/<meta name="description" content="([^"]*)">/);
+    return { title: t ? decodeHtml(t[1].trim()) : '', description: d ? decodeHtml(d[1]) : '' };
+  } catch {
+    return { title: '', description: '' };
+  }
+}
+
 function buildEditionsFeed(editions, limit = 50) {
   const SELF = `${SITE}/editions.xml`;
   const recent = editions.slice(0, limit);
   const items = recent.map((e) => {
     const url = `${SITE}/${editionPath(e)}/`;
-    const title = `जयपुर न्यूज़ — ${hindiDateLabel(e, { weekday: true })}`;
-    const desc = `${hindiDateLabel(e)} का जयपुर न्यूज़ दैनिक अंक — जयपुर, भारत, विश्व, खेल, व्यापार और मनोरंजन की मुख्य खबरें।`;
+    // Prefer the day page's real headline-led title/description; fall back to a
+    // generic per-date string only if the page can't be read/parsed.
+    const meta = editionHeadMeta(e);
+    const title = meta.title || `जयपुर न्यूज़ — ${hindiDateLabel(e, { weekday: true })}`;
+    const desc = meta.description || `${hindiDateLabel(e)} का जयपुर न्यूज़ दैनिक अंक — जयपुर, भारत, विश्व, खेल, व्यापार और मनोरंजन की मुख्य खबरें।`;
     return `    <item>
       <title>${escapeHtml(title)}</title>
       <link>${url}</link>
@@ -785,4 +815,4 @@ if (require.main === module) main();
 
 // Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
 // the exact daily metadata logic instead of duplicating it.
-module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, SITE };
+module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE };
