@@ -159,6 +159,10 @@ header.site {
 
 .hero { margin: 8px 0 4px; }
 .hero h1 { font-size: 1.5rem; margin: 0; font-weight: 800; }
+/* Compact top row: date + status + refresh on one line (sizes/colors unchanged) */
+.topline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 6px; }
+.topline .hero { margin: 0; }
+.topline #status { margin: 0; }
 
 main {
   max-width: var(--maxw);
@@ -482,12 +486,12 @@ section.feed { margin-bottom: 36px; }
 </header>
 
 <main id="main">
-  <div class="hero">
-    <h1 id="today"></h1>
+  <div class="topline">
+    <div class="hero"><h1 id="today"></h1></div>
+    <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span><button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button></div>
   </div>
-  <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span><button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button></div>
   <aside class="masthead" aria-label="संपादक">
-    <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक &middot; <a class="x-link" href="https://x.com/manzill" rel="me">एक्स (X): @manzill</a><br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
+    <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक &middot; <a class="x-link" href="https://x.com/manzill" rel="me">X.com/Manzill</a> &middot; प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
   </aside>
   <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
     <span id="tab-list" style="display:contents"></span>
