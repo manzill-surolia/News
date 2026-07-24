@@ -403,6 +403,47 @@ section.feed { margin-bottom: 36px; }
   color: var(--muted);
 }
 .editorial-card .byline strong { color: var(--text); }
+.editorial-card .byline a.x-link { color: var(--brand); text-decoration: none; }
+.editorial-card .byline a.x-link:hover { text-decoration: underline; }
+
+/* Live breaking-news heading — red blinking dot reused from www.manzill.com/breaking */
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.breaking-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+.breaking-head .live-indic {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brand);
+  font-weight: 900;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.breaking-head .live-indic .ping {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: pulse 1.2s infinite;
+}
+.breaking-head .breaking-title {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.04rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.breaking-head .breaking-title:hover { color: var(--brand); text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) {
+  .breaking-head .live-indic .ping { animation: none; }
+}
 
 .error-box {
   padding: 24px;
@@ -469,11 +510,23 @@ section.feed { margin-bottom: 36px; }
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
   const DEFAULT_TAB = 'jaipur';
   const TEXT_ONLY = new Set(['jaipur']);
-  const EDITORIAL_HTML = `
-    <aside class="editorial-card" aria-label="संपादकीय">
-      <h2><a href="https://editor.manzill.com">संपादक की कलम से</a></h2>
-      <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक<br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
+  const BREAKING_URL   = 'https://www.manzill.com/breaking/';
+  const BREAKING_STATE = 'https://www.manzill.com/breaking/data/state.json';
+
+  function editorialHtml() {
+    // Only the headline is a link; the blinking dot + "लाइव ब्रेकिंग न्यूज़" stay plain text.
+    // The headline is pulled live from the breaking page (loadBreakingTitle); until it arrives
+    // the link shows a fallback label so the card always links to the breaking edition.
+    const t = state.breakingTitle || 'पूरी ब्रेकिंग खबर देखें';
+    return `
+    <aside class="editorial-card" aria-label="लाइव ब्रेकिंग न्यूज़ और संपादक">
+      <h2 class="breaking-head">
+        <span class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़</span>
+        <a class="breaking-title" id="breaking-title" href="${BREAKING_URL}" target="_blank" rel="noopener">${escapeHtml(t)}</a>
+      </h2>
+      <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक<br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर<br><a class="x-link" href="https://x.com/manzill" target="_blank" rel="me noopener">एक्स (X): @manzill</a></div>
     </aside>`;
+  }
 
   const $ = (s) => document.querySelector(s);
   const els = {
@@ -484,7 +537,7 @@ section.feed { margin-bottom: 36px; }
     today: $('#today'),
   };
 
-  let state = { data: null, active: DEFAULT_TAB };
+  let state = { data: null, active: DEFAULT_TAB, breakingTitle: '' };
 
   function escapeHtml(s) {
     return String(s || '')
@@ -605,7 +658,7 @@ section.feed { margin-bottom: 36px; }
     const textMode = TEXT_ONLY.has(sec.id);
     const gridClass = textMode ? 'grid-text' : 'grid';
     const cardFn = textMode ? textCard : imageCard;
-    const editorial = sec.id === 'jaipur' ? EDITORIAL_HTML : '';
+    const editorial = sec.id === 'jaipur' ? editorialHtml() : '';
     if (!items.length) {
       els.content.innerHTML = `
         <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
@@ -681,6 +734,21 @@ section.feed { margin-bottom: 36px; }
     }
   }
 
+  // Pull the current breaking headline from www.manzill.com/breaking (cross-origin; GitHub Pages
+  // sends Access-Control-Allow-Origin: *). Cache it in state and patch the live card in place.
+  async function loadBreakingTitle() {
+    try {
+      const res = await fetch(BREAKING_STATE + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const j = await res.json();
+      const t = (j && j.lead && j.lead.headline || '').trim();
+      if (!t) return;
+      state.breakingTitle = t;
+      const el = document.getElementById('breaking-title');
+      if (el) el.textContent = t;
+    } catch { /* offline/blocked → keep the fallback "पूरी ब्रेकिंग खबर देखें" link */ }
+  }
+
   function readHashTab() {
     const h = (location.hash || '').replace(/^#/, '').trim();
     return h || DEFAULT_TAB;
@@ -692,10 +760,11 @@ section.feed { margin-bottom: 36px; }
     state.active = readHashTab();
     showSkeleton();
     load();
+    loadBreakingTitle();
     els.refresh.addEventListener('click', () => load(true));
     window.addEventListener('hashchange', () => setActive(readHashTab(), { silent: true }));
     setInterval(() => {
-      if (document.visibilityState === 'visible') load(true);
+      if (document.visibilityState === 'visible') { load(true); loadBreakingTitle(); }
     }, 5 * 60 * 1000);
   }
 
