@@ -143,26 +143,6 @@ header.site {
   border-radius: 999px;
 }
 .date-strip .archive-link:hover { background: rgba(255,255,255,.25); }
-.refresh-btn {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--brand);
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: .76rem;
-  cursor: pointer;
-  font-family: inherit;
-}
-.refresh-btn:hover { background: rgba(183,28,28,.08); border-color: var(--brand); }
-.refresh-btn[aria-busy="true"] { opacity: .6; pointer-events: none; }
-#status { align-items: center; }
-
-.hero { margin: 8px 0 4px; }
-.hero h1 { font-size: 1.5rem; margin: 0; font-weight: 800; }
-/* Compact top row: date + status + refresh on one line (sizes/colors unchanged) */
-.topline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 6px; }
-.topline .hero { margin: 0; }
-.topline #status { margin: 0; }
 
 main {
   max-width: var(--maxw);
@@ -171,23 +151,6 @@ main {
 }
 
 section.feed { margin-bottom: 36px; }
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 8px 0 14px;
-}
-.section-head h2 {
-  font-size: 1.25rem;
-  margin: 0;
-  padding-left: 12px;
-  border-left: 4px solid var(--brand);
-  font-weight: 800;
-}
-.section-head .count {
-  color: var(--muted);
-  font-size: .82rem;
-}
 
 .tabs {
   display: flex;
@@ -399,16 +362,6 @@ section.feed { margin-bottom: 36px; }
   font-size: .95rem;
   line-height: 1.7;
 }
-/* Editor signature — a compact block right under the status line (same size as #status text) */
-.masthead { margin: 2px 0 14px; }
-.masthead .byline {
-  font-size: .82rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.masthead .byline strong { color: var(--text); }
-.masthead .byline a.x-link { color: var(--brand); text-decoration: none; }
-
 /* Live breaking-news lead — red blinking dot reused from www.manzill.com/breaking */
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 .breaking-card .live-indic {
@@ -486,12 +439,9 @@ section.feed { margin-bottom: 36px; }
 </header>
 
 <main id="main">
-  <div class="topline">
-    <div class="hero"><h1 id="today"></h1></div>
-    <div id="status" class="section-head"><span class="count" id="updated">लोड हो रहा है…</span><button class="refresh-btn" id="refresh" type="button" aria-label="रिफ्रेश करें">↻ रिफ्रेश</button></div>
-  </div>
-  <aside class="masthead" aria-label="संपादक">
-    <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक &middot; <a class="x-link" href="https://x.com/manzill" rel="me">X.com/Manzill</a> &middot; प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
+  <aside class="editorial-card breaking-card" aria-label="लाइव ब्रेकिंग न्यूज़">
+    <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़</div>
+    <a class="breaking-title" href="https://www.manzill.com/breaking/"><span class="bt-text" id="breaking-title-text">ताज़ा ब्रेकिंग अपडेट</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
   </aside>
   <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
     <span id="tab-list" style="display:contents"></span>
@@ -510,29 +460,12 @@ section.feed { margin-bottom: 36px; }
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
   const DEFAULT_TAB = 'jaipur';
   const TEXT_ONLY = new Set(['jaipur']);
-  const BREAKING_URL   = 'https://www.manzill.com/breaking/';
   const BREAKING_STATE = 'https://www.manzill.com/breaking/data/state.json';
-
-  function editorialHtml() {
-    // Lead breaking-news item: a LIVE kicker line + the headline (at the news-card size) with an
-    // inline red "पूरी खबर पढ़ें →" CTA so it's clearly a link. The headline text is pulled live
-    // from the breaking page (loadBreakingTitle, which patches #breaking-title-text); until it
-    // arrives, a fallback label keeps the card linking to the breaking edition.
-    const t = state.breakingTitle || 'ताज़ा ब्रेकिंग अपडेट';
-    return `
-    <aside class="editorial-card breaking-card" aria-label="लाइव ब्रेकिंग न्यूज़">
-      <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़</div>
-      <a class="breaking-title" href="${BREAKING_URL}"><span class="bt-text" id="breaking-title-text">${escapeHtml(t)}</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
-    </aside>`;
-  }
 
   const $ = (s) => document.querySelector(s);
   const els = {
     tabList: $('#tab-list'),
     content: $('#tab-content'),
-    updated: $('#updated'),
-    refresh: $('#refresh'),
-    today: $('#today'),
   };
 
   let state = { data: null, active: DEFAULT_TAB, breakingTitle: '' };
@@ -656,18 +589,15 @@ section.feed { margin-bottom: 36px; }
     const textMode = TEXT_ONLY.has(sec.id);
     const gridClass = textMode ? 'grid-text' : 'grid';
     const cardFn = textMode ? textCard : imageCard;
-    const editorial = sec.id === 'jaipur' ? editorialHtml() : '';
     if (!items.length) {
       els.content.innerHTML = `
         <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
-          ${editorial}
           <div class="empty-note">इस श्रेणी में अभी कोई खबर नहीं है।</div>
         </section>`;
       return;
     }
     els.content.innerHTML = `
       <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
-        ${editorial}
         <div class="${gridClass}">
           ${items.map(cardFn).join('')}
         </div>
@@ -686,29 +616,17 @@ section.feed { margin-bottom: 36px; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function setStatus(data) {
-    const gen = data.generated_at ? new Date(data.generated_at) : null;
-    const total = (data.sections || []).reduce((n, s) => n + (s.items?.length || 0), 0);
-    if (gen && !isNaN(gen)) {
-      els.updated.textContent = `कुल ${total} खबरें · अपडेट: ${timeAgo(gen) || gen.toLocaleString('hi-IN')}`;
-    } else {
-      els.updated.textContent = `कुल ${total} खबरें`;
-    }
-  }
-
   function showSkeleton() {
     const textMode = TEXT_ONLY.has(state.active);
     els.content.innerHTML = `<section class="feed">${skeletonGrid(6, textMode)}</section>`;
   }
 
   async function load(force = false) {
-    els.refresh.setAttribute('aria-busy', 'true');
     try {
       const res = await fetch('/news.json?t=' + Date.now(), { cache: force ? 'reload' : 'default' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       state.data = data;
-      setStatus(data);
       const sections = data.sections || [];
       // Don't land on an empty tab: if the active section is missing or has no items,
       // switch to the first section that has news (Jaipur stays default when populated).
@@ -725,10 +643,7 @@ section.feed { margin-bottom: 36px; }
           समाचार लोड नहीं हो पाए। कृपया कुछ देर बाद पुनः प्रयास करें।
           <br><button id="retry" type="button">पुनः प्रयास</button>
         </div>`;
-      els.updated.textContent = 'त्रुटि';
       $('#retry')?.addEventListener('click', () => load(true));
-    } finally {
-      els.refresh.removeAttribute('aria-busy');
     }
   }
 
@@ -753,13 +668,10 @@ section.feed { margin-bottom: 36px; }
   }
 
   function init() {
-    const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    els.today.textContent = fmt.format(new Date());
     state.active = readHashTab();
     showSkeleton();
     load();
     loadBreakingTitle();
-    els.refresh.addEventListener('click', () => load(true));
     window.addEventListener('hashchange', () => setActive(readHashTab(), { silent: true }));
     setInterval(() => {
       if (document.visibilityState === 'visible') { load(true); loadBreakingTitle(); }
