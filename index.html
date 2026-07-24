@@ -404,7 +404,6 @@ section.feed { margin-bottom: 36px; }
 }
 .editorial-card .byline strong { color: var(--text); }
 .editorial-card .byline a.x-link { color: var(--brand); text-decoration: none; }
-.editorial-card .byline a.x-link:hover { text-decoration: underline; }
 
 /* Live breaking-news heading — red blinking dot reused from www.manzill.com/breaking */
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
@@ -436,11 +435,10 @@ section.feed { margin-bottom: 36px; }
 .breaking-head .breaking-title {
   color: var(--text);
   font-weight: 800;
-  font-size: 1.04rem;
+  font-size: .8rem;
   line-height: 1.4;
   text-decoration: none;
 }
-.breaking-head .breaking-title:hover { color: var(--brand); text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   .breaking-head .live-indic .ping { animation: none; }
 }
@@ -522,9 +520,9 @@ section.feed { margin-bottom: 36px; }
     <aside class="editorial-card" aria-label="लाइव ब्रेकिंग न्यूज़ और संपादक">
       <h2 class="breaking-head">
         <span class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़</span>
-        <a class="breaking-title" id="breaking-title" href="${BREAKING_URL}" target="_blank" rel="noopener">${escapeHtml(t)}</a>
+        <a class="breaking-title" id="breaking-title" href="${BREAKING_URL}">${escapeHtml(t)}</a>
       </h2>
-      <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक<br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर<br><a class="x-link" href="https://x.com/manzill" target="_blank" rel="me noopener">एक्स (X): @manzill</a></div>
+      <div class="byline">— <strong>मंज़िल सुरोलिया</strong>, संपादक &middot; <a class="x-link" href="https://x.com/manzill" rel="me">एक्स (X): @manzill</a><br>प्लॉट 20, नवदुर्गा कॉलोनी, मालवीय नगर, जयपुर</div>
     </aside>`;
   }
 
