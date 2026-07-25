@@ -24,6 +24,8 @@ const DAY_MONTH_RE = /^\d{2}$/;
 const pad2 = (n) => String(n).padStart(2, '0');
 // Sections rendered as text-only cards (Google News items rarely carry images).
 const TEXT_ONLY = new Set(['jaipur']);
+// Sections shown on a daily snapshot, in order — mirrors the homepage (Jaipur + India).
+const SHOW = ['jaipur', 'india'];
 
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
 
@@ -169,20 +171,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 20px 16px 60px; }
 .hero .eyebrow:hover { text-decoration: underline; }
 .hero h1 { font-size: 1.5rem; margin: 0 0 6px; font-weight: 800; }
 .hero .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-.tabs { display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px; margin: 4px 0 22px; position: sticky; top: 8px; z-index: 10; box-shadow: var(--shadow); }
-.tabs::-webkit-scrollbar { height: 4px; }
-.tab { flex: 0 0 auto; background: transparent; border: 0; color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease, color .15s ease; }
-.tab:hover { background: rgba(183,28,28,.08); }
-.tab[aria-selected="true"] { background: var(--brand); color: #fff; }
-.tab .badge { background: rgba(0,0,0,.08); font-size: .72rem; padding: 1px 7px; border-radius: 999px; font-weight: 700; }
-.tab[aria-selected="true"] .badge { background: rgba(255,255,255,.22); }
-.tab--cta { color: var(--brand); font-weight: 700; }
-.tab--cta:hover { background: rgba(183,28,28,.12); }
-.tab-ext { font-size: .78em; opacity: .85; }
-@media (prefers-color-scheme: dark) {
-  .tab:hover { background: rgba(255,255,255,.06); }
-  .tab .badge { background: rgba(255,255,255,.10); }
-}
 section.feed { margin-bottom: 36px; }
 .section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
 .section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand); font-weight: 800; }
@@ -252,7 +240,7 @@ function renderSection(sec) {
   const gridClass = textMode ? 'grid-text' : 'grid';
   const cardFn = textMode ? textCard : imageCard;
   return `
-    <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel" aria-labelledby="tab-${escapeHtml(sec.id)}">
+    <section class="feed" id="panel-${escapeHtml(sec.id)}">
       <div class="section-head">
         <h2>${escapeHtml(sec.label || sec.id)}</h2>
         <span class="count">${items.length} खबरें</span>
@@ -325,44 +313,6 @@ function newsArticleJsonLd(e, { title, description, canonical }) {
     },
   }, null, 2);
 }
-
-// Category tab bar mirroring the homepage (index.html). Starts `hidden` and is
-// revealed by TAB_SCRIPT, so without JS the tabs vanish and every section stays
-// visible stacked (graceful degradation).
-function tabBar(secs) {
-  if (!secs.length) return '';
-  const tabs = secs.map((s) => `<button class="tab" role="tab" type="button" id="tab-${escapeHtml(s.id)}" data-tab="${escapeHtml(s.id)}" aria-controls="panel-${escapeHtml(s.id)}" aria-selected="false"><span>${escapeHtml(s.label || s.id)}</span><span class="badge">${(s.items || []).length}</span></button>`).join('\n      ');
-  const cta = `<a class="tab tab--cta" href="https://property.manzill.com/?utm_source=news.manzill.com&utm_medium=referral&utm_campaign=property_tab" referrerpolicy="strict-origin-when-cross-origin" aria-label="प्रॉपर्टीस — property.manzill.com"><span>प्रॉपर्टीस</span><span class="tab-ext" aria-hidden="true">↗</span></a>`;
-  return `<nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ" hidden>
-      ${tabs}
-      ${cta}
-    </nav>`;
-}
-
-// Progressive enhancement: data is already inlined, so this only toggles which
-// panel is visible. Defaults to jaipur and honors the URL hash, like index.html.
-const TAB_SCRIPT = `<script>
-(function(){
-  var DEFAULT='jaipur';
-  var tabs=document.getElementById('tabs');
-  if(!tabs)return;
-  var btns=[].slice.call(tabs.querySelectorAll('.tab[data-tab]'));
-  if(!btns.length)return;
-  var panels=[].slice.call(document.querySelectorAll('section.feed[id^="panel-"]'));
-  var ids=btns.map(function(b){return b.getAttribute('data-tab');});
-  function setActive(id){
-    if(ids.indexOf(id)<0)id=ids[0];
-    btns.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===id);});
-    panels.forEach(function(p){p.hidden=(p.id!=='panel-'+id);});
-    try{history.replaceState(null,'','#'+id);}catch(e){}
-  }
-  function fromHash(){var h=(location.hash||'').replace(/^#/,'').trim();if(ids.indexOf(h)>=0)return h;return ids.indexOf(DEFAULT)>=0?DEFAULT:ids[0];}
-  btns.forEach(function(b){b.addEventListener('click',function(){setActive(b.getAttribute('data-tab'));window.scrollTo({top:0,behavior:'smooth'});});});
-  window.addEventListener('hashchange',function(){setActive(fromHash());});
-  tabs.hidden=false;
-  setActive(fromHash());
-})();
-</script>`;
 
 // Header edition nav for a daily page: "← पिछला अंक" (older edition, if any) and
 // "अगला अंक →" (newer edition, or home on the latest page). Wrapped in stable
@@ -441,7 +391,9 @@ function buildDailyPage(e, data) {
   const yearUrl = `/${e.year}/`;
   const { title, description } = dailyMeta(e, data);
   const jsonLd = newsArticleJsonLd(e, { title, description, canonical });
-  const secs = (data.sections || []).filter((s) => (s.items || []).length);
+  const secs = SHOW
+    .map((id) => (data.sections || []).find((s) => s.id === id))
+    .filter((s) => s && (s.items || []).length);
   const sections = secs.map(renderSection).join('');
   const body = `
 <body>
@@ -459,10 +411,8 @@ function buildDailyPage(e, data) {
     <h1>${escapeHtml(label)}</h1>
     <p class="sub">इस दिन दोपहर 12 बजे का समाचार स्नैपशॉट · <a href="${monthUrl}">${escapeHtml(hindiMonthName(e.month))}</a> · <a href="${yearUrl}">${e.year}</a> · <a href="/archive/">सभी अंक</a></p>
   </div>
-  ${tabBar(secs)}
   ${sections || '<p class="archive-empty">इस दिन कोई खबर संग्रहीत नहीं है।</p>'}
 </main>
-${sections ? TAB_SCRIPT : ''}
 </body>
 </html>`;
   return pageHead({ title, description, canonical, jsonLd }) + body + '\n';
