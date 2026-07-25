@@ -152,60 +152,14 @@ main {
 
 section.feed { margin-bottom: 36px; }
 
-.tabs {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px;
-  margin: 4px 0 22px;
-  position: sticky;
-  top: 8px;
-  z-index: 10;
-  box-shadow: var(--shadow);
-}
-.tabs::-webkit-scrollbar { height: 4px; }
-.tab {
-  flex: 0 0 auto;
-  background: transparent;
-  border: 0;
-  color: var(--text);
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: .92rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: background .15s ease, color .15s ease;
-}
-.tab:hover { background: rgba(183,28,28,.08); }
-.tab[aria-selected="true"] {
-  background: var(--brand);
-  color: #fff;
-}
-.tab .badge {
-  background: rgba(0,0,0,.08);
-  font-size: .72rem;
-  padding: 1px 7px;
-  border-radius: 999px;
-  font-weight: 700;
-}
-.tab[aria-selected="true"] .badge { background: rgba(255,255,255,.22); }
-.tab--cta { color: var(--brand); font-weight: 700; }
-.tab--cta:hover { background: rgba(183,28,28,.12); }
-.tab-ext { font-size: .78em; opacity: .85; }
-@media (prefers-color-scheme: dark) {
-  .tab:hover { background: rgba(255,255,255,.06); }
-  .tab .badge { background: rgba(255,255,255,.10); }
+/* Section heading for the stacked homepage feeds (जयपुर, भारत) */
+.sec-label {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 4px solid var(--brand);
 }
 
 .grid {
@@ -367,13 +321,20 @@ section.feed { margin-bottom: 36px; }
 .breaking-card .live-indic {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 2px 7px;
   margin: 0 0 8px;
   color: var(--brand);
   font-weight: 900;
   font-size: .75rem;
   text-transform: uppercase;
   letter-spacing: .05em;
+}
+.breaking-card .live-meta {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
 }
 .breaking-card .live-indic .ping {
   width: 8px;
@@ -440,35 +401,25 @@ section.feed { margin-bottom: 36px; }
 
 <main id="main">
   <aside class="editorial-card breaking-card" aria-label="लाइव ब्रेकिंग न्यूज़">
-    <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़</div>
+    <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़<span class="live-meta"><span id="breaking-date"></span><span id="breaking-updated"></span></span></div>
     <a class="breaking-title" href="https://www.manzill.com/breaking/"><span class="bt-text" id="breaking-title-text">ताज़ा ब्रेकिंग अपडेट</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
   </aside>
-  <nav class="tabs" id="tabs" role="tablist" aria-label="समाचार श्रेणियाँ">
-    <span id="tab-list" style="display:contents"></span>
-    <a class="tab tab--cta" id="property-tab"
-       href="https://property.manzill.com/?utm_source=news.manzill.com&utm_medium=referral&utm_campaign=property_tab"
-       referrerpolicy="strict-origin-when-cross-origin"
-       aria-label="प्रॉपर्टीस — property.manzill.com">
-      <span>प्रॉपर्टीस</span><span class="tab-ext" aria-hidden="true">↗</span>
-    </a>
-  </nav>
   <div id="tab-content" aria-live="polite"></div>
 </main>
 
 <script>
 (() => {
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
-  const DEFAULT_TAB = 'jaipur';
+  const SHOW = ['jaipur', 'india'];          // sections shown on the homepage, in order
   const TEXT_ONLY = new Set(['jaipur']);
   const BREAKING_STATE = 'https://www.manzill.com/breaking/data/state.json';
 
   const $ = (s) => document.querySelector(s);
   const els = {
-    tabList: $('#tab-list'),
     content: $('#tab-content'),
   };
 
-  let state = { data: null, active: DEFAULT_TAB, breakingTitle: '' };
+  let state = { data: null, breakingTitle: '' };
 
   function escapeHtml(s) {
     return String(s || '')
@@ -553,30 +504,10 @@ section.feed { margin-bottom: 36px; }
     return h + '</div>';
   }
 
-  function renderTabs() {
-    const sections = state.data?.sections || [];
-    if (!sections.length) { els.tabList.innerHTML = ''; return; }
-    els.tabList.innerHTML = sections.map(s => {
-      const active = s.id === state.active;
-      const count = s.items?.length || 0;
-      return `
-        <button class="tab" role="tab" type="button"
-                data-tab="${escapeHtml(s.id)}"
-                aria-selected="${active}"
-                aria-controls="tab-panel">
-          <span>${escapeHtml(s.label)}</span>
-          <span class="badge">${count}</span>
-        </button>`;
-    }).join('');
-    els.tabList.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => setActive(btn.dataset.tab));
-    });
-  }
-
   function renderPanel() {
     const sections = state.data?.sections || [];
-    const sec = sections.find(s => s.id === state.active) || sections[0];
-    if (!sec) {
+    const secs = SHOW.map(id => sections.find(s => s.id === id)).filter(Boolean);
+    if (!secs.length) {
       els.content.innerHTML = `
         <div class="error-box">
           अभी कोई खबर उपलब्ध नहीं है। कुछ मिनटों में फिर देखें।
@@ -585,39 +516,24 @@ section.feed { margin-bottom: 36px; }
       $('#retry')?.addEventListener('click', () => load(true));
       return;
     }
-    const items = sec.items || [];
-    const textMode = TEXT_ONLY.has(sec.id);
-    const gridClass = textMode ? 'grid-text' : 'grid';
-    const cardFn = textMode ? textCard : imageCard;
-    if (!items.length) {
-      els.content.innerHTML = `
-        <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
-          <div class="empty-note">इस श्रेणी में अभी कोई खबर नहीं है।</div>
-        </section>`;
-      return;
-    }
-    els.content.innerHTML = `
-      <section class="feed" id="panel-${escapeHtml(sec.id)}" role="tabpanel">
-        <div class="${gridClass}">
-          ${items.map(cardFn).join('')}
-        </div>
+    els.content.innerHTML = secs.map(sec => {
+      const items = sec.items || [];
+      const textMode = TEXT_ONLY.has(sec.id);
+      const gridClass = textMode ? 'grid-text' : 'grid';
+      const cardFn = textMode ? textCard : imageCard;
+      const body = items.length
+        ? `<div class="${gridClass}">${items.map(cardFn).join('')}</div>`
+        : `<div class="empty-note">इस श्रेणी में अभी कोई खबर नहीं है।</div>`;
+      return `
+      <section class="feed">
+        <h2 class="sec-label">${escapeHtml(sec.label)}</h2>
+        ${body}
       </section>`;
-  }
-
-  function setActive(id, opts = {}) {
-    const sections = state.data?.sections || [];
-    if (!sections.some(s => s.id === id)) return;
-    state.active = id;
-    if (!opts.silent) {
-      try { history.replaceState(null, '', '#' + id); } catch {}
-    }
-    renderTabs();
-    renderPanel();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).join('');
   }
 
   function showSkeleton() {
-    const textMode = TEXT_ONLY.has(state.active);
+    const textMode = TEXT_ONLY.has(SHOW[0]);
     els.content.innerHTML = `<section class="feed">${skeletonGrid(6, textMode)}</section>`;
   }
 
@@ -627,15 +543,9 @@ section.feed { margin-bottom: 36px; }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       state.data = data;
-      const sections = data.sections || [];
-      // Don't land on an empty tab: if the active section is missing or has no items,
-      // switch to the first section that has news (Jaipur stays default when populated).
-      const active = sections.find(s => s.id === state.active);
-      if ((!active || !active.items?.length) && sections.length) {
-        const firstNonEmpty = sections.find(s => s.items?.length);
-        if (firstNonEmpty) state.active = firstNonEmpty.id;
-      }
-      renderTabs();
+      // Kicker freshness stamp from the feed's generated_at.
+      const upd = document.getElementById('breaking-updated');
+      if (upd) { const rel = timeAgo(data.generated_at); upd.textContent = rel ? ` · अपडेट: ${rel}` : ''; }
       renderPanel();
     } catch (e) {
       els.content.innerHTML = `
@@ -662,17 +572,13 @@ section.feed { margin-bottom: 36px; }
     } catch { /* offline/blocked → keep the fallback "ताज़ा ब्रेकिंग अपडेट" link */ }
   }
 
-  function readHashTab() {
-    const h = (location.hash || '').replace(/^#/, '').trim();
-    return h || DEFAULT_TAB;
-  }
-
   function init() {
-    state.active = readHashTab();
+    const fmt = new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const dateEl = document.getElementById('breaking-date');
+    if (dateEl) dateEl.textContent = ' · ' + fmt.format(new Date());
     showSkeleton();
     load();
     loadBreakingTitle();
-    window.addEventListener('hashchange', () => setActive(readHashTab(), { silent: true }));
     setInterval(() => {
       if (document.visibilityState === 'visible') { load(true); loadBreakingTitle(); }
     }, 5 * 60 * 1000);
