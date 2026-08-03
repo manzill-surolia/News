@@ -412,7 +412,14 @@ section.feed { margin-bottom: 36px; }
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
   const SHOW = ['jaipur', 'india'];          // sections shown on the homepage, in order
   const TEXT_ONLY = new Set(['jaipur']);
-  const BREAKING_STATE = 'https://www.manzill.com/breaking/data/state.json';
+  // State file written by the /breaking generator on www.manzill.com. Ordered
+  // candidates, first hit wins — the generator's internals moved once already
+  // (Aug 2026) and silently took this strip down to its fallback text, so a miss
+  // on one path now falls through to the next instead of going quiet.
+  const BREAKING_STATE_URLS = [
+    'https://www.manzill.com/scripts/breaking/data/state.json',  // current
+    'https://www.manzill.com/breaking/data/state.json',          // pre-Aug-2026
+  ];
 
   const $ = (s) => document.querySelector(s);
   const els = {
@@ -559,17 +566,22 @@ section.feed { margin-bottom: 36px; }
 
   // Pull the current breaking headline from www.manzill.com/breaking (cross-origin; GitHub Pages
   // sends Access-Control-Allow-Origin: *). Cache it in state and patch the live card in place.
+  // Tries each candidate in turn; the second request only happens if the first misses.
   async function loadBreakingTitle() {
-    try {
-      const res = await fetch(BREAKING_STATE + '?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
-      const j = await res.json();
-      const t = (j && j.lead && j.lead.headline || '').trim();
-      if (!t) return;
-      state.breakingTitle = t;
-      const el = document.getElementById('breaking-title-text');   // headline span only — keeps the CTA
-      if (el) el.textContent = t;
-    } catch { /* offline/blocked → keep the fallback "ताज़ा ब्रेकिंग अपडेट" link */ }
+    for (const url of BREAKING_STATE_URLS) {
+      try {
+        const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) continue;
+        const j = await res.json();
+        const t = (j && j.lead && j.lead.headline || '').trim();
+        if (!t) continue;
+        state.breakingTitle = t;
+        const el = document.getElementById('breaking-title-text');   // headline span only — keeps the CTA
+        if (el) el.textContent = t;
+        return;
+      } catch { /* try the next candidate */ }
+    }
+    /* nothing resolved → keep the fallback "ताज़ा ब्रेकिंग अपडेट" link */
   }
 
   function init() {
