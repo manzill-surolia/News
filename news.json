@@ -1,17 +1,57 @@
 {
-  "generated_at": "2026-08-09T05:18:41.457Z",
+  "generated_at": "2026-08-09T06:01:06.930Z",
   "sections": [
     {
       "id": "jaipur",
       "label": "जयपुर",
       "items": [
         {
-          "title": "Weather News: राजस्थान और गुजरात में अगले हफ्ते भी सक्रिय",
+          "title": "PBM अस्पताल के सर्जन के नाम से जयपुर में फर्जीवाड़ा: इंश्योरेंस क्लेम की पूछताछ का कॉल आया था पता चला; डॉक्ट...",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNbk04Y0hTeUNxRXRyNmp4VkxQYVFwczdCYXlVTFlNVHB4UGRNZHZvakNlX2pnTVJkSW50dGUzRC1qV1VVaWZrdnlMNzg0Zk1NaDZhNTU1UzhSS0xzNVloS3R3Y1dXdDRzMHp0eE0wZHEzZ0hJZ0JoM0JJVm5UWXRkcmFVUmlmOGJmLUVxb1ltb1d5a004bm5EVUd1c2o3LXlLQUNSM1I3Q09fcUF1YmJMNXdLYXJTLUxuWEUtWGlyWG9uWDE5VUljc0l6cFZUUTTSAdQBQVVfeXFMUHBGSklwX0htRkVRaXpnTHQzd1I2Y3hFS1UwMnprNU5mRkg2Nmh0MURyQTFUQ1FaWEFPTzhzbllhUmE3OTdVLTFtOE5oZkg2UERpUG5tZ0ZyMFRIdFk2S2VQMG9yeEFYTHpuRkpPOWNSNFZGWlM0VTVqRDZVSDJ5T1RxYlZ5bGJNSXNFZ3B6ODR0Wkh6cjNHLUJTdEtzdnJtUkFacmF3STVzbGI1NUxPeC1DYU04aVNPa1FtNUJrbjhvN2xzbkdwaWtnel9GWUtIVTRESko?oc=5",
+          "pubDate": "Sun, 09 Aug 2026 05:51:07 GMT",
+          "description": "PBM अस्पताल के सर्जन के नाम से जयपुर में फर्जीवाड़ा: इंश्योरेंस क्लेम की पूछताछ का कॉल आया था पता चला; डॉक्ट... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
+        {
+          "title": "एशियन गेम्स में वुशु खेलेगी राजस्थान की दिव्यांशी: प्रदेश को 36 साल के इतिहास में मिली पहली खिलाड़ी, गोल्ड ...",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcURPYUFyTHdkMkdwcWlMQ0VPV0EwdC04cGVpMFZzdktaMkxJX193VmNDUUNyQ2N1em1iTDRmRlNPS180eXF1enZobml5WWUxbHVBNi1rdUVtLTAyLV96ekE5SmFhdGVwblNZUVVybm1RMVZqcjdHa05vQ2hzbWNxcW9xbWwxaGxuNFpTV2ZpT09KT2NDMWxMTU5pbnU0NFNiMmN4b2VQYlVCZ2JwNE14cDNBWVlUelVhY3lQeUdOQmZaM0xQUk4yb01HY9IB0AFBVV95cUxQb1hyRXZEZ2c1TDJmVHZ5dHRvTHpaZ1BJd01JT2hha0NNNElYZXEzbU1lLXhhYm9KZVNYbm90dVVRZ3YxUV9TUUY3S3pxOC1tMlZRQy1YYjUwQ19QNVhwc2t5b3RZUFBrNl9qVThIZThuNGJwaTg0N2ZvVjl2Rm1QeFFGVVhpaHlXRGxmLU5TYWRRTUtQU1A2LTVIOUZJb01QTUpLZjVKWVU0TTloNENudWttNTVRZmVYQnp4TDFHaUdZOC1XeVAyc3BwNkFQYTM4?oc=5",
+          "pubDate": "Sun, 09 Aug 2026 05:45:03 GMT",
+          "description": "एशियन गेम्स में वुशु खेलेगी राजस्थान की दिव्यांशी: प्रदेश को 36 साल के इतिहास में मिली पहली खिलाड़ी, गोल्ड ... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
+        {
+          "title": "जयपुर बीजेपी की तिरंगा रैली, भजनलाल शर्मा बोले- राजस्थान की धरती वीरों की भूमि, तिरंगा रैली हमारी युवा पीढ़ी में देश भक्ति का जज्बा ला रही",
+          "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxOZk5VUVJ0RmppMGR4WDBBaTdfWUFEOFhuRXBFMGN0bDY1Zzh1dUpYQW0tbWZhb2IwSTM4eU1PS1pTd1otUE1FOHFQRnRwQjFaWmVRQVJFS1BYTWMxek43S3l6SDJCSmdUR0JxdnlPN291cE92NmNfODR2RFBUZ3BaLUtnUUUyVEtKVmo0a1F5RmVRWEhsT1ZYbTRKSWVGYVd1Tzh3Q1JqVDJ1VUgxNnAza2drQUJ4WXd3WU9MQVhGUW8zYVVTTzYtTWlzTGsxdFFhb2hmOVZIaHhuVVllUEZzc1pVZEFZNTFmMjNhdzNJRW1CVGpBNEZHS0l0WFBHd1FSUkhkelI5eUEtZHIzcDhGNElLYVBuQ3hWVDFVTlpob3JhZjUxTVlNTkJyNmpEdEVsTm52eXhpMWNaYTZvcnU5aWJTQVlWLXZW?oc=5",
+          "pubDate": "Sun, 09 Aug 2026 05:45:00 GMT",
+          "description": "जयपुर बीजेपी की तिरंगा रैली, भजनलाल शर्मा बोले- राजस्थान की धरती वीरों की भूमि, तिरंगा रैली हमारी युवा पीढ़ी में देश भक्ति का जज्बा ला रही First India News",
+          "image": "",
+          "source": "First India News"
+        },
+        {
+          "title": "जयपुर में तेज बारिश, सड़कों पर पानी भरा: तूंगा, रामपुरा डाबरी के पास 19MM पानी बरसा, कई जगह वॉटर लॉकिंग; आज...",
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPWEI5RXMwdlZIT0pkY3V5ams2dFFpaGV1Rk5Zd3AtNzE5eEs1a2Jvd3Z4am9iRW9MMzJTS3BLRmJIaGh3anBRSWJLemx4QmpBSTV5RWhHT0JDN3c1YzJpVU1CXzNqVW1NVkVKWUlDa2JJS1RkaXAwX2Y2NUZ6TVpEdkZnaElEMmZDajBYRHpXWEFTYUlBY1hYVDcwNG1Ib0JLSzB0ZklxaDlRYUxPTmpRWEZXUllzYkVvSnZVMnlOeng1b0N4QjVPcTRwNm9Ea1pJ0gHWAUFVX3lxTE1VUVh6cnFCYm5uUC1rNkF5VGtNWFcwNllNc0FNUnJzWTJoOWJsejhRcmtwT0hEd1JiZGM4VVVtekJtSE90aWEwTUU5c1hHMzZHOFRLLUVIWGxyT1EtRXE0R3dvMGpyUjVFS2ZoaVk3MUg3RzBzQ3BwWU1Ba3otZzkzTkxmMkJYUC1USlFUYndIdWVPVi1XSnRubEVHMHpRZXgzV2pqLUkyZmtuU0NrOElpUmszZEtRTWFObWg5RlA3dWRYOEYzbjFNamNOdHhBWEZtdUlETHc?oc=5",
+          "pubDate": "Sun, 09 Aug 2026 05:27:09 GMT",
+          "description": "जयपुर में तेज बारिश, सड़कों पर पानी भरा: तूंगा, रामपुरा डाबरी के पास 19MM पानी बरसा, कई जगह वॉटर लॉकिंग; आज... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
+        {
+          "title": "राजस्थान और गुजरात में अगले हफ्ते भी सक्रिय रहेगा मानसून, IMD ने गरज-चमक के साथ बारिश का अलर्ट किया जारी",
           "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9vVTZveTFpTmtaYXFOMl8zOEFnbnJPZUIwanJseDJCMGFuUWFBVk9Pa2RtZG1JNGhpalBFVXY0RXI3Mi1iVEtmSHBmOEJqWUFLUk5yTnJYMnJJX2UwZ0MxSFZod0h5ZG5peEVHSFBwNXFhZzlwbUlkaFo1MA?oc=5",
           "pubDate": "Sun, 09 Aug 2026 05:09:06 GMT",
-          "description": "Weather News: राजस्थान और गुजरात में अगले हफ्ते भी सक्रिय totaltv.in",
+          "description": "राजस्थान और गुजरात में अगले हफ्ते भी सक्रिय रहेगा मानसून, IMD ने गरज-चमक के साथ बारिश का अलर्ट किया जारी totaltv.in",
           "image": "",
           "source": "totaltv.in"
+        },
+        {
+          "title": "ग्राम विकास अधिकारी शंकर लाल कुम्हार ने संभाली संघ बैठक: सरकारी योजनाओं के क्रियान्वयन में आ रही समस्याओं प...",
+          "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQYlpHb29XSWZSZURhN1F3cGFWeVFqcVpTTUxuaHVoVTBreHdvX3JncGNCbHJ6YXBDbWF4VGVxbXVYblYtckY4aFRYa1hEN05BSkd4TTdhc1JLZTA1MlloVjQzUnBLaHhmQjROc0Zhblpjc21LSnJ4OUVBWXV5RUQybzRfZ1cwYWs0V1lkTjRGZk5TdWFoUUNtaHNuTWlpQW9UUnZ6NVhYSWNMYWZDRW9MVTRkR3hpQlY2cWhYaXVIU3J4eDNsN3gzSXVNSTZ0b3kyMjFDOF9MVGkwNjlCV0ln0gHkAUFVX3lxTE4zcFUzMG5QaHFQYkJfME9DakxBUm5jU19mVGxaWXZuS0ttRDdIdkh3cktjTFZXb0pRajF3TUZ5eDNOVUFNUWMwTFJzcjFhWnVzaU02bWVBdmpxal9EVUdScWRsVVRTOU03dDVUU3NMZHcxNUtReU11TUZBb3VmSktaTGlZM3Y4WGNxM193WTJQZjFYbEdoLWEtZ1Q5TkFjU1llcE9MR3FDV2g1TkZPMWZmRE15dldtT2FPaWNOVjJBWE9SbzhLRFRvNHZtYjI1UHgtQ2R2WkQwTDdMMlJqN3JCVm5vdQ?oc=5",
+          "pubDate": "Sun, 09 Aug 2026 05:03:37 GMT",
+          "description": "ग्राम विकास अधिकारी शंकर लाल कुम्हार ने संभाली संघ बैठक: सरकारी योजनाओं के क्रियान्वयन में आ रही समस्याओं प... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
         },
         {
           "title": "Ajmer: तेज रफ्तार कार ने बाइक सवार दो पुलिसकर्मियों को मारी टक्कर, ASI गंभीर, ग्रीन कॉरिडोर बनाकर जयपुर रेफर",
@@ -124,46 +164,6 @@
           "description": "‘भास्कर समाधान' पर कायम पब्लिक का भरोसा: अधिकारी बोले- 'भास्कर समाधान से रियल टाइम मॉनिटरिंग में मिलती है मदद Dainik Bhaskar",
           "image": "",
           "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "जयपुर में जनसमस्याओं का सिलसिला जारी: कहीं स्ट्रीट लाइट का इंतजार, तो कहीं सड़क और सीवर ने बढ़ाई परेशानी",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNUhpa3o2MFFFQlpZdFNvamNSeU94b0NVa3N0d2ZWaENOZEpPY3lzSlFLUkgwQW9sc2FmeG9aVk5HTVNxU3Nya2dHVTYzdF9xZEp2VmZhZHFoUVJScWp5UEVwSlZPN2w0YkNsV09FNy1WcnpOdTV5NTU3eE16WWFVbTVFdWRqSHU0d2dUZFJUaVBTblZ2T0lyNnY4UjAtc2hvdXBhZEsyUGJwMVZMREJWTldNNGs1bEkxRFJFQ2NpazR0WVVnWWNESnNFeG9jZ1NP0gHWAUFVX3lxTFBJN0trcWpVc3I3M2VKZU54bTBGbnFaWnZNdkdhczRtT3lnS0NCbV9xTGlKSXk5YmkxeFlWSFVIM3hnZTdiTlNrOHFsSF9PYlZqeDllUVlaOXNTMm5RZWkyNDllVEtrMkxueE9RcEdGZUswV1ZZNDZpRGZ1dkQ0cDEtcVlDTDNSWFN1blhNeHRKTWJoOW00a1dRVTVfWWRyZDlkQTJtR2hQMFF4Y2dFc2l5TVFmTndORFh4ZlEzY2NRR3ZSMmJiWDRkRmRzajhicURBSU5KM3c?oc=5",
-          "pubDate": "Sun, 09 Aug 2026 02:37:39 GMT",
-          "description": "जयपुर में जनसमस्याओं का सिलसिला जारी: कहीं स्ट्रीट लाइट का इंतजार, तो कहीं सड़क और सीवर ने बढ़ाई परेशानी Dainik Bhaskar",
-          "image": "",
-          "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "Rajasthan Weather: जयपुर में सुबह 6 बजे से बारिश, शहर के कई हिस्सों में जलभराव; 10 अगस्त से और तेज होगा मानसून",
-          "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNblVYSllzYzJpOW1DQ0xwVGRFQVFNVzdyUTZWazhkOXJiaVhEMUxOaUJTdEdWSlBSejhmZVQ5OThrZlRQZUpIaGFGeDBaYkFKVk9IazVXTWFtWGV0QUVURzl3N0JVaFZfdTNOTDl1UkdZY3dlb1Y3S0hlb08tczQzQlFQT2pWNTdJQ2l1VmZyTVptaDdNWkFOSE92bV9uWjFhWDVHU2RJSlRNSWxEME1wRUlULXdCbF9iZzFMTVc4NktMRDVrMFVmX0ZKWEwxa2h2N2t2bjhDYTRNM3A2MEt1QmFHTFJUMXJGcTNPbtIB8gFBVV95cUxPN055SUNfUmxoZXAzMWtpWEx2eDNFZmZwTnUtMzZYQnpWbGx0OHNLMVRCdlE2SlVIUlpGZlVTSzdEOUlWMVV5elN4QTJybE9jR2E3SEN1S2RRNm54YXcwY25VSGxvbXRURHRpSUVOUGlkRXFtQXdwdUlzenNnWTRNNXFwVGp5dmdISW9GZEVlemc2cjFIaDlTaUU0NmFyQjVjQnVqVHRKcnkydU5Kc3E0S2l5ampoRFlmTWtxUGc4cTVNYW45TFh1UHZaWWp2SjNYcWN2WjNkTWE4djZsbXlhQ01KNHVBQktzeHhwMDhzenRWZw?oc=5",
-          "pubDate": "Sun, 09 Aug 2026 02:22:26 GMT",
-          "description": "Rajasthan Weather: जयपुर में सुबह 6 बजे से बारिश, शहर के कई हिस्सों में जलभराव; 10 अगस्त से और तेज होगा मानसून Amar Ujala",
-          "image": "",
-          "source": "Amar Ujala"
-        },
-        {
-          "title": "कभी जंतर-मंतर तो कभी UGC प्रदर्शन का बताकर वायरल है AI से बना वीडियो",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNWhod3drTGF0LS10S1M1QlcyaGxwNGRfS1pncENHTHFMdmJBU0lkMzJHUEs0XzIyM0o4M3hrbXZGQktRNGVkdmZtWk90RTZ0ZV9GYXpHeDIxanR5SFNNLUktTnp2ME1DYXduU0lWZzFnQWxSWTJ1MkgtWlJKZlhWb0doZzhRWE1kNi14SlVEX2hmdEJSYVpZdWIxNUloNHlkVm9Wd0N0TnZ0WkJJUVBHN2ZTUTZmSDg40gHGAUFVX3lxTE54eXk2cGRyZEpjUDJnU1ByR3JzbExERnlqcHZLcm9VVVRiM2pBcWNzdHFBZ1p4Z3h4SEFGQmZNNTVSWThyVjdRaHFKMVhhczlDQnVXUEpEMjVqaGctX3NZN2lKTkFxbFFTYXNJQ2tXUjloSUxKd2loejRVU3hJVDk4MkVSb1BfcDVVSktZUU1TSGpaQVBic3FpWDBoTUlWX1NldXNZNk9uaTEzekoxS2dWX2NaNGVXOUNQUE9DWkhCeFFPN25wQQ?oc=5",
-          "pubDate": "Sun, 09 Aug 2026 02:16:01 GMT",
-          "description": "कभी जंतर-मंतर तो कभी UGC प्रदर्शन का बताकर वायरल है AI से बना वीडियो The Quint",
-          "image": "",
-          "source": "The Quint"
-        },
-        {
-          "title": "अब छोटे व्यापारी भी AI से बढ़ा सकेंगे बिजनेस: व्यापार में AI से समय और पैसा दोनों बचेगा, एक्सपर्ट्स ने बताय...",
-          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPN3RXU21VMHlyNFdaeld2WU9raXp4MlBfNlpHS1NfbWZlVW9QTUtPa2FzTWt6SldPY1RlRGNwbzloaXNVR21wX3Z5WlF4bjl2cDlDY0VIWkRpb3RqVXc4TFA3MmI3OHl3NzNONVZ0UF81bEFZSFhOY3lSemFKaFUtbUk5eUFhU0cxbFF1cGc3OEQ5X0tZcGVCR2FWUHRGUjAzWEdnZ2dvSlJiWmFZYlBZSFR6SFAwMy1EVDd2MG5RMDBfUjFndElTYktPX3pHb2R60gHWAUFVX3lxTFBkZDZzM0NhWlNrTUFsR0Q0eERhczRDWXZvcGVFMmp2R0ozVUl6ME9WTGxvdU9oNW9ldWZzTnR3aUdlSEhUMUVoR1NTa1JvZ2h6dmVqVV9fNVRwVmJNeGhNcXFJYVBTbDdoVFBEUm9IOWRrOEQzUHBrRHlBaThuVUVhUkZLZXVpdGplNnM3SGMxaVZJRTV6LTBoRl9TQjd1aG1OQlljWTFyY1VDbnFnZW9PSk95d3YxckRTWk9GRUJnNGg0RU1oeU96QUJBSEpoLXRxU3FoX2c?oc=5",
-          "pubDate": "Sun, 09 Aug 2026 02:13:11 GMT",
-          "description": "अब छोटे व्यापारी भी AI से बढ़ा सकेंगे बिजनेस: व्यापार में AI से समय और पैसा दोनों बचेगा, एक्सपर्ट्स ने बताय... Dainik Bhaskar",
-          "image": "",
-          "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "जयपुर Weekly Horoscope (9 से 15 अगस्त 2026): इस सप्ताह भाग्य का मिलेगा साथ... चमकेगी किस्मत, करियर में मिलेगी सफलता, जानें कैसा रहेगा ये सप्ताह",
-          "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPRVR0bTJJX2dUeWFsOHZFTGF0Y0p6cHVMaUNBclRaczBWUFpmQVhwcExuRnItLUpZMEdMNnVfWG0yRFdJT3dhYlZDM1VGcFhWZGlHRUE1ZGlQZlU5VmF5SUZqMzdLN2J5Z0NrS1g0dV9SZWtoWGNxaHBla3VId3hfa3VSM3dRMS1YWTdIUVRmV24xcGFZMTZtNWo2eTExdEVQMnBFZkNZcHhTZ1pBcVpRZUZvMi1pd0VQc0ZFZDhJaW5FN2RsZ1Zwem53NGN3c0RJenVBbGN2dmRHZWFXWVc2YnlvNV82TlBLX01SQzBqbHVCTW4tSTdrSFkyWFdIMDNtTFJLY2lFOG9pTHA2Ulg1NExn?oc=5",
-          "pubDate": "Sun, 09 Aug 2026 01:58:00 GMT",
-          "description": "जयपुर Weekly Horoscope (9 से 15 अगस्त 2026): इस सप्ताह भाग्य का मिलेगा साथ... चमकेगी किस्मत, करियर में मिलेगी सफलता, जानें कैसा रहेगा ये सप्ताह First India News",
-          "image": "",
-          "source": "First India News"
         }
       ]
     },
@@ -171,6 +171,14 @@
       "id": "india",
       "label": "भारत",
       "items": [
+        {
+          "title": "पैलेट गन, फेस रिकग्निशन और लाठीचार्ज- जंतर-मंतर पर पुलिस की कार्रवाई को लेकर क्यों नहीं थम रहे सवाल?- द लेंस",
+          "link": "https://www.bbc.com/hindi/articles/crk5ryxnv12o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 09 Aug 2026 05:52:57 GMT",
+          "description": "कॉकरोच जनता पार्टी के आंदोलन के दौरान पुलिस कार्रवाई को लेकर कई गंभीर सवाल उठे. दिल्ली में लाठीचार्ज, आंसू गैस और कथित पैलेट गन के इस्तेमाल से लेकर बिहार में प्रदर्शनकारियों पर एके-47 तानने के मामलों पर क्या कह रहे हैं विशेषज्ञ.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2d6d/live/2a3bd3c0-931b-11f1-9931-79a1e0bcb641.jpg",
+          "source": "भारत"
+        },
         {
           "title": "'12 साल की उम्र से लगी पोर्न देखने की लत', ब्रिटिश ओलंपियन ने फिर कैसे पाया छुटकारा?",
           "link": "https://www.bbc.com/hindi/articles/cp3024v5gwgo?at_medium=RSS&at_campaign=rss",
@@ -265,14 +273,6 @@
           "pubDate": "Sat, 08 Aug 2026 09:36:54 GMT",
           "description": "बीते 25 जुलाई को प्रयागराज में छात्र आंदोलन के दौरान वाहनों में तोड़फोड़ के बाद 10 लोगों को गिरफ़्तार किया गया. पुलिस का कहना है कि ये छात्र नहीं हैं.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bafc/live/05641be0-92ec-11f1-b2ab-0dd01740f9f6.jpg",
-          "source": "भारत"
-        },
-        {
-          "title": "अमेरिकी सीनेट ने पास किया ये बिल, भारत समेत इन देशों पर 100 फ़ीसदी टैरिफ़ का प्रावधान",
-          "link": "https://www.bbc.com/hindi/articles/c0jlvylgydpo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sat, 08 Aug 2026 06:31:26 GMT",
-          "description": "भारत को अमेरिका ने दो महीने के लिए रूस से तेल ख़रीदने की छूट दी थी लेकिन अब चीज़ें फिर से बदलती दिख रही हैं.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7499/live/44fd9550-92ed-11f1-affc-f7db2f165053.jpg",
           "source": "भारत"
         },
         {
@@ -338,6 +338,14 @@
       "label": "विश्व",
       "items": [
         {
+          "title": "पैलेट गन, फेस रिकग्निशन और लाठीचार्ज- जंतर-मंतर पर पुलिस की कार्रवाई को लेकर क्यों नहीं थम रहे सवाल?- द लेंस",
+          "link": "https://www.bbc.com/hindi/articles/crk5ryxnv12o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 09 Aug 2026 05:52:57 GMT",
+          "description": "कॉकरोच जनता पार्टी के आंदोलन के दौरान पुलिस कार्रवाई को लेकर कई गंभीर सवाल उठे. दिल्ली में लाठीचार्ज, आंसू गैस और कथित पैलेट गन के इस्तेमाल से लेकर बिहार में प्रदर्शनकारियों पर एके-47 तानने के मामलों पर क्या कह रहे हैं विशेषज्ञ.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2d6d/live/2a3bd3c0-931b-11f1-9931-79a1e0bcb641.jpg",
+          "source": "विश्व"
+        },
+        {
           "title": "'12 साल की उम्र से लगी पोर्न देखने की लत', ब्रिटिश ओलंपियन ने फिर कैसे पाया छुटकारा?",
           "link": "https://www.bbc.com/hindi/articles/cp3024v5gwgo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Sun, 09 Aug 2026 04:56:45 GMT",
@@ -431,14 +439,6 @@
           "pubDate": "Sat, 08 Aug 2026 09:36:54 GMT",
           "description": "बीते 25 जुलाई को प्रयागराज में छात्र आंदोलन के दौरान वाहनों में तोड़फोड़ के बाद 10 लोगों को गिरफ़्तार किया गया. पुलिस का कहना है कि ये छात्र नहीं हैं.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bafc/live/05641be0-92ec-11f1-b2ab-0dd01740f9f6.jpg",
-          "source": "विश्व"
-        },
-        {
-          "title": "अमेरिकी सीनेट ने पास किया ये बिल, भारत समेत इन देशों पर 100 फ़ीसदी टैरिफ़ का प्रावधान",
-          "link": "https://www.bbc.com/hindi/articles/c0jlvylgydpo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sat, 08 Aug 2026 06:31:26 GMT",
-          "description": "भारत को अमेरिका ने दो महीने के लिए रूस से तेल ख़रीदने की छूट दी थी लेकिन अब चीज़ें फिर से बदलती दिख रही हैं.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7499/live/44fd9550-92ed-11f1-affc-f7db2f165053.jpg",
           "source": "विश्व"
         },
         {
@@ -504,6 +504,14 @@
       "label": "खेल",
       "items": [
         {
+          "title": "पैलेट गन, फेस रिकग्निशन और लाठीचार्ज- जंतर-मंतर पर पुलिस की कार्रवाई को लेकर क्यों नहीं थम रहे सवाल?- द लेंस",
+          "link": "https://www.bbc.com/hindi/articles/crk5ryxnv12o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 09 Aug 2026 05:52:57 GMT",
+          "description": "कॉकरोच जनता पार्टी के आंदोलन के दौरान पुलिस कार्रवाई को लेकर कई गंभीर सवाल उठे. दिल्ली में लाठीचार्ज, आंसू गैस और कथित पैलेट गन के इस्तेमाल से लेकर बिहार में प्रदर्शनकारियों पर एके-47 तानने के मामलों पर क्या कह रहे हैं विशेषज्ञ.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2d6d/live/2a3bd3c0-931b-11f1-9931-79a1e0bcb641.jpg",
+          "source": "खेल"
+        },
+        {
           "title": "'12 साल की उम्र से लगी पोर्न देखने की लत', ब्रिटिश ओलंपियन ने फिर कैसे पाया छुटकारा?",
           "link": "https://www.bbc.com/hindi/articles/cp3024v5gwgo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Sun, 09 Aug 2026 04:56:45 GMT",
@@ -597,14 +605,6 @@
           "pubDate": "Sat, 08 Aug 2026 09:36:54 GMT",
           "description": "बीते 25 जुलाई को प्रयागराज में छात्र आंदोलन के दौरान वाहनों में तोड़फोड़ के बाद 10 लोगों को गिरफ़्तार किया गया. पुलिस का कहना है कि ये छात्र नहीं हैं.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bafc/live/05641be0-92ec-11f1-b2ab-0dd01740f9f6.jpg",
-          "source": "खेल"
-        },
-        {
-          "title": "अमेरिकी सीनेट ने पास किया ये बिल, भारत समेत इन देशों पर 100 फ़ीसदी टैरिफ़ का प्रावधान",
-          "link": "https://www.bbc.com/hindi/articles/c0jlvylgydpo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sat, 08 Aug 2026 06:31:26 GMT",
-          "description": "भारत को अमेरिका ने दो महीने के लिए रूस से तेल ख़रीदने की छूट दी थी लेकिन अब चीज़ें फिर से बदलती दिख रही हैं.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7499/live/44fd9550-92ed-11f1-affc-f7db2f165053.jpg",
           "source": "खेल"
         },
         {
@@ -670,6 +670,14 @@
       "label": "व्यापार",
       "items": [
         {
+          "title": "पैलेट गन, फेस रिकग्निशन और लाठीचार्ज- जंतर-मंतर पर पुलिस की कार्रवाई को लेकर क्यों नहीं थम रहे सवाल?- द लेंस",
+          "link": "https://www.bbc.com/hindi/articles/crk5ryxnv12o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 09 Aug 2026 05:52:57 GMT",
+          "description": "कॉकरोच जनता पार्टी के आंदोलन के दौरान पुलिस कार्रवाई को लेकर कई गंभीर सवाल उठे. दिल्ली में लाठीचार्ज, आंसू गैस और कथित पैलेट गन के इस्तेमाल से लेकर बिहार में प्रदर्शनकारियों पर एके-47 तानने के मामलों पर क्या कह रहे हैं विशेषज्ञ.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2d6d/live/2a3bd3c0-931b-11f1-9931-79a1e0bcb641.jpg",
+          "source": "व्यापार"
+        },
+        {
           "title": "'12 साल की उम्र से लगी पोर्न देखने की लत', ब्रिटिश ओलंपियन ने फिर कैसे पाया छुटकारा?",
           "link": "https://www.bbc.com/hindi/articles/cp3024v5gwgo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Sun, 09 Aug 2026 04:56:45 GMT",
@@ -763,14 +771,6 @@
           "pubDate": "Sat, 08 Aug 2026 09:36:54 GMT",
           "description": "बीते 25 जुलाई को प्रयागराज में छात्र आंदोलन के दौरान वाहनों में तोड़फोड़ के बाद 10 लोगों को गिरफ़्तार किया गया. पुलिस का कहना है कि ये छात्र नहीं हैं.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bafc/live/05641be0-92ec-11f1-b2ab-0dd01740f9f6.jpg",
-          "source": "व्यापार"
-        },
-        {
-          "title": "अमेरिकी सीनेट ने पास किया ये बिल, भारत समेत इन देशों पर 100 फ़ीसदी टैरिफ़ का प्रावधान",
-          "link": "https://www.bbc.com/hindi/articles/c0jlvylgydpo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sat, 08 Aug 2026 06:31:26 GMT",
-          "description": "भारत को अमेरिका ने दो महीने के लिए रूस से तेल ख़रीदने की छूट दी थी लेकिन अब चीज़ें फिर से बदलती दिख रही हैं.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7499/live/44fd9550-92ed-11f1-affc-f7db2f165053.jpg",
           "source": "व्यापार"
         },
         {
@@ -836,6 +836,14 @@
       "label": "मनोरंजन",
       "items": [
         {
+          "title": "पैलेट गन, फेस रिकग्निशन और लाठीचार्ज- जंतर-मंतर पर पुलिस की कार्रवाई को लेकर क्यों नहीं थम रहे सवाल?- द लेंस",
+          "link": "https://www.bbc.com/hindi/articles/crk5ryxnv12o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Sun, 09 Aug 2026 05:52:57 GMT",
+          "description": "कॉकरोच जनता पार्टी के आंदोलन के दौरान पुलिस कार्रवाई को लेकर कई गंभीर सवाल उठे. दिल्ली में लाठीचार्ज, आंसू गैस और कथित पैलेट गन के इस्तेमाल से लेकर बिहार में प्रदर्शनकारियों पर एके-47 तानने के मामलों पर क्या कह रहे हैं विशेषज्ञ.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2d6d/live/2a3bd3c0-931b-11f1-9931-79a1e0bcb641.jpg",
+          "source": "मनोरंजन"
+        },
+        {
           "title": "'12 साल की उम्र से लगी पोर्न देखने की लत', ब्रिटिश ओलंपियन ने फिर कैसे पाया छुटकारा?",
           "link": "https://www.bbc.com/hindi/articles/cp3024v5gwgo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Sun, 09 Aug 2026 04:56:45 GMT",
@@ -929,14 +937,6 @@
           "pubDate": "Sat, 08 Aug 2026 09:36:54 GMT",
           "description": "बीते 25 जुलाई को प्रयागराज में छात्र आंदोलन के दौरान वाहनों में तोड़फोड़ के बाद 10 लोगों को गिरफ़्तार किया गया. पुलिस का कहना है कि ये छात्र नहीं हैं.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/bafc/live/05641be0-92ec-11f1-b2ab-0dd01740f9f6.jpg",
-          "source": "मनोरंजन"
-        },
-        {
-          "title": "अमेरिकी सीनेट ने पास किया ये बिल, भारत समेत इन देशों पर 100 फ़ीसदी टैरिफ़ का प्रावधान",
-          "link": "https://www.bbc.com/hindi/articles/c0jlvylgydpo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Sat, 08 Aug 2026 06:31:26 GMT",
-          "description": "भारत को अमेरिका ने दो महीने के लिए रूस से तेल ख़रीदने की छूट दी थी लेकिन अब चीज़ें फिर से बदलती दिख रही हैं.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7499/live/44fd9550-92ed-11f1-affc-f7db2f165053.jpg",
           "source": "मनोरंजन"
         },
         {
