@@ -1,73 +1,33 @@
 {
-  "generated_at": "2026-08-13T02:47:30.219Z",
+  "generated_at": "2026-08-13T04:43:40.975Z",
   "sections": [
     {
       "id": "jaipur",
       "label": "जयपुर",
       "items": [
         {
+          "title": "करणी विहार हत्याकांड: ओपन जेल के कैदी को मारी गोलियां, CCTV में दिखे हत्यारे, हत्या के एंगल तलाश रही पुलिस",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/jaipur-open-jail-inmate-shot-dead-attackers-fired-three-bullets-after-surveillance-police-probe-old-rivalry-2026-08-13",
+          "pubDate": "Thu, 13 Aug 2026 09:04:04 +0530",
+          "description": "जयपुर में ओपन जेल के कैदी गंगासहाय कुमावत की गोली मारकर हत्या मामले में पुलिस जांच तेज है। हमलावरों की पहचान के लिए सीसीटीवी खंगाले जा रहे हैं।",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
+          "title": "पंचायत चुनाव में OBC आरक्षण की तस्वीर साफ: 41 जिला परिषद में 192 सीटों की सिफारिश, चार जिलों में शून्य आरक्षण",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-panchayat-polls-district-wise-obc-reservation-proposed-for-192-of-1-403-zila-parishad-seats-2026-08-13",
+          "pubDate": "Thu, 13 Aug 2026 08:59:30 +0530",
+          "description": "राजस्थान में 1,403 जिला परिषद वार्डों में 192 सीटें OBC के लिए प्रस्तावित हैं। जयपुर और सीकर में सर्वाधिक 10-10, जबकि भीलवाड़ा, जालौर और जोधपुर में 9-9 सीटें हैं।",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
           "title": "विश्व हाथी दिवस: जयपुर के हाथी गांव में हुआ खास आयोजन, सज-धजकर रैंप पर उतरे हाथी, सूरीनाम की राजदूत रहीं मौजूद",
-          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOdjFwZnQ4YUdCeThMVnRIWThNYjB1WjlDWll4ZDYwU2xSN3Y4Ty1HWkxLdzNKSnFDdVlSRDJVV1lGbkhrNU9lMi1ldW9QWHJuMmV3UjVobVVYZjJhZ3ZYdkRVY0RtSnBJaXV3LVBYRXhrbFhHb280eElVcDAyRG5leFN1RHc2OWJieFByT3JUWFNHeVJHVWJLSGw0cjg4ejhfNVEwUDJJa2VtLXp3eV8tSTdVTG9idHFGakU0V2ducFNHejNRQzd4WHNyRGNjbTdZXzZRdkJ30gHbAUFVX3lxTE5BUFhWUFk0WXdHMGUzRWZwMGFLLW13bWlrVjRQYndtblYxMGRCbDZvenVJeHVUWDE0VzJ2N2dDQnd5RHhkTzlkOG5ZVDlBMEZLOGpQYjA1d0NnV1hHZ3ZwRFlNblVWSG5NQWJIRjdiNHoyaFQ0VHBERzJmalJZVUZHdXczR0FLRFVlRllPdVJScVRLM0lQWWxRX1ZkdzNRbWxya0hSOXFXaUJkRDFjeVM2eGdvSnU2bm5hWkV0M1A4aExLUURXNDdycUJlMlVxQjhjdW1TaFpRcjdKdw?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 02:29:58 GMT",
-          "description": "विश्व हाथी दिवस: जयपुर के हाथी गांव में हुआ खास आयोजन, सज-धजकर रैंप पर उतरे हाथी, सूरीनाम की राजदूत रहीं मौजूद Amar Ujala",
+          "link": "https://www.amarujala.com/rajasthan/world-elephant-day-jaipur-s-hathi-gaon-hosts-special-event-decorated-elephants-take-the-ramp-2026-08-13",
+          "pubDate": "Thu, 13 Aug 2026 07:59:58 +0530",
+          "description": "विश्व हाथी दिवस पर आमेर के हाथी गांव में हाथियों की खास रैंप वॉक और फ्रूट फेस्टिवल का आयोजन हुआ। पारंपरिक साज-सज्जा में सजे हाथियों ने सबका ध्यान खींचा। कार्यक्रम में सूरीनाम की राजदूत नामित हनीशा जयराम भी मौजूद रहीं।",
           "image": "",
-          "source": "Amar Ujala"
-        },
-        {
-          "title": "राजस्थान- निकाय और जिला प्रमुखों के आरक्षण की लॉटरी आज: 309 में 60 शहरी निकाय OBC के लिए होंगे रिजर्व, रोटे...",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNS2JILXVfczdUMDZiaXdYUkw4ZTdiTUl6TTFRN0ZlUGRiai16amZIcGc4OWZfRzVPWC0yTW5fb1B4alZTX3FRX0l1V3RzZ3pSY0lHUF9rNEpSRlFaOTYtMElhd3JNNS1PYV8yU0JBcHFpOUw2UENESXQtaE1JY0xxWGt6bng2X1NQaFU2cUJmZEdaNDE3V0lwQUk3NXoxY0J6ZF8zMy1ELXQ2YTdrbkdwT1dhZ2VLdFN1UUw1clAydzdrN3JpNHQ0S3BhYjDSAdIBQVVfeXFMTVFNRDQ0YVpSN3BrRk1HYkFGZ24tUkF0QnpMM3V6eDVyNUlHeE1XdWJRNzlpeGxLOS1ySFAza08wbHRlRnZKbFBORHYwNzB1RnA2QmRNUkVPVlZoal94b05EcThCeDhMX0ZaaEpYeWpvU2F0Wm01c0RiajU2YzZsZHRmV3p1dXpvY2k1bUpuTGNrVjB3RXVrSjd1RDRSSnRGdlQwNkpPRl9JYVRfU3I4cmxuZ0JhcVVjTGtYNHpUTENxVjNpQ0oxVmtZTm81T0VXcXF3?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 02:28:49 GMT",
-          "description": "राजस्थान- निकाय और जिला प्रमुखों के आरक्षण की लॉटरी आज: 309 में 60 शहरी निकाय OBC के लिए होंगे रिजर्व, रोटे... Dainik Bhaskar",
-          "image": "",
-          "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "पूर्व जिला जज से 2.95 करोड़ रुपए ठगे: बैंक मैनेजर की सतर्कता से बची PPF की रकम, वॉट्सएप वीडियो कॉल कर डिजिट...",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTnY3UzFwZkdPc05OdGFZQVpKUTZnMVRMcUE4V1IyUDQ1d25ZOUhKNjBNcWdyaEg5bWdwemRnckVaV0JCX2JLRzE2RFJEekE0QmpKSkltZG9hMHBtMmgyMHM0VnRXZmN6cjI5N1FURklyRVduTVNmVXIxMEtFM0lwYktlOU5nLTA4VWRGYjk2aXZXd0F4MTFicHA0dnBpQnduMGRtdDhvX0RrNnczcWdFYTRMaUdqVEdDcFNMdlJhVTZsZnBualJqbDZiYUxfd9IB0wFBVV95cUxPWk5sNEZzVk5pRldYNXl0VUhsVUMwalJhWGZRVVhpR29fYmkxQUk4VDR2OWt5WnVSX3NVRzFJcjJfZ1B4bkl4NXpRc3lWems1MFpHU3J1SHFMNEp4aGVEUmtEaFhhWjJIc1RvX3dMckdGWExHekxJQjVqTFRvWkd2TXZtR3lFY2FvOHVLRWhPM0o3M1BwNjJ1TTZKMWpySkpIakJnejJtS1p5N3ZRR0N4MGYwOFZobUk1cFM0Tk5WVFBqSHI1RGNiY0pudmNwM3N2b1RF?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 02:13:24 GMT",
-          "description": "पूर्व जिला जज से 2.95 करोड़ रुपए ठगे: बैंक मैनेजर की सतर्कता से बची PPF की रकम, वॉट्सएप वीडियो कॉल कर डिजिट... Dainik Bhaskar",
-          "image": "",
-          "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "जयपुर में सरेराह युवक की गोली मारकर हत्या, डोटासरा-पायलट बोले- जनता की सुरक्षा की जिम्मेदारी कौन लेगा?",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYjZsZXhaTHdQazdUX2RuYXdleXhlVzlNQjZsS2xGa0Z0aS1OQ3RjTjZhLUcwa2dJeE1TRElHOTBISlpxQ1hSQmlDN2JFTlRRanF1VUlGX25lelExUzJyYTZNSWo4bjdMcXpMcGRZd2RhUVluQjBzMTIzZ3BSM2VqanY3UjN0NVVUM0tKeEFQS003VXJqUVFhODVVVXB0OVBCQ3hFdl9tY1pyMlNTZ2c4U2pfUGg5eDZ40gG-AUFVX3lxTE1rdXdrcDlJMDBWZFNvRXF0OHUzSFN3Vkg0WElMcFFha3ZCa1kxb0tXMThEZmxOTUpxNjVjS3JBSHNCZ245Y25lamtFV0ZjM1k3NUFNM1BxbTV5LWFDdEZLZUI1NnhXWUdhNGlpcmFKcGJwMjM0SEJZRHJFWHgyTXNSMVRrQ3owMFNCVjRpZXB1UkdXRm4wbXY4cUJrSVRVM0xMTjN2SHpzbC1MZE5kZUczYjNZTm1iNVJKVXlQY1E?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 02:06:27 GMT",
-          "description": "जयपुर में सरेराह युवक की गोली मारकर हत्या, डोटासरा-पायलट बोले- जनता की सुरक्षा की जिम्मेदारी कौन लेगा? ETV Bharat",
-          "image": "",
-          "source": "ETV Bharat"
-        },
-        {
-          "title": "सवा घंटे की बारिश में पानी-पानी हुआ जयपुर, घर-दुकानों में घुसा पानी",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWTVKQ0FhczNham5iMmhPbHVRZENCWGExZ0ljS29pYWR3dnVmOFdWMEVNWGI0SHNJR3RrZjZjRG44ZVFDQXFYUmhmdHplM01QTTJOeUxvY0ZlRl96QWFVOW1uT2JIS3pMNHVGcDROWC1RSDY4eFpfeXZYZXlmcnJZcXlOV094cks2bnFqcEF4SXNESDlyWkJOWTRYVnFCUUc1dkJueFlWQ3p4N08tbDFtM3k4ZlFCWlhzR0pzUndjZVA?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 01:44:36 GMT",
-          "description": "सवा घंटे की बारिश में पानी-पानी हुआ जयपुर, घर-दुकानों में घुसा पानी ABP News",
-          "image": "",
-          "source": "ABP News"
-        },
-        {
-          "title": "राजस्थान की बेटी का ब्रिटेन में डंका: UK की 135 साल पुरानी संस्था में अफसर बनीं खुशी कांटीवाल",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRmVNY2xMZHF4SDRzNmRkcTEtOXFuT1VVd0JfVlVaclR2UjIyMUNwZ3M4ZmRPLUpMZ29ZVFgxU2pycWN2QktDYUNRbDNGNmNsbHE4YUtzd0NqU3FWbkk0OS1mVmVtaDJqUElWLV9EZjhRSm0wOUZibXFaVjAycERxdVRvUTRZNDh1cHZ3MHQxRmRSRzBENGFLeHExSzlHLWpMLUdJ?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 01:40:00 GMT",
-          "description": "राजस्थान की बेटी का ब्रिटेन में डंका: UK की 135 साल पुरानी संस्था में अफसर बनीं खुशी कांटीवाल ndtv.in",
-          "image": "",
-          "source": "ndtv.in"
-        },
-        {
-          "title": "बीसलपुर बांध से जुड़ी बड़ी अपडेट, बांध का जलस्तर बढ़कर पहुंचा 313.75 RL मीटर, बांध के बहाव क्षेत्र में त्रिवेणी की ऊंचाई 3.90 मीटर",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQcHo2SGJDY3lFX3NEa1FMUGxQYjdyNXppYzJKNzlPSV95ZVBuc1JDRjlmZ05PaWh0MWZVOWhxaGVZZ2RRNFpVV3hRdG5Rdi1QcUw1R2EwRUU1TGFNWkx6Wk5DWFo1WHViRGlxeEZnRkxCMVZLTDFkU1FuUzdoa0liSnhRVDZicmh0enpITEFuSHgtYzZHVEZzcUpreEotX1piTlY1WmxxU3NUX2VBTXV0VXZvT3dHTnQzVnhWV0NxUHBIVXVoOS14blY0VFlCdW8?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 01:36:00 GMT",
-          "description": "बीसलपुर बांध से जुड़ी बड़ी अपडेट, बांध का जलस्तर बढ़कर पहुंचा 313.75 RL मीटर, बांध के बहाव क्षेत्र में त्रिवेणी की ऊंचाई 3.90 मीटर First India News",
-          "image": "",
-          "source": "First India News"
-        },
-        {
-          "title": "खुशखबरी: बीसलपुर को भरने वाली त्रिवेणी नदी में पहली बार पानी की आवक, आज पूरे राजस्थान में बारिश का अलर्ट",
-          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNb0dHbHFZXzNPcG90MnhuaU5aNFhxZW9GVURhaUN2aG42M3NpZUhYX0Exdy04R0pKelFNUEpMMFlFWjMyRWNWdTRrbWxOS0RGMkpYSnBrQ1BzOUY5bkp3WjNjM1Aya1JEQ0IxLWY4c2hpZEFWTVQzVnJ1M2szYkl0NkpZN0I5aXBiSXR2VTJyVVZjTUZCQmN1QjdNZ3dfUXowVU41dGY3amVLVjdfbkxub3AyZXJhMHFpeEs5NUdYSUlZaEVKNmluZkNMM095TWJEQlA2aHJrbEN2TUgtNXFhcDZlaWhtWWJPOW83cE5ucknSAfYBQVVfeXFMUHNORS0wMnN2V21ZZU1nVWw3bGdnSkhBVzVMSUloX19jMFo2NlFOQzhwczJiUGRUc1BGU1FvTFpMRGphMXd5R1gyR0xETHdWZUVqZ2phOFk1MVhKTHdRVGhsbElqcHdwcEVwMmZOLVRNZDRaSUN2U0J0cTIzWGV6U0ZxV21MT05ENm9FVHVNMjN2MDNUSUtSLUZhTVcyQmp2NThkZkloT2xOeHc1RDFmTkd1cExMeFhzcUxXa1RLR3BxUkhfM0kyOTMzRjdOb1BPVXVHV19NcFgyZkpCVU1FUzRhSDVfaDhjZmxUNWVOSkJpZFRteVRR?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 01:11:59 GMT",
-          "description": "खुशखबरी: बीसलपुर को भरने वाली त्रिवेणी नदी में पहली बार पानी की आवक, आज पूरे राजस्थान में बारिश का अलर्ट Amar Ujala",
-          "image": "",
-          "source": "Amar Ujala"
+          "source": "जयपुर"
         },
         {
           "title": "राजस्थान में मानसून मेहरबान: त्रिवेणी का जलस्तर बढ़ा, सभी जिलों में बारिश का अलर्ट, 14 अगस्त से मिलेगी राहत",
@@ -78,92 +38,132 @@
           "source": "जयपुर"
         },
         {
-          "title": "Indore News: इंदौर की 9वीं की छात्रा ने नेशनल तैराकी में रचा इतिहास, जयपुर में जीता गोल्ड मेडल",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPTlJjQVlWQzQ0ZVpjWHlCUlh3Z0xyZU1qZVMxY01jZEYtenNGMEhQMTZlOUVDOWlDMGd1Q0dib21NV2FRLXBNQU1pX1JGMFhUSElpSnJvT3g3elRxTmJSRFdWWGxDSGVHVzF3TlNfQjhHdmpIOHdtbWQ2QVZNbnhNSmNCeEtBMlQtMHFrdFk5U1JhZk9FV0pYTzZWYVFGNlRvMlRLZk1HWVlnMGJqUE5YYW9BaXhMbUJYRHZZWVRzSHhXSlY1RGRScHRqT2ROSTjSAdQBQVVfeXFMTlh1NnRhaFl3Wk1MTHlfamVLbC0yMWFlbThqa3hSdDZGTUU5OGl5bmdPWDh3TEhQTDV6dDRqS1RBdXFrdm5KbGVURUh1TXhpdmVrdWdaMUtRbkI1U3dyZC1FcjF0bVc1OUZxS0UtU3c5MXlpcXZwWVUwOXBNU3d0YXpST285LWROOVlnRVBrZFhoZDFhZm5taEg3MEstV0diZ0ZLNzZNNXI0MkpPVjY1MUNLN1UtNFBwUmdoYllqVFJsVlRVemt4clBNdDhTX3NlWEJDbkI?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 01:09:02 GMT",
-          "description": "Indore News: इंदौर की 9वीं की छात्रा ने नेशनल तैराकी में रचा इतिहास, जयपुर में जीता गोल्ड मेडल Amar Ujala",
+          "title": "चुनाव से पहले राजस्थान पुलिस में बड़ा बदलाव: 123 आरपीएस अधिकारी बदले, 48 ट्रेनी को मिली पहली पोस्टिंग",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/major-police-reshuffle-in-rajasthan-ahead-of-local-body-and-panchayat-polls-123-rps-officers-transferred-jaipur-news-c-1-1-noi1422-4603600-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 11:50:04 +0530",
+          "description": "मंगलवार देर रात राजस्थान पुलिस सेवा के 123 अधिकारियों के तबादले किए गए। नई सूची में जयपुर पुलिस कमिश्नरेट में भी कई अहम बदलाव हुए हैं। 48 ट्रेनी आरपीएस अधिकारियों को पहली पोस्टिंग दी गई है, वहीं 10 अधिकारियों के पूर्व तबादले निरस्त किए गए हैं।",
           "image": "",
-          "source": "Amar Ujala"
+          "source": "जयपुर"
         },
         {
-          "title": "जयपुर में खुली जेल के कैदी की दिनदहाड़े गोली मारकर हत्या, वारदात के बाद बदमाश फरार",
-          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZWxZeVdNTExnQ2U3R3NPNXU1SHJVUC1ZbmMtSTUyU3lFWkkzZ2p2a1NtcXZHbnpvaTNXQ1ZTaVQxNXdoN1BkaEV3S19VZ3ZjMzVXMk1kV1RyMHJTMjhBWFN6OHYwUHJxamZKQ0UxNVhrQWlxeDJxR2h5Q3NCRHZNNjVrZkRwM1pZMDhYSWtOR3dBWG9qSG9zbWJfR3FFdjF3VHlEUHpJM182blJkUXc?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:40:00 GMT",
-          "description": "जयपुर में खुली जेल के कैदी की दिनदहाड़े गोली मारकर हत्या, वारदात के बाद बदमाश फरार Jagran",
+          "title": "शिक्षा विभाग में प्रशासनिक फेरबदल: JD, CDEO, DEO स्तर के अफसर बदले, नए पदस्थापन के साथ सौंपी नई जिम्मेदारियां",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/transfer-news-rajasthan-education-department-reshuffles-jd-dd-and-deo-level-officers-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 11:19:59 +0530",
+          "description": "राजस्थान शिक्षा विभाग में बड़ा फेरबदल करते हुए JD, DD, CDEO और DEO स्तर के अधिकारियों के तबादले किए गए। अनुसूया को चूरू, संगीता मानवी को भरतपुर और अरुण कुमार को बीकानेर भेजा गया।",
           "image": "",
-          "source": "Jagran"
+          "source": "जयपुर"
         },
         {
-          "title": "राजस्थान में 38 लाख उपभोक्ता बाकी; जानिए- घर बैठे कुछ मिनटों में कैसे करें e-KYC",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMWxTNXhDdmtfYlhFVFBzWHVmQ01jdjVSdF9tNjdZb1dvWEhUaVc2ZTQxSmVKc3RieU5kTFNsUUh2d1czRnRWTFpSb3FvcVl1NnFhOFl4X0JzR1Z4a18xWDhvREpaUzV6amxHMWFDaDRHV0FhcXUtSTlYRzNCSW1UdGJHSV9FNVZQaFRnM2RYRkNpVXRULWFhZHYtVHNZemRNOG13RGJmVV9sS1p4bG1CWkkwQmc5RDBHdTdCZg?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:33:36 GMT",
-          "description": "राजस्थान में 38 लाख उपभोक्ता बाकी; जानिए- घर बैठे कुछ मिनटों में कैसे करें e-KYC Dainik Bhaskar",
+          "title": "Rajasthan: युवक की दिनदहाड़े हत्या; नकाबपोश बदमाशों ने की ताबड़तोड़ तीन राउंड फायरिंग",
+          "link": "https://www.amarujala.com/rajasthan/youth-shot-dead-in-jaipur-karni-vihar-masked-bike-borne-assailants-fire-three-rounds-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 07:51:50 +0530",
+          "description": "जयपुर के करणी विहार थाना क्षेत्र में बाइक सवार दो नकाबपोश बदमाशों ने एक युवक पर कथित तौर पर तीन राउंड फायरिंग की। गंभीर हालत में अस्पताल ले जाए गए युवक की मौत हो गई।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "धौलपुर में चंबल खतरे के निशान पर, जयपुर में एक इंच बरसात, गड्ढे के कारण बस पलटी",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPYVFSRzluajd1YzBIckF0SXhIWldubWpVQUZjaVZVdFFsQnpnc1F5d2FvdG1uTjRRNURnTDFWRThiMm53eXJHUkNyT09CaF9pZndyLU0wQTBHRnUyUkhuU1ZvWHpwTHY3dnREZjVReEtUNEt0UldVUHVlRGtPSWt1RVpzT0VvMWxmVWduWHN2ODAwN2ZOak42R2FhS3M2Z09XODg0Y2VBU0hTNmRoVTh1SGNTd2FHWHNhWGFzZ2xXRkZvQnpVTFB0WWdrVXB2WUlhNFA3aU5NdXlvNHBEWUNhX0RB?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:15:24 GMT",
-          "description": "धौलपुर में चंबल खतरे के निशान पर, जयपुर में एक इंच बरसात, गड्ढे के कारण बस पलटी Dainik Bhaskar",
+          "title": "राजस्थान के 85 रेलवे स्टेशन होंगे आधुनिक, 18 का काम पूरा; जानिए आपके स्टेशन पर क्या बदलेगा",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/amrit-bharat-scheme-rajasthan-s-85-railway-stations-set-for-upgrade-18-stations-already-completed-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 07:21:37 +0530",
+          "description": "राजस्थान के 85 रेलवे स्टेशन अमृत भारत योजना में आधुनिक बनाए जा रहे हैं। 18 स्टेशनों का काम पूरा हो चुका है। यात्रियों को पार्किंग, लिफ्ट, फुटओवर ब्रिज समेत सुविधाएं मिलेंगी।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "आज पूरे राजस्थान में तेज बारिश की चेतावनी: उदयपुर में 7 इंच तक बरसात, बीसलपुर को भरने वाली नदी में पानी आया...",
-          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNMWktbTZPcDNfdlFUOUY3Nmp0ZFozcDJYbmhOSS1HbnkwQ2FEaWJWWTFGUm0yb2VvSzI0ei1TM0NBMmxBUlo0ZkphSjZndm5Qc2pibjZBRGwwM3U0dEhuZmsyVlpKOVF5LXpKaXAyZlZaMWdNUWgwczh6eDJqUlNCZ0txRnZndUQwSkluOVplZnc3bU93QUJTbUVEdU5jQ0p5YW9fS0hPb2dtdTZWaWJHYUpuV3h0ZGJhSURNV0h6LWtRVUpHcmtPVFJqMDhEVzlDMGfSAdcBQVVfeXFMT3JhOEVuV2dZdURQcTBCRWozdDFfMWNLc3BYMEtFMnJZYU1PR2I2NUtOX0p1OUVLRW9UMllvaTBpZDc4bTNKR2w5U1pRaG5vREtvUkZXWi10bU1HcXR5X3BnVFJHalE5emNfM2ZfWGh2eXV5YWhJN0dyUTRuNkhQRHdMalZiMWVWTl9fTVhaS0ZaYmVYc2tpY0prVmdpTmdyV281c1NveFZGc0x3cGd2TGJBaXV0SnVPSDNmYmRabjRsZFpuNWNwZVJIWlBqNUNKR2Q5TFNpYmc?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:15:24 GMT",
-          "description": "आज पूरे राजस्थान में तेज बारिश की चेतावनी: उदयपुर में 7 इंच तक बरसात, बीसलपुर को भरने वाली नदी में पानी आया... Dainik Bhaskar",
+          "title": "Rajasthan Rainfall: नदियां उफान पर, रास्ते डूबे... आज फिर भारी बारिश की चेतावनी, 13 अगस्त से कमजोर होगा मानसून",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-rainfall-two-days-of-heavy-rain-disrupt-life-more-downpour-likely-today-before-relief-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 06:45:54 +0530",
+          "description": "राजस्थान में आज भी भारी बारिश का दौर जारी रहेगा। कोटा, झालावाड़ और बूंदी में अति भारी बारिश का अलर्ट है। 13 अगस्त से मानसून कमजोर पड़ने की संभावना है।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "कृषि विवि के पेंशनरों का जयपुर में धरना 24 को",
-          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPdXdoU202QWpkcWpoR2MxMmhacHJMRzBkQXF2ZGttWU5NUHA1RVF0bkpzemt2MDZfdElWdkVBTzdESjRfa3RmRk81MG0tbzJLSnFVUzlzR2NKempyQXRPdm9fc2xuSHFQMjhsV3VWQmZrdUxCRnVWQ1NmNWx2R1VNNTBjRFJ4WU5xUUZzT24wdXBWZHRFeWhLWEduaDgzaHEzNTlUX1dCUGRLazZzX0JjelQ4VjJnMmFMeFBhRWdKbWEwUHd3aFBWeWN1dDd5M0kzd1ZCN25GUdIB3AFBVV95cUxQSDBOVW9tTjNiTWtINmx3eXowbmNGMjJxLVVPVTVHQVR1Q1o0Uks0aTlRd3phQ1pQM0ItQ3VrODlzOS04TWxZSGZsdGtaajhFTlBmcF83d2ZLYXdjRzVrQ3E5S0wxb0d5MHFheWhXaUhIWE4xYWdwQ3RpczB6YjRFeUtvTkFQb0s5WGF1cm4zOW5UTzZRM29jNzhDT1ZmNjRLaV90Q3E1OWg3Xzl4VEFwbU8zWGJSdG1lc2ViUlVyeEdkNTFTcExNUlZhajVtem9xMUtOakZ3UDM0MThw?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "कृषि विवि के पेंशनरों का जयपुर में धरना 24 को Dainik Bhaskar",
+          "title": "Rajasthan Weather: राजस्थान में मानसून की रफ्तार धीमी, 30 जिलों में बिजली गिरने का खतरा! येलो अलर्ट जारी",
+          "link": "https://www.amarujala.com/rajasthan/rajasthan-monsoon-weather-yellow-alert-30-districts-today-weather-update-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 06:29:00 +0530",
+          "description": "राजस्थान में 13 अगस्त को मानसून की गतिविधियां जारी रहेंगी, लेकिन बारिश की तीव्रता कम होने का अनुमान है। भारी बारिश का अलर्ट नहीं है, जबकि 30 जिलों में वज्रपात और मेघगर्जन का येलो अलर्ट जारी किया गया है।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "जयपुर में ब्रिक्स वित्त मंत्रियों की बैठक: निर्मला सीतारमण बोलीं- सार्वजनिक पूंजी निजी निवेश का विकल्प नहीं...",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUEkxdS1mRE9XV0RGZWlncUgyY2ljdWxCYTRhSUs4ZjEtNUpFMlQtUjNDc0VOMXZjeDNTb2Z6NXFJbUxnVTUyd21wTnVVNjhNZUYzVEp0Nk1IM0xXelBJZGx5czdZRTMxelZyc3hGV09aMnpRSkk2LXduVzRKWDcxWE9kQlU0YmlQajliME0zclphRnRKb3RUci1NLVVLdEpSVTNONkVxVm04aDdIbnFwR2VvaXfSAboBQVVfeXFMT3JCYVJ4UEU5RDZWN1c3RDlGYlRGVnBITE5GeEFkcnltakJZOEhLZDhxRW0xdm83OWRRZXlPcm11TkxCRVBBcFFZNFlROXZIaGluQ2lWdUNPWXQ3WHNibzJjcmtYWGZ4TnlENWFoOW5BVDNXYWo4Nk5VV0VMZzhwbDZrQlg5cU0zVE4zWlFzNTc4YWpTdUg4MVQyaF9KdzdkTkg3MTY1ckNJV3dKU2JkU28tTmJhRlRqMHhn?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "जयपुर में ब्रिक्स वित्त मंत्रियों की बैठक: निर्मला सीतारमण बोलीं- सार्वजनिक पूंजी निजी निवेश का विकल्प नहीं... Dainik Bhaskar",
+          "title": "BRICS: निजी पूंजी जुटाने में विकास बैंकों की अहम भूमिका,  देशों में भरोसा और स्थिरता का ढांचा जरूरी-सीतारमण",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/brics-nations-need-stable-frameworks-to-unlock-private-capital-at-scale-nirmala-sitharaman-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 04:46:07 +0530",
+          "description": "जयपुर में निर्मला सीतारमण ने कहा कि BRICS देशों में निजी पूंजी जुटाने के लिए निवेशकों का भरोसा, स्थिरता और दीर्घकालिक नीतिगत ढांचा जरूरी है।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "बसपा की बैठक में 23 अगस्त के जयपुर कार्यक्रम की तैयारी पर चर्चा",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPV1lMOHBqWGxOUEJwT2xWcWtQOEl6SnFuZU5DT3ZkX29ld3g5Yy1qR1ZZaF9TMDlMdDJ2M19NSEt5YVJkazRFbkVocU5FMGp3MU1mOG1yQTFvRzQ5QmFqdFE2V0VWVjlva2Y5Q18yRmt6N2lIMVloamY0aWdfMXNrTFJjSTU3aHVFMXNjVlQzaW9OVFNmRk12VjNBb1R5a1lDVjExWDZ6cUotNk1YckE4ZWNrZGFkWU1kMldoM01OeHV6ZEdhVW53M195ZjNZUdIB0wFBVV95cUxNX1BlVjNfQXowczUxcEE1emV3QWcycEhuenJ2Q01oVUs0NzdoSVpXUF9IdFpnV1NJbUg4X0l2dU9fbWpyWWxydE1jYVRVYlBRR1ZqXzNlNWFBREJCY0lFSlpWN2RIRHhXak0xTlJZVDhqb0l0ZjlCVGhxSXhmVXZKdDQwaWpFaDRzSnZxbWRKQ1pxV2I0U0ViTjFxcFpLc1lRb0JIUGtMV1d3dXpmQkVSNnlxUm1GT2RleFMwOFp2QVg2Yk5OVUtCdWwzeGlUSTlaRFRV?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "बसपा की बैठक में 23 अगस्त के जयपुर कार्यक्रम की तैयारी पर चर्चा Dainik Bhaskar",
+          "title": "Rajasthan: पांच दलितों की हत्या केस में सरकार से हाईकोर्ट में अपील की मांग; 40 आरोपियों को किया गया है बरी",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/merta-dalit-murder-case-40-accused-acquitted-shubham-gudha-demands-appeal-and-justice-for-victim-families-jaipur-news-c-1-1-noi1422-4603739-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 04:44:47 +0530",
+          "description": "Rajasthan News: पांच अनुसूचित जाति के लोगों की हत्या और कई अन्य के गंभीर रूप से घायल होने के करीब 11 साल पुराने मामले में सभी 40 आरोपियों को बरी कर दिया गया।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "साप्ताहिक ट्रेनजयपुर-बान्द्रा टर्मिनस नियमित एक्स. चलेगी",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPclBLenB1d2tqd01GZ0FUU2tuTkVWbU9PWFpRclhWZ2Y0NTlrVlR4SjFNaERQSHY2U3ZfYjBrbEtRM3FFNG9XazV2VlhpaUc2S3RRODhac19UOVNXTHBMSjhUUHBwbzdSU1NNUjBoWmhxZ3RFSzBMSnl4Vy15Q1ZYNDgyMHFySjFJemxiRU5ORFhHenZpaHJUcm1aYnZ1SXI4dE9FT2hSWDBycTJLaW05V2x6cW14djE1VFZScTc2STd3ZDJ0aFNiQk5DZ9IB0AFBVV95cUxPMTJiZmtoVGo0RnFKbEZhRXl6eWtyeVp4dGJocFg1MTBZSW1rZGVYejJBWG84aVZ6TXRaOHVXWUd0LWdGa3c5MVd6MEZrS09nVTc4clhRNjdXbDhXaEtBYjBHZGNKQVp2M1dLcjlOVW5vN0JHOHJwQlFTU0o4WEY4NFk5UkJUZGJMTkJPUGxibW9TY1BEYUN1RnNVcWpjQzFCem90ZjExZWptRmhoTVBNMVlic0JpdzlxSkZxX1ZHdzdYRHdIb25KdUM4NzNTVkRf?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "साप्ताहिक ट्रेनजयपुर-बान्द्रा टर्मिनस नियमित एक्स. चलेगी Dainik Bhaskar",
+          "title": "बर्थ-डे कार्ड से कैंपस फीडबैक तक; राजस्थान में Gen-Z वोटर्स को साधने की बीजेपी-कांग्रेस में होड़",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/birthday-cards-to-campus-outreach-rajasthan-bjp-congress-race-to-woo-gen-z-voters-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 04:16:44 +0530",
+          "description": "राजस्थान में युवा मतदाताओं को साधने की भाजपा-कांग्रेस में होड़ तेज है। भाजपा नए मतदाताओं को जन्मदिन कार्ड भेज रही, वहीं कांग्रेस जेड पीढ़ी समिति बनाएगी।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "1966 में सांभर से जयपुर आए, हुनर से बनाई अपनी पहचान, तीन पीढ़ियों से कायम फीणी वाला स्वैग",
-          "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNU3owdmlvdHJNTzdTNE1fdTlBamJLMUIwcWpVcW9SMFNwbXdwb0ZscFFPNC1kRlZQS1dGbTVBQmJWNEpPTThIa1hKUm9iVnp3bnlLbjVsNjlBc2QtM2FELUlzejU4emoyTmNjQ1BwdzFxRUZjWHpiSy14SG5HYmQ5Z2l2emhuaWVJM2FUd3JaamhJR1lyYmYxbGhyLXh4TkxnZVNZTjkxX3hDaVBlbk9CY3EyM2d3VW1SRFVvelozcHFwZml2SlpFMno4NDM0MUp3R2NyVHJsR0Jzc2ktWkpQTEpFZ2drYWFJckRsdGFkeWE4NlQyMW5EVlhkcGF3OVdWU2ptaTdURGJmZ2hXU1JKX3BiNlBMVm95SUowbHppVW1kZVhNN3hKWVQwWHbSAbICQVVfeXFMUG8zSVNwdzJfX1ZxZ2ZFX2dhNlNtb0VkRE5mRFVZR200NlBYVWNNcEJiS0VpdmpsRUNQenRJaTcwc1hUaGRwcUNEd0xQSC0zc3EyVVBidmNqdDhyWWFlMGRxcWw1ZHdEYjRicHViVzFES280dTJyOTFmY2JWVWpic0tWYUNVUEROU18xSHhxYnl2SWlta2ZIUTdPdTRWQU9CZ0JOZ0ROa040d3lFbXQyZDcwdGxndDhHcDRJbDc0VWJBV3Zwb29HbkY3S2xHSDRTcUdYVGhab3pyQVIyVzFUbVVGR3pRclRQeHNlQmUyaW4wU1FsSk5fSlJXYm1pLXNTSDAxR0hPN2p0b3JMeng0cGItcjRhVUU4WDFZVHFLRUVrZy1DYUVjdHN6VnJCdEUtNVlR?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "1966 में सांभर से जयपुर आए, हुनर से बनाई अपनी पहचान, तीन पीढ़ियों से कायम फीणी वाला स्वैग Dainik Bhaskar",
+          "title": "निकाय-पंचायत चुनाव से पहले राजनीतिक नियुक्तियों की उम्मीद बढ़ी; BJP नेताओं-कार्यकर्ताओं की नजर सरकार पर",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/political-appointment-buzz-returns-in-rajasthan-as-local-body-panchayat-polls-draw-closer-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 03:09:18 +0530",
+          "description": "राजस्थान में निकाय-पंचायत चुनावों से राजनीतिक नियुक्तियों की मांग फिर तेज हुई है। ओबीसी आरक्षण लॉटरी और आचार संहिता से पहले बीजेपी कार्यकर्ताओं को बोर्ड-आयोगों में नियुक्तियों की उम्मीद है।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
         },
         {
-          "title": "‘जयपुर वाटर बिलिंग सिस्टम’ लॉन्च; ‘स्मार्ट’ हुआ पानी का बिल, क्यूआर कोड से मोबाइल पर खुलेगा पूरा हिसाब",
-          "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPWEpNR2JUeU1QUE1iN2dmcGgtOE96LUM5S05EbU1mYks0ZUpTTTdQZl9vUFV4cC1pd0lyanYzb040cHh5V0JzWlhEQ01HTmxucTFWd0puMktRVFdrUmpWRHZLMVBiVmVPNWlCWGtTdEZET3BLYU1fUzhQay1PWGtUTXE3clBWcFdmS3FTU1FpOXYyMXF2eWxfWWVXR0hSWEFOZEdlQzNLOWtUamFMVk5QMEYybnhxNS1yejhrcU53WWtFSTdid25lMXRISnhPbzd3Y3JZUklaRURMOUxiLWlCbl96TTd0VGFxdDgzQUdIdE43bVV4VWVQOWtTVFFPQ2RxYmpuZ1pXZWdna1BMYlozRXBESdIBmAJBVV95cUxQdHkxZk1RcGZSaUdmSUVyTm9RZWxqaUkwQlI3TGtzTkpWSzhZdXdRMnkzZFI3QU45QzZQaG1DNFdmR0lFclR5dTN1VWdFSFRiR2RhTmtmNFZQUVFvS1MyWk5pRGlLRE5GdUVRQ2dzLWFRMUZtLXE2dm5oZDZWUG9oZlNhOUNpQjNFWmVtTVZJZ3RnTWU2Q0tsU29nY2pMdmgyX294UmNVcWZRUHk4WU9Kd3c1RVdoNlMtSFp6R3NhY29lMmNoeU04T0FvWEI3cjJrTThiWkxwWTdjUFhEUHo2YlBPSHpDWFl1M3hQYnQtMExaaEZqS2E3V1FINldGc0JKNjZmNWh0SThJX2ZkeUl3S3M4UE5KYUp6?oc=5",
-          "pubDate": "Thu, 13 Aug 2026 00:00:00 GMT",
-          "description": "‘जयपुर वाटर बिलिंग सिस्टम’ लॉन्च; ‘स्मार्ट’ हुआ पानी का बिल, क्यूआर कोड से मोबाइल पर खुलेगा पूरा हिसाब Dainik Bhaskar",
+          "title": "Jaipur: राजस्थान की सियासत में गुर्जर-मीणा समीकरण पर बैसला का बड़ा बयान, पायलट परिवार को लेकर किया अहम दावा",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/pilot-familys-politics-grew-through-meena-communitys-support-not-kirori-lal-meena-bachchu-singh-bainsla-jaipur-news-c-1-1-noi1422-4603606-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 02:13:57 +0530",
+          "description": "राजस्थान की जातीय राजनीति के बीच अखिल भारतीय गुर्जर महासभा के संगठन महासचिव बच्चू सिंह बैसला ने पायलट परिवार और मीणा समाज के रिश्तों को लेकर बड़ा दावा किया है। उन्होंने डॉ. किरोड़ीलाल मीणा की भूमिका को लेकर भी सवाल उठाए।",
           "image": "",
-          "source": "Dainik Bhaskar"
+          "source": "जयपुर"
+        },
+        {
+          "title": "गोगामेड़ी मेले के लिए रेलवे की सौगात: स्पेशल ट्रेन के फेरे बढ़े, श्रीगंगानगर-बांद्रा ट्रेन का अस्थायी ठहराव",
+          "link": "https://www.amarujala.com/rajasthan/gogamedi-fair-railway-bonanza-special-train-trips-increased-sriganganagar-bandra-train-gets-temporary-halt-2026-08-12",
+          "pubDate": "Wed, 12 Aug 2026 01:14:45 +0530",
+          "description": "गोगामेड़ी मेले में पहुंचने वाले श्रद्धालुओं के लिए रेलवे ने हनुमानगढ़-सादुलपुर मेला स्पेशल ट्रेन के संचालन के फेरे बढ़ाए गए हैं। साथ ही श्रीगंगानगर-बांद्रा टर्मिनस ट्रेन का गोगामेड़ी स्टेशन पर अस्थायी ठहराव भी दिया गया है।",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
+          "title": "जोबनेर बस हादसा: छात्रा की मौत के बाद ग्रामीणों का गुस्सा फूटा, 42 सीटर बस में मिले 92 बच्चे, जांच कमेटी गठित",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/administration-wakes-up-after-jobner-school-bus-tragedy-safety-checks-ordered-for-all-school-buses-jaipur-news-c-1-1-noi1422-4598066-2026-08-10",
+          "pubDate": "Tue, 11 Aug 2026 09:14:12 +0530",
+          "description": "जोबनेर स्कूल बस हादसे ने स्कूल बसों की सुरक्षा व्यवस्था की पोल खोल दी। हादसे में एक छात्रा की मौत के बाद ग्रामीणों ने सड़क पर उतरकर निजी स्कूलों की बसों की जांच शुरू कर दी। एक 42 सीटर बस में 92 बच्चे मिलने के आरोप ने प्रशासन को भी सकते में डाल दिया।",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
+          "title": "वन विभाग में बड़ा प्रशासनिक फेरबदल: 69 IFS अधिकारियों का तबादला, टाइगर रिजर्व में बड़े बदलाव",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-government-transfers-69-ifs-officers-in-major-forest-department-reshuffle-2026-08-11",
+          "pubDate": "Tue, 11 Aug 2026 08:20:58 +0530",
+          "description": "राजस्थान सरकार ने 69 आईएफएस अधिकारियों का तबादला किया। अरिजीत बनर्जी को PCCF एवं हेड ऑफ फॉरेस्ट फोर्स बनाया गया। 14 अधिकारियों को अतिरिक्त प्रभार सौंपा गया।",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
+          "title": "Rajasthan: गुर्जर समाज ने ओबीसी आयोग की जातिगत रिपोर्ट पर जताया आक्रोश, दोबारा समीक्षा की मांग",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/gurjar-community-opposes-low-population-figures-in-caste-report-demands-reservation-in-local-elections-jaipur-news-c-1-1-noi1422-4600629-2026-08-11",
+          "pubDate": "Tue, 11 Aug 2026 06:56:16 +0530",
+          "description": "जातिगत रिपोर्ट में गुर्जर समाज की संख्या कम दिखाने पर आक्रोश, निकाय-पंचायत चुनाव में आरक्षण और राजनीतिक प्रतिनिधित्व की मांग",
+          "image": "",
+          "source": "जयपुर"
+        },
+        {
+          "title": "राजस्थान में भारी बारिश का दौर जारी, 6 जिलों में ऑरेंज अलर्ट; हाड़ौती में बिगड़े हालात",
+          "link": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-weather-heavy-rain-alert-in-6-districts-flood-like-conditions-in-hadoti-after-12-inch-downpour-2026-08-11",
+          "pubDate": "Tue, 11 Aug 2026 06:39:39 +0530",
+          "description": "राजस्थान में आज 6 जिलों में ऑरेंज और 17 जिलों में यलो अलर्ट है। हाड़ौती में 12 इंच तक बारिश से बाढ़ जैसे हालात हैं, अगले तीन दिन बारिश जारी रहेगी।",
+          "image": "",
+          "source": "जयपुर"
         }
       ]
     },
@@ -171,6 +171,22 @@
       "id": "india",
       "label": "भारत",
       "items": [
+        {
+          "title": "अमित शाह ने इतने दिनों बाद चुप्पी क्यों तोड़ी और कांग्रेस ने अपनी रणनीति क्यों बदली?",
+          "link": "https://www.bbc.com/hindi/articles/c98vrq48y72o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 03:26:46 GMT",
+          "description": "अमित शाह ने मॉनसून सत्र के ख़त्म होने से पहले अपनी चुप्पी तोड़ी. तब तक कांग्रेस अपनी रणनीति बदल चुकी थी. अमित शाह आख़िर इतने दिनों तक चुप किन वजहों से रहे?",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a460/live/b9cc48e0-96c6-11f1-b2ab-0dd01740f9f6.jpg",
+          "source": "भारत"
+        },
+        {
+          "title": "अच्छी सेहत के लिए आपको कितनी धूप की ज़रूरत होती है?",
+          "link": "https://www.bbc.com/hindi/articles/c3v066eqwnyo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 02:54:00 GMT",
+          "description": "सूरज के साथ हमारा रिश्ता कहीं ज्यादा जटिल हो गया है. ज़्यादा धूप लेने से त्वचा कैंसर के मामले सामने आया है. इस आर्टिकल में बताया गया है कि सेहत के लिए जरूरी धूप की कितनी मात्रा लेने में कोई जोख़िम नहीं है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d432/live/25a9c1a0-96c2-11f1-847e-7dc380284521.jpg",
+          "source": "भारत"
+        },
         {
           "title": "'109 साल पहले अंग्रेज़ों को दिया था 35 हज़ार रुपए का लोन':  मध्य प्रदेश के इस परिवार ने की रकम लौटाने की मांग",
           "link": "https://www.bbc.com/hindi/articles/ce97pv8p18zo?at_medium=RSS&at_campaign=rss",
@@ -308,27 +324,11 @@
           "source": "भारत"
         },
         {
-          "title": "जांघों का उम्र से है कनेक्शन, क्या कहती है नई रिसर्च?",
-          "link": "https://www.bbc.com/hindi/articles/c2dk8ngjpdzo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 06:07:24 GMT",
-          "description": "कई लोग अपनी मोटी जांघों को लेकर परेशान रहते हैं. लेकिन स्टडीज़ में पाया गया है कि ये आपके लिए फ़ायदेमंद साबित हो सकती हैं. जानिए कैसे?",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/560b/live/c647bc50-9548-11f1-95f9-97002dd6a219.jpg",
-          "source": "भारत"
-        },
-        {
           "title": "राहुल गांधी के अमित शाह पर हमले के बाद बीजेपी क्यों बोली, 'राहुल भागना नहीं...'",
           "link": "https://www.bbc.com/hindi/articles/c87nwe2ewdqo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Tue, 11 Aug 2026 02:21:37 GMT",
           "description": "लोकसभा में विपक्ष के नेता राहुल गांधी ने गृह मंत्री अमित शाह पर स्टूडेंट प्रोटेस्ट के दौरान पुलिस की कार्रवाई को लेकर ज़ोरदार हमला किया. इसके बाद बीजेपी अमित शाह के बचाव में उतर आई और राहुल गांधी पर पलटवार किया.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5466/live/648f1d80-9527-11f1-870d-5d08c49babb2.png",
-          "source": "भारत"
-        },
-        {
-          "title": "रांची स्टूडेंट प्रोटेस्ट: देवेंद्र नाथ महतो की तबीयत बिगड़ी, सीएम ने लिखा ओपन लेटर",
-          "link": "https://www.bbc.com/hindi/articles/cpd78d71zlgo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 01:42:05 GMT",
-          "description": "झारखंड की राजधानी रांची में सोमवार को बड़ी संख्या में छात्रों ने प्रदर्शन किया. बीजेपी ने प्रदर्शनकारियों पर हुए लाठी चार्ज के ख़िलाफ़ आज प्रदेश में बंद का ऐलान किया है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/96c4/live/2beb1030-9525-11f1-82b7-b55cbaf8f0f5.jpg",
           "source": "भारत"
         }
       ]
@@ -338,6 +338,22 @@
       "label": "विश्व",
       "items": [
         {
+          "title": "अमित शाह ने इतने दिनों बाद चुप्पी क्यों तोड़ी और कांग्रेस ने अपनी रणनीति क्यों बदली?",
+          "link": "https://www.bbc.com/hindi/articles/c98vrq48y72o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 03:26:46 GMT",
+          "description": "अमित शाह ने मॉनसून सत्र के ख़त्म होने से पहले अपनी चुप्पी तोड़ी. तब तक कांग्रेस अपनी रणनीति बदल चुकी थी. अमित शाह आख़िर इतने दिनों तक चुप किन वजहों से रहे?",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a460/live/b9cc48e0-96c6-11f1-b2ab-0dd01740f9f6.jpg",
+          "source": "विश्व"
+        },
+        {
+          "title": "अच्छी सेहत के लिए आपको कितनी धूप की ज़रूरत होती है?",
+          "link": "https://www.bbc.com/hindi/articles/c3v066eqwnyo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 02:54:00 GMT",
+          "description": "सूरज के साथ हमारा रिश्ता कहीं ज्यादा जटिल हो गया है. ज़्यादा धूप लेने से त्वचा कैंसर के मामले सामने आया है. इस आर्टिकल में बताया गया है कि सेहत के लिए जरूरी धूप की कितनी मात्रा लेने में कोई जोख़िम नहीं है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d432/live/25a9c1a0-96c2-11f1-847e-7dc380284521.jpg",
+          "source": "विश्व"
+        },
+        {
           "title": "'109 साल पहले अंग्रेज़ों को दिया था 35 हज़ार रुपए का लोन':  मध्य प्रदेश के इस परिवार ने की रकम लौटाने की मांग",
           "link": "https://www.bbc.com/hindi/articles/ce97pv8p18zo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Thu, 13 Aug 2026 02:02:15 GMT",
@@ -474,27 +490,11 @@
           "source": "विश्व"
         },
         {
-          "title": "जांघों का उम्र से है कनेक्शन, क्या कहती है नई रिसर्च?",
-          "link": "https://www.bbc.com/hindi/articles/c2dk8ngjpdzo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 06:07:24 GMT",
-          "description": "कई लोग अपनी मोटी जांघों को लेकर परेशान रहते हैं. लेकिन स्टडीज़ में पाया गया है कि ये आपके लिए फ़ायदेमंद साबित हो सकती हैं. जानिए कैसे?",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/560b/live/c647bc50-9548-11f1-95f9-97002dd6a219.jpg",
-          "source": "विश्व"
-        },
-        {
           "title": "राहुल गांधी के अमित शाह पर हमले के बाद बीजेपी क्यों बोली, 'राहुल भागना नहीं...'",
           "link": "https://www.bbc.com/hindi/articles/c87nwe2ewdqo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Tue, 11 Aug 2026 02:21:37 GMT",
           "description": "लोकसभा में विपक्ष के नेता राहुल गांधी ने गृह मंत्री अमित शाह पर स्टूडेंट प्रोटेस्ट के दौरान पुलिस की कार्रवाई को लेकर ज़ोरदार हमला किया. इसके बाद बीजेपी अमित शाह के बचाव में उतर आई और राहुल गांधी पर पलटवार किया.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5466/live/648f1d80-9527-11f1-870d-5d08c49babb2.png",
-          "source": "विश्व"
-        },
-        {
-          "title": "रांची स्टूडेंट प्रोटेस्ट: देवेंद्र नाथ महतो की तबीयत बिगड़ी, सीएम ने लिखा ओपन लेटर",
-          "link": "https://www.bbc.com/hindi/articles/cpd78d71zlgo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 01:42:05 GMT",
-          "description": "झारखंड की राजधानी रांची में सोमवार को बड़ी संख्या में छात्रों ने प्रदर्शन किया. बीजेपी ने प्रदर्शनकारियों पर हुए लाठी चार्ज के ख़िलाफ़ आज प्रदेश में बंद का ऐलान किया है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/96c4/live/2beb1030-9525-11f1-82b7-b55cbaf8f0f5.jpg",
           "source": "विश्व"
         }
       ]
@@ -504,6 +504,22 @@
       "label": "खेल",
       "items": [
         {
+          "title": "अमित शाह ने इतने दिनों बाद चुप्पी क्यों तोड़ी और कांग्रेस ने अपनी रणनीति क्यों बदली?",
+          "link": "https://www.bbc.com/hindi/articles/c98vrq48y72o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 03:26:46 GMT",
+          "description": "अमित शाह ने मॉनसून सत्र के ख़त्म होने से पहले अपनी चुप्पी तोड़ी. तब तक कांग्रेस अपनी रणनीति बदल चुकी थी. अमित शाह आख़िर इतने दिनों तक चुप किन वजहों से रहे?",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a460/live/b9cc48e0-96c6-11f1-b2ab-0dd01740f9f6.jpg",
+          "source": "खेल"
+        },
+        {
+          "title": "अच्छी सेहत के लिए आपको कितनी धूप की ज़रूरत होती है?",
+          "link": "https://www.bbc.com/hindi/articles/c3v066eqwnyo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 02:54:00 GMT",
+          "description": "सूरज के साथ हमारा रिश्ता कहीं ज्यादा जटिल हो गया है. ज़्यादा धूप लेने से त्वचा कैंसर के मामले सामने आया है. इस आर्टिकल में बताया गया है कि सेहत के लिए जरूरी धूप की कितनी मात्रा लेने में कोई जोख़िम नहीं है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d432/live/25a9c1a0-96c2-11f1-847e-7dc380284521.jpg",
+          "source": "खेल"
+        },
+        {
           "title": "'109 साल पहले अंग्रेज़ों को दिया था 35 हज़ार रुपए का लोन':  मध्य प्रदेश के इस परिवार ने की रकम लौटाने की मांग",
           "link": "https://www.bbc.com/hindi/articles/ce97pv8p18zo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Thu, 13 Aug 2026 02:02:15 GMT",
@@ -640,27 +656,11 @@
           "source": "खेल"
         },
         {
-          "title": "जांघों का उम्र से है कनेक्शन, क्या कहती है नई रिसर्च?",
-          "link": "https://www.bbc.com/hindi/articles/c2dk8ngjpdzo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 06:07:24 GMT",
-          "description": "कई लोग अपनी मोटी जांघों को लेकर परेशान रहते हैं. लेकिन स्टडीज़ में पाया गया है कि ये आपके लिए फ़ायदेमंद साबित हो सकती हैं. जानिए कैसे?",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/560b/live/c647bc50-9548-11f1-95f9-97002dd6a219.jpg",
-          "source": "खेल"
-        },
-        {
           "title": "राहुल गांधी के अमित शाह पर हमले के बाद बीजेपी क्यों बोली, 'राहुल भागना नहीं...'",
           "link": "https://www.bbc.com/hindi/articles/c87nwe2ewdqo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Tue, 11 Aug 2026 02:21:37 GMT",
           "description": "लोकसभा में विपक्ष के नेता राहुल गांधी ने गृह मंत्री अमित शाह पर स्टूडेंट प्रोटेस्ट के दौरान पुलिस की कार्रवाई को लेकर ज़ोरदार हमला किया. इसके बाद बीजेपी अमित शाह के बचाव में उतर आई और राहुल गांधी पर पलटवार किया.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5466/live/648f1d80-9527-11f1-870d-5d08c49babb2.png",
-          "source": "खेल"
-        },
-        {
-          "title": "रांची स्टूडेंट प्रोटेस्ट: देवेंद्र नाथ महतो की तबीयत बिगड़ी, सीएम ने लिखा ओपन लेटर",
-          "link": "https://www.bbc.com/hindi/articles/cpd78d71zlgo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 01:42:05 GMT",
-          "description": "झारखंड की राजधानी रांची में सोमवार को बड़ी संख्या में छात्रों ने प्रदर्शन किया. बीजेपी ने प्रदर्शनकारियों पर हुए लाठी चार्ज के ख़िलाफ़ आज प्रदेश में बंद का ऐलान किया है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/96c4/live/2beb1030-9525-11f1-82b7-b55cbaf8f0f5.jpg",
           "source": "खेल"
         }
       ]
@@ -670,6 +670,22 @@
       "label": "व्यापार",
       "items": [
         {
+          "title": "अमित शाह ने इतने दिनों बाद चुप्पी क्यों तोड़ी और कांग्रेस ने अपनी रणनीति क्यों बदली?",
+          "link": "https://www.bbc.com/hindi/articles/c98vrq48y72o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 03:26:46 GMT",
+          "description": "अमित शाह ने मॉनसून सत्र के ख़त्म होने से पहले अपनी चुप्पी तोड़ी. तब तक कांग्रेस अपनी रणनीति बदल चुकी थी. अमित शाह आख़िर इतने दिनों तक चुप किन वजहों से रहे?",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a460/live/b9cc48e0-96c6-11f1-b2ab-0dd01740f9f6.jpg",
+          "source": "व्यापार"
+        },
+        {
+          "title": "अच्छी सेहत के लिए आपको कितनी धूप की ज़रूरत होती है?",
+          "link": "https://www.bbc.com/hindi/articles/c3v066eqwnyo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 02:54:00 GMT",
+          "description": "सूरज के साथ हमारा रिश्ता कहीं ज्यादा जटिल हो गया है. ज़्यादा धूप लेने से त्वचा कैंसर के मामले सामने आया है. इस आर्टिकल में बताया गया है कि सेहत के लिए जरूरी धूप की कितनी मात्रा लेने में कोई जोख़िम नहीं है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d432/live/25a9c1a0-96c2-11f1-847e-7dc380284521.jpg",
+          "source": "व्यापार"
+        },
+        {
           "title": "'109 साल पहले अंग्रेज़ों को दिया था 35 हज़ार रुपए का लोन':  मध्य प्रदेश के इस परिवार ने की रकम लौटाने की मांग",
           "link": "https://www.bbc.com/hindi/articles/ce97pv8p18zo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Thu, 13 Aug 2026 02:02:15 GMT",
@@ -806,27 +822,11 @@
           "source": "व्यापार"
         },
         {
-          "title": "जांघों का उम्र से है कनेक्शन, क्या कहती है नई रिसर्च?",
-          "link": "https://www.bbc.com/hindi/articles/c2dk8ngjpdzo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 06:07:24 GMT",
-          "description": "कई लोग अपनी मोटी जांघों को लेकर परेशान रहते हैं. लेकिन स्टडीज़ में पाया गया है कि ये आपके लिए फ़ायदेमंद साबित हो सकती हैं. जानिए कैसे?",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/560b/live/c647bc50-9548-11f1-95f9-97002dd6a219.jpg",
-          "source": "व्यापार"
-        },
-        {
           "title": "राहुल गांधी के अमित शाह पर हमले के बाद बीजेपी क्यों बोली, 'राहुल भागना नहीं...'",
           "link": "https://www.bbc.com/hindi/articles/c87nwe2ewdqo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Tue, 11 Aug 2026 02:21:37 GMT",
           "description": "लोकसभा में विपक्ष के नेता राहुल गांधी ने गृह मंत्री अमित शाह पर स्टूडेंट प्रोटेस्ट के दौरान पुलिस की कार्रवाई को लेकर ज़ोरदार हमला किया. इसके बाद बीजेपी अमित शाह के बचाव में उतर आई और राहुल गांधी पर पलटवार किया.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5466/live/648f1d80-9527-11f1-870d-5d08c49babb2.png",
-          "source": "व्यापार"
-        },
-        {
-          "title": "रांची स्टूडेंट प्रोटेस्ट: देवेंद्र नाथ महतो की तबीयत बिगड़ी, सीएम ने लिखा ओपन लेटर",
-          "link": "https://www.bbc.com/hindi/articles/cpd78d71zlgo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 01:42:05 GMT",
-          "description": "झारखंड की राजधानी रांची में सोमवार को बड़ी संख्या में छात्रों ने प्रदर्शन किया. बीजेपी ने प्रदर्शनकारियों पर हुए लाठी चार्ज के ख़िलाफ़ आज प्रदेश में बंद का ऐलान किया है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/96c4/live/2beb1030-9525-11f1-82b7-b55cbaf8f0f5.jpg",
           "source": "व्यापार"
         }
       ]
@@ -836,6 +836,22 @@
       "label": "मनोरंजन",
       "items": [
         {
+          "title": "अमित शाह ने इतने दिनों बाद चुप्पी क्यों तोड़ी और कांग्रेस ने अपनी रणनीति क्यों बदली?",
+          "link": "https://www.bbc.com/hindi/articles/c98vrq48y72o?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 03:26:46 GMT",
+          "description": "अमित शाह ने मॉनसून सत्र के ख़त्म होने से पहले अपनी चुप्पी तोड़ी. तब तक कांग्रेस अपनी रणनीति बदल चुकी थी. अमित शाह आख़िर इतने दिनों तक चुप किन वजहों से रहे?",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a460/live/b9cc48e0-96c6-11f1-b2ab-0dd01740f9f6.jpg",
+          "source": "मनोरंजन"
+        },
+        {
+          "title": "अच्छी सेहत के लिए आपको कितनी धूप की ज़रूरत होती है?",
+          "link": "https://www.bbc.com/hindi/articles/c3v066eqwnyo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Thu, 13 Aug 2026 02:54:00 GMT",
+          "description": "सूरज के साथ हमारा रिश्ता कहीं ज्यादा जटिल हो गया है. ज़्यादा धूप लेने से त्वचा कैंसर के मामले सामने आया है. इस आर्टिकल में बताया गया है कि सेहत के लिए जरूरी धूप की कितनी मात्रा लेने में कोई जोख़िम नहीं है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/d432/live/25a9c1a0-96c2-11f1-847e-7dc380284521.jpg",
+          "source": "मनोरंजन"
+        },
+        {
           "title": "'109 साल पहले अंग्रेज़ों को दिया था 35 हज़ार रुपए का लोन':  मध्य प्रदेश के इस परिवार ने की रकम लौटाने की मांग",
           "link": "https://www.bbc.com/hindi/articles/ce97pv8p18zo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Thu, 13 Aug 2026 02:02:15 GMT",
@@ -972,27 +988,11 @@
           "source": "मनोरंजन"
         },
         {
-          "title": "जांघों का उम्र से है कनेक्शन, क्या कहती है नई रिसर्च?",
-          "link": "https://www.bbc.com/hindi/articles/c2dk8ngjpdzo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 06:07:24 GMT",
-          "description": "कई लोग अपनी मोटी जांघों को लेकर परेशान रहते हैं. लेकिन स्टडीज़ में पाया गया है कि ये आपके लिए फ़ायदेमंद साबित हो सकती हैं. जानिए कैसे?",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/560b/live/c647bc50-9548-11f1-95f9-97002dd6a219.jpg",
-          "source": "मनोरंजन"
-        },
-        {
           "title": "राहुल गांधी के अमित शाह पर हमले के बाद बीजेपी क्यों बोली, 'राहुल भागना नहीं...'",
           "link": "https://www.bbc.com/hindi/articles/c87nwe2ewdqo?at_medium=RSS&at_campaign=rss",
           "pubDate": "Tue, 11 Aug 2026 02:21:37 GMT",
           "description": "लोकसभा में विपक्ष के नेता राहुल गांधी ने गृह मंत्री अमित शाह पर स्टूडेंट प्रोटेस्ट के दौरान पुलिस की कार्रवाई को लेकर ज़ोरदार हमला किया. इसके बाद बीजेपी अमित शाह के बचाव में उतर आई और राहुल गांधी पर पलटवार किया.",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5466/live/648f1d80-9527-11f1-870d-5d08c49babb2.png",
-          "source": "मनोरंजन"
-        },
-        {
-          "title": "रांची स्टूडेंट प्रोटेस्ट: देवेंद्र नाथ महतो की तबीयत बिगड़ी, सीएम ने लिखा ओपन लेटर",
-          "link": "https://www.bbc.com/hindi/articles/cpd78d71zlgo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 11 Aug 2026 01:42:05 GMT",
-          "description": "झारखंड की राजधानी रांची में सोमवार को बड़ी संख्या में छात्रों ने प्रदर्शन किया. बीजेपी ने प्रदर्शनकारियों पर हुए लाठी चार्ज के ख़िलाफ़ आज प्रदेश में बंद का ऐलान किया है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/96c4/live/2beb1030-9525-11f1-82b7-b55cbaf8f0f5.jpg",
           "source": "मनोरंजन"
         }
       ]
