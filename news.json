@@ -1,10 +1,50 @@
 {
-  "generated_at": "2026-08-26T08:45:05.656Z",
+  "generated_at": "2026-08-26T09:29:35.312Z",
   "sections": [
     {
       "id": "jaipur",
       "label": "जयपुर",
       "items": [
+        {
+          "title": "जयपुर 24 घंटे में राजस्थान के 4 बांध हुए लबालब, बांधों में कुल भराव क्षमता का 57.31 प्रतिशत हुआ पानी",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVV9kbHhhd0xvbXl2VXI1ekdsZEk0ZU1fOURELS1KVkl4dG1jaWtqaEpBRGpzMUc2eld5RnJWd2NNOHpoSm1VMUozbG91enhjTkNBRlVMNm56ekNSbWJlMGlIT3RsbFB6T2tGWm5tMDdwQnFuV1h1eUJpOXBMeFlZcEdVeUtoVGlsejNKVUNlS0xQQQ?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 09:21:00 GMT",
+          "description": "जयपुर 24 घंटे में राजस्थान के 4 बांध हुए लबालब, बांधों में कुल भराव क्षमता का 57.31 प्रतिशत हुआ पानी firstindianews",
+          "image": "",
+          "source": "firstindianews"
+        },
+        {
+          "title": "जयपुर में रात में स्कूटर पर निकले कलेक्टर, परकोटे में लिया सफाई व्यवस्था का जायजा",
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZlZWWW44dTNVQWZDcFQxanQweW9aaVhKVDJ1NVQtQ3pSYzdEMjRRODctMGlkcjR0RlEyczEtTE43ZWI5TkJwSDhLdFNPeTNWdEFlNndxMWNIenp6WWhQU1BSWHRERG9Ba0lKRFcyOGhiVlBwdDNZN19iTFY5OUhMdHNralVxeVE1a1Zka0FCMFdBTDJpdjRFRTRBazJHZUNNY2I4c2U4cWY1RTloUS1mb0plUQ?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 09:18:00 GMT",
+          "description": "जयपुर में रात में स्कूटर पर निकले कलेक्टर, परकोटे में लिया सफाई व्यवस्था का जायजा Jagran",
+          "image": "",
+          "source": "Jagran"
+        },
+        {
+          "title": "राजस्थान की PTI भर्ती में फर्जी डिग्री मामले में 3 गिरफ्तार",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUWhpSnpFUkdVNTl3bTVqTUZUa3J3OXhlUEo4bFZTMTMzVktlMUZxVExsWGpXd3RDV0wyUlBGYzZRUlB1cW5Vb0Y3UGg1UzRYU0pGVjJWRTVvdDdEMm1lTkhXanZsZnl0eElCaDNDeW5kRmY3RjlNczFLeEpwRm81RmpTazdMWXE0ZTlPeXV3bDNuSXJKSUhmeEZhSXZxd2g3VVVYenFSaHJoak5EVXN6LTU5V3pFMUV3UnVnN212Y0dYZENGRVdaeEpydEpUMmM?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 09:03:45 GMT",
+          "description": "राजस्थान की PTI भर्ती में फर्जी डिग्री मामले में 3 गिरफ्तार abplive.com",
+          "image": "",
+          "source": "abplive.com"
+        },
+        {
+          "title": "चीनी की जमाखोरी पर केंद्र की लगाम, राजस्थान के बाजारों में कीमतों में आई गिरावट",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUnpyZ1MzMnR4Z0FvTGFpREZwanpGYjB6Um5Sc0hNQk9Ed1NpZkEzNDFGT3dXcXZQSnppOFBJWmpzOEdtNmhKVnRWQXFuUHp4ZU5UaWpCcTVIVVc0bm1LSGdZT0FvU2lXLURMNjRxenN0UUZqMXFCTU1iS0JHODdXM0VkWXRhcjVDMHJBVmJ1T3hyXzFrTUxkMTRwVlFjYmNMU2ZXbkFEekpVbUxuZ1ppTUlRRHlnSmhDOV9tdFhNNA?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:57:31 GMT",
+          "description": "चीनी की जमाखोरी पर केंद्र की लगाम, राजस्थान के बाजारों में कीमतों में आई गिरावट jaipurtimes.org",
+          "image": "",
+          "source": "jaipurtimes.org"
+        },
+        {
+          "title": "NH-248A पर पिकअप-बस भिड़ंत, सात यात्री गंभीर घायल: विराटनगर किले के पास हादसा, घायलों को रेफर किया",
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQYU5jekRqSmJtQXRzdkpBX0pKQjhkbm4yMTB0TnhKV2V2SHNZRkFTVlVSblN6ZEthbE5QQjRSQnpKdVlCSTAyUVNVYjRncVg4bVJFZHAyNmJhNm5GQ2hCbEVUbFBGUVN4dmxUMFVlS05DUUZiVS1NMFVYSHBfdVhzNXJpb040NnNVb3BIeTBGc3l3VzhOY1JTZmNyRWVWMDVzTjJRRmNQR2xFTDFoRmVDSm1qb1ZWN0dFa3RuZVRSS3NoZ1dhNFhIWjdXS21UUllZRUVFd0ZB0gHbAUFVX3lxTFBKT0NsM1JFb3F4QVpGRDQ2anZnUEhkdjhGTE5Lc0hwMHl2aDVWdXVzY3VfR0JWc0lkeW9WejhqSnZud2RtclFqU0JxUjRaUmJDT1JteGU5Z0g3cHZDQWtlREJnYlA4eU9CWThjLTRzOGpUbmdDa0pKZGNqeGlWVURCSk1OWWZaTnVnbzBBQjY5a3VuRzRpVS16WW1BbW94emxXc2stQktmY2Z6YlVGVjVZc1FZc0dXWGJrcGc0dmRfek5Gd2VyQkFIbzdxN0JRZlZobDEzMnVvOXcyTQ?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:43:21 GMT",
+          "description": "NH-248A पर पिकअप-बस भिड़ंत, सात यात्री गंभीर घायल: विराटनगर किले के पास हादसा, घायलों को रेफर किया Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
         {
           "title": "राजस्थान हाईकोर्ट के एक्टिंग चीफ जस्टिस शर्मा पर गंभीर आरोप, CJI फौरन हटाएंः जस्टिस मेहता",
           "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPWGZRNk01OUdBOFk1dV96UGMzT3VjeWUxdFRXS2g1bkRWaFpzbXNhWkxjb243SUZmRkVlVTVqS0E5cUxoYUNSUV9nS3NBaWJfRjRlQmtiV1VPZkJ2TlNlQjRHZkV1NlFuMWlUMGlXNXNpQzZhMEsyR1BSZDgtVVZiV2Y0bm0zS0g4eXd5NHVrZ1JOZ2J5eWFLWklyY0ZSRTQwSEhSajB0Y1MzckVLakp6Vmxzd9IBuAFBVV95cUxQa0Fkemp0SWJGZHZJNFhSMkYtWXZQcE15QXFKTnhLVUxhZV95VW4zZlk4Y1puQ1J3QklzU2kyY2JTXy1pRjVvM0JUN3l0MC1OejNQV1liMVBueEJUQThPUHFyZjdqTXloQlczY3FFMEx6T3hPT1dRSmk0aEVZbkhSRVdTN0UyekVIMGVaVFMyckFGYnFtN296UUwzSmtFbVMyR0d2V3NJa1Ewc0I1amVEeTBRRUdZaWo3?oc=5",
@@ -12,6 +52,22 @@
           "description": "राजस्थान हाईकोर्ट के एक्टिंग चीफ जस्टिस शर्मा पर गंभीर आरोप, CJI फौरन हटाएंः जस्टिस मेहता Satya Hindi",
           "image": "",
           "source": "Satya Hindi"
+        },
+        {
+          "title": "जयपुर निकाय चुनावों को लेकर बीजेपी मुख्यालय में कल से आने लगेंगे पैनल, प्रदेश स्तरीय टिकट चयन समिति करेगी अंतिम निर्णय",
+          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPU3ZQa2J4MThqVWFQb0N5VGhhcGhvdk5NcjZMLTBBbVI4RkhrWlRtMGxldTRWWV9aUXNaeFFGNkhxWDhWRmpJN3d6SHlzVUh2ZHNjZi1WVzNVdzA5cXFBbGFCTzNTbkxzU3MzdHJPVXU4VzhXNFdlZm9rUmQ4RHI3cFk1ekRPSWNtTDNKRTUzcV9MbFVsTDhvdmhkci1lNVBOTTJEYXVfQm16ay1RN25aTmd2ZW5ra0gydzd2aU9KOXU5cmVLcDFydENSRzFBaTQ?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:28:00 GMT",
+          "description": "जयपुर निकाय चुनावों को लेकर बीजेपी मुख्यालय में कल से आने लगेंगे पैनल, प्रदेश स्तरीय टिकट चयन समिति करेगी अंतिम निर्णय firstindianews",
+          "image": "",
+          "source": "firstindianews"
+        },
+        {
+          "title": "दिल्ली में स्वाइन फ्लू, गुजरात में चांदीपुरा… राजस्थान में स्वास्थ्य विभाग कितना अलर्ट?",
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxON0tUai1EN09ETTZZRXhHTU8zTWc1S29sazVtZl9mcmxOeGZPckE2LUFhNmdNUkZldnJmQWVOUXpuOU1uS1RVTjZwMnF6eEJxZDdROTZ5M0dVV0hXMGtCRjUxaWI3aFhYNmY2MWFhY29hX0tvTE5YTC1XSnRUajBEQVlfQzhpREdOdmZPQjJlZjB0anQ5ZFlBTG5JSFI0ajRRc0h1Wi1aTXozbU1IVnVGQk9JcmU2SzdLS1ZBY0JOLWwyT1ZiQjNZcTBKUlZNYlNROWJBY2RlNTRjRGFzODVONU9hSWhGV05uVXh4Mi1UYzFBakND0gH6AUFVX3lxTE1Hb3pxS1k4cVZ2d0JpcVNWdW40SkhHOTZoaEFKSkRWbVB6ZWZBVEl3UURhckxhWHQ5cE05c3IycERHTlJqczhIMXVLVWdoa3F3b21pd2pwcW9OOHozQlR1azVVNjcyTU1tYnJ5WDZtd1F4TVhEWjlSdnJIZGhKem1zQWNHc0RIWnNlTEg5ZDRtY0MwZ3FwUFZ2a1NxZHAzVTBVbFktVHM5S3RvTzJSckE4OG1vNmZTdVFBN3dwLURzQi12RFBaOWhJV3YtX2NMeUNuNlpRYUUzV3lLbTZJZXNSbjdzY3hzSzRTYXNKdlJMZlVIM1U1aDNhT2c?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:27:54 GMT",
+          "description": "दिल्ली में स्वाइन फ्लू, गुजरात में चांदीपुरा… राजस्थान में स्वास्थ्य विभाग कितना अलर्ट? Hindustan",
+          "image": "",
+          "source": "Hindustan"
         },
         {
           "title": "राजस्थान: हनुमानगढ़ में 'ऑपरेशन चक्रव्यूह' के तहत 3,000 नशीली गोलियों के साथ तस्कर गिरफ्तार",
@@ -22,8 +78,16 @@
           "source": "Amar Ujala"
         },
         {
-          "title": "राजस्थान हाईकोर्ट के कार्यवाहक मुख्य न्यायाधीश को हटाने की मांग: सुप्रीम कोर्ट न्यायाधीश मेहता ने CJI को लि...",
+          "title": "राजस्थान हाईकोर्ट के एक्टिंग चीफ जस्टिस को हटाने की मांग: सुप्रीम कोर्ट न्यायाधीश ने CJI को लिखे लेटर, कहा-...",
           "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQeV80S05YSWhxbWhWWWNTLVJlWVR4Z3FOQ1JrbmItVTZVT2lpdXFyVkVEZzI0VXBEejlTVGtvZG96TzkyOGVIeE5tbERWV2x3aldOTGNwcHlhLTYtQTU5OXRya0l4WS1KcER1dlNzbEdLLXBUSm1MZk9BNTlNTjM5RHVjY2UtYVpIaTJ1RTNXazVaWTRkRFNyTWhGbnUwWldqWlpRMU1kQmVBUkZzX0pDbDd4b0lzSmFST3o1N3ZHbHRpWE0wOXF5WHdwdkdqQdIB0wFBVV95cUxNRy1Nb2FscTA1UGdBdFhlTy1fdVpZWDdzanU2MTVZREpaSElZdDJ3Zk9YMjNERVpxRG55QTZyVnJTTG04bHl4a1ktMUVEYWoyNXB4MzBmaFFQeWhkbzAtczRhZjdFSktwa1NHdXZSX2Q1ZXc2RzVJMEJlV3JKdXdmWTczS0tfazJnM1FVLTQyaVMzUmVlUUVvbXlPQ3B6M3F6RVNEalZsMkxXQUFZWDVYTmY5WlE0V1hjY3V4R0ZYNlZ3ZUd5VFpHakRaOE5KN0hUeXg4?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:21:38 GMT",
+          "description": "राजस्थान हाईकोर्ट के एक्टिंग चीफ जस्टिस को हटाने की मांग: सुप्रीम कोर्ट न्यायाधीश ने CJI को लिखे लेटर, कहा-... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
+        {
+          "title": "राजस्थान हाईकोर्ट के कार्यवाहक मुख्य न्यायाधीश को हटाने की मांग: सुप्रीम कोर्ट न्यायाधीश मेहता ने CJI को लि...",
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNS3RjSXlKOS1SMGZhc3FnMERGU1VWTWlGNUt4Mk0zZlJGV1BZUS02b01CQjRKU1FBbTVOSlhvZWx5S3cxa0NELU1oQ2VlZmFCVFgtTGJ6TVU1SU05T0poVHpNVFNfdlZKVzVIeTZobk5oZUlVbGFGZHpDd1dTV1QtcVZCcHRtMTlzdHBtZXRGVjMtX1o1dG9LQjhHZlE5YVhWWE02V2pfSUhCN3U3TFZ3cERiejIwSlV6TkxjbG95Wk5FdHkyU1VPODcyNNIB0AFBVV95cUxPRl81VWozUHFYZkg2bEVkUndOZ3l0SlNMMVpzM0doSE5PMmpvQnVqa3F5Sm9tcjlQd2l0Q1ZjSTJKc1lNVEk5MWVmczdNQzhqNnFJNzJrUmFsdHlJaGZ4TVUyOWdwQjlKMS1Zc2F5dXFkOWRwR2ZrNG1BZXdZN1FOTVZCdENqLXA0ZkxaM1g2b3FhOV9aaGJLTndVbVMtaExwX2hMbnY4NjlxanJYc0pXTUdiaWhleVgtQXVxU3JSby1IM3VxLVBxUWRoUUdKUV9v?oc=5",
           "pubDate": "Wed, 26 Aug 2026 08:21:38 GMT",
           "description": "राजस्थान हाईकोर्ट के कार्यवाहक मुख्य न्यायाधीश को हटाने की मांग: सुप्रीम कोर्ट न्यायाधीश मेहता ने CJI को लि... Dainik Bhaskar",
           "image": "",
@@ -70,6 +134,14 @@
           "source": "Hindustan"
         },
         {
+          "title": "जयपुर के मंदिरों में दर्शन कर मुंबई लौटीं महिमा चौधरी: काले हनुमानजी मंदिर में बांधा नजर का धागा, एयरपोर्ट ...",
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZFp6c1YzTUNuTWhkbDdPeDhlMUVCTERNazJacnZTR3J0TVUyY0FtSG5NVEpQRGVjanl6RWVRTTNtX1ZvZlQ2SEYxaS1OYjdjVDdvSV9BVnNkQXpsck45MlVzbFdQcGxrWjlPV25meENCd2NPeUVBV2VNZG1xc3NsVHdHWDhjM25VSGppNjBfcXFMeE1JcnJYMnZqLXhlS3JVR2xKTS1uZFBFY3VkR1BjcW1PMUJ1NkEwOXNtSERGUVlSb1ExM3fSAcsBQVVfeXFMTWlLWmJUUGNnZTlEMnVhQ19iTGxTYlV0OWpBazBlWjhzR0R3V05yNXVrRjNjRzhXMnV4OWlvMVFFTG93ZEUtZjZUSzFXR0xyaTlHaERMWmdPSUJJOGpNcnNBbG44V2xWZUlLYUNGdEZQcU42WXJFallFbFBMb3Q4eFBQS0dOX2g4bHNuOWUzU09JRHdlOWRBYi16NVhqRWlfR1czQ1hVUUpQTVA3ZS1mNHE0TU5JSVIyZHJxWkxMZnVpb3RLZVlvMTVSSVk?oc=5",
+          "pubDate": "Wed, 26 Aug 2026 08:05:27 GMT",
+          "description": "जयपुर के मंदिरों में दर्शन कर मुंबई लौटीं महिमा चौधरी: काले हनुमानजी मंदिर में बांधा नजर का धागा, एयरपोर्ट ... Dainik Bhaskar",
+          "image": "",
+          "source": "Dainik Bhaskar"
+        },
+        {
           "title": "राजस्थान HC के कार्यवाहक CJ शर्मा को बदलने की अपील, जस्टिस मेहता ने CJI को लिखा पत्र",
           "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOLXVEbHlXakFLS1ZxcWhsbG9WWGZEX1ZvcElUMGFTbW1ROXdPQlMxMExZemw2WEJIck52eTZrZ1Q3d05EWWtldDI3cF9tbW41QkRVX1o5X3ZSS1AwOVVKd3c2OTQ5aDZOZTA2M3hUcmtBZGJTYmlmTk9oTWY2Z0s4cEtQa3dtTExONmFndV8zVmtZN3BWWXFvNlB2TlRqcG9qZXBHMUZrbEx0ZmN0WFA0cGFGblI1eHRpd0VkN3NGSlBsSWsyaWxUM2JqMkdweUFMSWJpRWFrQkttZFXSAeABQVVfeXFMT0hCMTJiUXdqU3RrUUl4QXlYSmdQVzZFMVZVRncyMnVkeVQzenRZMV9TQnd4emVpT18yU29GbERMTXdnVUU1b01TSjduTnBkQU5rZXNRcGRydzhzQVFWVzk4V2lrMWdaM0EwQ2tUUjdTdWczaUp4Q1lsaUpQdUFKNG1sYjVmd09Yb0lPUE1DRmRwTzIyNTFvRktmX1hlc1J6cmJyTVkxYzVYanUxQ3RKdVN5dXBpUmVFTnpENlRrbEMyd2xCbXhtRUF0VzlvekxzRHdScUc1TF9oTnI4M25Dd2c?oc=5",
           "pubDate": "Wed, 26 Aug 2026 07:54:39 GMT",
@@ -92,78 +164,6 @@
           "description": "दीया-कुमारी के सामने चुनाव लड़ चुके सीताराम-अग्रवाल ने मांगा टिकट: बीजेपी से भतीजे के लिए मांगा टिकट, तीन प... Dainik Bhaskar",
           "image": "",
           "source": "Dainik Bhaskar"
-        },
-        {
-          "title": "बुलंदशहर : प्रेमिका की राजस्थान में की हत्या, प्रेमी और दोस्त गिरफ्तार",
-          "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWGhXREJQTFVtQWY2SDJTWWlxd2dfdWx6b0xsQ2JxdXVGUWV6QmtQNVZHbTQ2dUstRnlZdG1PODZhWi1uWHlwRU5GTjhoZUtNTkx6cmItekNWRHlqdHUzQkJrelJoMHRibDRmMGtYV2E1QnY0MFlQcXJQVUY4SkNITm1TeTE5TUx6RVRVSWNiU19oMUs1a2VOMHBuRldPbm0yUDVBaWVPU21iWWp6MHlRT00yM0V1R084STRR0gHAAUFVX3lxTE5Oby1lUHpBNXVpR000VXk4SDJXX2VGR25FZ3pqcDNZR0E0X3lDbFlKblhrdEVCSExUSHliTlowVDFQYWRfUGdYczBLeTVucVZvNUZNcTluVjdkM1ladE5SejZhZnhBTE1Zd0d5U0pmWGJEVy1EZVozUURJd0RHQzl3ZDh3ZzhhaVE0M2dxUkt0cXRNRF9TeUg1eDR1S0l6OTlnaEQzRS10SzJ4SnpHamp6NGg0dXJqTUpBRk1YNVpxdA?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:51:17 GMT",
-          "description": "बुलंदशहर : प्रेमिका की राजस्थान में की हत्या, प्रेमी और दोस्त गिरफ्तार Hindustan",
-          "image": "",
-          "source": "Hindustan"
-        },
-        {
-          "title": "'राजस्थान हाई कोर्ट के एक्टिंग चीफ जस्टिस को तुरंत हटाइए', SC के जज ने लिखी CJI सूर्यकांत को चिट्ठी",
-          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVWdjSWIxUjc0b2Jjem1pLXpJU05vcVRjSkVySzYybVY5cVFjLVJXZHFvNE1CSDJ3d0p6MXVnek53S1NHQUVxMG13ZUZlZzFUbGlUQXNiRGhRS3JUa3FtcGJhenFwb2RQVFVURmpIRjNCQ3h2NTZjd09PS2ZEN0p6T1JrU0dnVnRMemZpclloME4wYTVaRFhBbGQyLWdUM1hQQjZOV0VoLU9CYm9JQ2E2bDRzMHlYYUMwTnNLWTYwbmp2RkFEa3pPQjNsTU1WTFFBYUdNTlN0cVdnUzhsT0V1VU44WS05UQ?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:50:00 GMT",
-          "description": "'राजस्थान हाई कोर्ट के एक्टिंग चीफ जस्टिस को तुरंत हटाइए', SC के जज ने लिखी CJI सूर्यकांत को चिट्ठी Jagran",
-          "image": "",
-          "source": "Jagran"
-        },
-        {
-          "title": "जयपुर RCDF के आंकड़ों पर अमूल का दावा मजबूत ! राजस्थान में उत्पादित 80 % से अधिक दूग्ध पर असंगठित क्षेत्र का कब्जा",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNS1dLRldQNUVseGgtdzFRSmlUckhDMWRCYWhkRnZGeTU1QlY0T3U4UkIySmtGeDRPdjdvNWM0dUVYalVqQXpZSDZCanpBMzFTMW81bWdLZTRxRWhHQkk4M3RxNXQwa3JTN1Frblpmd0tRMHZDSXZzNnVuZ2diYW9sSnVUQ3A0YXNXUEdsNVotLXhzTlZ2ekFBbVpFQkU4NmFwbUpyc3lMUS1jN1A5SFVNa09vTUtCak41aGdVVHRtcDZXbW5oN1p5ME03NnJfVVpFbDBXdS1DSG10V0RlVkc5ODZ1Ynk?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:44:00 GMT",
-          "description": "जयपुर RCDF के आंकड़ों पर अमूल का दावा मजबूत ! राजस्थान में उत्पादित 80 % से अधिक दूग्ध पर असंगठित क्षेत्र का कब्जा firstindianews",
-          "image": "",
-          "source": "firstindianews"
-        },
-        {
-          "title": "'रिटायरमेंट से पहले छक्के मारना चाहते हैं,' SC के जज ने राजस्थान HC के एक्टिंग CJ पर लगाया आरोप",
-          "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPR3JMQWhtdmZXY2xjT1JhYVdzcXlFMjBTbmh4elQxQ3FiNGN5R1pNQ09Ed0ZhQVFOcWtVbjFMaUJfckJlSmloZklzRVpLWUNvOWNnQ2l2TXUyLVY2R2ZvWlpCYmFaRVZ3Q1NjQVBZODNTcnZxdmVXRk9MRXZLN0M3ajFvR2tZbWNpTG0wZkNsTFNCNDY0ZW52c0ZGLVlzVWcwRXNlR0ROdE5MWjdIYS14ZDNMYjdmSWo1bk9GZlJjcTJING91M0ZKRC16dkhtRkJSejBscWFJSF9WeEZjWVdQZUU1NDPSAeoBQVVfeXFMT2pfRnB5NVpveS0yYm00TEpYV092Q0l2NS1jdk5OdE14OU1TQlhiMDJvZUdJZEthNXlHR05WX1hKbzBxWU5XdW5fZ3dNTHZ6Vml6YnRYZndxaVR2ZlAxNnJBdFM4SDNIVk5Sb1NkSFR3cjBEb0dnbkZIZ2FHVUJqakN0YkdiTU9FLUVCQTdkTV9sdURpMzhLaG9pbzJ4VjdjYUFiY09yYkRLaWNGQlM4Y0dvd0FHeDEtaE5oOW1RZmNhbDdSbFF6Nkc0VDBvbDA5S01lMjllM090YVhBNmVtWXJsRWRxQnBqZmhn?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:40:46 GMT",
-          "description": "'रिटायरमेंट से पहले छक्के मारना चाहते हैं,' SC के जज ने राजस्थान HC के एक्टिंग CJ पर लगाया आरोप News18 Hindi",
-          "image": "",
-          "source": "News18 Hindi"
-        },
-        {
-          "title": "बीसलपुर सहित राजस्थान के 23 प्रमुख बांध खाली, क्या सितंबर में मानसून के आखिरी दौर में होगा चमत्कार?",
-          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPVnFzeEh1OWdVVmJpcWRTX1BxcUpieG1VLVBxY3FwTGFJaGh0S2Q1NXk5QXMtUEVZTmo2ZWxJZi13SklYTTdGUTRNZk5pbnhvZUt1NEVqRDdCVlo2WnhNWE1xNWpPek5RcWJnanlxMUY5LXBtMkZXaHRiWFhCTUlVX1RkV1ZPazJQRmNzZmZ1TDhudzZtV0FHR3JQVHlFVEVpeEp2dU9MOXBsRWd3dTlzNHpnbS1hWlpnUGtYZk83SzVSWGVuTEZwSHVKa29wWTdPWkNPLTVodU1CNXZmMU4zcnNR0gHnAUFVX3lxTE5ZSjduZnpoX0k4bjFQZkhXRUU1cEVrM18zRXZ0d0JzYkxaOWFCNkhmdjVqcEtwTVB0NnBETzFVaFRMRmtSZUVUYXJjUlpFa05RY3BnWkc1dk9xNnd6OExtc0NaN1dRN3JKMG9lUzBCNVRDV0c3TnkxZWx0UEE2M00yd3dkbjRIQkFtcHQ4TXdRbndSeWZBZk1FR3VpeTdlN3J3VDkzUWNtTm1hdWo2YnllS0NlOVpGdlowWGpmbTZZSTdHTDBnRmh3akdIMENwOVRBNnA0Q1BqY3h0TmhqVkNoS1FMSk5nRQ?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:39:10 GMT",
-          "description": "बीसलपुर सहित राजस्थान के 23 प्रमुख बांध खाली, क्या सितंबर में मानसून के आखिरी दौर में होगा चमत्कार? Navbharat Times",
-          "image": "",
-          "source": "Navbharat Times"
-        },
-        {
-          "title": "राजस्थान : उदयपुर के बाहरी इलाके में तेंदुए के हमले में तीन ग्रामीण घायल",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQT28yeW5lR3dEemw3RS1pMkowVW1IR3B5MHFjVXg2OVdPVnZ5cWxrRU54TTI1N0tXLXF4VmxZTUc3bmh4dVpodzhQS1l6SDFwS29VWXJjQms4dWZxckl2cXRPdWlyUXFJb08ydF85eS1SbWpYTi1XQ0xmWklxcWJyMXF6Mk1XNUxGNnI0Q1FLZU5SMVpWRlM5bkJiVV8zb1hSamhxVXBqN2hkZ2Jtd29BZC11dTRqZG9zd21PVdIBwgFBVV95cUxQd1owemNSd2U4TXNjdE1EaXhGZUN3Mm5lR3VSUVdtbTREUERuTEVjTW84Um1fU1o5M203MDFXUzV6NHFNSlJEUm9lQkNqb3Q4ZkRYeUFYYTVCc09wQ1pXemt4MExieGZPY1lFYXlDSDd0RWxtQXQ2Y19kX3VuMHNBbHYwUVZlMG5ZRGJUV2thQVR6ZmVsOEw1UW15NTROdUVGUUVycV9neFJfMTQxMDVGZmU2MTNRR2ozM1h5d1JZOHFZdw?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:33:34 GMT",
-          "description": "राजस्थान : उदयपुर के बाहरी इलाके में तेंदुए के हमले में तीन ग्रामीण घायल ThePrint Hindi",
-          "image": "",
-          "source": "ThePrint Hindi"
-        },
-        {
-          "title": "मानसून की सुस्ती के बीच 15 जिलों में येलो अलर्ट, बीसलपुर बांध से आया बड़ा अपडेट",
-          "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPeGQ0azc3b0xjVGxOYVdweTNueXluSWlzVGRYNkUwNlgtcHNoRmUyMWVfdkJBdUFYUVBNME82NjRyX09DaEhONVNjZnpEVDJlS3psSkJEejVnb3Y2WVZhV3ZkbnVvWGUtaENldHBLdzltNlZ3cmpuX3dacFZxTW9QUF9HNURyVnloVllyV3B0LVpZTFpONFlUQnk4WHZLeWZWS0ZER045LTJGZ3haWDJPYXRCU3ZuQzZXRkwzVDN6SmJranR3WGVPUWhHUmZBOGd1cUHSAdcBQVVfeXFMTVJ0X2JrSy1wUWp5ajVYbTJLOGxjckxsdkdIUk85dHZ5RHR0eVhZT1Q3aUI1Qm9tUnAyUnVHTFlFbF83bW1fV2s4ZXFIYUdxWTJxSjhpbXZKTG04QTlYajJGWWVNdWZzQTBVNGNCMEdMbm90NHZ5LUdueGVJbHM3TzJOd1dHZzQySUVTeG5sRVBwZ0Vlb196aUxic1JmSXZWZzVqeUlBUE1ud0xLbU9acXNaVnNpWFl2bHhWM2tIVDdGYURjN2F2QnRmSUpDYUgtWGVUQmFJMzg?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:31:00 GMT",
-          "description": "मानसून की सुस्ती के बीच 15 जिलों में येलो अलर्ट, बीसलपुर बांध से आया बड़ा अपडेट ETV Bharat",
-          "image": "",
-          "source": "ETV Bharat"
-        },
-        {
-          "title": "राजस्थान HC के एक्टिंग चीफ जस्टिस को पद से तुरंत हटाइए... SC के जज ने CJI सूर्यकांत को लिखी चिट्ठी",
-          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPbFo0QlhCTWE1dV9TMXAxeF9COXc5Zlg3Ym5fa1FiOU1oX1ZJTWJCSmp1bzBVUTlCTDUtZ2xlZzFHM1kzbDFKQndCc05lT0hZN3A3ZlhOakRLeE51eWp2RnRFMW1hRnJtWnY0VksycXl6djR6ZzFOREp2amw3U1JselhxY1hoUG4zenp2VUNIY2I5Z1FmYzVJTWdaYjVZNUZ6XzV4RDZhcmJodzdfMDJ6U2V4ZDRWSEJWU1RaZDhLYUlBYk5RMTlpOA?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:22:57 GMT",
-          "description": "राजस्थान HC के एक्टिंग चीफ जस्टिस को पद से तुरंत हटाइए... SC के जज ने CJI सूर्यकांत को लिखी चिट्ठी ndtv.in",
-          "image": "",
-          "source": "ndtv.in"
-        },
-        {
-          "title": "नगरीय निकाय चुनाव के लिए नामांकन कल से: जयपुर निगम के लिए 15 RO ऑफिस बनाए; पाली नगर निगम, फतेहपुर नगर परिषद...",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMmVMai1vaGtRd1poQk5vUzZDM25ScnhaRVFuMnJyYTlncUpuNjlad1hVY0pYc2RaVXdLeW5sZXMwbjJVSXJIX08yYW5NMjVRbzJ0STZkVE1GNFExUC0wdGFORXJ5emtLU2diMW5aT0VTTFNTSlVDQjIxdEFuUndBUmdnbDBpaUF5Rm5KOFdXaGtQUEJDQk1UZHo4Rk1oSExtQ0dTdld4ZVdaZDJ5ajNkLVdBb0VqZkhmeTJsWmY2VXc4NVpUNDdVSHktaExwLVXSAdQBQVVfeXFMT3ZqVGZrV3FNWEhqcEVaRXpPTHFYYURIVUVvZjgwdXF6WmFOaGZObVhfRWxkRXhqSWt0OFhocnJuR2hsNk5PLVZaT2paY2VfVnFMRUFWRFM1b0pjb2RsUUhUMWtFWDdlRlN3UVhudFBnaWk4MTBoMnhfNktXLWZVM2lCd0o1LUItR2ZKZzZPcHFZcm53LXd2OEd3aVhEeTIzdWJIUjRFdHZON3h4R29aZU5CdUR2c0NKcEJVNDhqbUFpa0dpcVhMaF9XLXVOQVd4SGJHRW8?oc=5",
-          "pubDate": "Wed, 26 Aug 2026 07:21:06 GMT",
-          "description": "नगरीय निकाय चुनाव के लिए नामांकन कल से: जयपुर निगम के लिए 15 RO ऑफिस बनाए; पाली नगर निगम, फतेहपुर नगर परिषद... Dainik Bhaskar",
-          "image": "",
-          "source": "Dainik Bhaskar"
         }
       ]
     },
@@ -172,11 +172,19 @@
       "label": "भारत",
       "items": [
         {
-          "title": "नेपाल के उत्तरी हिस्सों में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
+          "title": "नेपाल में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
           "link": "https://www.bbc.com/hindi/articles/c7v467vzpmmo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 26 Aug 2026 08:36:48 GMT",
+          "pubDate": "Wed, 26 Aug 2026 09:29:07 GMT",
           "description": "काठमांडू के उत्तर में तिब्बत की सीमा से लगे रसुवा में आई बाढ़ से कई गांवों के बह जाने की आशंका है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6bd2/live/72e08190-a11f-11f1-92eb-a9b3bbcf6f4a.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/90ab/live/5896cea0-a12b-11f1-aed2-8d6da8d75094.jpg",
+          "source": "भारत"
+        },
+        {
+          "title": "'मुझे मेरा बच्चा दो, वरना यहां से नहीं उठूंगी': पाकिस्तान के अस्पताल में 14 नवजात बच्चों की मौत",
+          "link": "https://www.bbc.com/hindi/articles/cg596zyq97no?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 26 Aug 2026 09:25:14 GMT",
+          "description": "राजधानी इस्लामाबाद के सरकारी अस्पताल, पाकिस्तान इंस्टीट्यूट ऑफ़ मेडिकल साइंसेज (पीआईएमएस) के मैटरनल एंड चाइल्ड हेल्थ सेंटर में आग लगने से 14 नवजात बच्चों की मौत हुई है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9bdd/live/2ecaa390-a125-11f1-aed2-8d6da8d75094.jpg",
           "source": "भारत"
         },
         {
@@ -184,7 +192,7 @@
           "link": "https://www.bbc.com/hindi/articles/cp93521mr5po?at_medium=RSS&at_campaign=rss",
           "pubDate": "Wed, 26 Aug 2026 08:18:05 GMT",
           "description": "विशेषज्ञों ने चेतावनी दी है कि फर्जी डॉक्टरों की सलाह का गंभीर प्रभाव पड़ सकता है और इससे \"बुजुर्गों को जानलेवा नुकसान हो सकता है\".",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8f0e/live/f8295fd0-a08d-11f1-a291-b542ee92de7c.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de3a/live/a2bf4b20-a12a-11f1-aed2-8d6da8d75094.png",
           "source": "भारत"
         },
         {
@@ -289,14 +297,6 @@
           "pubDate": "Tue, 25 Aug 2026 09:01:51 GMT",
           "description": "कुछ घंटों की बारिश से ही गुरुग्राम में कई जगहों पर जलभराव के हालात देखे गए. इस शहर की प्लानिंग में ऐसी क्या ख़ामियां हैं जिनकी वजह से हर साल यही हाल होता है?",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2e6f/live/e686a920-a062-11f1-aed2-8d6da8d75094.jpg",
-          "source": "भारत"
-        },
-        {
-          "title": "मोदी सरकार ने उठाए ये क़दम फिर भी क्यों नहीं थम रहीं चीनी की क़ीमतें",
-          "link": "https://www.bbc.com/hindi/articles/c62436692x4o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 25 Aug 2026 07:50:01 GMT",
-          "description": "भारत में चीनी लंबे समय से राजनीतिक रूप से संवेदनशील उत्पाद रही है, क्योंकि इसका असर उत्तर प्रदेश, महाराष्ट्र और कर्नाटक जैसे प्रमुख चीनी उत्पादक राज्यों पर पड़ता है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/750c/live/fd6a5fa0-a054-11f1-94bd-930e18756ae0.jpg",
           "source": "भारत"
         },
         {
@@ -338,11 +338,19 @@
       "label": "विश्व",
       "items": [
         {
-          "title": "नेपाल के उत्तरी हिस्सों में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
+          "title": "नेपाल में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
           "link": "https://www.bbc.com/hindi/articles/c7v467vzpmmo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 26 Aug 2026 08:36:48 GMT",
+          "pubDate": "Wed, 26 Aug 2026 09:29:07 GMT",
           "description": "काठमांडू के उत्तर में तिब्बत की सीमा से लगे रसुवा में आई बाढ़ से कई गांवों के बह जाने की आशंका है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6bd2/live/72e08190-a11f-11f1-92eb-a9b3bbcf6f4a.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/90ab/live/5896cea0-a12b-11f1-aed2-8d6da8d75094.jpg",
+          "source": "विश्व"
+        },
+        {
+          "title": "'मुझे मेरा बच्चा दो, वरना यहां से नहीं उठूंगी': पाकिस्तान के अस्पताल में 14 नवजात बच्चों की मौत",
+          "link": "https://www.bbc.com/hindi/articles/cg596zyq97no?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 26 Aug 2026 09:25:14 GMT",
+          "description": "राजधानी इस्लामाबाद के सरकारी अस्पताल, पाकिस्तान इंस्टीट्यूट ऑफ़ मेडिकल साइंसेज (पीआईएमएस) के मैटरनल एंड चाइल्ड हेल्थ सेंटर में आग लगने से 14 नवजात बच्चों की मौत हुई है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9bdd/live/2ecaa390-a125-11f1-aed2-8d6da8d75094.jpg",
           "source": "विश्व"
         },
         {
@@ -350,7 +358,7 @@
           "link": "https://www.bbc.com/hindi/articles/cp93521mr5po?at_medium=RSS&at_campaign=rss",
           "pubDate": "Wed, 26 Aug 2026 08:18:05 GMT",
           "description": "विशेषज्ञों ने चेतावनी दी है कि फर्जी डॉक्टरों की सलाह का गंभीर प्रभाव पड़ सकता है और इससे \"बुजुर्गों को जानलेवा नुकसान हो सकता है\".",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8f0e/live/f8295fd0-a08d-11f1-a291-b542ee92de7c.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de3a/live/a2bf4b20-a12a-11f1-aed2-8d6da8d75094.png",
           "source": "विश्व"
         },
         {
@@ -455,14 +463,6 @@
           "pubDate": "Tue, 25 Aug 2026 09:01:51 GMT",
           "description": "कुछ घंटों की बारिश से ही गुरुग्राम में कई जगहों पर जलभराव के हालात देखे गए. इस शहर की प्लानिंग में ऐसी क्या ख़ामियां हैं जिनकी वजह से हर साल यही हाल होता है?",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2e6f/live/e686a920-a062-11f1-aed2-8d6da8d75094.jpg",
-          "source": "विश्व"
-        },
-        {
-          "title": "मोदी सरकार ने उठाए ये क़दम फिर भी क्यों नहीं थम रहीं चीनी की क़ीमतें",
-          "link": "https://www.bbc.com/hindi/articles/c62436692x4o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 25 Aug 2026 07:50:01 GMT",
-          "description": "भारत में चीनी लंबे समय से राजनीतिक रूप से संवेदनशील उत्पाद रही है, क्योंकि इसका असर उत्तर प्रदेश, महाराष्ट्र और कर्नाटक जैसे प्रमुख चीनी उत्पादक राज्यों पर पड़ता है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/750c/live/fd6a5fa0-a054-11f1-94bd-930e18756ae0.jpg",
           "source": "विश्व"
         },
         {
@@ -504,11 +504,19 @@
       "label": "खेल",
       "items": [
         {
-          "title": "नेपाल के उत्तरी हिस्सों में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
+          "title": "नेपाल में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
           "link": "https://www.bbc.com/hindi/articles/c7v467vzpmmo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 26 Aug 2026 08:36:48 GMT",
+          "pubDate": "Wed, 26 Aug 2026 09:29:07 GMT",
           "description": "काठमांडू के उत्तर में तिब्बत की सीमा से लगे रसुवा में आई बाढ़ से कई गांवों के बह जाने की आशंका है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6bd2/live/72e08190-a11f-11f1-92eb-a9b3bbcf6f4a.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/90ab/live/5896cea0-a12b-11f1-aed2-8d6da8d75094.jpg",
+          "source": "खेल"
+        },
+        {
+          "title": "'मुझे मेरा बच्चा दो, वरना यहां से नहीं उठूंगी': पाकिस्तान के अस्पताल में 14 नवजात बच्चों की मौत",
+          "link": "https://www.bbc.com/hindi/articles/cg596zyq97no?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 26 Aug 2026 09:25:14 GMT",
+          "description": "राजधानी इस्लामाबाद के सरकारी अस्पताल, पाकिस्तान इंस्टीट्यूट ऑफ़ मेडिकल साइंसेज (पीआईएमएस) के मैटरनल एंड चाइल्ड हेल्थ सेंटर में आग लगने से 14 नवजात बच्चों की मौत हुई है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9bdd/live/2ecaa390-a125-11f1-aed2-8d6da8d75094.jpg",
           "source": "खेल"
         },
         {
@@ -516,7 +524,7 @@
           "link": "https://www.bbc.com/hindi/articles/cp93521mr5po?at_medium=RSS&at_campaign=rss",
           "pubDate": "Wed, 26 Aug 2026 08:18:05 GMT",
           "description": "विशेषज्ञों ने चेतावनी दी है कि फर्जी डॉक्टरों की सलाह का गंभीर प्रभाव पड़ सकता है और इससे \"बुजुर्गों को जानलेवा नुकसान हो सकता है\".",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8f0e/live/f8295fd0-a08d-11f1-a291-b542ee92de7c.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de3a/live/a2bf4b20-a12a-11f1-aed2-8d6da8d75094.png",
           "source": "खेल"
         },
         {
@@ -621,14 +629,6 @@
           "pubDate": "Tue, 25 Aug 2026 09:01:51 GMT",
           "description": "कुछ घंटों की बारिश से ही गुरुग्राम में कई जगहों पर जलभराव के हालात देखे गए. इस शहर की प्लानिंग में ऐसी क्या ख़ामियां हैं जिनकी वजह से हर साल यही हाल होता है?",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2e6f/live/e686a920-a062-11f1-aed2-8d6da8d75094.jpg",
-          "source": "खेल"
-        },
-        {
-          "title": "मोदी सरकार ने उठाए ये क़दम फिर भी क्यों नहीं थम रहीं चीनी की क़ीमतें",
-          "link": "https://www.bbc.com/hindi/articles/c62436692x4o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 25 Aug 2026 07:50:01 GMT",
-          "description": "भारत में चीनी लंबे समय से राजनीतिक रूप से संवेदनशील उत्पाद रही है, क्योंकि इसका असर उत्तर प्रदेश, महाराष्ट्र और कर्नाटक जैसे प्रमुख चीनी उत्पादक राज्यों पर पड़ता है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/750c/live/fd6a5fa0-a054-11f1-94bd-930e18756ae0.jpg",
           "source": "खेल"
         },
         {
@@ -670,11 +670,19 @@
       "label": "व्यापार",
       "items": [
         {
-          "title": "नेपाल के उत्तरी हिस्सों में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
+          "title": "नेपाल में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
           "link": "https://www.bbc.com/hindi/articles/c7v467vzpmmo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 26 Aug 2026 08:36:48 GMT",
+          "pubDate": "Wed, 26 Aug 2026 09:29:07 GMT",
           "description": "काठमांडू के उत्तर में तिब्बत की सीमा से लगे रसुवा में आई बाढ़ से कई गांवों के बह जाने की आशंका है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6bd2/live/72e08190-a11f-11f1-92eb-a9b3bbcf6f4a.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/90ab/live/5896cea0-a12b-11f1-aed2-8d6da8d75094.jpg",
+          "source": "व्यापार"
+        },
+        {
+          "title": "'मुझे मेरा बच्चा दो, वरना यहां से नहीं उठूंगी': पाकिस्तान के अस्पताल में 14 नवजात बच्चों की मौत",
+          "link": "https://www.bbc.com/hindi/articles/cg596zyq97no?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 26 Aug 2026 09:25:14 GMT",
+          "description": "राजधानी इस्लामाबाद के सरकारी अस्पताल, पाकिस्तान इंस्टीट्यूट ऑफ़ मेडिकल साइंसेज (पीआईएमएस) के मैटरनल एंड चाइल्ड हेल्थ सेंटर में आग लगने से 14 नवजात बच्चों की मौत हुई है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9bdd/live/2ecaa390-a125-11f1-aed2-8d6da8d75094.jpg",
           "source": "व्यापार"
         },
         {
@@ -682,7 +690,7 @@
           "link": "https://www.bbc.com/hindi/articles/cp93521mr5po?at_medium=RSS&at_campaign=rss",
           "pubDate": "Wed, 26 Aug 2026 08:18:05 GMT",
           "description": "विशेषज्ञों ने चेतावनी दी है कि फर्जी डॉक्टरों की सलाह का गंभीर प्रभाव पड़ सकता है और इससे \"बुजुर्गों को जानलेवा नुकसान हो सकता है\".",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8f0e/live/f8295fd0-a08d-11f1-a291-b542ee92de7c.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de3a/live/a2bf4b20-a12a-11f1-aed2-8d6da8d75094.png",
           "source": "व्यापार"
         },
         {
@@ -787,14 +795,6 @@
           "pubDate": "Tue, 25 Aug 2026 09:01:51 GMT",
           "description": "कुछ घंटों की बारिश से ही गुरुग्राम में कई जगहों पर जलभराव के हालात देखे गए. इस शहर की प्लानिंग में ऐसी क्या ख़ामियां हैं जिनकी वजह से हर साल यही हाल होता है?",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2e6f/live/e686a920-a062-11f1-aed2-8d6da8d75094.jpg",
-          "source": "व्यापार"
-        },
-        {
-          "title": "मोदी सरकार ने उठाए ये क़दम फिर भी क्यों नहीं थम रहीं चीनी की क़ीमतें",
-          "link": "https://www.bbc.com/hindi/articles/c62436692x4o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 25 Aug 2026 07:50:01 GMT",
-          "description": "भारत में चीनी लंबे समय से राजनीतिक रूप से संवेदनशील उत्पाद रही है, क्योंकि इसका असर उत्तर प्रदेश, महाराष्ट्र और कर्नाटक जैसे प्रमुख चीनी उत्पादक राज्यों पर पड़ता है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/750c/live/fd6a5fa0-a054-11f1-94bd-930e18756ae0.jpg",
           "source": "व्यापार"
         },
         {
@@ -836,11 +836,19 @@
       "label": "मनोरंजन",
       "items": [
         {
-          "title": "नेपाल के उत्तरी हिस्सों में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
+          "title": "नेपाल में अचानक आई बाढ़ से भारी जान-माल के नुक़सान की आशंका, क्या  हैं ताज़ा हालात",
           "link": "https://www.bbc.com/hindi/articles/c7v467vzpmmo?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Wed, 26 Aug 2026 08:36:48 GMT",
+          "pubDate": "Wed, 26 Aug 2026 09:29:07 GMT",
           "description": "काठमांडू के उत्तर में तिब्बत की सीमा से लगे रसुवा में आई बाढ़ से कई गांवों के बह जाने की आशंका है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6bd2/live/72e08190-a11f-11f1-92eb-a9b3bbcf6f4a.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/90ab/live/5896cea0-a12b-11f1-aed2-8d6da8d75094.jpg",
+          "source": "मनोरंजन"
+        },
+        {
+          "title": "'मुझे मेरा बच्चा दो, वरना यहां से नहीं उठूंगी': पाकिस्तान के अस्पताल में 14 नवजात बच्चों की मौत",
+          "link": "https://www.bbc.com/hindi/articles/cg596zyq97no?at_medium=RSS&at_campaign=rss",
+          "pubDate": "Wed, 26 Aug 2026 09:25:14 GMT",
+          "description": "राजधानी इस्लामाबाद के सरकारी अस्पताल, पाकिस्तान इंस्टीट्यूट ऑफ़ मेडिकल साइंसेज (पीआईएमएस) के मैटरनल एंड चाइल्ड हेल्थ सेंटर में आग लगने से 14 नवजात बच्चों की मौत हुई है.",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9bdd/live/2ecaa390-a125-11f1-aed2-8d6da8d75094.jpg",
           "source": "मनोरंजन"
         },
         {
@@ -848,7 +856,7 @@
           "link": "https://www.bbc.com/hindi/articles/cp93521mr5po?at_medium=RSS&at_campaign=rss",
           "pubDate": "Wed, 26 Aug 2026 08:18:05 GMT",
           "description": "विशेषज्ञों ने चेतावनी दी है कि फर्जी डॉक्टरों की सलाह का गंभीर प्रभाव पड़ सकता है और इससे \"बुजुर्गों को जानलेवा नुकसान हो सकता है\".",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8f0e/live/f8295fd0-a08d-11f1-a291-b542ee92de7c.jpg",
+          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/de3a/live/a2bf4b20-a12a-11f1-aed2-8d6da8d75094.png",
           "source": "मनोरंजन"
         },
         {
@@ -953,14 +961,6 @@
           "pubDate": "Tue, 25 Aug 2026 09:01:51 GMT",
           "description": "कुछ घंटों की बारिश से ही गुरुग्राम में कई जगहों पर जलभराव के हालात देखे गए. इस शहर की प्लानिंग में ऐसी क्या ख़ामियां हैं जिनकी वजह से हर साल यही हाल होता है?",
           "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2e6f/live/e686a920-a062-11f1-aed2-8d6da8d75094.jpg",
-          "source": "मनोरंजन"
-        },
-        {
-          "title": "मोदी सरकार ने उठाए ये क़दम फिर भी क्यों नहीं थम रहीं चीनी की क़ीमतें",
-          "link": "https://www.bbc.com/hindi/articles/c62436692x4o?at_medium=RSS&at_campaign=rss",
-          "pubDate": "Tue, 25 Aug 2026 07:50:01 GMT",
-          "description": "भारत में चीनी लंबे समय से राजनीतिक रूप से संवेदनशील उत्पाद रही है, क्योंकि इसका असर उत्तर प्रदेश, महाराष्ट्र और कर्नाटक जैसे प्रमुख चीनी उत्पादक राज्यों पर पड़ता है.",
-          "image": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/750c/live/fd6a5fa0-a054-11f1-94bd-930e18756ae0.jpg",
           "source": "मनोरंजन"
         },
         {
