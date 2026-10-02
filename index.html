@@ -420,6 +420,7 @@ section.feed { margin-bottom: 36px; }
     'https://www.manzill.com/scripts/breaking/data/state.json',  // current
     'https://www.manzill.com/breaking/data/state.json',          // pre-Aug-2026
   ];
+  const BREAKING_PAGE_URL = 'https://www.manzill.com/breaking/';
 
   const $ = (s) => document.querySelector(s);
   const els = {
@@ -550,9 +551,6 @@ section.feed { margin-bottom: 36px; }
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       state.data = data;
-      // Kicker freshness stamp from the feed's generated_at.
-      const upd = document.getElementById('breaking-updated');
-      if (upd) { const rel = timeAgo(data.generated_at); upd.textContent = rel ? ` · अपडेट: ${rel}` : ''; }
       renderPanel();
     } catch (e) {
       els.content.innerHTML = `
@@ -578,6 +576,17 @@ section.feed { margin-bottom: 36px; }
         state.breakingTitle = t;
         const el = document.getElementById('breaking-title-text');   // headline span only — keeps the CTA
         if (el) el.textContent = t;
+        // generated_at is the moment /breaking was rendered (its "अंतिम अपडेट"). Microsecond
+        // precision; trim to milliseconds so every browser's Date parser accepts it.
+        const gen = String(j.generated_at || '').replace(/(\.\d{3})\d+/, '$1');
+        // Version the link by that render: /breaking is HTTP-cached for ~10 min, so a plain
+        // link can open the previous story right after this strip has moved to the new one.
+        const v = gen.replace(/\D/g, '').slice(0, 14);
+        const a = document.querySelector('.breaking-title');
+        if (a) a.href = BREAKING_PAGE_URL + (v ? '?v=' + v : '');
+        // Freshness stamp from /breaking's own clock, not news.json's.
+        const upd = document.getElementById('breaking-updated');
+        if (upd) { const rel = timeAgo(gen); upd.textContent = rel ? ` · अपडेट: ${rel}` : ''; }
         return;
       } catch { /* try the next candidate */ }
     }
