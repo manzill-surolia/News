@@ -73,6 +73,11 @@ Six sections, each up to 20 items, in this fixed order:
   deployment"** workflow. No custom deploy config.
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
   (`index.html` `load()` / `setInterval`), so the live page stays fresh between deploys.
+- **Breaking strip** (top of `index.html`) is not from `news.json`: `loadBreakingTitle()` reads
+  `lead.headline` from www.manzill.com's `/breaking` `state.json` (separate `Manzill` repo,
+  cache-busted), and its `अपडेट:` stamp + `?v=` link version come from that state's
+  `generated_at`. An open `/breaking` tab can lag the strip by up to ~15 min (its meta refresh +
+  HTTP cache) — that's expected, not a sync bug.
 
 `fetch-news.js` is defensive: it dedups items by normalized title, **keeps the previous
 section's items if a source returns empty**, and **refuses to overwrite `news.json` if
