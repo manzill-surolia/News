@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/2026/10/10/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-10-10T12:00:00+05:30</news:publication_date>
+      <news:title>जयपुर न्यूज़ — 10 अक्टूबर 2026</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/2026/10/09/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-10-09T12:00:00+05:30</news:publication_date>
       <news:title>जयपुर न्यूज़ — 9 अक्टूबर 2026</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/2026/10/08/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-10-08T12:00:00+05:30</news:publication_date>
-      <news:title>जयपुर न्यूज़ — 8 अक्टूबर 2026</news:title>
     </news:news>
   </url>
 </urlset>
