@@ -601,9 +601,13 @@ function dayChipLabel(e) {
 }
 
 // The footer, wrapped in site-links markers — a plain-text "साइट मैप" block that
-// mirrors the www.manzill.com/breaking footer (markup, red inline links, " · "
-// separators, small muted text; CSS in /site-links.css). Like /breaking it is
-// contextual: the day line lists the days of `focus` (a {year, month}) — a daily or
+// mirrors the www.manzill.com/breaking footer (markup, red inline links, small muted
+// text; CSS in /site-links.css). Under a faint top rule, every group (main pages ·
+// the month's days · each year's months · feeds · XML sitemaps) runs inline in ONE
+// paragraph that wraps across the full width, groups split by a thin "│" divider.
+// Each " · " / "│" is glued to the item before it with &nbsp; (a label to its first
+// link), so a wrapped line never starts with a separator or strands a label. Like /breaking it is
+// contextual: the day group lists the days of `focus` (a {year, month}) — a daily or
 // month page passes its own month, everything else the latest month. `dayTitle(e)`
 // gives each day link's tooltip (date — headline), as /breaking does.
 // No page count / latest-edition date, so a past month's pages stop changing; the
@@ -611,29 +615,33 @@ function dayChipLabel(e) {
 // month appears.
 function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
   const link = (href, text, attrs = '') => `<a href="${escapeHtml(href)}"${attrs}>${escapeHtml(text)}</a>`;
-  const dot = ' &middot; ';
+  const dot = '&nbsp;&middot; ';
+  const sep = '&nbsp;<span class="sl-sep" aria-hidden="true">│</span>\n      ';
+  // "<strong>label</strong> — links" (label, dash and first link glued together).
+  const group = (label, links) => `<strong>${label}</strong>&nbsp;&mdash;&nbsp;${links.join(dot)}`;
   const f = focus || editions[0];
   const monthDays = f ? editions.filter((e) => e.year === f.year && e.month === f.month) : [];
-  const dayLine = monthDays.length
-    ? `    <p><strong>${escapeHtml(hindiMonthLabel(f.year, f.month))}</strong> &mdash; ${monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
-      ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`)).join(dot)}</p>\n`
-    : '';
   const byYear = groupBy(editions, (e) => e.year);
-  const yearLines = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
-    const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
-    const monthLinks = months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m)));
-    return `    <p><strong>${link(`/${year}/`, String(year))}</strong> &mdash; ${monthLinks.join(dot)}</p>`;
-  });
+  const groups = [
+    [link('/', 'होम — ताज़ा खबरें'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot),
+    monthDays.length && group(escapeHtml(hindiMonthLabel(f.year, f.month)), monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
+      ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`))),
+    ...[...byYear.keys()].sort((a, b) => b - a).map((year) => {
+      const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
+      return group(link(`/${year}/`, String(year)), months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m))));
+    }),
+    `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
+    `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
+  ].filter(Boolean);
   // © year follows the newest edition (not the clock) so the block stays stable.
   const year = editions[0] ? editions[0].year : editionForDate(new Date()).year;
   return `<!-- site-links:start -->
 <footer class="site-links">
   <nav class="sitemap" aria-label="साइट मैप">
     <div class="section-head"><h2>साइट मैप</h2></div>
-    <p>${[link('/', 'होम — ताज़ा खबरें'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot)}</p>
-${dayLine}${yearLines.join('\n')}
-    <p>ताज़ा खबरें सीधे पाने के लिए: ${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}</p>
-    <p>सर्च इंजन के लिए: ${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}</p>
+    <p class="sl-flow">
+      ${groups.join(sep)}
+    </p>
   </nav>
   <p>&copy; ${year} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}</p>
 </footer>
