@@ -20,6 +20,7 @@ There are **two faces** that share one data file (`news.json`) and one visual sy
 
 ```
 index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated footer
+site-links.css             Shared styles for the site-wide footer + /sitemap/ page (single source)
 news.json                  Current feed data (regenerated every ~20 min by CI)
 scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
@@ -64,7 +65,7 @@ Six sections, each up to 20 items, in this fixed order:
   noon cron missed it, otherwise a no-op). Commits `chore: refresh news feed`.
 - **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
   authoritative `gen-daily.js` run: writes today's snapshot and rebuilds all listing
-  pages + `sitemap/` + both sitemaps + `editions.xml` + the homepage footer.
+  pages + `sitemap/` + both sitemaps + `editions.xml` + the footer on every page.
   Commits `chore: daily news snapshot`.
 - **RSS feeds** — `feed.xml` (combined live headlines, all `news.json` items) is written on
   **every** `gen-daily.js` run, *before* the `SNAPSHOT_ONLY_IF_MISSING` early-return, so it
@@ -91,7 +92,7 @@ Pure Node string templating, **no dependencies**. Reads `news.json`, writes HTML
 
 Key pieces:
 - `pageHead({title, description, canonical, jsonLd})` — shared `<head>` (+ inline
-  `BASE_CSS`); injects optional JSON-LD.
+  `BASE_CSS` and the `/site-links.css` link); injects optional JSON-LD.
 - `renderSection` / `imageCard` / `textCard` — card rendering. `TEXT_ONLY = {jaipur}`
   renders as text cards; others get image cards.
 - `buildDailyPage` (adds a `NewsArticle` JSON-LD via `newsArticleJsonLd`),
@@ -100,31 +101,39 @@ Key pieces:
 - `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
   (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.
 - `scanEditions()` discovers dated pages by walking `YYYY/MM/DD/` folders.
-- `dayNavBlock` / `patchDayNav` — the daily pages' header edition nav (`← पिछला अंक` /
-  `अगला अंक →`), wrapped in `<!-- day-nav:start/end -->` markers. `patchDayNav` rewrites
-  just that strip on an already-written (frozen) page from the editions list, so the
-  forward arrow gains the real next edition once it exists (home is only the latest
-  page's fallback). See the invariant below.
+- `dayNavBlock` — the daily pages' header edition nav (`← पिछला अंक` / `अगला अंक →`),
+  wrapped in `<!-- day-nav:start/end -->` markers.
+- `patchDailyPage(e, prev, next, footer)` — refreshes the generated strips of an
+  already-written (frozen) daily page in one read/write: the day-nav (so the forward arrow
+  gains the real next edition once it exists; home is only the latest page's fallback) and
+  the site-links footer. It also self-backfills older pages: inserts the `/site-links.css`
+  link before `</head>` and empty `site-links` markers before `</body>` when missing. See
+  the invariant below.
 - `rebuildSitePages(editions, today)` — the full-run tail of `main()`: listing pages,
-  `sitemap/`, both XML sitemaps, `editions.xml`, `patchDayNav` on every daily page and
-  `patchHomeLinks`. It never writes a day's news content, so it can be run on its own to
+  `sitemap/`, both XML sitemaps, `editions.xml`, `patchDailyPage` on every daily page and
+  `patchHomeFooter`. It never writes a day's news content, so it can be run on its own to
   apply a template change **without overwriting today's noon snapshot** (running the
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
-- **Site links** — `RELATED_LINKS` (ब्रेकिंग न्यूज़ → www.manzill.com/breaking/), `FEED_LINKS`
-  and `SITEMAP_FILES` are shared by:
-  - `homeLinksBlock` / `patchHomeLinks` — the **homepage footer** (संबंधित पेज → साइटमैप →
-    फ़ीड्स), generated into `index.html` between `<!-- home-links:start/end -->` markers.
-    It carries the latest-edition card and the year/month chips, so it is refreshed on each
-    full run. **Don't hand-edit inside the markers** — edit `homeLinksBlock` and run the
-    one-off above. The footer CSS lives in `index.html`'s `<style>`.
-  - `buildSitemapPage` — the HTML sitemap `/sitemap/` (all pages, newest first). Its card/
-    chip CSS is `LINKS_CSS`, passed via `pageHead({ extraCss })` so other pages' CSS is
-    unchanged. Keep `LINKS_CSS` and the matching rules in `index.html` in sync.
+- **Site-wide footer** — `siteLinksBlock(editions)`: **साइटमैप** (होम · पुराने अंक · साइटमैप
+  chips, a year chip + month chips per year, "पूरा साइटमैप →", XML sitemap links) and
+  **फ़ीड्स** (`FEED_LINKS` RSS cards), between `<!-- site-links:start/end -->` markers. The
+  **same block on every page**: listing pages + `/sitemap/` emit it directly (they're fully
+  rewritten); daily pages get it via `patchDailyPage`; `index.html` via `patchHomeFooter`.
+  There is intentionally **no संबंधित पेज (related pages)** section anywhere, and the block
+  has no page count / latest-edition date — so it only changes when a new month or year
+  appears (then every page gets a one-line diff, once a month). **Don't hand-edit inside
+  the markers** — edit `siteLinksBlock` / `FEED_LINKS` / `SITEMAP_FILES` and run the
+  `rebuildSitePages` one-off above.
+- `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज, feeds + XML sitemaps, then
+  every year → month → day, newest first).
+- **`/site-links.css`** is the single source for the footer + `/sitemap/` styles (`.link-card`,
+  `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
+  `pageHead`, and patched into frozen daily pages — so restyling never needs a backfill.
+  Colours come from each page's own `:root` tokens (dark mode included).
 - **Listing** pages (`archive/`, `YYYY/`, `YYYY/MM/`) carry the `जयपुर न्यूज़ आर्काइव`
   eyebrow label; **daily** pages and `/sitemap/` do not (daily pages use the prev/next nav
-  instead). All generated pages have **no footer** (the site-links footer lives only on
-  `index.html`).
+  instead).
 
 ### ⚠️ Critical invariant: past dated pages are FROZEN
 
@@ -135,12 +144,14 @@ you must edit that file directly (a backfill).** Listing pages (`archive/`, `YYY
 `YYYY/MM/`), `sitemap/`, both XML sitemaps and the homepage footer *are* rebuilt from disk on
 every full run, so template changes to them apply automatically.
 
-**One exception:** the header edition-nav strip (between `<!-- day-nav:start/end -->`) of
-*every* daily page is re-derived from the editions list and re-patched on each run by
-`patchDayNav` (this is how a page's `अगला अंक →` starts as home and later points to the
-real next edition). Pages predating this feature lack the markers, so `patchDayNav` skips
-them — they need a one-time backfill (add the markers + nav + `.day-nav`/`.nav-link` CSS)
-before the auto-patcher can maintain them.
+**Exceptions — generated strips inside frozen pages**, re-derived and re-patched on every
+full run by `patchDailyPage` (news content is never touched):
+- the header edition-nav strip (between `<!-- day-nav:start/end -->`) — this is how a page's
+  `अगला अंक →` starts as home and later points to the real next edition. Pages predating
+  this feature lack the markers and are skipped; they'd need a one-time backfill (markers +
+  nav + `.day-nav`/`.nav-link` CSS).
+- the site-wide footer (between `<!-- site-links:start/end -->`) and the `/site-links.css`
+  `<link>` in `<head>` — both inserted automatically if missing, so no manual backfill.
 
 ## Conventions
 
@@ -148,8 +159,9 @@ before the auto-patcher can maintain them.
   logo. All timestamps/labels are IST; daily snapshots are the "noon 12 बजे" edition.
 - **Intentional duplication:** `index.html` (SPA) and `gen-daily.js` (static) each carry
   their own copy of the card/section patterns. Homepage cards link out and it keeps its own
-  breaking-news card + site-links footer; archive pages are plain-text and have neither.
-  When changing shared look-and-feel, update **both**.
+  breaking-news card; archive pages are plain-text. When changing shared look-and-feel,
+  update **both**. (Exception: the site-wide footer's markup comes from `siteLinksBlock`
+  and its styles from `/site-links.css`, shared by every page.)
 - **SEO surface:** per-page `<title>`/description, `rel=canonical`, OG/Twitter, `robots:
     index,follow`, two sitemaps, two RSS feeds (`feed.xml`, `editions.xml`) advertised via
   `<link rel="alternate" type="application/rss+xml">` in both `index.html` and `pageHead`,
@@ -162,10 +174,11 @@ before the auto-patcher can maintain them.
 - **Change how daily/archive pages look** → edit the builders in `scripts/gen-daily.js`,
   run `node scripts/gen-daily.js`, then **backfill any existing frozen `YYYY/MM/DD/`
   pages** by editing them directly (they won't be regenerated).
-- **Change the homepage footer / `/sitemap/` links** → edit `RELATED_LINKS` / `FEED_LINKS` /
-  `SITEMAP_FILES` or `homeLinksBlock` / `buildSitemapPage` in `scripts/gen-daily.js`, then run
-  the `rebuildSitePages` one-off (see the generator section) and commit `index.html` +
-  `sitemap/`.
+- **Change the site-wide footer / `/sitemap/`** → markup: `siteLinksBlock` / `FEED_LINKS` /
+  `SITEMAP_FILES` / `buildSitemapPage` in `scripts/gen-daily.js`, then run the
+  `rebuildSitePages` one-off (see the generator section) and commit everything it touches
+  (`index.html`, listing pages, `sitemap/`, every `YYYY/MM/DD/` page). Styles only: edit
+  `site-links.css` — no regeneration needed.
 - **Add / remove a news category or source** → edit `SOURCES` in `scripts/fetch-news.js`
   (`id`/`label` flow through `news.json` to both faces). Keep `TEXT_ONLY` in
   `gen-daily.js` + homepage in sync if a text-only section changes.
