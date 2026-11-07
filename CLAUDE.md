@@ -197,3 +197,12 @@ GitHub Pages serves `main`; custom domain via `CNAME` (news.manzill.com). There 
 build step** beyond the scripts — committing to `main` auto-deploys. A transient
 `Deployment failed, try again later.` on the Pages workflow is a known GitHub-side flake:
 **re-run the failed job**, don't change code.
+
+## PR workflow (owner's standing instruction)
+
+The repo owner has asked Claude to **merge its own PRs without waiting for approval**. After
+pushing a change: open the PR, run the checks described above (e.g. `node --check`, the
+`rebuildSitePages` one-off with an idempotency re-run, link check, a Playwright look at the
+affected pages), confirm the PR is mergeable (no conflicts), mark it ready for review and
+merge it with a **merge commit** (the repo's existing convention). If something is red or
+conflicted, fix it first — never merge a broken or conflicting PR.
