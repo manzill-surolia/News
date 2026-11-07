@@ -5,14 +5,15 @@
    :root tokens (which also handle dark mode); the fallbacks are the light theme. */
 
 /* Footer — plain-text "साइट मैप" block, matching the www.manzill.com/breaking footer:
-   a faint rule above the heading, then every link group in ONE paragraph (.sl-flow)
-   that wraps across the full width, groups split by a thin "│" (.sl-sep). */
+   a faint rule above the heading, then everything — every link group and the © line
+   (.sl-nw, kept on one line) — in ONE paragraph (.sl-flow) that wraps across the full
+   width, groups split by a thin "│" (.sl-sep). */
 footer.site-links { max-width: var(--maxw, 1100px); margin: 0 auto; padding: 0 16px 48px; font-size: .82rem; color: var(--muted, #6b6b6b); }
 footer.site-links a { color: var(--brand, #b71c1c); font-weight: 600; }
 footer.site-links .sitemap { border-top: 1px solid var(--border, #e5e5e5); padding-top: 24px; }
 footer.site-links .sl-flow { line-height: 2; margin: 0 0 12px; }
 /* Wrap only between items, never inside a link or a label ("नवंबर 2026"). */
-footer.site-links .sl-flow a, footer.site-links .sl-flow strong { white-space: nowrap; }
+footer.site-links .sl-flow a, footer.site-links .sl-flow strong, footer.site-links .sl-nw { white-space: nowrap; }
 footer.site-links .sl-sep { color: var(--muted, #6b6b6b); opacity: .45; margin: 0 .55em; font-weight: 400; }
 /* The year label ("2026 — …") reads like /breaking's muted bold "नवंबर 2026", but stays a link. */
 footer.site-links strong a { color: inherit; font-weight: inherit; }
