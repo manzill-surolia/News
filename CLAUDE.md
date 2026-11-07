@@ -115,19 +115,23 @@ Key pieces:
   apply a template change **without overwriting today's noon snapshot** (running the
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
-- **Site-wide footer** — `siteLinksBlock(editions)`: **साइटमैप** (होम · पुराने अंक · साइटमैप
-  chips, a year chip + month chips per year, "पूरा साइटमैप →", XML sitemap links) and
-  **फ़ीड्स** (`FEED_LINKS` RSS cards), between `<!-- site-links:start/end -->` markers. The
-  **same block on every page**: listing pages + `/sitemap/` emit it directly (they're fully
-  rewritten); daily pages get it via `patchDailyPage`; `index.html` via `patchHomeFooter`.
-  There is intentionally **no संबंधित पेज (related pages)** section anywhere, and the block
-  has no page count / latest-edition date — so it only changes when a new month or year
-  appears (then every page gets a one-line diff, once a month). **Don't hand-edit inside
-  the markers** — edit `siteLinksBlock` / `FEED_LINKS` / `SITEMAP_FILES` and run the
-  `rebuildSitePages` one-off above.
+- **Site-wide footer** — `siteLinksBlock(editions)`: a plain-text **साइट मैप** block styled
+  like the www.manzill.com/breaking footer (heading with red left bar; red inline links with
+  " · " separators; small muted text). Lines: होम · पुराने अंक · पूरा साइटमैप; one line per
+  year (`2026 — नवंबर · अक्टूबर · …`); RSS feeds (`FEED_LINKS[].short`); XML sitemaps
+  (`SITEMAP_FILES`); then `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill`
+  (`CORRECTIONS_URL`). Wrapped in `<!-- site-links:start/end -->` markers. The **same block
+  on every page**: listing pages + `/sitemap/` emit it directly (they're fully rewritten);
+  daily pages get it via `patchDailyPage`; `index.html` via `patchHomeFooter`. There is
+  intentionally **no संबंधित पेज (related pages)** section anywhere, and the block has no
+  page count / latest-edition date (the © year is the newest edition's year) — so it only
+  changes when a new month or year appears (then every page gets a one-line diff, once a
+  month). **Don't hand-edit inside the markers** — edit `siteLinksBlock` / `FEED_LINKS` /
+  `SITEMAP_FILES` and run the `rebuildSitePages` one-off above.
 - `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज, feeds + XML sitemaps, then
   every year → month → day, newest first).
-- **`/site-links.css`** is the single source for the footer + `/sitemap/` styles (`.link-card`,
+- **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
+  /breaking's `footer` + `.section-head` rules) and the `/sitemap/` page styles (`.link-card`,
   `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
   `pageHead`, and patched into frozen daily pages — so restyling never needs a backfill.
   Colours come from each page's own `:root` tokens (dark mode included).

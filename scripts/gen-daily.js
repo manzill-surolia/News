@@ -29,14 +29,18 @@ const SHOW = ['jaipur', 'india'];
 
 // Links shared by the site-wide footer (siteLinksBlock) and the HTML sitemap
 // page (buildSitemapPage). Edit here, not in index.html or the daily pages.
+// `label`/`desc`/`badge` are for the /sitemap/ page cards; `short` is the footer link text.
 const FEED_LINKS = [
-  { href: '/feed.xml', label: 'ताज़ा खबरें', desc: 'हर 20 मिनट पर अपडेट होने वाली सभी खबरें', badge: 'RSS' },
-  { href: '/editions.xml', label: 'दैनिक अंक', desc: 'हर दिन दोपहर 12 बजे का नया अंक', badge: 'RSS' },
+  { href: '/feed.xml', label: 'ताज़ा खबरें', short: 'आरएसएस फ़ीड', desc: 'हर 20 मिनट पर अपडेट होने वाली सभी खबरें', badge: 'RSS' },
+  { href: '/editions.xml', label: 'दैनिक अंक', short: 'दैनिक अंक फ़ीड', desc: 'हर दिन दोपहर 12 बजे का नया अंक', badge: 'RSS' },
 ];
 const SITEMAP_FILES = [
   { href: '/sitemap.xml', label: 'XML साइटमैप', desc: 'सर्च इंजन के लिए साइट के सभी पेज', badge: 'XML' },
   { href: '/news-sitemap.xml', label: 'Google News साइटमैप', desc: 'पिछले 2 दिनों के दैनिक अंक', badge: 'XML' },
 ];
+
+// Footer "सुधार/आपत्ति" (corrections) contact — same as www.manzill.com/breaking.
+const CORRECTIONS_URL = 'https://x.com/manzill';
 
 // Generated, marker-delimited strips that are re-patched into already-written
 // (frozen) pages on every full run — see patchDailyPage / patchHomeFooter.
@@ -583,33 +587,32 @@ function dayChipLabel(e) {
   return `${dm} · ${wd}`;
 }
 
-// The footer, wrapped in site-links markers. Deliberately has no page count and
-// no latest-edition date: it only changes when a new month (or year) appears, so
-// the daily run doesn't rewrite every frozen page. Identical on every page.
+// The footer, wrapped in site-links markers — plain-text "साइट मैप" block styled
+// like the www.manzill.com/breaking footer (red inline links, " · " separators,
+// small muted text; CSS in /site-links.css). Deliberately has no page count and no
+// latest-edition date: it only changes when a new month (or year) appears, so the
+// daily run doesn't rewrite every frozen page. Identical on every page.
 function siteLinksBlock(editions) {
+  const link = (href, text) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+  const dot = ' &middot; ';
   const byYear = groupBy(editions, (e) => e.year);
-  const yearRows = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
+  const yearLines = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
     const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
-    const chips = months.map((m) => `<a class="chip" href="/${year}/${pad2(m)}/">${escapeHtml(hindiMonthName(m))}</a>`);
-    return `      <div class="chip-row"><a class="chip chip-year" href="/${year}/">${year}</a>${chips.join('')}</div>`;
+    const monthLinks = months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m)));
+    return `    <p><strong>${link(`/${year}/`, String(year))}</strong> &mdash; ${monthLinks.join(dot)}</p>`;
   });
-  const xml = SITEMAP_FILES.map((f) => `<a href="${escapeHtml(f.href)}">${escapeHtml(f.label)}</a>`).join(' · ');
+  // © year follows the newest edition (not the clock) so the block stays stable.
+  const year = editions[0] ? editions[0].year : editionForDate(new Date()).year;
   return `<!-- site-links:start -->
-<footer class="site-links" aria-label="साइट लिंक">
-  <div class="links-wrap">
-    <section class="links-sec">
-      <h2 class="sec-label">साइटमैप</h2>
-      <div class="chip-row"><a class="chip" href="/">होम</a><a class="chip" href="/archive/">पुराने अंक</a><a class="chip" href="/sitemap/">साइटमैप</a></div>
-${yearRows.join('\n')}
-      <p class="sm-more"><a class="sm-all" href="/sitemap/">पूरा साइटमैप →</a><span>${xml}</span></p>
-    </section>
-    <section class="links-sec">
-      <h2 class="sec-label">फ़ीड्स</h2>
-      <div class="link-grid">
-        ${FEED_LINKS.map(linkCard).join('\n        ')}
-      </div>
-    </section>
-  </div>
+<footer class="site-links">
+  <nav class="sitemap" aria-label="साइट मैप">
+    <div class="section-head"><h2>साइट मैप</h2></div>
+    <p>${[link('/', 'होम — ताज़ा खबरें'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot)}</p>
+${yearLines.join('\n')}
+    <p>ताज़ा खबरें सीधे पाने के लिए: ${FEED_LINKS.map((f) => link(f.href, f.short)).join(dot)}</p>
+    <p>सर्च इंजन के लिए: ${SITEMAP_FILES.map((f) => link(f.href, f.label)).join(dot)}</p>
+  </nav>
+  <p>&copy; ${year} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}</p>
 </footer>
 <!-- site-links:end -->`;
 }
