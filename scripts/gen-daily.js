@@ -605,8 +605,8 @@ function dayChipLabel(e) {
 // text; CSS in /site-links.css). Under a faint top rule, every group (main pages ·
 // the month's days · each year's months · feeds · XML sitemaps) runs inline in ONE
 // paragraph that wraps across the full width, groups split by a thin "│" divider.
-// Each " · " / "│" is glued to the item before it with &nbsp;, so a wrapped line
-// never starts with a separator. Like /breaking it is
+// Each " · " / "│" is glued to the item before it with &nbsp; (a label to its first
+// link), so a wrapped line never starts with a separator or strands a label. Like /breaking it is
 // contextual: the day group lists the days of `focus` (a {year, month}) — a daily or
 // month page passes its own month, everything else the latest month. `dayTitle(e)`
 // gives each day link's tooltip (date — headline), as /breaking does.
@@ -617,8 +617,8 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
   const link = (href, text, attrs = '') => `<a href="${escapeHtml(href)}"${attrs}>${escapeHtml(text)}</a>`;
   const dot = '&nbsp;&middot; ';
   const sep = '&nbsp;<span class="sl-sep" aria-hidden="true">│</span>\n      ';
-  // "<strong>label</strong> — links" (the dash is glued to its label).
-  const group = (label, links) => `<strong>${label}</strong>&nbsp;&mdash; ${links.join(dot)}`;
+  // "<strong>label</strong> — links" (label, dash and first link glued together).
+  const group = (label, links) => `<strong>${label}</strong>&nbsp;&mdash;&nbsp;${links.join(dot)}`;
   const f = focus || editions[0];
   const monthDays = f ? editions.filter((e) => e.year === f.year && e.month === f.month) : [];
   const byYear = groupBy(editions, (e) => e.year);
@@ -630,8 +630,8 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
       const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
       return group(link(`/${year}/`, String(year)), months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m))));
     }),
-    `<strong>फ़ीड:</strong> ${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
-    `<strong>सर्च इंजन:</strong> ${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
+    `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
+    `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
   ].filter(Boolean);
   // © year follows the newest edition (not the clock) so the block stays stable.
   const year = editions[0] ? editions[0].year : editionForDate(new Date()).year;
