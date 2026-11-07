@@ -27,6 +27,20 @@ const TEXT_ONLY = new Set(['jaipur']);
 // Sections shown on a daily snapshot, in order — mirrors the homepage (Jaipur + India).
 const SHOW = ['jaipur', 'india'];
 
+// Site-wide links shared by the homepage footer (homeLinksBlock) and the HTML
+// sitemap page (buildSitemapPage). Edit here, not in index.html.
+const RELATED_LINKS = [
+  { href: 'https://www.manzill.com/breaking/', label: 'ब्रेकिंग न्यूज़', desc: 'जयपुर-राजस्थान की सबसे ताज़ा बड़ी खबर, विस्तार से', external: true },
+];
+const FEED_LINKS = [
+  { href: '/feed.xml', label: 'ताज़ा खबरें', desc: 'हर 20 मिनट पर अपडेट होने वाली सभी खबरें', badge: 'RSS' },
+  { href: '/editions.xml', label: 'दैनिक अंक', desc: 'हर दिन दोपहर 12 बजे का नया अंक', badge: 'RSS' },
+];
+const SITEMAP_FILES = [
+  { href: '/sitemap.xml', label: 'XML साइटमैप', desc: 'सर्च इंजन के लिए साइट के सभी पेज', badge: 'XML' },
+  { href: '/news-sitemap.xml', label: 'Google News साइटमैप', desc: 'पिछले 2 दिनों के दैनिक अंक', badge: 'XML' },
+];
+
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
 
 function escapeHtml(s) {
@@ -251,7 +265,7 @@ function renderSection(sec) {
     </section>`;
 }
 
-function pageHead({ title, description, canonical, jsonLd }) {
+function pageHead({ title, description, canonical, jsonLd, extraCss }) {
   return `<!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -284,7 +298,7 @@ function pageHead({ title, description, canonical, jsonLd }) {
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — ताज़ा खबरें (RSS)" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — दैनिक अंक (RSS)" href="/editions.xml">
 ${jsonLd ? `<script type="application/ld+json">\n${jsonLd}\n</script>\n` : ''}<style>
-${BASE_CSS}
+${BASE_CSS}${extraCss ? `\n${extraCss}` : ''}
 </style>
 </head>`;
 }
@@ -522,6 +536,178 @@ function buildYearPage(year, editions) {
   return pageHead({ title, description, canonical }) + body + '\n';
 }
 
+// ---------------------------------------------------------------------------
+// Site links: the homepage footer (संबंधित पेज / साइटमैप / फ़ीड्स) and the HTML
+// sitemap page (/sitemap/). Both are rebuilt from the editions list on every
+// full run, so the latest-edition link and the year/month list stay current.
+// ---------------------------------------------------------------------------
+
+// Card/chip styles for the generated sitemap page. index.html carries its own
+// copy (same class names) in its <style> block — keep the two in sync.
+const LINKS_CSS = `
+.link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.link-card { display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+.link-card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+.link-card .lc-title { font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.link-card .lc-desc { font-size: .84rem; color: var(--muted); }
+.link-card .ext { color: var(--brand); }
+.badge-tag { font-size: .66rem; font-weight: 800; letter-spacing: .06em; background: var(--accent); color: #1a1a1a; padding: 2px 7px; border-radius: 4px; }
+.chip { display: inline-block; font-size: .85rem; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.chip:hover { border-color: var(--brand); color: var(--brand); }
+.sm-year { font-size: 1.1rem; font-weight: 800; margin: 22px 0 6px; }
+.sm-month { font-size: .95rem; font-weight: 700; margin: 14px 0 8px; color: var(--brand); }
+.sm-year .count, .sm-month .count { color: var(--muted); font-weight: 400; font-size: .82rem; }
+.sm-year a:hover, .sm-month a:hover, .hero .sub a:hover { text-decoration: underline; }
+.day-grid { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.day-grid .chip { display: block; text-align: center; }
+`.trim();
+
+function linkCard({ href, label, desc, external, badge }) {
+  return `<a class="link-card" href="${escapeHtml(href)}">`
+    + `<span class="lc-title">${badge ? `<span class="badge-tag">${escapeHtml(badge)}</span>` : ''}${escapeHtml(label)}`
+    + `${external ? ' <span class="ext" aria-hidden="true">↗</span>' : ''}</span>`
+    + `${desc ? `<span class="lc-desc">${escapeHtml(desc)}</span>` : ''}</a>`;
+}
+
+// Home + archive + sitemap + one page per year, month and day edition.
+function sitePageCount(editions) {
+  const years = groupBy(editions, (e) => e.year).size;
+  const months = groupBy(editions, (e) => `${e.year}/${e.month}`).size;
+  return 3 + years + months + editions.length;
+}
+
+// "7 नवंबर · शनिवार" — compact day label for the sitemap page's day grid.
+function dayChipLabel(e) {
+  const d = dateForEdition(e);
+  const dm = new Intl.DateTimeFormat('hi-IN', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(d);
+  const wd = new Intl.DateTimeFormat('hi-IN', { timeZone: 'UTC', weekday: 'long' }).format(d);
+  return `${dm} · ${wd}`;
+}
+
+// Latest-edition card (shared by the footer and the sitemap page); null when empty.
+function latestEditionLink(editions) {
+  const e = editions[0];
+  return e ? {
+    href: `/${editionPath(e)}/`,
+    label: 'ताज़ा दैनिक अंक',
+    desc: `${hindiDateLabel(e)} · दोपहर 12 बजे का स्नैपशॉट`,
+  } : null;
+}
+
+// Homepage footer, wrapped in markers so patchHomeLinks() can refresh it inside
+// index.html. Order is fixed: related pages → sitemap → feeds.
+function homeLinksBlock(editions) {
+  const related = [
+    ...RELATED_LINKS,
+    latestEditionLink(editions),
+    { href: '/archive/', label: 'पुराने अंक', desc: `सभी दैनिक अंकों का संग्रह (${editions.length})` },
+  ].filter(Boolean);
+  const byYear = groupBy(editions, (e) => e.year);
+  const yearRows = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
+    const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
+    const chips = months.map((m) => `<a class="chip" href="/${year}/${pad2(m)}/">${escapeHtml(hindiMonthName(m))}</a>`);
+    return `      <div class="chip-row"><a class="chip chip-year" href="/${year}/">${year}</a>${chips.join('')}</div>`;
+  });
+  const xml = SITEMAP_FILES.map((f) => `<a href="${escapeHtml(f.href)}">${escapeHtml(f.label)}</a>`).join(' · ');
+  return `<!-- home-links:start -->
+<footer class="site-links" aria-label="साइट लिंक">
+  <div class="links-wrap">
+    <section class="links-sec">
+      <h2 class="sec-label">संबंधित पेज</h2>
+      <div class="link-grid">
+        ${related.map(linkCard).join('\n        ')}
+      </div>
+    </section>
+    <section class="links-sec">
+      <h2 class="sec-label">साइटमैप</h2>
+      <div class="chip-row"><a class="chip" href="/">होम</a><a class="chip" href="/archive/">पुराने अंक</a><a class="chip" href="/sitemap/">साइटमैप</a></div>
+${yearRows.join('\n')}
+      <p class="sm-more"><a class="sm-all" href="/sitemap/">पूरा साइटमैप — सभी ${sitePageCount(editions)} पेज →</a><span>${xml}</span></p>
+    </section>
+    <section class="links-sec">
+      <h2 class="sec-label">फ़ीड्स</h2>
+      <div class="link-grid">
+        ${FEED_LINKS.map(linkCard).join('\n        ')}
+      </div>
+    </section>
+  </div>
+</footer>
+<!-- home-links:end -->`;
+}
+
+// Refresh the marker-delimited footer inside index.html. Writes only on change
+// (no git churn on re-runs); warns and skips if the markers have gone missing.
+function patchHomeLinks(editions) {
+  const f = path.join(ROOT, 'index.html');
+  const re = /<!-- home-links:start -->[\s\S]*?<!-- home-links:end -->/;
+  const html = fs.readFileSync(f, 'utf8');
+  if (!re.test(html)) {
+    console.warn('index.html has no <!-- home-links:start/end --> markers — footer not updated.');
+    return;
+  }
+  const updated = html.replace(re, () => homeLinksBlock(editions));
+  if (updated !== html) fs.writeFileSync(f, updated);
+}
+
+// HTML sitemap (/sitemap/): every page on the site — main pages, related pages,
+// feeds + XML sitemaps, then every year → month → day edition, newest first.
+function buildSitemapPage(editions) {
+  const canonical = `${SITE}/sitemap/`;
+  const total = sitePageCount(editions);
+  const title = 'साइटमैप — जयपुर न्यूज़ के सभी पेज';
+  const description = `जयपुर न्यूज़ के सभी ${total} पेज एक जगह — होम, पुराने अंक, हर साल, महीने और दिन के दैनिक अंक, RSS फ़ीड्स और साइटमैप।`;
+  const mainPages = [
+    { href: '/', label: 'होम', desc: 'जयपुर और भारत की ताज़ा खबरें, हर 20 मिनट पर अपडेट' },
+    latestEditionLink(editions),
+    { href: '/archive/', label: 'पुराने अंक', desc: `सभी दैनिक अंकों का संग्रह (${editions.length})` },
+  ].filter(Boolean);
+  const section = (heading, inner, count) => `
+  <section class="feed">
+    <div class="section-head">
+      <h2>${escapeHtml(heading)}</h2>${count ? `\n      <span class="count">${escapeHtml(count)}</span>` : ''}
+    </div>
+    ${inner}
+  </section>`;
+  const grid = (links) => `<div class="link-grid">
+      ${links.map(linkCard).join('\n      ')}
+    </div>`;
+  const byYear = groupBy(editions, (e) => e.year);
+  const years = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
+    const yEds = byYear.get(year);
+    const byMonth = groupBy(yEds, (e) => e.month);
+    const months = [...byMonth.keys()].sort((a, b) => b - a).map((m) => {
+      const mEds = byMonth.get(m);
+      return `<h4 class="sm-month"><a href="/${year}/${pad2(m)}/">${escapeHtml(hindiMonthLabel(year, m))}</a> <span class="count">(${mEds.length})</span></h4>
+    <ul class="day-grid">
+      ${mEds.map((e) => `<li><a class="chip" href="/${editionPath(e)}/">${escapeHtml(dayChipLabel(e))}</a></li>`).join('\n      ')}
+    </ul>`;
+    });
+    return `<h3 class="sm-year"><a href="/${year}/">${year}</a> <span class="count">(${yEds.length} अंक)</span></h3>
+    ${months.join('\n    ')}`;
+  });
+  const days = years.length ? years.join('\n    ') : '<p class="archive-empty">अभी कोई अंक संग्रहीत नहीं है।</p>';
+  const body = `
+<body>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="जयपुर न्यूज़ — होम">
+      <span class="logo">ज</span>
+      <span>जयपुर न्यूज़</span>
+    </a>
+    <a class="home-link" href="/">← होम</a>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <h1>साइटमैप</h1>
+    <p class="sub">जयपुर न्यूज़ के सभी ${total} पेज · <a href="/archive/">सभी अंक</a></p>
+  </div>${section('मुख्य पेज', grid(mainPages))}${section('संबंधित पेज', grid(RELATED_LINKS))}${section('फ़ीड्स और साइटमैप फ़ाइलें', grid([...FEED_LINKS, ...SITEMAP_FILES]))}${section('दैनिक अंक', days, `${editions.length} अंक`)}
+</main>
+</body>
+</html>`;
+  return pageHead({ title, description, canonical, extraCss: LINKS_CSS }) + body + '\n';
+}
+
 function buildSitemap(editions) {
   const urls = [`  <url>
     <loc>${SITE}/</loc>
@@ -532,6 +718,11 @@ function buildSitemap(editions) {
     <loc>${SITE}/archive/</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>`,
+  `  <url>
+    <loc>${SITE}/sitemap/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.4</priority>
   </url>`];
   // Year landing pages (editions is newest-first, so group[0] is the newest).
   for (const [year, yEds] of groupBy(editions, (e) => e.year)) {
@@ -728,8 +919,16 @@ function main() {
   fs.writeFileSync(dayIndex, buildDailyPage(today, data));
   console.log(`Wrote ${editionPath(today)}/index.html`);
 
-  const editions = scanEditions();
+  rebuildSitePages(scanEditions(), today);
+}
 
+// Everything derived from the editions list on disk: year/month/archive listing
+// pages, the HTML sitemap page, both XML sitemaps, editions.xml, every daily
+// page's prev/next nav and the homepage footer. Never writes a daily page's news
+// content, so it can be run on its own (e.g. after a template change) without
+// disturbing today's frozen noon snapshot:
+//   node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"
+function rebuildSitePages(editions, today) {
   // Rebuild browsable year (/YYYY/) and month (/YYYY/MM/) landing pages.
   const byYear = groupBy(editions, (e) => e.year);
   for (const [year, yearEditions] of byYear) {
@@ -745,6 +944,8 @@ function main() {
 
   fs.mkdirSync(path.join(ROOT, 'archive'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions));
+  fs.mkdirSync(path.join(ROOT, 'sitemap'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'sitemap', 'index.html'), buildSitemapPage(editions));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions));
   fs.writeFileSync(path.join(ROOT, 'news-sitemap.xml'), buildNewsSitemap(editions, today));
   fs.writeFileSync(path.join(ROOT, 'editions.xml'), buildEditionsFeed(editions));
@@ -758,11 +959,15 @@ function main() {
     patchDayNav(editions[i], editions[i + 1], editions[i - 1]);
   }
 
-  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap.xml, news-sitemap.xml, feed.xml and editions.xml (${editions.length} editions)`);
+  // Homepage footer (related pages / sitemap / feeds) inside index.html.
+  patchHomeLinks(editions);
+
+  console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap/index.html, sitemap.xml, news-sitemap.xml, editions.xml and the homepage footer (${editions.length} editions)`);
 }
 
 if (require.main === module) main();
 
 // Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
-// the exact daily metadata logic instead of duplicating it.
-module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE };
+// the exact daily metadata logic instead of duplicating it, and so the site-wide
+// pages can be rebuilt on their own (see rebuildSitePages).
+module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };

@@ -11,6 +11,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://news.manzill.com/sitemap/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://news.manzill.com/2026/</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
