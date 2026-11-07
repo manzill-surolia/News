@@ -12,15 +12,4 @@
       <news:title>जयपुर न्यूज़ — 7 नवंबर 2026</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://news.manzill.com/2026/11/06/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-06T12:00:00+05:30</news:publication_date>
-      <news:title>जयपुर न्यूज़ — 6 नवंबर 2026</news:title>
-    </news:news>
-  </url>
 </urlset>
