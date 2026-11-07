@@ -134,6 +134,7 @@ section.feed { margin-bottom: 36px; }
 .archive-empty { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+<link rel="stylesheet" href="/site-links.css">
 </head>
 <body>
 <header class="site">
@@ -1442,5 +1443,24 @@ section.feed { margin-bottom: 36px; }
   setActive(fromHash());
 })();
 </script>
+<!-- site-links:start -->
+<footer class="site-links" aria-label="साइट लिंक">
+  <div class="links-wrap">
+    <section class="links-sec">
+      <h2 class="sec-label">साइटमैप</h2>
+      <div class="chip-row"><a class="chip" href="/">होम</a><a class="chip" href="/archive/">पुराने अंक</a><a class="chip" href="/sitemap/">साइटमैप</a></div>
+      <div class="chip-row"><a class="chip chip-year" href="/2026/">2026</a><a class="chip" href="/2026/11/">नवंबर</a><a class="chip" href="/2026/10/">अक्टूबर</a><a class="chip" href="/2026/09/">सितंबर</a><a class="chip" href="/2026/08/">अगस्त</a><a class="chip" href="/2026/07/">जुलाई</a></div>
+      <p class="sm-more"><a class="sm-all" href="/sitemap/">पूरा साइटमैप →</a><span><a href="/sitemap.xml">XML साइटमैप</a> · <a href="/news-sitemap.xml">Google News साइटमैप</a></span></p>
+    </section>
+    <section class="links-sec">
+      <h2 class="sec-label">फ़ीड्स</h2>
+      <div class="link-grid">
+        <a class="link-card" href="/feed.xml"><span class="lc-title"><span class="badge-tag">RSS</span>ताज़ा खबरें</span><span class="lc-desc">हर 20 मिनट पर अपडेट होने वाली सभी खबरें</span></a>
+        <a class="link-card" href="/editions.xml"><span class="lc-title"><span class="badge-tag">RSS</span>दैनिक अंक</span><span class="lc-desc">हर दिन दोपहर 12 बजे का नया अंक</span></a>
+      </div>
+    </section>
+  </div>
+</footer>
+<!-- site-links:end -->
 </body>
 </html>
