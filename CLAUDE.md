@@ -127,7 +127,9 @@ Key pieces:
   first, the growing date groups last** (so daily growth only lengthens the end): होम · पुराने
   अंक · पूरा साइटमैप │ `फ़ीड:` RSS feeds (`FEED_LINKS[].short`) │ `सर्च इंजन:` XML sitemaps
   (`SITEMAP_FILES`) │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`;
-  © year = newest edition's year) │ **`<month> — <day> · <day> · …`** (newest first, each day
+  © year = newest edition's year; plain text, *not* nowrap, so it fills the line end instead of
+  jumping to the next line) │ **`<month> — <day> · …`** — only the month's **7 newest days**
+  (`DAY_LINKS_MAX`, the same cap as /breaking's `SITEMAP_DAYS`), newest first, each day
   link with an `aria-label` date and a `title` "date — headline" lifted from that edition's
   `<title>`, as /breaking does) │ one group per year (`2026 — नवंबर · अक्टूबर · …`). **Contextual like
   /breaking:** a daily page (and a month page) shows *its own* month's days; homepage, year
@@ -135,7 +137,8 @@ Key pieces:
   block per month). Wrapped in `<!-- site-links:start/end -->`; listing pages + `/sitemap/` emit
   it directly, daily pages get it via `patchDailyPage`, `index.html` via `patchHomeFooter`.
   There is intentionally **no संबंधित पेज (related pages)** section anywhere. Churn: a past
-  month's pages stop changing; the current month's pages (≤31) change daily as a day is added;
+  month's pages stop changing; the current month's pages (≤31) change daily as a day is added
+  (only until 7 newer days exist);
   every page changes once when a new month appears. **Don't hand-edit inside the markers** —
   edit `siteLinksBlock` / `FEED_LINKS` / `SITEMAP_FILES` and run the `rebuildSitePages` one-off.
 - **Web font** — every page loads **Noto Sans Devanagari** from Google Fonts (`FONT_TAGS`:
