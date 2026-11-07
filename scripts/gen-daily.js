@@ -602,9 +602,11 @@ function dayChipLabel(e) {
 
 // The footer, wrapped in site-links markers — a plain-text "साइट मैप" block that
 // mirrors the www.manzill.com/breaking footer (markup, red inline links, small muted
-// text; CSS in /site-links.css). Under a faint top rule, every group (main pages ·
-// the month's days · each year's months · feeds · XML sitemaps) runs inline in ONE
-// paragraph that wraps across the full width, groups split by a thin "│" divider.
+// text; CSS in /site-links.css). Under a faint top rule, EVERYTHING runs inline in ONE
+// paragraph that wraps across the full width, groups split by a thin "│" divider:
+// the fixed groups first (main pages · feeds · XML sitemaps · ©/corrections), then the
+// groups that grow — the month's days, then each year's months — last, so growth only
+// ever lengthens the end of the block.
 // Each " · " / "│" is glued to the item before it with &nbsp; (a label to its first
 // link), so a wrapped line never starts with a separator or strands a label. Like /breaking it is
 // contextual: the day group lists the days of `focus` (a {year, month}) — a daily or
@@ -622,19 +624,21 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
   const f = focus || editions[0];
   const monthDays = f ? editions.filter((e) => e.year === f.year && e.month === f.month) : [];
   const byYear = groupBy(editions, (e) => e.year);
+  // © year follows the newest edition (not the clock) so the block stays stable.
+  const copyYear = editions[0] ? editions[0].year : editionForDate(new Date()).year;
   const groups = [
     [link('/', 'होम — ताज़ा खबरें'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot),
+    `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
+    `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
+    `<span class="sl-nw">&copy; ${copyYear} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}</span>`,
+    // The growing groups, last.
     monthDays.length && group(escapeHtml(hindiMonthLabel(f.year, f.month)), monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
       ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`))),
     ...[...byYear.keys()].sort((a, b) => b - a).map((year) => {
       const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
       return group(link(`/${year}/`, String(year)), months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m))));
     }),
-    `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
-    `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
   ].filter(Boolean);
-  // © year follows the newest edition (not the clock) so the block stays stable.
-  const year = editions[0] ? editions[0].year : editionForDate(new Date()).year;
   return `<!-- site-links:start -->
 <footer class="site-links">
   <nav class="sitemap" aria-label="साइट मैप">
@@ -643,7 +647,6 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
       ${groups.join(sep)}
     </p>
   </nav>
-  <p>&copy; ${year} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}</p>
 </footer>
 <!-- site-links:end -->`;
 }
