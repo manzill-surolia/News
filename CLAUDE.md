@@ -214,7 +214,9 @@ build step** beyond the scripts — committing to `main` auto-deploys. A transie
 
 ## PR workflow (owner's standing instruction)
 
-The repo owner has asked Claude to **merge its own PRs without waiting for approval**. After
+The repo owner has asked Claude to **merge its own PRs without waiting for approval** — in this
+repo and in every other repo of theirs (e.g. `manzill-surolia/Manzill`, whose `AGENTS.md` says
+the same). A change spanning repos gets one PR per repo, each merged after its own checks. After
 pushing a change: open the PR, run the checks described above (e.g. `node --check`, the
 `rebuildSitePages` one-off with an idempotency re-run, link check, a Playwright look at the
 affected pages), confirm the PR is mergeable (no conflicts), mark it ready for review and
