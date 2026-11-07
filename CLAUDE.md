@@ -117,13 +117,17 @@ Key pieces:
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
 - **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text **साइट मैप**
-  block that mirrors the www.manzill.com/breaking footer exactly (same markup + CSS: heading
-  with red left bar; red inline links, " · " separators; small muted text). Lines: होम · पुराने
-  अंक · पूरा साइटमैप; **`<month> — <day> · <day> · …`** (newest first, each day link with an
+  block that mirrors the www.manzill.com/breaking footer exactly (same markup + CSS: a faint
+  `--border` rule above the heading; heading with red left bar; red inline links; small muted
+  text). Everything sits in **one full-width flowing paragraph** (`<p class="sl-flow">`) that
+  wraps across the page, groups split by a thin `│` (`.sl-sep`), links within a group by " · ";
+  each separator is glued to the item before it with `&nbsp;` and links/labels are `nowrap`, so
+  a wrapped line never starts with a separator or splits a link. Groups, in order: होम · पुराने
+  अंक · पूरा साइटमैप │ **`<month> — <day> · <day> · …`** (newest first, each day link with an
   `aria-label` date and a `title` "date — headline" lifted from that edition's `<title>`, as
-  /breaking does); one line per year (`2026 — नवंबर · अक्टूबर · …`); RSS feeds
-  (`FEED_LINKS[].short`); XML sitemaps (`SITEMAP_FILES`); `© <year> जयपुर न्यूज़ · सुधार/आपत्ति:
-  X.com/Manzill` (`CORRECTIONS_URL`; © year = newest edition's year). **Contextual like
+  /breaking does) │ one group per year (`2026 — नवंबर · अक्टूबर · …`) │ `फ़ीड:` RSS feeds
+  (`FEED_LINKS[].short`) │ `सर्च इंजन:` XML sitemaps (`SITEMAP_FILES`). Below it: `© <year>
+  जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`; © year = newest edition's year). **Contextual like
   /breaking:** a daily page (and a month page) shows *its own* month's days; homepage, year
   page, archive and sitemap show the latest month (`footerFor` in `rebuildSitePages` caches one
   block per month). Wrapped in `<!-- site-links:start/end -->`; listing pages + `/sitemap/` emit
