@@ -92,7 +92,8 @@ Pure Node string templating, **no dependencies**. Reads `news.json`, writes HTML
 
 Key pieces:
 - `pageHead({title, description, canonical, jsonLd})` — shared `<head>` (+ inline
-  `BASE_CSS` and the `/site-links.css` link); injects optional JSON-LD.
+  `BASE_CSS`, the Google Fonts `FONT_TAGS` and the `/site-links.css` link); injects optional
+  JSON-LD.
 - `renderSection` / `imageCard` / `textCard` — card rendering. `TEXT_ONLY = {jaipur}`
   renders as text cards; others get image cards.
 - `buildDailyPage` (adds a `NewsArticle` JSON-LD via `newsArticleJsonLd`),
@@ -115,19 +116,27 @@ Key pieces:
   apply a template change **without overwriting today's noon snapshot** (running the
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
-- **Site-wide footer** — `siteLinksBlock(editions)`: a plain-text **साइट मैप** block styled
-  like the www.manzill.com/breaking footer (heading with red left bar; red inline links with
-  " · " separators; small muted text). Lines: होम · पुराने अंक · पूरा साइटमैप; one line per
-  year (`2026 — नवंबर · अक्टूबर · …`); RSS feeds (`FEED_LINKS[].short`); XML sitemaps
-  (`SITEMAP_FILES`); then `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill`
-  (`CORRECTIONS_URL`). Wrapped in `<!-- site-links:start/end -->` markers. The **same block
-  on every page**: listing pages + `/sitemap/` emit it directly (they're fully rewritten);
-  daily pages get it via `patchDailyPage`; `index.html` via `patchHomeFooter`. There is
-  intentionally **no संबंधित पेज (related pages)** section anywhere, and the block has no
-  page count / latest-edition date (the © year is the newest edition's year) — so it only
-  changes when a new month or year appears (then every page gets a one-line diff, once a
-  month). **Don't hand-edit inside the markers** — edit `siteLinksBlock` / `FEED_LINKS` /
-  `SITEMAP_FILES` and run the `rebuildSitePages` one-off above.
+- **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text **साइट मैप**
+  block that mirrors the www.manzill.com/breaking footer exactly (same markup + CSS: heading
+  with red left bar; red inline links, " · " separators; small muted text). Lines: होम · पुराने
+  अंक · पूरा साइटमैप; **`<month> — <day> · <day> · …`** (newest first, each day link with an
+  `aria-label` date and a `title` "date — headline" lifted from that edition's `<title>`, as
+  /breaking does); one line per year (`2026 — नवंबर · अक्टूबर · …`); RSS feeds
+  (`FEED_LINKS[].short`); XML sitemaps (`SITEMAP_FILES`); `© <year> जयपुर न्यूज़ · सुधार/आपत्ति:
+  X.com/Manzill` (`CORRECTIONS_URL`; © year = newest edition's year). **Contextual like
+  /breaking:** a daily page (and a month page) shows *its own* month's days; homepage, year
+  page, archive and sitemap show the latest month (`footerFor` in `rebuildSitePages` caches one
+  block per month). Wrapped in `<!-- site-links:start/end -->`; listing pages + `/sitemap/` emit
+  it directly, daily pages get it via `patchDailyPage`, `index.html` via `patchHomeFooter`.
+  There is intentionally **no संबंधित पेज (related pages)** section anywhere. Churn: a past
+  month's pages stop changing; the current month's pages (≤31) change daily as a day is added;
+  every page changes once when a new month appears. **Don't hand-edit inside the markers** —
+  edit `siteLinksBlock` / `FEED_LINKS` / `SITEMAP_FILES` and run the `rebuildSitePages` one-off.
+- **Web font** — every page loads **Noto Sans Devanagari** from Google Fonts (`FONT_TAGS`:
+  two preconnects + the `css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900` stylesheet,
+  the same tags as /breaking): in `index.html`'s `<head>`, in `pageHead`, and inserted into
+  frozen daily pages by `patchDailyPage`. Without it, visitors got a system fallback (e.g.
+  Nirmala UI on Windows) with different sizes/weights, so the two sites looked different.
 - `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज, feeds + XML sitemaps, then
   every year → month → day, newest first).
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
@@ -154,8 +163,9 @@ full run by `patchDailyPage` (news content is never touched):
   `अगला अंक →` starts as home and later points to the real next edition. Pages predating
   this feature lack the markers and are skipped; they'd need a one-time backfill (markers +
   nav + `.day-nav`/`.nav-link` CSS).
-- the site-wide footer (between `<!-- site-links:start/end -->`) and the `/site-links.css`
-  `<link>` in `<head>` — both inserted automatically if missing, so no manual backfill.
+- the site-wide footer (between `<!-- site-links:start/end -->`), the `/site-links.css`
+  `<link>` and the web-font `FONT_TAGS` in `<head>` — all inserted automatically if missing,
+  so no manual backfill.
 
 ## Conventions
 
