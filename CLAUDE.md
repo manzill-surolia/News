@@ -19,7 +19,7 @@ There are **two faces** that share one data file (`news.json`) and one visual sy
 ## Repository layout
 
 ```
-index.html                 Live homepage SPA (fetches news.json, tabs, auto-refresh)
+index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated footer
 news.json                  Current feed data (regenerated every ~20 min by CI)
 scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
@@ -29,6 +29,7 @@ YYYY/MM/DD/index.html      Frozen daily snapshot pages (e.g. 2026/07/06/)
 YYYY/index.html            Year listing page  }  rebuilt from disk on every gen-daily run
 YYYY/MM/index.html         Month listing page }
 archive/index.html         "All editions" listing page (rebuilt every run)
+sitemap/index.html         HTML sitemap: every page (main, related, feeds, year→month→day) (rebuilt every run)
 sitemap.xml                Standard sitemap (home + all archive pages)
 news-sitemap.xml           Google News sitemap (news: namespace, last-2-day editions)
 feed.xml                   RSS 2.0 headlines feed (all news.json items; refreshed every run)
@@ -63,7 +64,8 @@ Six sections, each up to 20 items, in this fixed order:
   noon cron missed it, otherwise a no-op). Commits `chore: refresh news feed`.
 - **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
   authoritative `gen-daily.js` run: writes today's snapshot and rebuilds all listing
-  pages + both sitemaps + `editions.xml`. Commits `chore: daily news snapshot`.
+  pages + `sitemap/` + both sitemaps + `editions.xml` + the homepage footer.
+  Commits `chore: daily news snapshot`.
 - **RSS feeds** — `feed.xml` (combined live headlines, all `news.json` items) is written on
   **every** `gen-daily.js` run, *before* the `SNAPSHOT_ONLY_IF_MISSING` early-return, so it
   refreshes with the every-20-min feed job. `editions.xml` (one item per daily snapshot,
@@ -103,9 +105,26 @@ Key pieces:
   just that strip on an already-written (frozen) page from the editions list, so the
   forward arrow gains the real next edition once it exists (home is only the latest
   page's fallback). See the invariant below.
+- `rebuildSitePages(editions, today)` — the full-run tail of `main()`: listing pages,
+  `sitemap/`, both XML sitemaps, `editions.xml`, `patchDayNav` on every daily page and
+  `patchHomeLinks`. It never writes a day's news content, so it can be run on its own to
+  apply a template change **without overwriting today's noon snapshot** (running the
+  whole script after noon would re-snapshot today with the current feed):
+  `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
+- **Site links** — `RELATED_LINKS` (ब्रेकिंग न्यूज़ → www.manzill.com/breaking/), `FEED_LINKS`
+  and `SITEMAP_FILES` are shared by:
+  - `homeLinksBlock` / `patchHomeLinks` — the **homepage footer** (संबंधित पेज → साइटमैप →
+    फ़ीड्स), generated into `index.html` between `<!-- home-links:start/end -->` markers.
+    It carries the latest-edition card and the year/month chips, so it is refreshed on each
+    full run. **Don't hand-edit inside the markers** — edit `homeLinksBlock` and run the
+    one-off above. The footer CSS lives in `index.html`'s `<style>`.
+  - `buildSitemapPage` — the HTML sitemap `/sitemap/` (all pages, newest first). Its card/
+    chip CSS is `LINKS_CSS`, passed via `pageHead({ extraCss })` so other pages' CSS is
+    unchanged. Keep `LINKS_CSS` and the matching rules in `index.html` in sync.
 - **Listing** pages (`archive/`, `YYYY/`, `YYYY/MM/`) carry the `जयपुर न्यूज़ आर्काइव`
-  eyebrow label; **daily** pages do not (they use the prev/next nav instead). All archive
-  pages have **no editor block and no footer** (those live only on `index.html`).
+  eyebrow label; **daily** pages and `/sitemap/` do not (daily pages use the prev/next nav
+  instead). All generated pages have **no footer** (the site-links footer lives only on
+  `index.html`).
 
 ### ⚠️ Critical invariant: past dated pages are FROZEN
 
@@ -113,8 +132,8 @@ Key pieces:
 and their **news content cannot be regenerated from data** — there is no historical
 `news.json`; each day's news is baked into its HTML. **To change an old snapshot's content
 you must edit that file directly (a backfill).** Listing pages (`archive/`, `YYYY/`,
-`YYYY/MM/`) and both sitemaps *are* rebuilt from disk on every run, so template changes to
-them apply automatically.
+`YYYY/MM/`), `sitemap/`, both XML sitemaps and the homepage footer *are* rebuilt from disk on
+every full run, so template changes to them apply automatically.
 
 **One exception:** the header edition-nav strip (between `<!-- day-nav:start/end -->`) of
 *every* daily page is re-derived from the editions list and re-patched on each run by
@@ -128,9 +147,9 @@ before the auto-patcher can maintain them.
 - **Language/brand:** Hindi (`hi-IN`); palette `#b71c1c` (red) + `#f5b400` (gold); "ज"
   logo. All timestamps/labels are IST; daily snapshots are the "noon 12 बजे" edition.
 - **Intentional duplication:** `index.html` (SPA) and `gen-daily.js` (static) each carry
-  their own copy of the card/section/tab patterns. Homepage cards link out and it keeps
-  its own editorial card + footer; archive pages are plain-text and have neither. When
-  changing shared look-and-feel, update **both**.
+  their own copy of the card/section patterns. Homepage cards link out and it keeps its own
+  breaking-news card + site-links footer; archive pages are plain-text and have neither.
+  When changing shared look-and-feel, update **both**.
 - **SEO surface:** per-page `<title>`/description, `rel=canonical`, OG/Twitter, `robots:
     index,follow`, two sitemaps, two RSS feeds (`feed.xml`, `editions.xml`) advertised via
   `<link rel="alternate" type="application/rss+xml">` in both `index.html` and `pageHead`,
@@ -143,6 +162,10 @@ before the auto-patcher can maintain them.
 - **Change how daily/archive pages look** → edit the builders in `scripts/gen-daily.js`,
   run `node scripts/gen-daily.js`, then **backfill any existing frozen `YYYY/MM/DD/`
   pages** by editing them directly (they won't be regenerated).
+- **Change the homepage footer / `/sitemap/` links** → edit `RELATED_LINKS` / `FEED_LINKS` /
+  `SITEMAP_FILES` or `homeLinksBlock` / `buildSitemapPage` in `scripts/gen-daily.js`, then run
+  the `rebuildSitePages` one-off (see the generator section) and commit `index.html` +
+  `sitemap/`.
 - **Add / remove a news category or source** → edit `SOURCES` in `scripts/fetch-news.js`
   (`id`/`label` flow through `news.json` to both faces). Keep `TEXT_ONLY` in
   `gen-daily.js` + homepage in sync if a text-only section changes.
