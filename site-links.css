@@ -7,6 +7,8 @@
 /* Footer — plain-text "साइट मैप" block, matching the www.manzill.com/breaking footer. */
 footer.site-links { max-width: var(--maxw, 1100px); margin: 0 auto; padding: 0 16px 48px; font-size: .82rem; color: var(--muted, #6b6b6b); }
 footer.site-links a { color: var(--brand, #b71c1c); font-weight: 600; }
+/* The year label ("2026 — …") reads like /breaking's muted bold "नवंबर 2026", but stays a link. */
+footer.site-links strong a { color: inherit; font-weight: inherit; }
 footer.site-links .section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
 footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand, #b71c1c); font-weight: 800; }
 

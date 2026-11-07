@@ -49,6 +49,15 @@ const SITE_LINKS_RE = /<!-- site-links:start -->[\s\S]*?<!-- site-links:end -->/
 const SITE_LINKS_EMPTY = '<!-- site-links:start --><!-- site-links:end -->';
 // Shared footer/sitemap stylesheet (single source for those rules).
 const SITE_LINKS_CSS_TAG = '<link rel="stylesheet" href="/site-links.css">';
+// Web font: BASE_CSS asks for 'Noto Sans Devanagari' first, but without loading it
+// most visitors (e.g. Windows → Nirmala UI) got a fallback with different metrics.
+// Same tags as www.manzill.com/breaking, so both sites render identically.
+const FONT_CSS_URL = 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap';
+const FONT_TAGS = [
+  '<link rel="preconnect" href="https://fonts.googleapis.com">',
+  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+  `<link rel="stylesheet" href="${FONT_CSS_URL}">`,
+].join('\n');
 
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
 
@@ -306,6 +315,7 @@ function pageHead({ title, description, canonical, jsonLd }) {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — ताज़ा खबरें (RSS)" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — दैनिक अंक (RSS)" href="/editions.xml">
+${FONT_TAGS}
 ${SITE_LINKS_CSS_TAG}
 ${jsonLd ? `<script type="application/ld+json">\n${jsonLd}\n</script>\n` : ''}<style>
 ${BASE_CSS}
@@ -355,7 +365,7 @@ function dayNavBlock(e, prevE, nextE) {
 
 // Refresh the generated parts of an already-written daily page in place, in one
 // read + one write: the header edition nav (day-nav markers) and the site-wide
-// footer (site-links markers) plus its stylesheet link. The day's news content
+// footer (site-links markers) plus its stylesheet link and the web-font links. The day's news content
 // stays frozen. A page that predates the footer gets the stylesheet link (before
 // </head>) and empty site-links markers (before </body>) inserted once — that is
 // the backfill. Pages without day-nav markers keep their legacy header. Writes
@@ -366,6 +376,9 @@ function patchDailyPage(e, prevE, nextE, footer) {
   let updated = html.replace(DAY_NAV_RE, () => dayNavBlock(e, prevE, nextE));
   if (!updated.includes(SITE_LINKS_CSS_TAG) && updated.includes('</head>')) {
     updated = updated.replace('</head>', () => `${SITE_LINKS_CSS_TAG}\n</head>`);
+  }
+  if (!updated.includes(FONT_CSS_URL) && updated.includes('</head>')) {
+    updated = updated.replace('</head>', () => `${FONT_TAGS}\n</head>`);
   }
   if (!SITE_LINKS_RE.test(updated)) {
     const at = updated.lastIndexOf('</body>');
@@ -587,14 +600,24 @@ function dayChipLabel(e) {
   return `${dm} · ${wd}`;
 }
 
-// The footer, wrapped in site-links markers — plain-text "साइट मैप" block styled
-// like the www.manzill.com/breaking footer (red inline links, " · " separators,
-// small muted text; CSS in /site-links.css). Deliberately has no page count and no
-// latest-edition date: it only changes when a new month (or year) appears, so the
-// daily run doesn't rewrite every frozen page. Identical on every page.
-function siteLinksBlock(editions) {
-  const link = (href, text) => `<a href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+// The footer, wrapped in site-links markers — a plain-text "साइट मैप" block that
+// mirrors the www.manzill.com/breaking footer (markup, red inline links, " · "
+// separators, small muted text; CSS in /site-links.css). Like /breaking it is
+// contextual: the day line lists the days of `focus` (a {year, month}) — a daily or
+// month page passes its own month, everything else the latest month. `dayTitle(e)`
+// gives each day link's tooltip (date — headline), as /breaking does.
+// No page count / latest-edition date, so a past month's pages stop changing; the
+// current month's pages gain a day each run, and every page changes when a new
+// month appears.
+function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
+  const link = (href, text, attrs = '') => `<a href="${escapeHtml(href)}"${attrs}>${escapeHtml(text)}</a>`;
   const dot = ' &middot; ';
+  const f = focus || editions[0];
+  const monthDays = f ? editions.filter((e) => e.year === f.year && e.month === f.month) : [];
+  const dayLine = monthDays.length
+    ? `    <p><strong>${escapeHtml(hindiMonthLabel(f.year, f.month))}</strong> &mdash; ${monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
+      ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`)).join(dot)}</p>\n`
+    : '';
   const byYear = groupBy(editions, (e) => e.year);
   const yearLines = [...byYear.keys()].sort((a, b) => b - a).map((year) => {
     const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
@@ -608,9 +631,9 @@ function siteLinksBlock(editions) {
   <nav class="sitemap" aria-label="साइट मैप">
     <div class="section-head"><h2>साइट मैप</h2></div>
     <p>${[link('/', 'होम — ताज़ा खबरें'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot)}</p>
-${yearLines.join('\n')}
-    <p>ताज़ा खबरें सीधे पाने के लिए: ${FEED_LINKS.map((f) => link(f.href, f.short)).join(dot)}</p>
-    <p>सर्च इंजन के लिए: ${SITEMAP_FILES.map((f) => link(f.href, f.label)).join(dot)}</p>
+${dayLine}${yearLines.join('\n')}
+    <p>ताज़ा खबरें सीधे पाने के लिए: ${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}</p>
+    <p>सर्च इंजन के लिए: ${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}</p>
   </nav>
   <p>&copy; ${year} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}</p>
 </footer>
@@ -912,8 +935,21 @@ function main() {
 // disturbing today's frozen noon snapshot:
 //   node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"
 function rebuildSitePages(editions, today) {
-  // The site-wide footer (साइटमैप + फ़ीड्स), identical on every page.
-  const footer = siteLinksBlock(editions);
+  // The site-wide footer, built once per month shown (see siteLinksBlock). Day-link
+  // tooltips use each edition's headline, lifted from its page <title>
+  // ("<headline> | जयपुर न्यूज़ हिंदी में, <date>"), like /breaking's footer.
+  const dayTitle = (e) => {
+    const t = editionHeadMeta(e).title;
+    const headline = t.includes(' | ') ? t.slice(0, t.indexOf(' | ')).trim() : '';
+    return headline ? `${hindiDateLabel(e)} — ${headline}` : hindiDateLabel(e);
+  };
+  const footers = new Map();
+  const footerFor = (focus) => {
+    const key = focus ? `${focus.year}/${focus.month}` : 'latest';
+    if (!footers.has(key)) footers.set(key, siteLinksBlock(editions, focus, dayTitle));
+    return footers.get(key);
+  };
+  const footer = footerFor(null);   // latest month: homepage, year, archive, sitemap
 
   // Rebuild browsable year (/YYYY/) and month (/YYYY/MM/) landing pages.
   const byYear = groupBy(editions, (e) => e.year);
@@ -924,7 +960,7 @@ function rebuildSitePages(editions, today) {
     for (const [month, monthEditions] of groupBy(yearEditions, (e) => e.month)) {
       const monthDir = path.join(yearDir, pad2(month));
       fs.mkdirSync(monthDir, { recursive: true });
-      fs.writeFileSync(path.join(monthDir, 'index.html'), buildMonthPage(year, month, monthEditions, footer));
+      fs.writeFileSync(path.join(monthDir, 'index.html'), buildMonthPage(year, month, monthEditions, footerFor({ year, month })));
     }
   }
 
@@ -942,10 +978,10 @@ function rebuildSitePages(editions, today) {
   // page's "अगला अंक" from home to the now-existing next edition. Only those
   // generated strips change; the news content of past days stays frozen.
   for (let i = 0; i < editions.length; i++) {
-    patchDailyPage(editions[i], editions[i + 1], editions[i - 1], footer);
+    patchDailyPage(editions[i], editions[i + 1], editions[i - 1], footerFor(editions[i]));
   }
 
-  // The same footer inside the homepage (index.html).
+  // The latest-month footer inside the homepage (index.html).
   patchHomeFooter(footer);
 
   console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap/index.html, sitemap.xml, news-sitemap.xml, editions.xml and the footer on every page (${editions.length} editions)`);
