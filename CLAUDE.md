@@ -102,6 +102,10 @@ Key pieces:
   headline> | <date>`**, capped at **`TITLE_MAX` = 60 code points** (the headline is
   word-clipped by `clipTitle` to fit; Ahrefs Site Audit flags "Title too long" above 60).
   The brand is deliberately *not* in daily titles (it's in `og:site_name` + JSON-LD).
+  Description: `<date> की मुख्य खबरें: <headline · headline · …>` clipped (ellipsis included)
+  to **`DESC_MAX` = 160**, with a brand tail if it'd fall under **`DESC_MIN` = 110** — Ahrefs'
+  "Meta description too long/too short" bounds. Listing pages' and `index.html`'s fixed
+  descriptions are written to sit inside the same 110–160 range.
   Changing the format → edit `dailyMeta`, then run `node scripts/backfill-daily-meta.js`
   (re-derives every frozen page's `<head>` meta from its own `<h3>` cards; idempotent)
   followed by the `rebuildSitePages` one-off (refreshes `editions.xml` titles + footer tooltips).

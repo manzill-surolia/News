@@ -395,19 +395,25 @@ function patchDailyPage(e, prevE, nextE, footer) {
   if (updated !== html) fs.writeFileSync(f, updated);
 }
 
-// Clip to a word boundary within max chars (+ ellipsis) so a headline fits a
-// <title>/description without a mid-word cut.
+// Clip to a word boundary so the result, ellipsis included, is at most max code
+// points; dangling separators/punctuation before the ellipsis are dropped.
 function clip(s, max) {
   s = String(s || '').trim();
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max);
+  const cps = [...s];
+  if (cps.length <= max) return s;
+  const cut = cps.slice(0, max - 1).join('');
   const sp = cut.lastIndexOf(' ');
-  return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim() + '…';
+  const head = sp > 0 && [...cut.slice(0, sp)].length > (max - 1) * 0.6 ? cut.slice(0, sp) : cut;
+  return head.replace(/[\s,;:|·।\-–—]+$/u, '') + '…';
 }
 
 // Max <title> length in code points (Devanagari matras count individually). SEO
 // audits (Ahrefs "Title too long") flag anything longer.
 const TITLE_MAX = 60;
+// Meta description bounds in code points (Ahrefs: "too long" above 160 is a warning,
+// "too short" below 110 a notice).
+const DESC_MIN = 110;
+const DESC_MAX = 160;
 
 // Word-boundary clip for a <title> lead, counted in code points: no ellipsis, and any
 // trailing dangling punctuation (comma/dash/semicolon/danda/pipe) trimmed so it ends
@@ -438,9 +444,14 @@ function dailyMeta(e, data) {
   const suffix = ` | ${shortLabel}`;
   const lead = leads[0] ? clipTitle(leads[0], TITLE_MAX - [...suffix].length) : '';
   const title = lead ? lead + suffix : `जयपुर न्यूज़, ${shortLabel}`;
-  const description = leads.length
-    ? clip(`${shortLabel} की मुख्य खबरें: ${leads[0]}`, 165)
+  // Description: the day's headlines joined, clipped to DESC_MAX; topped up with a
+  // brand tail when a thin section leaves it under DESC_MIN.
+  let description = leads.length
+    ? clip(`${shortLabel} की मुख्य खबरें: ${leads.join(' · ')}`, DESC_MAX)
     : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
+  const tail = ' — जयपुर न्यूज़ का दोपहर 12 बजे का दैनिक अंक।';
+  if (leads.length && [...description].length < DESC_MIN
+      && [...description].length + [...tail].length <= DESC_MAX) description += tail;
   return { title, description };
 }
 
@@ -482,7 +493,7 @@ ${SITE_LINKS_EMPTY}
 function buildArchivePage(editions, footer = '') {
   const canonical = `${SITE}/archive/`;
   const title = 'पुराने अंक — जयपुर न्यूज़ आर्काइव';
-  const description = 'जयपुर न्यूज़ के दैनिक समाचार स्नैपशॉट — हर दिन दोपहर 12 बजे की खबरों का स्थायी संग्रह।';
+  const description = 'जयपुर न्यूज़ के सभी पुराने अंक — हर दिन दोपहर 12 बजे सहेजी गई जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरों का तारीख़वार स्थायी संग्रह।';
   const items = editions.length
     ? `<ul class="archive-list">
       ${editions.map((e) => `<li><a href="/${editionPath(e)}/">${escapeHtml(hindiDateLabel(e, { weekday: true }))}</a></li>`).join('\n      ')}
@@ -518,7 +529,7 @@ function buildMonthPage(year, month, editions, footer = '') {
   const canonical = `${SITE}/${year}/${pad2(month)}/`;
   const monthLabel = hindiMonthLabel(year, month);
   const title = `${monthLabel} के अंक — जयपुर न्यूज़`;
-  const description = `${monthLabel} के सभी दैनिक समाचार स्नैपशॉट — जयपुर, राजस्थान और भारत की मुख्य खबरों का स्थायी संग्रह।`;
+  const description = `${monthLabel} के सभी दैनिक अंक — जयपुर न्यूज़ के दोपहर 12 बजे के समाचार स्नैपशॉट: जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरों का संग्रह।`;
   const items = editions.length
     ? `<ul class="archive-list">
       ${editions.map((e) => `<li><a href="/${editionPath(e)}/">${escapeHtml(hindiDateLabel(e, { weekday: true }))}</a></li>`).join('\n      ')}
@@ -553,7 +564,7 @@ ${footer}
 function buildYearPage(year, editions, footer = '') {
   const canonical = `${SITE}/${year}/`;
   const title = `${year} के अंक — जयपुर न्यूज़`;
-  const description = `${year} के जयपुर न्यूज़ दैनिक समाचार स्नैपशॉट — महीनेवार संग्रह।`;
+  const description = `${year} के सभी अंक — जयपुर न्यूज़ के दैनिक समाचार स्नैपशॉट, महीनेवार: जयपुर, राजस्थान, भारत और दुनिया की दोपहर 12 बजे की मुख्य खबरें।`;
   const byMonth = groupBy(editions, (e) => e.month);
   const months = [...byMonth.keys()].sort((a, b) => b - a);
   const items = months.length
