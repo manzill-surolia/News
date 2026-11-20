@@ -6,7 +6,14 @@
     <atom:link href="https://news.manzill.com/editions.xml" rel="self" type="application/rss+xml"/>
     <description>जयपुर न्यूज़ का रोज़ाना दोपहर 12 बजे प्रकाशित दैनिक अंक — स्थायी संग्रह।</description>
     <language>hi</language>
-    <lastBuildDate>Fri, 20 Nov 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 21 Nov 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>SKIT जयपुर में 9वें International | 21 नवंबर 2026</title>
+      <link>https://news.manzill.com/2026/11/21/</link>
+      <guid isPermaLink="true">https://news.manzill.com/2026/11/21/</guid>
+      <pubDate>Sat, 21 Nov 2026 06:30:00 GMT</pubDate>
+      <description>21 नवंबर 2026 की मुख्य खबरें: SKIT जयपुर में 9वें International Conference ICETCE-2026 का शुभारंभ · बीकानेर, राजस्थान में बिक्री के लिए पुराना फार्मट्रैक 45…</description>
+    </item>
     <item>
       <title>Rajasthan Panchayat Election Results LIVE | 20 नवंबर 2026</title>
       <link>https://news.manzill.com/2026/11/20/</link>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://news.manzill.com/2026/10/03/</guid>
       <pubDate>Sat, 03 Oct 2026 06:30:00 GMT</pubDate>
       <description>3 अक्टूबर 2026 की मुख्य खबरें: राजस्थान पंचायती राज चुनाव का ऐलान आज, दोपहर बाद लागू होगी आचार संहिता, 4.03 करोड़ वोटर तय करेंगे &#39;गांव की सरकार&#39; · आज से शुरू…</description>
-    </item>
-    <item>
-      <title>राजस्थान में पंचायत चुनावों की घोषणा कल | 2 अक्टूबर 2026</title>
-      <link>https://news.manzill.com/2026/10/02/</link>
-      <guid isPermaLink="true">https://news.manzill.com/2026/10/02/</guid>
-      <pubDate>Fri, 02 Oct 2026 06:30:00 GMT</pubDate>
-      <description>2 अक्टूबर 2026 की मुख्य खबरें: राजस्थान में पंचायत चुनावों की घोषणा कल: आचार संहिता लग जाएगी, तबादलों पर पाबंदी रहेगी · पाम ऑयल-स्किम्ड मिल्क पाउडर से करते थे…</description>
     </item>
   </channel>
 </rss>
