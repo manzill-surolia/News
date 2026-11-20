@@ -98,6 +98,13 @@ Key pieces:
   renders as text cards; others get image cards.
 - `buildDailyPage` (adds a `NewsArticle` JSON-LD via `newsArticleJsonLd`),
   `buildArchivePage`, `buildMonthPage`, `buildYearPage`.
+- `dailyMeta(e, data)` — a daily page's `<title>`/description. Title is **`<top Jaipur
+  headline> | <date>`**, capped at **`TITLE_MAX` = 60 code points** (the headline is
+  word-clipped by `clipTitle` to fit; Ahrefs Site Audit flags "Title too long" above 60).
+  The brand is deliberately *not* in daily titles (it's in `og:site_name` + JSON-LD).
+  Changing the format → edit `dailyMeta`, then run `node scripts/backfill-daily-meta.js`
+  (re-derives every frozen page's `<head>` meta from its own `<h3>` cards; idempotent)
+  followed by the `rebuildSitePages` one-off (refreshes `editions.xml` titles + footer tooltips).
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
 - `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
   (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.

@@ -405,32 +405,39 @@ function clip(s, max) {
   return (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim() + '…';
 }
 
-// Word-boundary clip for a <title> lead: no ellipsis, and any trailing dangling
-// punctuation (comma/dash/semicolon/danda) trimmed so it ends on a clean word.
+// Max <title> length in code points (Devanagari matras count individually). SEO
+// audits (Ahrefs "Title too long") flag anything longer.
+const TITLE_MAX = 60;
+
+// Word-boundary clip for a <title> lead, counted in code points: no ellipsis, and any
+// trailing dangling punctuation (comma/dash/semicolon/danda/pipe) trimmed so it ends
+// on a clean word.
 function clipTitle(s, max) {
   s = String(s || '').trim();
-  if (s.length > max) {
-    const cut = s.slice(0, max);
+  const cps = [...s];
+  if (cps.length > max) {
+    const cut = cps.slice(0, max).join('');
     const sp = cut.lastIndexOf(' ');
-    s = (sp > max * 0.6 ? cut.slice(0, sp) : cut).trim();
+    s = (sp > 0 && [...cut.slice(0, sp)].length > max * 0.6 ? cut.slice(0, sp) : cut).trim();
   }
-  return s.replace(/[\s,;:।\-–—]+$/u, '');
+  return s.replace(/[\s,;:|।\-–—]+$/u, '');
 }
 
 // Title + meta description for a daily snapshot: lead with the day's top Jaipur
-// headline (fall back to the first non-empty section, then to date-only boilerplate
-// on an empty feed). Headline first for click-through; the brand keyword stays in the
-// tag for SEO. Shared by buildDailyPage and the one-off head backfill so frozen and
-// freshly-generated pages produce identical metadata.
+// headline (fall back to the first non-empty section, then to brand + date on an
+// empty feed). Title is "<headline> | <date>" capped at TITLE_MAX; the brand lives in
+// og:site_name and the JSON-LD publisher. Shared by buildDailyPage and the one-off
+// head backfill so frozen and freshly-generated pages produce identical metadata.
 function dailyMeta(e, data) {
   const shortLabel = hindiDateLabel(e);
   const jaipur = (data.sections || []).find((s) => s.id === 'jaipur' && (s.items || []).length)
     || (data.sections || []).find((s) => (s.items || []).length);
   const stripPrefix = (t) => String(t || '').replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '').trim();
   const leads = (jaipur?.items || []).map((it) => stripPrefix(it.title)).filter(Boolean);
-  const title = leads[0]
-    ? `${clipTitle(leads[0], 60)} | जयपुर न्यूज़ हिंदी में, ${shortLabel}`
-    : `जयपुर न्यूज़ हिंदी में, ${shortLabel}`;
+  // "<headline> | <date>", whole title ≤ TITLE_MAX; brand-only fallback on an empty feed.
+  const suffix = ` | ${shortLabel}`;
+  const lead = leads[0] ? clipTitle(leads[0], TITLE_MAX - [...suffix].length) : '';
+  const title = lead ? lead + suffix : `जयपुर न्यूज़, ${shortLabel}`;
   const description = leads.length
     ? clip(`${shortLabel} की मुख्य खबरें: ${leads[0]}`, 165)
     : `${shortLabel} की जयपुर, राजस्थान, भारत और दुनिया की मुख्य खबरें — जयपुर न्यूज़ का दैनिक (दोपहर 12 बजे) समाचार स्नैपशॉट।`;
@@ -958,7 +965,7 @@ function rebuildSitePages(editions, today) {
   // ("<headline> | जयपुर न्यूज़ हिंदी में, <date>"), like /breaking's footer.
   const dayTitle = (e) => {
     const t = editionHeadMeta(e).title;
-    const headline = t.includes(' | ') ? t.slice(0, t.indexOf(' | ')).trim() : '';
+    const headline = t.includes(' | ') ? t.slice(0, t.lastIndexOf(' | ')).trim() : '';
     return headline ? `${hindiDateLabel(e)} — ${headline}` : hindiDateLabel(e);
   };
   const footers = new Map();
