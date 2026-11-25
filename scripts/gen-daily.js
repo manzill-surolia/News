@@ -65,6 +65,33 @@ const FONT_TAGS = [
   `<link rel="stylesheet" href="${FONT_CSS_URL}">`,
 ].join('\n');
 
+// Page scale: on desktop (>= 1024px with a mouse) every page sets zoom on <html> to the
+// window's width / 1600, between .8 and 1, so it always lays out 1600px wide. A 1920px
+// screen at 150% scaling then looks the same at 100%, 90% and 80% browser zoom (1280,
+// 1422 and 1600px wide: zoom .8, .89 and 1) — the way the site looked at 80% before,
+// the owner's chosen look (CLAUDE.md "Owner's design favorites"). From 1600px it is full
+// size, as before; below 1280px it stays at .8, so zooming in still enlarges the text;
+// touch screens and no-JS visitors get no zoom. Run in <head>, before first paint and on
+// every resize (a browser zoom change fires one). The same script as
+// www.manzill.com/breaking (its render.PAGE_SCALE_HTML). pageHead emits it,
+// patchDailyPage puts it into frozen daily pages and patchHomeFooter into index.html.
+const PAGE_SCALE_WIDTH = 1600;
+const PAGE_SCALE_MIN = 0.8;
+const PAGE_SCALE_MQ = '(min-width: 1024px) and (hover: hover) and (pointer: fine)';
+const PAGE_SCALE_TAG = '<!-- page-scale:start --><script>(function(){var r=document.documentElement,'
+  + `q=matchMedia('${PAGE_SCALE_MQ}');function f(){r.style.zoom=q.matches?`
+  + `String(Math.min(1,Math.max(${PAGE_SCALE_MIN},innerWidth/${PAGE_SCALE_WIDTH}))):''}`
+  + "f();addEventListener('resize',f)})();</script><!-- page-scale:end -->";
+const PAGE_SCALE_RE = /<!-- page-scale:start -->[\s\S]*?<!-- page-scale:end -->/;
+
+// Refresh the page-scale script of an already-written page, or add it just before
+// </head> (on its own line) to a page from before it existed.
+function withPageScale(html) {
+  if (PAGE_SCALE_RE.test(html)) return html.replace(PAGE_SCALE_RE, () => PAGE_SCALE_TAG);
+  if (!html.includes('</head>')) return html;
+  return html.replace('</head>', () => `${PAGE_SCALE_TAG}\n</head>`);
+}
+
 const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
 
 function escapeHtml(s) {
@@ -323,6 +350,7 @@ function pageHead({ title, description, canonical, jsonLd }) {
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — दैनिक अंक (RSS)" href="/editions.xml">
 ${FONT_TAGS}
 ${SITE_LINKS_CSS_TAG}
+${PAGE_SCALE_TAG}
 ${jsonLd ? `<script type="application/ld+json">\n${jsonLd}\n</script>\n` : ''}<style>
 ${BASE_CSS}
 </style>
@@ -371,7 +399,8 @@ function dayNavBlock(e, prevE, nextE) {
 
 // Refresh the generated parts of an already-written daily page in place, in one
 // read + one write: the header edition nav (day-nav markers) and the site-wide
-// footer (site-links markers) plus its stylesheet link and the web-font links. The day's news content
+// footer (site-links markers) plus its stylesheet link, the web-font links and the
+// page-scale script (page-scale markers). The day's news content
 // stays frozen. A page that predates the footer gets the stylesheet link (before
 // </head>) and empty site-links markers (before </body>) inserted once — that is
 // the backfill. Pages without day-nav markers keep their legacy header. Writes
@@ -386,6 +415,7 @@ function patchDailyPage(e, prevE, nextE, footer) {
   if (!updated.includes(FONT_CSS_URL) && updated.includes('</head>')) {
     updated = updated.replace('</head>', () => `${FONT_TAGS}\n</head>`);
   }
+  updated = withPageScale(updated);
   if (!SITE_LINKS_RE.test(updated)) {
     const at = updated.lastIndexOf('</body>');
     if (at === -1) return;
@@ -676,8 +706,9 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
 <!-- site-links:end -->`;
 }
 
-// Refresh the footer inside index.html (between the site-links markers). Writes
-// only on change; warns and skips if the markers have gone missing.
+// Refresh the footer inside index.html (between the site-links markers) and its
+// page-scale script. Writes only on change; warns and skips if the footer markers
+// have gone missing.
 function patchHomeFooter(footer) {
   const f = path.join(ROOT, 'index.html');
   const html = fs.readFileSync(f, 'utf8');
@@ -685,7 +716,7 @@ function patchHomeFooter(footer) {
     console.warn('index.html has no <!-- site-links:start/end --> markers — footer not updated.');
     return;
   }
-  const updated = html.replace(SITE_LINKS_RE, () => footer);
+  const updated = withPageScale(html.replace(SITE_LINKS_RE, () => footer));
   if (updated !== html) fs.writeFileSync(f, updated);
 }
 

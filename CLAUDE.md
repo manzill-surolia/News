@@ -157,6 +157,17 @@ Key pieces:
   the same tags as /breaking): in `index.html`'s `<head>`, in `pageHead`, and inserted into
   frozen daily pages by `patchDailyPage`. Without it, visitors got a system fallback (e.g.
   Nirmala UI on Windows) with different sizes/weights, so the two sites looked different.
+- **Page scale** — `PAGE_SCALE_TAG` (between `<!-- page-scale:start/end -->`): a one-line script
+  that, on desktop (≥ 1024px with a mouse), sets `zoom` on `<html>` to the window's width ÷ 1600,
+  between .8 and 1. Every page therefore lays out 1600px wide, so a 1920px screen at 150% scaling
+  looks the same at 100%, 90% and 80% browser zoom: the owner's chosen 80% look (see "Owner's
+  design favorites"). Windows 1600px and wider are full size, as before. Zooming in past 100%
+  still enlarges the text. Touch screens and no-JS visitors get no zoom. It runs in `<head>`,
+  before first paint and on every resize. `pageHead` emits it; `withPageScale` puts it (or its
+  newer version) just before `</head>` in frozen daily pages via `patchDailyPage`, and in
+  `index.html` via `patchHomeFooter`. Change it in `gen-daily.js` and run the
+  `rebuildSitePages` one-off. It is the same script as www.manzill.com/breaking's
+  `render.PAGE_SCALE_HTML`.
 - `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज, feeds + XML sitemaps, then
   every year → month → day, newest first).
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
@@ -184,8 +195,8 @@ full run by `patchDailyPage` (news content is never touched):
   this feature lack the markers and are skipped; they'd need a one-time backfill (markers +
   nav + `.day-nav`/`.nav-link` CSS).
 - the site-wide footer (between `<!-- site-links:start/end -->`), the `/site-links.css`
-  `<link>` and the web-font `FONT_TAGS` in `<head>` — all inserted automatically if missing,
-  so no manual backfill.
+  `<link>`, the web-font `FONT_TAGS` and the page-scale script (`<!-- page-scale:start/end -->`)
+  in `<head>` — all inserted automatically if missing, so no manual backfill.
 
 ## Conventions
 
@@ -227,6 +238,34 @@ GitHub Pages serves `main`; custom domain via `CNAME` (news.manzill.com). There 
 build step** beyond the scripts — committing to `main` auto-deploys. A transient
 `Deployment failed, try again later.` on the Pages workflow is a known GitHub-side flake:
 **re-run the failed job**, don't change code.
+
+## Owner's design favorites
+
+Design choices the owner has asked to keep across **all** their sites (this repo,
+`manzill-surolia/Manzill`, `manzill-surolia/Compliance`). Follow them on any new page, and don't
+undo them.
+
+- **Same look at 80%, 90% and 100% browser zoom.** The owner disliked their sites showing
+  different font sizes and layouts on different systems (Windows display scaling, screen
+  resolution and browser zoom all change the window's CSS width). So on desktop (≥ 1024px with a
+  mouse) every page is drawn at **window width ÷ D**, clamped, and set before first paint and on
+  every resize. The page then always lays out D px wide. Here it is `PAGE_SCALE_TAG` (above).
+  - **The owner picks which zoom's look each site keeps**, judged on their own screen (1920px at
+    150% scaling: 1280 / 1422 / 1600px wide at 100 / 90 / 80%):
+
+    | Site | Look kept | D | Clamp |
+    |---|---|---|---|
+    | www.manzill.com cyber-security pages | 90% | 1778 | .72–1 |
+    | www.manzill.com/breaking | 80% | 1600 | .8–1 |
+    | news.manzill.com (this repo) | 80% | 1600 | .8–1 |
+    | compliance.manzill.com | 90% | 1673 | .765–1 |
+
+  - **Always:**
+    - the floor (the 100% value) means zooming in past 100% still enlarges text;
+    - the ceiling of 1 means big monitors are never drawn larger than designed;
+    - touch screens are left alone, and without JavaScript the page is unzoomed.
+  - **Verify** with Playwright emulating that screen: viewport 1280/z, DPR 1.5·z for
+    z = 1, .9, .8. Text size and positions in device px must match the chosen look within 1%.
 
 ## PR workflow (owner's standing instruction)
 
