@@ -6,7 +6,14 @@
     <atom:link href="https://news.manzill.com/editions.xml" rel="self" type="application/rss+xml"/>
     <description>जयपुर न्यूज़ का रोज़ाना दोपहर 12 बजे प्रकाशित दैनिक अंक — स्थायी संग्रह।</description>
     <language>hi</language>
-    <lastBuildDate>Tue, 24 Nov 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 25 Nov 2026 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>जयपुर : न्यू सांगानेर रोड चौड़ीकरण पर | 25 नवंबर 2026</title>
+      <link>https://news.manzill.com/2026/11/25/</link>
+      <guid isPermaLink="true">https://news.manzill.com/2026/11/25/</guid>
+      <pubDate>Wed, 25 Nov 2026 06:30:00 GMT</pubDate>
+      <description>25 नवंबर 2026 की मुख्य खबरें: जयपुर : न्यू सांगानेर रोड चौड़ीकरण पर फिलहाल विराम, पट्टों को लेकर आज मंत्री के आवास पर अहम बैठक · राजस्थान: चम्बल में अब…</description>
+    </item>
     <item>
       <title>जयपुर एयरपोर्ट पर बिगड़ा फ्लाइट शेड्यूल | 24 नवंबर 2026</title>
       <link>https://news.manzill.com/2026/11/24/</link>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://news.manzill.com/2026/10/07/</guid>
       <pubDate>Wed, 07 Oct 2026 06:30:00 GMT</pubDate>
       <description>7 अक्टूबर 2026 की मुख्य खबरें: Jaipur News: पुलिस ने कहा सांप ने काटा, अस्पताल की रिपोर्ट में सिर में चोट; पुलिस कस्टडी में कैसे हुई रीतुर... · एक्ट्रेस जीनत…</description>
-    </item>
-    <item>
-      <title>रतनगढ़ में एक करोड़ की फिरौती के लिए | 6 अक्टूबर 2026</title>
-      <link>https://news.manzill.com/2026/10/06/</link>
-      <guid isPermaLink="true">https://news.manzill.com/2026/10/06/</guid>
-      <pubDate>Tue, 06 Oct 2026 06:30:00 GMT</pubDate>
-      <description>6 अक्टूबर 2026 की मुख्य खबरें: रतनगढ़ में एक करोड़ की फिरौती के लिए फायरिंग: रोहित गोदारा व चारण गैंग का गुर्गा जयपुर जेल से गिरफ्तार, 13 आर... · राजस्थान में…</description>
     </item>
   </channel>
 </rss>
