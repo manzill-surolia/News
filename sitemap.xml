@@ -17,13 +17,13 @@
   </url>
   <url>
     <loc>https://news.manzill.com/2026/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/2026/12/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -55,6 +55,12 @@
     <loc>https://news.manzill.com/2026/07/</loc>
     <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/2026/12/02/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>never</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
