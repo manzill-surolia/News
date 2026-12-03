@@ -19,7 +19,7 @@ There are **two faces** that share one data file (`news.json`) and one visual sy
 ## Repository layout
 
 ```
-index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated footer
+index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated title/description + footer
 site-links.css             Shared styles for the site-wide footer + /sitemap/ page (single source)
 news.json                  Current feed data (regenerated every ~20 min by CI)
 scripts/
@@ -72,6 +72,9 @@ Six sections, each up to 20 items, in this fixed order:
   refreshes with the every-20-min feed job. `editions.xml` (one item per daily snapshot,
   newest 50) is rebuilt with the sitemaps in the full run. Both are committed by the same
   `git add -A` step — no workflow changes needed. Advertised via `<link rel="alternate">`.
+- **Homepage `<title>` + meta description** are rewritten from `news.json` on **every**
+  `gen-daily.js` run too (`patchHomeMeta`, right after `feed.xml`, before the early-return), so
+  `index.html`'s head changes with the every-20-min feed job (see `homeMeta` below).
 - **Deploy:** every push to `main` triggers GitHub's built-in **"pages build and
   deployment"** workflow. No custom deploy config.
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
@@ -105,10 +108,25 @@ Key pieces:
   Description: `<date> की मुख्य खबरें: <headline · headline · …>` clipped (ellipsis included)
   to **`DESC_MAX` = 160**, with a brand tail if it'd fall under **`DESC_MIN` = 110** — Ahrefs'
   "Meta description too long/too short" bounds. Listing pages' and `index.html`'s fixed
-  descriptions are written to sit inside the same 110–160 range.
+  descriptions are written to sit inside the same 110–160 range (the homepage's is now live — see `homeMeta`).
   Changing the format → edit `dailyMeta`, then run `node scripts/backfill-daily-meta.js`
   (re-derives every frozen page's `<head>` meta from its own `<h3>` cards; idempotent)
   followed by the `rebuildSitePages` one-off (refreshes `editions.xml` titles + footer tooltips).
+- `homeMeta(data)` — the **homepage's** `<title>`/description, patched into `index.html` between
+  `<!-- home-meta:start/end -->` by `patchHomeMeta` (don't hand-edit inside the markers). Title is
+  **`<live Jaipur headline> | जयपुर न्यूज़ हिंदी में`** (≤ `TITLE_MAX`): added Dec 2026 because the
+  fixed homepage title gave searchers no reason to click (Search Console baseline, 3–30 Nov:
+  homepage CTR 0.30%, avg position 9.2; "jaipur news" CTR 0.21%, position 9). The keyword
+  suffix is what the homepage ranks for — keep it. The headline is a complete phrase where
+  possible: `headlineKicker` takes the clause before a Bhaskar-style `X: Y` colon (or after it,
+  for a ≤2-word topic label), drops `वीडियो:` / `BBC News हिन्दी` / `जयपुर- ` prefixes and
+  mostly-Latin titles; the first of the newest `HOME_TITLE_TRIES` (10) whose kicker — or its
+  first comma clause — fits whole with 3+ words wins, else `fitWords` cuts the newest at a word
+  boundary (no dangling `के/की/में…`). Description: `जयपुर की ताज़ा खबरें हिंदी में: <kicker · …>`
+  in 110–160. Empty feed → the old fixed title/description (`HOME_TITLE_FALLBACK`/`HOME_DESC_FALLBACK`).
+  **Rollback if rankings slip:** swap to keyword-first (`जयपुर न्यूज़ हिंदी में | <headline>`) in
+  `homeMeta` — one line; the dynamic description carries no ranking risk. `og:`/`twitter:` titles
+  stay fixed (brand).
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
 - `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
   (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.

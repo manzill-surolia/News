@@ -485,6 +485,104 @@ function dailyMeta(e, data) {
   return { title, description };
 }
 
+// ── Homepage <title> + meta description: refreshed from news.json on every run ──
+// A fixed homepage title gave searchers no reason to click, so the title now leads
+// with a live Jaipur headline: "<headline> | जयपुर न्यूज़ हिंदी में" (≤ TITLE_MAX), and
+// the description lists the current headlines (DESC_MIN–DESC_MAX). The keyword
+// stays in the title — it is what the homepage ranks for. On an empty feed both
+// fall back to the fixed brand text below.
+const HOME_KEYWORD = 'जयपुर न्यूज़ हिंदी में';
+const HOME_TITLE_FALLBACK = 'जयपुर न्यूज़ हिंदी में | संपादक: मंज़िल सुरोलिया';
+const HOME_DESC_FALLBACK = 'जयपुर न्यूज़ — जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में। राजनीति, खेल, मनोरंजन, व्यापार और तकनीक से जुड़े समाचार हर 20 मिनट पर अपडेट।';
+const HOME_META_RE = /<!-- home-meta:start -->[\s\S]*?<!-- home-meta:end -->/;
+// How many of the newest Jaipur headlines (news.json is newest-first; the top 10
+// span well under an hour) may be tried for a title that fits whole.
+const HOME_TITLE_TRIES = 10;
+// Words a clipped title must not end on (a dangling postposition/conjunction reads broken).
+const DANGLING_WORDS = new Set(['के', 'की', 'का', 'को', 'से', 'में', 'ने', 'पर', 'और', 'या', 'एवं', 'व', 'तक', 'लिए']);
+const TRAILING_PUNCT = /[\s,;:|।.\-–—]+$/u;
+const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
+
+// A headline's lead clause: drop a "वीडियो:"/"BBC News हिन्दी" prefix and a "जयपुर- "
+// dateline, then keep the part before the first "X: Y" colon (Bhaskar-style kicker)
+// — unless that part is a one- or two-word topic label ("राजस्थान: …"), in which case
+// the clause after it. Returns '' for titles that are mostly Latin script (English
+// headlines don't belong in a Hindi title).
+function headlineKicker(t) {
+  const s = String(t || '')
+    .replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '')
+    .replace(/^\s*BBC\s+News\s+हिन्दी[\s.।:|\-–—]*/i, '')
+    .replace(/^[ऀ-ॿ]+-\s+/u, '')
+    .trim();
+  const parts = s.split(/\s*[:：]\s+/);
+  let k = parts[0];
+  if (wordCount(k) <= 2 && parts[1]) k = parts[1];
+  k = k.replace(TRAILING_PUNCT, '').trim();
+  const deva = (k.match(/[ऀ-ॿ]/g) || []).length;
+  const latin = (k.match(/[A-Za-z]/g) || []).length;
+  return deva && deva >= latin * 2 ? k : '';
+}
+
+// A kicker's first comma clause ("राजस्थान DGP का बड़ा आदेश, अब रोजाना …" → "राजस्थान DGP का बड़ा आदेश").
+const firstClause = (k) => k.split(/\s*[,،]\s+/)[0].replace(TRAILING_PUNCT, '').trim();
+
+// Whole words of `s` that fit in `max` code points, cut back to the last comma if
+// there is one, without a dangling last word or trailing punctuation.
+function fitWords(s, max) {
+  const out = [];
+  for (const w of s.split(/\s+/).filter(Boolean)) {
+    if ([...[...out, w].join(' ')].length > max) break;
+    out.push(w);
+  }
+  let fit = out.join(' ');
+  const comma = fit.lastIndexOf(',');
+  if (comma > 0 && wordCount(fit.slice(0, comma)) >= 3) fit = fit.slice(0, comma);
+  const words = fit.replace(TRAILING_PUNCT, '').split(/\s+/).filter(Boolean);
+  while (words.length > 1 && DANGLING_WORDS.has(words[words.length - 1].replace(TRAILING_PUNCT, ''))) words.pop();
+  return words.join(' ').replace(TRAILING_PUNCT, '');
+}
+
+function homeMeta(data) {
+  const secs = data.sections || [];
+  const sec = secs.find((s) => s.id === 'jaipur' && (s.items || []).length)
+    || secs.find((s) => (s.items || []).length);
+  const seen = new Set();
+  const kickers = [];
+  for (const it of sec?.items || []) {
+    const k = headlineKicker(it.title);
+    const key = k.replace(/\s+/g, ' ');
+    if (k && !seen.has(key)) { seen.add(key); kickers.push(k); }
+  }
+  const suffix = ` | ${HOME_KEYWORD}`;
+  const budget = TITLE_MAX - [...suffix].length;
+  // Prefer a complete phrase over a clipped one: walking the newest few headlines,
+  // take the first whose kicker — or failing that its first comma clause — fits
+  // whole with 3+ words; else cut the newest one at a word boundary.
+  const fits = (c) => c && [...c].length <= budget && wordCount(c) >= 3;
+  let lead = '';
+  for (const k of kickers.slice(0, HOME_TITLE_TRIES)) {
+    lead = [k, firstClause(k)].find(fits) || '';
+    if (lead) break;
+  }
+  if (!lead && kickers[0]) lead = fitWords(kickers[0], budget);
+  const title = lead ? lead + suffix : HOME_TITLE_FALLBACK;
+  let description = HOME_DESC_FALLBACK;
+  if (kickers.length) {
+    description = clip(`जयपुर की ताज़ा खबरें हिंदी में: ${kickers.join(' · ')}`, DESC_MAX);
+    const tail = ' — हर 20 मिनट पर अपडेट।';
+    if ([...description].length < DESC_MIN && [...description].length + [...tail].length <= DESC_MAX) description += tail;
+  }
+  return { title, description };
+}
+
+function homeMetaBlock(data) {
+  const { title, description } = homeMeta(data);
+  return `<!-- home-meta:start -->
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(description)}">
+<!-- home-meta:end -->`;
+}
+
 function buildDailyPage(e, data) {
   const label = hindiDateLabel(e, { weekday: true });
   const canonical = `${SITE}/${editionPath(e)}/`;
@@ -717,6 +815,20 @@ function patchHomeFooter(footer) {
     return;
   }
   const updated = withPageScale(html.replace(SITE_LINKS_RE, () => footer));
+  if (updated !== html) fs.writeFileSync(f, updated);
+}
+
+// Refresh index.html's <title> + meta description (between the home-meta markers)
+// from the current news.json. Runs on every gen-daily run, so the every-20-min feed
+// job keeps them current. Writes only on change; warns and skips without markers.
+function patchHomeMeta(data) {
+  const f = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(f, 'utf8');
+  if (!HOME_META_RE.test(html)) {
+    console.warn('index.html has no <!-- home-meta:start/end --> markers — title/description not updated.');
+    return;
+  }
+  const updated = html.replace(HOME_META_RE, () => homeMetaBlock(data));
   if (updated !== html) fs.writeFileSync(f, updated);
 }
 
@@ -979,6 +1091,8 @@ function main() {
   // on EVERY run — before the self-heal early-return below, which otherwise skips
   // the rest once today's page exists.
   fs.writeFileSync(path.join(ROOT, 'feed.xml'), buildRssFeed(data));
+  // Same for the homepage's live-headline <title> + meta description.
+  patchHomeMeta(data);
 
   // Self-heal mode (SNAPSHOT_ONLY_IF_MISSING): the every-20-min fetch-news job
   // calls this only to guarantee today's page exists. Once it does, bail out so
@@ -1059,4 +1173,4 @@ if (require.main === module) main();
 // Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
 // the exact daily metadata logic instead of duplicating it, and so the site-wide
 // pages can be rebuilt on their own (see rebuildSitePages).
-module.exports = { dailyMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };
+module.exports = { dailyMeta, homeMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };
