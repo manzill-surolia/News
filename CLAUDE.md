@@ -16,6 +16,11 @@ There are **two faces** that share one data file (`news.json`) and one visual sy
    plus browsable listing pages `archive/`, `YYYY/`, `YYYY/MM/`. Archive cards are
    **plain text (not linked)** so they're immune to link rot.
 
+Plus a third, separate generator: **`/breaking`** — the live Jaipur accountability page and its
+daily archive (`breaking/`), written by a **Python + Groq** pipeline (`scripts/breaking/`).
+It moved here from `www.manzill.com/breaking` (Manzill repo) in Dec 2026; the old URLs are
+redirect stubs there. See "/breaking" below. Every page here has a **ब्रेकिंग** header tab to it.
+
 ## Repository layout
 
 ```
@@ -35,12 +40,22 @@ sitemap.xml                Standard sitemap (home + all archive pages)
 news-sitemap.xml           Google News sitemap (news: namespace, last-2-day editions)
 feed.xml                   RSS 2.0 headlines feed (all news.json items; refreshed every run)
 editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, newest 50)
-robots.txt                 Points at both sitemaps
+robots.txt                 Points at all three sitemaps (incl. breaking/news-sitemap.xml)
+breaking/                  /breaking output (Python pipeline — see "/breaking"): index.html (live),
+                           archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png), rss.xml,
+                           news-sitemap.xml, og.png, icon-512.png
+scripts/breaking/          The /breaking generator package (stdlib-only Python), templates/,
+                           tests/, data/ (state.json, feeds.json, topics.json)
+scripts/build_breaking.py, build_breaking_archive.py, check_breaking_page.py, check_breaking_health.py
+                           /breaking CLIs; scripts/requirements.txt = tzdata only
 CNAME                      news.manzill.com
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
 .github/workflows/
   fetch-news.yml           Cron */20 min: refresh feed (+ self-heal today's snapshot)
   daily-snapshot.yml       Cron 06:30 UTC (= noon IST): authoritative daily snapshot
+  breaking.yml             Cron :11 + :41 UTC: regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
+  breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
+  breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -80,10 +95,11 @@ Six sections, each up to 20 items, in this fixed order:
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
   (`index.html` `load()` / `setInterval`), so the live page stays fresh between deploys.
 - **Breaking strip** (top of `index.html`) is not from `news.json`: `loadBreakingTitle()` reads
-  `lead.headline` from www.manzill.com's `/breaking` `state.json` (separate `Manzill` repo,
-  cache-busted), and its `अपडेट:` stamp + `?v=` link version come from that state's
-  `generated_at`. An open `/breaking` tab can lag the strip by up to ~15 min (its meta refresh +
-  HTTP cache) — that's expected, not a sync bug.
+  `lead.headline` from `/scripts/breaking/data/state.json` (same origin, written by the
+  `/breaking` pipeline in this repo, cache-busted), and its `अपडेट:` stamp + `?v=` link version
+  come from that state's `generated_at`. An open `/breaking` tab can lag the strip by up to
+  ~15 min (its meta refresh + HTTP cache) — that's expected, not a sync bug. **Moving
+  `state.json` breaks the strip** — add the new path to the front of `BREAKING_STATE_URLS`.
 
 `fetch-news.js` is defensive: it dedups items by normalized title, **keeps the previous
 section's items if a source returns empty**, and **refuses to overwrite `news.json` if
@@ -146,16 +162,17 @@ Key pieces:
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
 - **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text **साइट मैप**
-  block that mirrors the www.manzill.com/breaking footer exactly (same markup + CSS: a faint
+  block that mirrors /breaking's own footer (`render.sitemap_html`; same markup + CSS: a faint
   `--border` rule above the heading; heading with red left bar; red inline links; small muted
   text). **Everything** — © line included — sits inline in **one full-width flowing paragraph**
   (`<p class="sl-flow">`) that wraps across the page; nothing is stacked under it. Groups are
   split by a thin `│` (`.sl-sep`), links within a group by " · "; each separator is glued to the
   item before it with `&nbsp;` (a label to its first link) and links/labels are `nowrap`, so a
   wrapped line never starts with a separator or splits a link. Groups, in order — **fixed groups
-  first, the growing date groups last** (so daily growth only lengthens the end): होम · पुराने
-  अंक · पूरा साइटमैप │ `फ़ीड:` RSS feeds (`FEED_LINKS[].short`) │ `सर्च इंजन:` XML sitemaps
-  (`SITEMAP_FILES`) │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`;
+  first, the growing date groups last** (so daily growth only lengthens the end): होम · ब्रेकिंग
+  न्यूज़ · पुराने अंक · पूरा साइटमैप │ `फ़ीड:` RSS feeds (`FEED_LINKS[].short`, incl.
+  `/breaking/rss.xml`) │ `सर्च इंजन:` XML sitemaps (`SITEMAP_FILES`, incl.
+  `/breaking/news-sitemap.xml`) │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`;
   © year = newest edition's year; plain text, *not* nowrap, so it fills the line end instead of
   jumping to the next line) │ **`<month> — <day> · …`** — only the month's **7 newest days**
   (`DAY_LINKS_MAX`, the same cap as /breaking's `SITEMAP_DAYS`), newest first, each day
@@ -184,12 +201,22 @@ Key pieces:
   before first paint and on every resize. `pageHead` emits it; `withPageScale` puts it (or its
   newer version) just before `</head>` in frozen daily pages via `patchDailyPage`, and in
   `index.html` via `patchHomeFooter`. Change it in `gen-daily.js` and run the
-  `rebuildSitePages` one-off. It is the same script as www.manzill.com/breaking's
-  `render.PAGE_SCALE_HTML`.
-- `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज, feeds + XML sitemaps, then
-  every year → month → day, newest first).
+  `rebuildSitePages` one-off. It is the same script as /breaking's `render.PAGE_SCALE_HTML`
+  (`scripts/breaking/render.py`) — change both together.
+- `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज incl. /breaking + its archive,
+  feeds + XML sitemaps, every year → month → day, newest first, then /breaking's month → day).
+  `buildSitemap` (`sitemap.xml`) also lists `/breaking`, `/breaking/archive` and every
+  `breaking/YYYY/MM/DD` at their canonical URLs (**no trailing slash** — the /breaking pipeline's
+  URL shape); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
+  enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
+  has it at once).
+- **Header ब्रेकिंग tab** — `BREAKING_TAB` (`<a class="brk-tab" href="/breaking/">`), on every
+  page: inside the daily pages' day-nav markers (`dayNavBlock`, so frozen pages get it via
+  `patchDailyPage`), in `headerLinks()` (listing pages + `/sitemap/`, with `← होम`), and
+  hand-written in `index.html`'s `.date-strip` (same markup). Styled only by `/site-links.css`
+  (`header.site .brk-tab`: pill + pulsing gold dot; phones wrap the header links).
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
-  /breaking's `footer` + `.section-head` rules) and the `/sitemap/` page styles (`.link-card`,
+  /breaking's `footer` + `.section-head` rules), the header ब्रेकिंग tab and the `/sitemap/` page styles (`.link-card`,
   `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
   `pageHead`, and patched into frozen daily pages — so restyling never needs a backfill.
   Colours come from each page's own `:root` tokens (dark mode included).
@@ -208,13 +235,77 @@ every full run, so template changes to them apply automatically.
 
 **Exceptions — generated strips inside frozen pages**, re-derived and re-patched on every
 full run by `patchDailyPage` (news content is never touched):
-- the header edition-nav strip (between `<!-- day-nav:start/end -->`) — this is how a page's
+- the header edition-nav strip (between `<!-- day-nav:start/end -->`, incl. the ब्रेकिंग tab) — this is how a page's
   `अगला अंक →` starts as home and later points to the real next edition. Pages predating
   this feature lack the markers and are skipped; they'd need a one-time backfill (markers +
   nav + `.day-nav`/`.nav-link` CSS).
 - the site-wide footer (between `<!-- site-links:start/end -->`), the `/site-links.css`
   `<link>`, the web-font `FONT_TAGS` and the page-scale script (`<!-- page-scale:start/end -->`)
   in `<head>` — all inserted automatically if missing, so no manual backfill.
+
+## /breaking — live breaking page (Python pipeline)
+
+Moved from the Manzill repo (`www.manzill.com/breaking`) in Dec 2026 with its code, tests,
+state and 132 dated pages (from 2026/07/21); every `www.manzill.com/breaking…` URL in the
+frozen output and in `state.json` was rewritten to `news.manzill.com/breaking…`. Old URLs on
+www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there needs maintaining.
+
+- **Layout is fixed by the package:** `scripts/breaking/config.py` derives `ROOT` (repo root),
+  `BREAKING_DIR = ROOT/breaking`, `STATE_PATH = scripts/breaking/data/state.json`. `SITE` is
+  `https://news.manzill.com`; every absolute URL comes from it. Canonical URLs have **no
+  trailing slash** (`/breaking`, `/breaking/archive`, `/breaking/YYYY/MM/DD`; Pages 301s to the
+  slash form) — tests pin that shape.
+- **Hourly** — `scripts/build_breaking.py` ← `breaking.yml` (crons `11 * * * *` and
+  `41 * * * *`: GitHub drops many scheduled runs, so two slots; also on a push to `main` that
+  changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
+  story that most badly indicts government/police/administration and write it in Hindi,
+  **validates every generated claim against its cited sources**, and commits
+  `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`
+  (`git add -A breaking scripts/breaking/data/state.json` only). A run that finds nothing usable
+  is a success: it refreshes the `अंतिम जाँच` stamp and keeps the published story.
+  - **Groq keys:** repository secrets **`NEWSBREAKING1`, `NEWSBREAKING2`, `NEWSBREAKING3`**,
+    mapped onto the `GROQ_API_KEY`, `_2`, `_3` env names the code reads (third = reserve, used
+    only when both others fail). Optional repo variable `GROQ_MODEL`. A `keys` job skips the run
+    (green, no issue) while `NEWSBREAKING1` is unset.
+  - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
+    page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
+- **Daily** — `scripts/build_breaking_archive.py` ← `breaking-archive.yml` (`30 6 * * *` = noon
+  IST). Freezes the live page as `breaking/YYYY/MM/DD/index.html` (rendered from `state.json`,
+  with its own canonical/NewsArticle markup) + copies `og.png`, rebuilds `breaking/archive/`,
+  `rss.xml`, `news-sitemap.xml`, and refreshes the anchored blocks on every dated page. Both
+  breaking workflows share the `breaking` concurrency group and rebase-retry their push; they
+  only write under `breaking/` + `state.json`, so they never conflict with the Node jobs.
+- **Never hand-edit `breaking/index.html`** — change `scripts/breaking/templates/page.html` and
+  bump `RENDER_VERSION` in `config.py`. **`templates/style.css` is a frozen contract**: every
+  published page carries it byte-for-byte and `check_breaking_page.py --all` holds them to it,
+  so new rules would fail ~130 pages; reuse existing classes / inline styles instead.
+- **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only three anchored blocks are ever rewritten
+  (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
+  (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
+  which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`: live ·
+  पुरालेख · होम │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days) and
+  `<!--PAGESCALE-->`. The oldest 13 (07/21–08/02) predate the generator and get a reduced
+  "legacy" contract check. The archive index is built from the pages on disk
+  (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
+- **Editorial rules enforced in code — do not relax them:** `validate.py` drops any claim whose
+  numbers are not in its cited sources and any uncited fact, and rejects the whole response if
+  an allegation lacks an attributing phrase. `score.barred` keeps promotional, entertainment
+  and out-of-state stories from leading. The fixer (`agents.Fixer`) repairs flagged sentences;
+  the repaired draft is re-validated in full. Whether the running story keeps the page is the
+  AI's trending yes/no (`trendingnewscheck.decide`), overridden only after `LEAD_HARD_HOURS`
+  with nothing new; there is deliberately no fixed age cap and no "lead with general news" step.
+  Optional AI calls check `Runner.can_call()` against `RUN_DEADLINE_SECONDS`. Regression corpus:
+  `scripts/breaking/tests/fixtures/rejections/`. Copy is fully Devanagari (outlet names aside).
+- **OG card** (`ogcard.py`): headless Chromium (`_find_chrome`: `$CHROME`, `/opt/pw-browsers`,
+  then `google-chrome`/`chromium` on PATH) + a Devanagari font (CI installs `fonts-noto-core`);
+  any failure skips the card, never the run.
+- **Local:** `cd scripts && python -m unittest discover -s breaking/tests -t .` ·
+  `python scripts/build_breaking.py --offline --out /tmp/preview` (fixture feeds + fixture Groq,
+  no network/key) · `python scripts/check_breaking_page.py --all` ·
+  `python scripts/build_breaking_archive.py --refresh-pages` (must be a no-op on re-run) ·
+  `python scripts/check_breaking_health.py` ("why is the same news showing?"). Most sandboxes
+  can't reach news.google.com / api.groq.com; prove the network path with a `workflow_dispatch`
+  run of `breaking.yml` with `dry_run: true` (builds for real, commits nothing, uploads an artifact).
 
 ## Conventions
 
@@ -226,7 +317,8 @@ full run by `patchDailyPage` (news content is never touched):
   update **both**. (Exception: the site-wide footer's markup comes from `siteLinksBlock`
   and its styles from `/site-links.css`, shared by every page.)
 - **SEO surface:** per-page `<title>`/description, `rel=canonical`, OG/Twitter, `robots:
-    index,follow`, two sitemaps, two RSS feeds (`feed.xml`, `editions.xml`) advertised via
+    index,follow`, two sitemaps (+ /breaking's own `breaking/news-sitemap.xml`), two RSS feeds
+  (`feed.xml`, `editions.xml`; + `breaking/rss.xml`) advertised via
   `<link rel="alternate" type="application/rss+xml">` in both `index.html` and `pageHead`,
   `NewsMediaOrganization` JSON-LD on the homepage + `NewsArticle` on daily pages. Google News
   inclusion additionally requires claiming the site in **Google Publisher Center** (manual,
@@ -274,7 +366,7 @@ undo them.
     | Site | Look kept | D | Clamp |
     |---|---|---|---|
     | www.manzill.com cyber-security pages | 90% | 1778 | .72–1 |
-    | www.manzill.com/breaking | 80% | 1600 | .8–1 |
+    | news.manzill.com/breaking (this repo) | 80% | 1600 | .8–1 |
     | news.manzill.com (this repo) | 80% | 1600 | .8–1 |
     | compliance.manzill.com | 90% | 1673 | .765–1 |
 
@@ -292,6 +384,7 @@ repo and in every other repo of theirs (e.g. `manzill-surolia/Manzill`, whose `A
 the same). A change spanning repos gets one PR per repo, each merged after its own checks. After
 pushing a change: open the PR, run the checks described above (e.g. `node --check`, the
 `rebuildSitePages` one-off with an idempotency re-run, link check, a Playwright look at the
-affected pages), confirm the PR is mergeable (no conflicts), mark it ready for review and
+affected pages; for `/breaking` changes also its unit tests, `check_breaking_page.py --all` and an
+idempotent `build_breaking_archive.py --refresh-pages` re-run), confirm the PR is mergeable (no conflicts), mark it ready for review and
 merge it with a **merge commit** (the repo's existing convention). If something is red or
 conflicted, fix it first — never merge a broken or conflicting PR.

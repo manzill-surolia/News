@@ -4,7 +4,7 @@
    file is the single source for these rules. Colours come from each page's own
    :root tokens (which also handle dark mode); the fallbacks are the light theme. */
 
-/* Footer — plain-text "साइट मैप" block, matching the www.manzill.com/breaking footer:
+/* Footer — plain-text "साइट मैप" block, matching /breaking's own footer:
    a faint rule above the heading, then everything — every link group and the © line
    (plain text, free to wrap so it fills the line end) — in ONE paragraph (.sl-flow)
    that wraps across the full width, groups split by a thin "│" (.sl-sep). */
@@ -39,3 +39,18 @@ footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left
 .day-grid .chip { display: block; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { .link-card { transition: none; } }
+
+/* Header "ब्रेकिंग" tab — on every page: index.html's .date-strip, the daily pages'
+   day-nav and the listing/sitemap headers (gen-daily.js BREAKING_TAB). Same pill as
+   the other header links, plus a pulsing gold "live" dot (red would vanish on the red
+   bar). Its own full rule set, so it looks the same whatever a page's inline CSS is. */
+header.site .brk-tab { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; line-height: 1.55; opacity: 1; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+header.site .brk-tab:hover { background: rgba(255,255,255,.25); }
+header.site .brk-tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #f5b400); animation: brk-ping 1.6s ease-out infinite; }
+@keyframes brk-ping { 0% { box-shadow: 0 0 0 0 rgba(245,180,0,.75); } 70% { box-shadow: 0 0 0 6px rgba(245,180,0,0); } 100% { box-shadow: 0 0 0 0 rgba(245,180,0,0); } }
+@media (prefers-reduced-motion: reduce) { header.site .brk-tab::before { animation: none; } }
+/* Phones: brand + three pills don't fit one row, so the links wrap under the brand. */
+@media (max-width: 560px) {
+  header.site .bar { flex-wrap: wrap; row-gap: 8px; }
+  header.site .day-nav, header.site .hdr-links, header.site .date-strip { flex-wrap: wrap; justify-content: flex-end; }
+}

@@ -41,6 +41,7 @@
 
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — ताज़ा खबरें (RSS)" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — दैनिक अंक (RSS)" href="/editions.xml">
+<link rel="alternate" type="application/rss+xml" title="जयपुर न्यूज़ — ब्रेकिंग (RSS)" href="/breaking/rss.xml">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +323,7 @@ section.feed { margin-bottom: 36px; }
   font-size: .95rem;
   line-height: 1.7;
 }
-/* Live breaking-news lead — red blinking dot reused from www.manzill.com/breaking */
+/* Live breaking-news lead — red blinking dot reused from /breaking */
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 .breaking-card .live-indic {
   display: inline-flex;
@@ -401,6 +402,7 @@ section.feed { margin-bottom: 36px; }
       <span>जयपुर न्यूज़</span>
     </a>
     <div class="date-strip">
+      <a class="brk-tab" href="/breaking/" aria-label="लाइव ब्रेकिंग न्यूज़">ब्रेकिंग</a>
       <a class="archive-link" href="/archive/">पुराने अंक</a>
     </div>
   </div>
@@ -409,7 +411,7 @@ section.feed { margin-bottom: 36px; }
 <main id="main">
   <aside class="editorial-card breaking-card" aria-label="लाइव ब्रेकिंग न्यूज़">
     <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़<span class="live-meta"><span id="breaking-date"></span><span id="breaking-updated"></span></span></div>
-    <a class="breaking-title" href="https://www.manzill.com/breaking/"><span class="bt-text" id="breaking-title-text">ताज़ा ब्रेकिंग अपडेट</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
+    <a class="breaking-title" href="/breaking/"><span class="bt-text" id="breaking-title-text">ताज़ा ब्रेकिंग अपडेट</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
   </aside>
   <div id="tab-content" aria-live="polite"></div>
 </main>
@@ -419,9 +421,9 @@ section.feed { margin-bottom: 36px; }
   <nav class="sitemap" aria-label="साइट मैप">
     <div class="section-head"><h2>साइट मैप</h2></div>
     <p class="sl-flow">
-      <a href="/">होम — ताज़ा खबरें</a>&nbsp;&middot; <a href="/archive/">पुराने अंक — सभी दिन</a>&nbsp;&middot; <a href="/sitemap/">पूरा साइटमैप</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
-      <strong>फ़ीड:</strong>&nbsp;<a href="/feed.xml">आरएसएस फ़ीड</a>&nbsp;&middot; <a href="/editions.xml">दैनिक अंक फ़ीड</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
-      <strong>सर्च इंजन:</strong>&nbsp;<a href="/sitemap.xml">XML साइटमैप</a>&nbsp;&middot; <a href="/news-sitemap.xml">Google News साइटमैप</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
+      <a href="/">होम — ताज़ा खबरें</a>&nbsp;&middot; <a href="/breaking/">ब्रेकिंग न्यूज़</a>&nbsp;&middot; <a href="/archive/">पुराने अंक — सभी दिन</a>&nbsp;&middot; <a href="/sitemap/">पूरा साइटमैप</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
+      <strong>फ़ीड:</strong>&nbsp;<a href="/feed.xml">आरएसएस फ़ीड</a>&nbsp;&middot; <a href="/editions.xml">दैनिक अंक फ़ीड</a>&nbsp;&middot; <a href="/breaking/rss.xml">ब्रेकिंग फ़ीड</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
+      <strong>सर्च इंजन:</strong>&nbsp;<a href="/sitemap.xml">XML साइटमैप</a>&nbsp;&middot; <a href="/news-sitemap.xml">Google News साइटमैप</a>&nbsp;&middot; <a href="/breaking/news-sitemap.xml">ब्रेकिंग News साइटमैप</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
       &copy; 2026 जयपुर न्यूज़&nbsp;&middot; सुधार/आपत्ति: <a href="https://x.com/manzill">X.com/Manzill</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
       <strong>दिसंबर 2026</strong>&nbsp;&mdash;&nbsp;<a href="/2026/12/03/" aria-label="3 दिसंबर 2026" title="3 दिसंबर 2026 — राजस्थान DGP का बड़ा आदेश, अब रोजाना दो">3</a>&nbsp;&middot; <a href="/2026/12/02/" aria-label="2 दिसंबर 2026" title="2 दिसंबर 2026 — कल का मौसम: हरियाणा-राजस्थान समेत देशभर में">2</a>&nbsp;&middot; <a href="/2026/12/01/" aria-label="1 दिसंबर 2026" title="1 दिसंबर 2026 — धामपुर के मेजर राजेश चौहान जयपुर में">1</a>&nbsp;<span class="sl-sep" aria-hidden="true">│</span>
       <strong><a href="/2026/">2026</a></strong>&nbsp;&mdash;&nbsp;<a href="/2026/12/">दिसंबर</a>&nbsp;&middot; <a href="/2026/11/">नवंबर</a>&nbsp;&middot; <a href="/2026/10/">अक्टूबर</a>&nbsp;&middot; <a href="/2026/09/">सितंबर</a>&nbsp;&middot; <a href="/2026/08/">अगस्त</a>&nbsp;&middot; <a href="/2026/07/">जुलाई</a>
@@ -435,15 +437,13 @@ section.feed { margin-bottom: 36px; }
   const FALLBACK_IMG = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="%23b71c1c"/><text x="50%25" y="55%25" font-size="36" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">ज</text></svg>';
   const SHOW = ['jaipur', 'india'];          // sections shown on the homepage, in order
   const TEXT_ONLY = new Set(['jaipur']);
-  // State file written by the /breaking generator on www.manzill.com. Ordered
-  // candidates, first hit wins — the generator's internals moved once already
-  // (Aug 2026) and silently took this strip down to its fallback text, so a miss
-  // on one path now falls through to the next instead of going quiet.
+  // State file written by the /breaking generator (scripts/breaking/, this repo —
+  // moved from www.manzill.com in Dec 2026), served same-origin. Kept as an ordered
+  // list, first hit wins, so a future move can add its new path ahead of the old.
   const BREAKING_STATE_URLS = [
-    'https://www.manzill.com/scripts/breaking/data/state.json',  // current
-    'https://www.manzill.com/breaking/data/state.json',          // pre-Aug-2026
+    '/scripts/breaking/data/state.json',
   ];
-  const BREAKING_PAGE_URL = 'https://www.manzill.com/breaking/';
+  const BREAKING_PAGE_URL = '/breaking/';
 
   const $ = (s) => document.querySelector(s);
   const els = {
@@ -585,9 +585,9 @@ section.feed { margin-bottom: 36px; }
     }
   }
 
-  // Pull the current breaking headline from www.manzill.com/breaking (cross-origin; GitHub Pages
-  // sends Access-Control-Allow-Origin: *). Cache it in state and patch the live card in place.
-  // Tries each candidate in turn; the second request only happens if the first misses.
+  // Pull the current breaking headline from /breaking's state file (same origin). Cache it in
+  // state and patch the live card in place. Tries each candidate in turn; a later one is only
+  // requested if an earlier one misses.
   async function loadBreakingTitle() {
     for (const url of BREAKING_STATE_URLS) {
       try {

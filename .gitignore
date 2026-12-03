@@ -1,1 +1,11 @@
 node_modules/
+
+# Python bytecode from the /breaking generator (scripts/breaking/).
+__pycache__/
+*.pyc
+
+# Groq keys live in Settings > Secrets (NEWSBREAKING1-3). This keeps a local .env
+# used while testing the breaking-news generator from ever being committed.
+.env
+.env.*
+!.env.example
