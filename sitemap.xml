@@ -17,13 +17,13 @@
   </url>
   <url>
     <loc>https://news.manzill.com/2026/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/2026/12/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -55,6 +55,12 @@
     <loc>https://news.manzill.com/2026/07/</loc>
     <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/2026/12/05/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>never</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
@@ -982,9 +988,15 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/archive</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/2026/12/04</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/2026/12/03</loc>
