@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking</loc>
-    <lastmod>2026-12-03T22:19:00.168939+05:30</lastmod>
+    <lastmod>2026-12-04T14:48:21.302046+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-03T16:49:00.168939+00:00</news:publication_date>
-      <news:title>राजस्थान में महिला आरक्षित पंचायत सीट पर पुरुष सरपंच चुने जाने की चुनावी चूक</news:title>
+      <news:publication_date>2026-12-04T09:18:21.302046+00:00</news:publication_date>
+      <news:title>बिहार विधानसभा में प्रशांत किशोर के बयान पर हंगामा, स्पीकर ने जांच का आदेश दिया</news:title>
     </news:news>
   </url>
   <url>
@@ -23,18 +23,6 @@
       </news:publication>
       <news:publication_date>2026-12-03T06:30:00+00:00</news:publication_date>
       <news:title>राजस्थान में एसीबी ने दो मामलों में रिश्वत लेते अधिकारियों को गिरफ्तार किया, जवाबदेही पर सवाल उठे</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/2026/12/02</loc>
-    <lastmod>2026-12-02T12:00:00+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-02T06:30:00+00:00</news:publication_date>
-      <news:title>राजस्थान हाईकोर्ट ने शिखर अग्रवाल की याचिका पर सुनवाई से इनकार, एफआईआर रोक की मांग पर सवाल</news:title>
     </news:news>
   </url>
 </urlset>
