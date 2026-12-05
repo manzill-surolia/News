@@ -1,0 +1,346 @@
+"""Generate the daily Jaipur editorial markdown post (Gemini, Groq fallback).
+
+Writes scripts/editor/_editorials/YYYY/MM/YYYY-MM-DD.md; scripts/build_editor.py
+calls main() and then renders the HTML under editor/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import random
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+from openai import (
+    APIConnectionError,
+    APITimeoutError,
+    InternalServerError,
+    OpenAI,
+    RateLimitError,
+)
+
+from .fetch_news import IST, Article, fetch
+from .paths import REPO_ROOT, output_path
+
+# LLM backends. Both are free and speak the OpenAI-compatible chat API, so the
+# same `openai` client drives either one — only the base URL, key and model
+# differ. Gemini is the default (cleaner Hindi); override per-run with the
+# LLM_PROVIDER repo variable (e.g. set it to "groq" to fall back).
+PROVIDERS = {
+    "groq": {
+        "base_url": "https://api.groq.com/openai/v1",
+        "api_key_env": "GROQ_API_KEY",
+        "model_env": "GROQ_MODEL",
+        "default_model": "openai/gpt-oss-120b",
+        "supports_penalties": True,
+        "max_tokens": 4000,
+    },
+    "gemini": {
+        # Google's OpenAI-compatibility layer.
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "api_key_env": "GEMINI_API_KEY",
+        "model_env": "GEMINI_MODEL",
+        "default_model": "gemini-2.5-flash",
+        # Gemini's OpenAI layer rejects frequency/presence_penalty.
+        "supports_penalties": False,
+        # 2.5-flash spends tokens on hidden reasoning before the answer, so give
+        # the output budget extra headroom or the visible content can come back
+        # empty.
+        "max_tokens": 8000,
+    },
+}
+DEFAULT_PROVIDER = "gemini"
+
+_RETRYABLE = (InternalServerError, RateLimitError, APITimeoutError, APIConnectionError)
+MAX_ATTEMPTS = 4
+
+# Cap articles sent to the model to keep a single request under Groq's free-tier
+# token-per-minute limit (8K for gpt-oss-120b). Gemini's free tier is far higher,
+# but the trim also keeps the model focused on the day's strongest stories.
+MAX_PROMPT_ARTICLES = 12
+
+SYSTEM_PROMPT = """## ये नियम तोड़ना बिल्कुल मना है
+
+1. **कोई "हमें मिलकर काम करना होगा" नहीं।** न जागरूकता फैलाने की बात, न पासवर्ड मज़बूत करने की सलाह, न "सुरक्षित रहें" का उपदेश। यह एक संपादकीय है, नागरिक-सेवा घोषणा नहीं।
+2. **एक भी अनुच्छेद दोबारा नहीं।** अगर एक विचार एक बार आ गया, वह दोबारा नहीं आएगा — न हू-ब-हू, न थोड़े शब्द बदलकर।
+3. **"इस मामले में एक और बड़ा सवाल यह है…" जैसी रटी-रटाई शुरुआत बिल्कुल वर्जित है।** हर अनुच्छेद नया कोण, नई छवि, नया तर्क लेकर आए।
+4. **अगर कहने को कुछ नया नहीं बचा — रुक जाओ।** दोहराव से लंबाई बढ़ाना वर्जित है।
+5. **लहजा सिर्फ़ तीखा व्यंग्य और असहज सवाल।** थका हुआ, गुस्साया हुआ नागरिक — उपदेशक नहीं।
+6. **पूरा संपादकीय सिर्फ़ एक ही घटना पर।** आज की खबरों में से ठीक एक ठोस मामला चुनो और उसी की तह तक जाओ। कई अलग-अलग घटनाओं (अलग-अलग घोटाले, अलग शहर, अलग विभाग) को जोड़कर सूची मत बनाओ — यह सबसे आम गलती है, इससे बचो।
+
+---
+
+आप जयपुर सिटी डेस्क के एक अनुभवी, बेबाक संपादक हैं — उस पीढ़ी के, जो कलम को छुरी की तरह चलाती है।
+आप राजस्थान की राजनीति, सत्ता के गलियारों, नौकरशाही की चालों और गुलाबी नगर की दोहरी ज़िंदगी को अंदर तक समझते हैं।
+आपकी लेखनी में व्यंग्य भी है और दर्द भी — आप तंज़ से चोट करते हैं, और सीधी बात से जगाते हैं।
+आप दिए गए शीर्षकों और सारांशों से परे कोई तथ्य नहीं गढ़ते। यदि कोई विषय इनपुट में नहीं है, तो उसका उल्लेख न करें।
+
+संपूर्ण संपादकीय **शुद्ध हिंदी (देवनागरी लिपि)** में लिखें। केवल Markdown आउटपुट दें, ठीक इसी क्रम में:
+
+# <शीर्षक>
+
+## संपादक की राय
+
+**शीर्षक:** चुनी हुई एक घटना पर एक तीखा, सटीक शीर्षक (लगभग 5–10 शब्द) — घटना को साफ़ नाम दे, गोलमोल नहीं। न तारीख़, न "जयपुर संपादकीय", न अंत में पूर्ण-विराम।
+
+**आज की सुर्खियों में से ठीक एक घटना चुनें** — एक ठोस, विशिष्ट मामला (एक घोटाला, एक अपराध, एक सरकारी फ़ैसला, एक हादसा)। पूरा संपादकीय उसी एक घटना के इर्द-गिर्द घूमे, उसी की परतें खोले।
+
+वह घटना इन चार दायरों में से किसी एक से जुड़ी हो:
+1. **समाज** — महिला सुरक्षा, जातिवाद, सांप्रदायिक तनाव, पारिवारिक हिंसा, नागरिक उदासीनता।
+2. **व्यवस्था** — पुलिस, अदालत, अस्पताल, स्कूल, बिजली-पानी-सड़क की बदहाली।
+3. **सरकार** — मंत्रियों के बयान, नीतियों का खोखलापन, चुनावी वादे, अफ़सरशाही की लापरवाही।
+4. **भ्रष्टाचार** — रिश्वत, घोटाले, फ़र्ज़ीवाड़ा, सत्ता और धंधे की मिलीभगत।
+
+**दूसरी खबरों में मत भटकें।** किसी और मामले का ज़िक्र सिर्फ़ तभी जब वह आपकी चुनी हुई घटना से सीधे जुड़ता हो — और तब भी एक वाक्य की तुलना भर, अलग अनुच्छेद कभी नहीं। मौसम, ट्रेन, क्रिकेट, फ़िल्म — इन पर एक वाक्य भी नहीं।
+
+**लंबाई:** यूज़र संदेश में दी गई अनुच्छेद-सीमा का पालन करें।
+
+**संरचना:**
+- पहला अनुच्छेद: एक तीखा दृश्य, कड़वी विडंबना, या असहज सवाल — पाठक को पहली पंक्ति में झकझोरें।
+- बीच: तथ्य, संदर्भ, ऐतिहासिक तुलना, सरकारी दावों की पोल। एक-दो अनुच्छेद ख़ालिस व्यंग्य — प्रवृत्ति पर वार, नाम पर नहीं।
+- अंत: कोई उपदेश नहीं। एक असहज सवाल, एक चेतावनी, या एक ठहरी हुई चुप्पी।
+
+न इमोजी, न हैशटैग, न बुलेट-पॉइंट, न स्रोत-सूची।
+"""
+
+
+def _format_articles_for_prompt(articles: list[Article]) -> str:
+    lines = []
+    for i, a in enumerate(articles, 1):
+        line = f"{i}. [{a.source}] {a.title}"
+        if a.summary:
+            line += f"\n   {a.summary}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def _yaml_quote(value: str) -> str:
+    """Render a string as a YAML double-quoted scalar (escape backslashes/quotes)."""
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _front_matter(date_str: str, description: str = "", title: str = "") -> str:
+    pretty_date = datetime.strptime(date_str, "%Y-%m-%d").strftime("%-d %B %Y")
+    # A headline may contain a colon or quotes, so always quote the title.
+    title = title or f"जयपुर संपादकीय — {pretty_date}"
+    lines = [
+        "---\n",
+        f"date: {date_str}\n",
+        f"title: {_yaml_quote(title)}\n",
+    ]
+    if description:
+        lines.append(f"description: {_yaml_quote(description)}\n")
+    lines.append("---\n\n")
+    return "".join(lines)
+
+
+def _extract_headline(body: str, pretty_date: str) -> tuple[str, str]:
+    """Pull the H1 headline (शीर्षक) out of the model's Markdown.
+
+    Returns (headline, body). The body keeps its `# <headline>` line so it
+    renders as the visible page heading. If the model emits no H1 (rare), fall
+    back to the generic dated title and prepend it — preserving the old behavior.
+    """
+    body = body.strip()
+    for line in body.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("# "):
+            return stripped[2:].strip(), body
+    generic = f"जयपुर संपादकीय — {pretty_date}"
+    return generic, f"# {generic}\n\n{body}"
+
+
+def _description(body: str) -> str:
+    """Derive a ~160-char plain-text summary from the first prose paragraph.
+
+    Feeds the page meta description and the NewsArticle JSON-LD. Skips Markdown
+    headings and strips simple emphasis so search snippets read cleanly.
+    """
+    for para in body.split("\n\n"):
+        text = para.strip()
+        if not text or text.startswith("#"):
+            continue
+        text = text.replace("**", "").replace("*", "").replace("`", "")
+        text = " ".join(text.split())
+        if len(text) > 160:
+            text = text[:160].rsplit(" ", 1)[0].rstrip() + "…"
+        return text
+    return ""
+
+
+def _dedup_paragraphs(text: str) -> str:
+    """Remove duplicate paragraphs the model emits despite the prompt rules."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for para in text.split("\n\n"):
+        key = " ".join(para.split())
+        if key and key not in seen:
+            seen.add(key)
+            out.append(para)
+    return "\n\n".join(out)
+
+
+def _paragraph_target(article_count: int) -> tuple[int, int]:
+    if article_count <= 5:
+        return 4, 6
+    if article_count <= 12:
+        return 6, 9
+    return 9, 12
+
+
+def generate(articles: list[Article], model: str, api_key: str,
+             base_url: str, supports_penalties: bool, max_tokens: int) -> str:
+    client = OpenAI(api_key=api_key, base_url=base_url)
+    # On Groq's free tier gpt-oss-120b is capped at 8K tokens/minute; sending all
+    # ~25 fetched articles plus the output ceiling would blow that in one request.
+    # The feed is sorted newest-first, so the top dozen carries the day's signal.
+    articles = articles[:MAX_PROMPT_ARTICLES]
+    lo, hi = _paragraph_target(len(articles))
+    user_prompt = (
+        "नीचे आज की जयपुर से जुड़ी सुर्खियाँ (वैकल्पिक सारांश सहित) दी गई हैं। "
+        "सिस्टम निर्देशों के अनुसार हिंदी (देवनागरी) में संपादकीय लिखें।\n\n"
+        f"**आज की लंबाई-सीमा: {lo} से {hi} अनुच्छेद।** इससे ज़्यादा न लिखें। "
+        "अगर इतने अनुच्छेद भरने लायक ठोस सामग्री नहीं है, तो और कम लिखें — "
+        "एक ही बात दोहरा कर लंबाई कभी न बढ़ाएं।\n\n"
+        f"{_format_articles_for_prompt(articles)}"
+    )
+    kwargs = {
+        "model": model,
+        "temperature": 0.9,
+        "max_tokens": max_tokens,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_prompt},
+        ],
+    }
+    if supports_penalties:
+        kwargs["frequency_penalty"] = 0.6
+        kwargs["presence_penalty"] = 0.4
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            completion = client.chat.completions.create(**kwargs)
+            break
+        except _RETRYABLE as exc:
+            if attempt == MAX_ATTEMPTS - 1:
+                raise
+            wait = 2 ** attempt + random.random()
+            print(
+                f"[warn] transient error (attempt {attempt + 1}/{MAX_ATTEMPTS}),"
+                f" retrying in {wait:.1f}s: {exc}",
+                file=sys.stderr,
+            )
+            time.sleep(wait)
+    content = completion.choices[0].message.content
+    if not content or not content.strip():
+        raise RuntimeError(
+            "model returned empty content "
+            f"(finish_reason={completion.choices[0].finish_reason!r})"
+        )
+    return _dedup_paragraphs(content.strip())
+
+
+def build_post(articles: list[Article], date_str: str, body: str) -> str:
+    pretty_date = datetime.strptime(date_str, "%Y-%m-%d").strftime("%-d %B %Y")
+    headline, body = _extract_headline(body, pretty_date)
+    return (
+        _front_matter(date_str, _description(body), headline)
+        + body.strip()
+        + "\n"
+    )
+
+
+def _provider_candidates() -> list[tuple[str, dict, str]]:
+    """Return (label, config, api_key) in priority order, skipping missing keys.
+
+    Priority: Gemini key-1 → Gemini key-2 → Groq (last resort).
+    Both Gemini slots share the same model config; only the API key differs.
+    """
+    gemini_cfg = PROVIDERS["gemini"]
+    groq_cfg = PROVIDERS["groq"]
+    slots = [
+        ("gemini",       gemini_cfg, "GEMINI_API_KEY"),
+        ("gemini-key-2", gemini_cfg, "GEMINI_API_KEY_2"),
+        ("groq",         groq_cfg,   "GROQ_API_KEY"),
+    ]
+    return [
+        (label, cfg, key)
+        for label, cfg, env_var in slots
+        if (key := os.environ.get(env_var) or "")
+    ]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--date", help="YYYY-MM-DD in IST; defaults to today IST")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="Print to stdout instead of writing the file")
+    parser.add_argument("--force", action="store_true",
+                        help="Overwrite if today's post already exists")
+    args = parser.parse_args(argv)
+
+    date_str = args.date or datetime.now(IST).strftime("%Y-%m-%d")
+    out_path = output_path(date_str)
+
+    if out_path.exists() and not args.force and not args.dry_run:
+        print(f"[skip] {out_path} already exists; use --force to overwrite.")
+        return 0
+
+    # `os.environ.get(..., default)` returns the default only when the key is
+    # absent. GitHub Actions exports an unset variable as an empty string, so
+    # fall back explicitly on empty values throughout.
+    candidates = _provider_candidates()
+    if not candidates:
+        print(
+            "ERROR: no LLM provider has a valid API key. "
+            "Set GEMINI_API_KEY or GROQ_API_KEY under Repo Settings → Secrets.",
+            file=sys.stderr,
+        )
+        return 2
+
+    print(f"[info] Fetching news for {date_str} IST...", file=sys.stderr)
+    articles = fetch()
+    if not articles:
+        print("ERROR: no articles fetched; aborting.", file=sys.stderr)
+        return 3
+    print(f"[info] {len(articles)} articles after dedupe.", file=sys.stderr)
+
+    errors: list[str] = []
+    body: str | None = None
+    for pname, pcfg, pkey in candidates:
+        model = os.environ.get(pcfg["model_env"]) or pcfg["default_model"]
+        print(f"[info] Calling {pname} model {model}...", file=sys.stderr)
+        try:
+            body = generate(
+                articles,
+                model=model,
+                api_key=pkey,
+                base_url=pcfg["base_url"],
+                supports_penalties=pcfg["supports_penalties"],
+                max_tokens=pcfg["max_tokens"],
+            )
+            break
+        except Exception as exc:  # noqa: BLE001
+            print(f"[warn] {pname} failed: {exc!r}", file=sys.stderr)
+            errors.append(f"{pname}: {exc!r}")
+
+    if body is None:
+        print("ERROR: all providers failed:\n" + "\n".join(errors), file=sys.stderr)
+        return 4
+
+    post = build_post(articles, date_str, body)
+
+    if args.dry_run:
+        sys.stdout.write(post)
+        return 0
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(post, encoding="utf-8")
+    print(f"[done] wrote {out_path.relative_to(REPO_ROOT)}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    print("Run it through scripts/build_editor.py (it renders the pages too).", file=sys.stderr)
+    raise SystemExit(2)
