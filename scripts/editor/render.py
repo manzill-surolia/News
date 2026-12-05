@@ -66,9 +66,9 @@ def _breaking_render():
         return import_module("scripts.breaking.render")
 
 
-def section_nav(is_home: bool) -> str:
-    """The site-wide header tabs (जयपुर न्यूज़ · ब्रेकिंग · संपादकीय), संपादकीय current."""
-    return _breaking_render().section_nav("editor", is_home)
+def section_nav() -> str:
+    """The site-wide header row of this section (scripts/breaking/render.py section_nav)."""
+    return _breaking_render().section_nav("editor")
 
 
 def _page_scale_html() -> str:
@@ -367,27 +367,15 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
 
 # The picker's options come from /editor/editions.json, so a new editorial does not
 # rewrite every older page just to add one <option>.
-PICKER_JS = ("<script>(function(){var s=document.getElementById('edition-picker');"
-             "fetch('" + BASE + "editions.json').then(function(r){return r.json()})"
-             ".then(function(l){l.forEach(function(e){var o=document.createElement('option');"
-             "o.value=e.url;o.textContent=e.label;if(e.url===location.pathname)o.selected=true;"
-             "s.appendChild(o)})}).catch(function(){})})();</script>")
-
-
-def header(is_home: bool = False) -> str:
+def header() -> str:
+    """Brand, then the site-wide row: "पुरानी संपादकीयें" dropdown · जयपुर न्यूज़ · ब्रेकिंग."""
     return f"""<header class="site">
   <div class="bar">
     <a class="brand" href="{BASE}">
       <span class="logo">ज</span>
       <span>{TITLE}</span>
     </a>
-    <div class="date-strip">
-      <label for="edition-picker" class="visually-hidden">पुरानी संपादकीयें</label>
-      <select id="edition-picker" onchange="if(this.value)location.href=this.value;">
-        <option value="">पुरानी संपादकीयें</option>
-      </select>
-    </div>
-    {section_nav(is_home)}
+    {section_nav()}
   </div>
 </header>"""
 
@@ -428,15 +416,14 @@ def footer(eds: list[Editorial], focus: Editorial | None) -> str:
 </footer>"""
 
 
-def page(head_html: str, main_html: str, foot: str, *, is_home: bool = False) -> str:
+def page(head_html: str, main_html: str, foot: str) -> str:
     return f"""{head_html}
 <body>
-{header(is_home)}
+{header()}
 <main>
 {main_html}
 </main>
 {foot}
-{PICKER_JS}
 </body>
 </html>
 """
@@ -455,8 +442,7 @@ def editorial_page(ed: Editorial, eds: list[Editorial]) -> str:
 
 def home_page(eds: list[Editorial]) -> str:
     main = article(eds[0]) if eds else '<article class="editorial-card"><p>अभी कोई संपादकीय उपलब्ध नहीं है।</p></article>'
-    return page(head(title=TITLE, description=HOME_DESCRIPTION, path=BASE), main, footer(eds, None),
-                is_home=True)
+    return page(head(title=TITLE, description=HOME_DESCRIPTION, path=BASE), main, footer(eds, None))
 
 
 def archive_page(eds: list[Editorial]) -> str:
@@ -563,7 +549,8 @@ def news_sitemap(eds: list[Editorial], today: date) -> str:
 
 
 def editions_json(eds: list[Editorial]) -> str:
-    return json.dumps([{"url": e.url, "label": en_date(e.date)} for e in eds],
+    """The header's "पुरानी संपादकीयें" dropdown list (filled by /sec-nav.js), newest first."""
+    return json.dumps([{"url": e.url, "label": hi_date(e.date)} for e in eds],
                       ensure_ascii=False, indent=0) + "\n"
 
 

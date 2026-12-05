@@ -40,30 +40,37 @@ footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left
 
 @media (prefers-reduced-motion: reduce) { .link-card { transition: none; } }
 
-/* Header section nav — the same three tabs, in the same order, at the right end of
-   every red header on the whole site: जयपुर न्यूज़ · ब्रेकिंग · संपादकीय. The current
-   section's tab carries aria-current ("page" on its home, "true" on its other pages)
-   and is drawn as a white pill. Markup: gen-daily.js sectionNav (News pages, also
-   hand-copied in index.html) and scripts/breaking/render.py section_nav_html
-   (/breaking, also imported by the editor) — keep the two identical. Not scoped to
-   header.site, so /breaking's banner (header.breaking-banner) uses it too. */
+/* Header section nav — every red header on the site (News, /breaking, /editor) ends with the
+   same row: the section's own "पुराने …" dropdown (.sec-pick, filled by /sec-nav.js from
+   its editions.json), then links to the other two sections in the fixed order
+   जयपुर न्यूज़ → ब्रेकिंग → संपादकीय. Markup: gen-daily.js sectionNav (also hand-copied in
+   index.html) and scripts/breaking/render.py section_nav (/breaking, /editor) — keep them
+   identical. Not scoped to header.site, so /breaking's banner uses it too. */
 .sec-nav { display: flex; align-items: center; gap: 8px; flex: none; }
 .brand + .sec-nav, .bn-label + .sec-nav { margin-left: auto; }
 .sec-nav .sec-tab { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; line-height: 1.55; opacity: 1; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; text-decoration: none; }
 .sec-nav .sec-tab:hover { background: rgba(255,255,255,.25); }
-.sec-nav .sec-tab[aria-current] { background: #fff; color: var(--brand, #b71c1c); border-color: #fff; }
+/* The dropdown: the same pill, with a white caret (the old editor picker's look). */
+.sec-nav .sec-pick { field-sizing: content; font: inherit; font-size: .82rem; font-weight: 700; line-height: 1.55; color: #fff; background-color: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); padding: 6px 30px 6px 12px; border-radius: 999px; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+.sec-nav .sec-pick:hover { background-color: rgba(255,255,255,.25); }
+.sec-nav .sec-pick option { color: #1a1a1a; background: #fff; font-weight: 400; }
 /* ब्रेकिंग keeps its pulsing gold "live" dot (red would vanish on the red bar). */
 .sec-nav .sec-brk::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #f5b400); animation: brk-ping 1.6s ease-out infinite; }
 @keyframes brk-ping { 0% { box-shadow: 0 0 0 0 rgba(245,180,0,.75); } 70% { box-shadow: 0 0 0 6px rgba(245,180,0,0); } 100% { box-shadow: 0 0 0 0 rgba(245,180,0,0); } }
 @media (prefers-reduced-motion: reduce) { .sec-nav .sec-brk::before { animation: none; } }
-/* Phones: the red header stays ONE short row — the "ज" logo and the three tabs. The
-   extras (title text, पुराने अंक, ← पिछला / अगला अंक →, the editorial picker,
-   /breaking's live chip, label, date and पुरालेख) hide; every one of them is also in
-   the page's footer साइट मैप. */
+/* One type scale for every red header: the title (News/editor brand, /breaking's label) at
+   1.4rem/800 and everything else — tabs, dropdown, ← पिछला / अगला अंक →, /breaking's date
+   and "आज की ब्रेकिंग" — at .82rem/700. /breaking's frozen style.css drew its label smaller
+   (.98rem, letter-spaced), so it is overridden here. */
+.breaking-banner .bn-label { font-size: 1.4rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
+.breaking-banner .date-strip, header.site .day-nav .nav-link { font-size: .82rem; font-weight: 700; }
+/* Phones: the red header stays ONE short row — the "ज" logo and the three items. The
+   extras (title text, ← पिछला / अगला अंक →, /breaking's live chip, label and date) hide. */
 @media (max-width: 560px) {
   header.site .bar, .breaking-banner .bn-inner { flex-wrap: nowrap; gap: 8px; }
   header.site .brand > span:not(.logo), header.site .date-strip, header.site .day-nav,
   .breaking-banner .live-chip, .breaking-banner .bn-label, .breaking-banner .date-strip { display: none; }
   .sec-nav { margin-left: auto; gap: 6px; }
   .sec-nav .sec-tab { font-size: .78rem; padding: 5px 10px; }
+  .sec-nav .sec-pick { font-size: .78rem; padding: 5px 24px 5px 10px; background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%; }
 }

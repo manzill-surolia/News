@@ -30,7 +30,8 @@ to static HTML by a **Python + Gemini** pipeline (`scripts/editor/`). Moved here
 
 ```
 index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated title/description + footer
-site-links.css             Shared styles for the site-wide footer + /sitemap/ page (single source)
+site-links.css             Shared styles for the site-wide footer, the header section nav + /sitemap/ page (single source)
+sec-nav.js                 Fills every header's "पुराने …" dropdown from its section's editions.json
 news.json                  Current feed data (regenerated every ~20 min by CI)
 scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
@@ -40,6 +41,7 @@ YYYY/MM/DD/index.html      Frozen daily snapshot pages (e.g. 2026/07/06/)
 YYYY/index.html            Year listing page  }  rebuilt from disk on every gen-daily run
 YYYY/MM/index.html         Month listing page }
 archive/index.html         "All editions" listing page (rebuilt every run)
+archive/editions.json      Editions list for the News header dropdown (rebuilt every full run)
 sitemap/index.html         HTML sitemap: every page (main, related, feeds, year→month→day) (rebuilt every run)
 sitemap.xml                Standard sitemap (home + all archive pages)
 news-sitemap.xml           Google News sitemap (news: namespace, last-2-day editions)
@@ -246,24 +248,37 @@ Key pieces:
   URL shape); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
   enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
   has it at once).
-- **Header section nav** (owner's request, 6 Dec 2026: "all three sections on the red header,
-  the current one highlighted, consistent; minimum on mobile") — the same three tabs at the
-  right end of **every** red header on the site: **जयपुर न्यूज़ · ब्रेकिंग · संपादकीय**
-  (`<nav class="sec-nav">` + `<a class="sec-tab">`, ब्रेकिंग also `sec-brk` for its pulsing
-  gold dot). The current section's tab has `aria-current="page"` on that section's home
-  (`/`, `/breaking`, `/editor/`) and `"true"` on its other pages; it is drawn as a white pill.
-  There is no `← होम` link any more — the जयपुर न्यूज़ tab is the way home.
-  - **One markup, three copies — keep them identical:** `sectionNav(current, isHome)` in
-    `gen-daily.js` (inside the daily pages' day-nav markers, after prev/next, so frozen pages
-    get it via `patchDailyPage`; `headerLinks()` for listing pages + `/sitemap/`), hand-copied
-    in `index.html`'s header, and `section_nav()` in `scripts/breaking/render.py` (used by
-    /breaking and imported by `scripts/editor/render.py`).
-  - **Styles:** only `/site-links.css` (`.sec-nav`, not scoped to `header.site`, so /breaking's
-    `header.breaking-banner` uses it too; /breaking pages link `/site-links.css` for it).
-  - **Phones (≤ 560px): one row only** — the "ज" logo + the three tabs. Title text,
-    `पुराने अंक`, `← पिछला / अगला अंक →`, the editorial picker and /breaking's live chip,
-    label, date and `पुरालेख` are hidden (all are in each page's footer साइट मैप).
-    Measured: 58–61px header, no horizontal scroll at 360px.
+- **Header section nav** (owner's design, 6 Dec 2026: "consistency" across all three sections;
+  minimum on mobile) — every red header ends with the same row: the section's own **"पुराने …"
+  dropdown** of past editions, then links to the **other two** sections in the fixed site order
+  जयपुर न्यूज़ → ब्रेकिंग → संपादकीय. The section you are in is named by the brand/label, so it
+  has no tab; nothing is `aria-current`.
+
+  | Section | Dropdown (`select.sec-pick`, `data-src`) | Then |
+  |---|---|---|
+  | News (`/`, daily, listing, `/sitemap/`) | पुराने अंक — `/archive/editions.json` | ब्रेकिंग · संपादकीय |
+  | /breaking (live, dated, archive) | पुरानी ब्रेकिंग — `/breaking/archive/editions.json` | जयपुर न्यूज़ · संपादकीय |
+  | /editor (all pages) | पुरानी संपादकीयें — `/editor/editions.json` | जयपुर न्यूज़ · ब्रेकिंग |
+
+  - **Dropdown:** first option = the label, second = "सभी … →" (the archive page, so it works
+    without JS); the editions are appended in the browser by **`/sec-nav.js`** (loaded `defer`
+    right after the nav) from `[{url, label}]` JSON, newest first, Hindi dates — so a new day
+    never rewrites old pages. Written by: `buildEditionsJson` in `rebuildSitePages` (News, noon
+    job), `render.editions_json` in `pipeline.build_archive_index` (/breaking, noon job),
+    `editions_json` in `scripts/editor/render.py` (07:00 job). No edition is preselected.
+  - **One markup, three copies — keep them identical** (parity is checked in verification):
+    `sectionNav(section)` in `gen-daily.js` (inside the daily pages' day-nav markers after
+    prev/next, so frozen pages get it via `patchDailyPage`; `headerLinks()` for listing pages +
+    `/sitemap/`), hand-copied in `index.html`'s header, and `section_nav(section)` in
+    `scripts/breaking/render.py` (/breaking; imported by `scripts/editor/render.py`).
+  - **Styles:** only `/site-links.css` (`.sec-nav`, `.sec-tab`, `.sec-pick` with
+    `field-sizing: content` so the pill fits its label in Chrome/Edge; not scoped to
+    `header.site`, so /breaking's banner uses it; /breaking pages link `/site-links.css`).
+    It also sets **one header type scale**: title (brand / /breaking's `.bn-label`) 1.4rem/800,
+    everything else (tabs, dropdown, prev/next, /breaking's date) .82rem/700.
+  - **Phones (≤ 560px): one row** — "ज" logo + the three items. Title text, `← पिछला / अगला
+    अंक →` and /breaking's live chip, label and date are hidden. Measured: 58–61px header, no
+    horizontal scroll at 360px.
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
   /breaking's `footer` + `.section-head` rules), the header section nav and the `/sitemap/` page styles (`.link-card`,
   `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
@@ -334,7 +349,8 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`: live ·
   पुरालेख · होम │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days),
   `<!--PAGESCALE-->` and `<!--SECNAV-->` (the header section nav, last in the red banner, plus
-  the `/site-links.css` link; `render.ensure_header`, added to older pages automatically). The oldest 13 (07/21–08/02) predate the generator and get a reduced
+  the `/site-links.css` link; `render.ensure_header`, added to older pages automatically, and
+  it drops the banner's old पुरालेख/संपादकीय pills). The oldest 13 (07/21–08/02) predate the generator and get a reduced
   "legacy" contract check. The archive index is built from the pages on disk
   (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
 - **Editorial rules enforced in code — do not relax them:** `validate.py` drops any claim whose
@@ -377,9 +393,9 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   kramdown-style smart quotes); its output matched the old Jekyll site's text for every post.
   Page titles keep the old format `"<headline> | जयपुर संपादकीय — 5 December 2026"`.
 - Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
-  the header section nav (`section_nav`, संपादकीय current) and the page-scale script (both
-  imported from `scripts/breaking/render.py`). The header's "पुरानी संपादकीयें" picker is filled
-  client-side from `editor/editions.json`, so a new day doesn't rewrite every old page.
+  the header section nav (`section_nav("editor")`: the "पुरानी संपादकीयें" dropdown, filled by
+  `/sec-nav.js` from `editor/editions.json`, then जयपुर न्यूज़ · ब्रेकिंग) and the page-scale script
+  (both imported from `scripts/breaking/render.py`).
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),

@@ -56,15 +56,23 @@ class SiteTest(unittest.TestCase):
         self.assertIn('href="/site-links.css"', html)
 
     def test_header_section_nav(self):
-        """Same red-header tabs as News and /breaking, संपादकीय current; no ← होम."""
-        post = render.editorial_page(self.eds[0], self.eds)
-        home = render.home_page(self.eds)
-        for html, cur in ((post, "true"), (home, "page")):
+        """Same red-header row as News and /breaking: the "पुरानी संपादकीयें" dropdown,
+        then जयपुर न्यूज़ and ब्रेकिंग; no ← होम, no old picker."""
+        for html in (render.editorial_page(self.eds[0], self.eds), render.home_page(self.eds)):
             self.assertEqual(html.count('class="sec-nav"'), 1)
-            self.assertIn(f'<a class="sec-tab" href="/editor/" aria-current="{cur}">संपादकीय</a>', html)
-            self.assertIn('<a class="sec-tab" href="/">जयपुर न्यूज़</a>', html)
-            self.assertEqual(html.count("aria-current="), 1)
-            self.assertNotIn("← होम", html)
+            self.assertIn('<select class="sec-pick" data-src="/editor/editions.json"', html)
+            nav = html[html.index('class="sec-nav"'):html.index("</nav>", html.index('class="sec-nav"'))]
+            self.assertLess(nav.index("sec-pick"), nav.index('href="/"'))
+            self.assertLess(nav.index('href="/"'), nav.index('href="/breaking/"'))
+            self.assertNotIn('href="/editor/">', nav)
+            for gone in ("← होम", "edition-picker", "aria-current"):
+                self.assertNotIn(gone, html)
+
+    def test_editions_json_has_hindi_dates(self):
+        import json
+        first = json.loads(render.editions_json(self.eds))[0]
+        self.assertEqual(first["url"], self.eds[0].url)
+        self.assertEqual(first["label"], render.hi_date(self.eds[0].date))
 
     def test_news_sitemap_window(self):
         xml = render.news_sitemap(self.eds, self.eds[0].date)
