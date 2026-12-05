@@ -59,8 +59,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: scripts/editor/requirements.txt
+          # No pip cache: render-only runs install nothing, and setup-python's
+          # post step then fails the job on the missing cache folder.
 
       - name: Decide the mode
         id: mode
