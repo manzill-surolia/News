@@ -47,26 +47,33 @@ EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 HI_MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई",
              "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
 
-# Same tags/scripts as the rest of news.manzill.com (gen-daily.js FONT_TAGS, BREAKING_TAB).
+# Same tags as the rest of news.manzill.com (gen-daily.js FONT_TAGS).
 FONT_TAGS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:'
     'wght@400;500;600;700;800;900&display=swap">')
-BREAKING_TAB = '<a class="brk-tab" href="/breaking/" aria-label="लाइव ब्रेकिंग न्यूज़">ब्रेकिंग</a>'
-# The संपादकीय tab (gen-daily.js EDITOR_TAB), marked as the current section on these pages.
-EDITOR_TAB = ('<a class="ed-tab" href="/editor/" aria-label="जयपुर संपादकीय" '
-              'aria-current="page">संपादकीय</a>')
+
+
+def _breaking_render():
+    """The /breaking renderer, single source of the page-scale script and the
+    header section nav shared by the whole site."""
+    try:
+        from breaking import render as breaking_render  # scripts/ is on sys.path
+        return breaking_render
+    except ImportError:  # pragma: no cover — run without scripts/ on the path
+        from importlib import import_module
+        return import_module("scripts.breaking.render")
+
+
+def section_nav(is_home: bool) -> str:
+    """The site-wide header tabs (जयपुर न्यूज़ · ब्रेकिंग · संपादकीय), संपादकीय current."""
+    return _breaking_render().section_nav("editor", is_home)
 
 
 def _page_scale_html() -> str:
     """The owner's page-scale script (80% look), from its /breaking single source."""
-    try:
-        from breaking.render import PAGE_SCALE_HTML  # scripts/ is on sys.path
-        return PAGE_SCALE_HTML
-    except ImportError:  # pragma: no cover — run without scripts/ on the path
-        from importlib import import_module
-        return import_module("scripts.breaking.render").PAGE_SCALE_HTML
+    return _breaking_render().PAGE_SCALE_HTML
 
 
 def esc(s: str) -> str:
@@ -367,7 +374,7 @@ PICKER_JS = ("<script>(function(){var s=document.getElementById('edition-picker'
              "s.appendChild(o)})}).catch(function(){})})();</script>")
 
 
-def header() -> str:
+def header(is_home: bool = False) -> str:
     return f"""<header class="site">
   <div class="bar">
     <a class="brand" href="{BASE}">
@@ -379,8 +386,8 @@ def header() -> str:
       <select id="edition-picker" onchange="if(this.value)location.href=this.value;">
         <option value="">पुरानी संपादकीयें</option>
       </select>
-      <nav class="hdr-links" aria-label="साइट नेविगेशन">{BREAKING_TAB}{EDITOR_TAB}<a class="home-link" href="/">← होम</a></nav>
     </div>
+    {section_nav(is_home)}
   </div>
 </header>"""
 
@@ -421,10 +428,10 @@ def footer(eds: list[Editorial], focus: Editorial | None) -> str:
 </footer>"""
 
 
-def page(head_html: str, main_html: str, foot: str) -> str:
+def page(head_html: str, main_html: str, foot: str, *, is_home: bool = False) -> str:
     return f"""{head_html}
 <body>
-{header()}
+{header(is_home)}
 <main>
 {main_html}
 </main>
@@ -448,7 +455,8 @@ def editorial_page(ed: Editorial, eds: list[Editorial]) -> str:
 
 def home_page(eds: list[Editorial]) -> str:
     main = article(eds[0]) if eds else '<article class="editorial-card"><p>अभी कोई संपादकीय उपलब्ध नहीं है।</p></article>'
-    return page(head(title=TITLE, description=HOME_DESCRIPTION, path=BASE), main, footer(eds, None))
+    return page(head(title=TITLE, description=HOME_DESCRIPTION, path=BASE), main, footer(eds, None),
+                is_home=True)
 
 
 def archive_page(eds: list[Editorial]) -> str:

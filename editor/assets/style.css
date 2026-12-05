@@ -224,9 +224,6 @@ footer.site a { color: var(--brand); font-weight: 600; }
 }
 .archive-list a:hover { color: var(--brand); }
 
-/* news.manzill.com integration (Dec 2026 move from editor.manzill.com):
-   header links (ब्रेकिंग tab is styled by /site-links.css) + the shared footer. */
-.bar .hdr-links { display: flex; align-items: center; gap: 8px; }
-.bar .home-link { font-size: .82rem; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-.bar .home-link:hover { background: rgba(255,255,255,.25); }
+/* news.manzill.com integration (Dec 2026 move from editor.manzill.com): the header
+   section nav is styled by /site-links.css (.sec-nav); these extend the shared footer. */
 footer.site-links .disclaimer { margin: 0 0 18px; }

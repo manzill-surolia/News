@@ -70,6 +70,82 @@ class PageScaleTest(unittest.TestCase):
         self.assert_in_head_once(refreshed)
 
 
+class SectionNavTest(unittest.TestCase):
+    """The site-wide red-header tabs (जयपुर न्यूज़ · ब्रेकिंग · संपादकीय), ब्रेकिंग current."""
+
+    CURRENT_RE = re.compile(r'aria-current="(page|true)">([^<]+)<')
+
+    def current(self, html: str) -> tuple[str, str]:
+        block = render.SECNAV_RE.search(html).group(0)
+        found = self.CURRENT_RE.findall(block)
+        self.assertEqual(len(found), 1)
+        return found[0]
+
+    def assert_one_nav(self, html: str) -> None:
+        self.assertEqual(html.count('class="sec-nav"'), 1)
+        self.assertEqual(html.count('href="/site-links.css"'), 1)
+        nav = render.SECNAV_RE.search(html).group(0)
+        for href in ('href="/"', 'href="/breaking/"', 'href="/editor/"'):
+            self.assertIn(href, nav)
+
+    def test_live_page_marks_breaking_as_the_current_page(self):
+        html = render.render_page(support.sample_state(), mode="live")
+        self.assert_one_nav(html)
+        self.assertEqual(self.current(html), ("page", "ब्रेकिंग"))
+
+    def test_dated_pages_and_the_archive_mark_the_section(self):
+        dated = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        index = render.render_archive_index([])
+        for html in (dated, index):
+            self.assert_one_nav(html)
+            self.assertEqual(self.current(html), ("true", "ब्रेकिंग"))
+
+    def test_the_banner_no_longer_carries_its_own_editor_pill(self):
+        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        self.assertNotIn('class="archive-link" href="/editor/"', html)
+
+    def test_fresh_render_is_a_fixed_point_of_ensure_header(self):
+        for mode in ("live", "archive"):
+            html = render.render_page(support.sample_state(), mode=mode, slug="2026/10/08")
+            self.assertEqual(render.ensure_shared_blocks(html), html)
+
+    def test_older_page_with_a_date_strip_gets_it_last_in_the_banner(self):
+        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        older = (render.SECNAV_RE.sub("", html).replace("\n        \n", "\n")
+                 .replace('    <link rel="stylesheet" href="/site-links.css">\n', ""))
+        self.assertNotIn("sec-nav", older)
+        added = render.ensure_header(older)
+        self.assert_one_nav(added)
+        banner = re.search(r'<header class="breaking-banner">.*?</header>', added, re.S).group(0)
+        self.assertLess(banner.index('class="date-strip"'), banner.index("<!--SECNAV-->"))
+        self.assertEqual(render.ensure_header(added), added)
+
+    def test_legacy_page_without_a_date_strip_gets_it_after_the_label(self):
+        legacy = ('<html><head>\n<style>\nx\n</style>\n</head><body>\n'
+                  '    <header class="breaking-banner">\n      <div class="bn-inner">\n'
+                  '        <span class="live-chip"><span class="ping"></span>लाइव</span>\n'
+                  '        <span class="bn-label">लाइव ब्रेकिंग न्यूज़</span>\n'
+                  '      </div>\n    </header>\n</body></html>')
+        added = render.ensure_header(legacy)
+        self.assert_one_nav(added)
+        self.assertEqual(self.current(added), ("true", "ब्रेकिंग"))
+        self.assertIn('ब्रेकिंग न्यूज़</span>\n        <!--SECNAV-->', added)
+        self.assertEqual(render.ensure_header(added), added)
+
+    def test_the_old_editor_pill_is_dropped(self):
+        html = render.render_page(support.sample_state(), mode="live")
+        older = html.replace('पुरालेख</a>', 'पुरालेख</a>\n          <a class="archive-link" '
+                             'href="/editor/" aria-label="जयपुर संपादकीय">संपादकीय</a>', 1)
+        self.assertEqual(render.ensure_header(older), html)
+
+    def test_the_dated_page_refresh_adds_it(self):
+        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        older = render.SECNAV_RE.sub("", html)
+        refreshed = render.refresh_page_blocks(older, related_cards=[], days=[],
+                                               month_of="2026-10")
+        self.assertEqual(refreshed.count('class="sec-nav"'), 1)
+
+
 class RenderTest(unittest.TestCase):
     def setUp(self):
         self.state = support.sample_state()

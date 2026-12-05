@@ -55,6 +55,17 @@ class SiteTest(unittest.TestCase):
         self.assertIn("<!--PAGESCALE-->", html)
         self.assertIn('href="/site-links.css"', html)
 
+    def test_header_section_nav(self):
+        """Same red-header tabs as News and /breaking, संपादकीय current; no ← होम."""
+        post = render.editorial_page(self.eds[0], self.eds)
+        home = render.home_page(self.eds)
+        for html, cur in ((post, "true"), (home, "page")):
+            self.assertEqual(html.count('class="sec-nav"'), 1)
+            self.assertIn(f'<a class="sec-tab" href="/editor/" aria-current="{cur}">संपादकीय</a>', html)
+            self.assertIn('<a class="sec-tab" href="/">जयपुर न्यूज़</a>', html)
+            self.assertEqual(html.count("aria-current="), 1)
+            self.assertNotIn("← होम", html)
+
     def test_news_sitemap_window(self):
         xml = render.news_sitemap(self.eds, self.eds[0].date)
         self.assertIn(self.eds[0].url, xml)
