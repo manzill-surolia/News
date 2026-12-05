@@ -61,10 +61,6 @@ header.site { background: var(--brand); color: #fff; border-bottom: 3px solid va
 .bar { max-width: var(--maxw); margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.4rem; }
 .brand .logo { width: 34px; height: 34px; background: #fff; color: var(--brand); border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; }
-.bar .home-link { margin-left: auto; font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; }
-.bar .home-link:hover { background: rgba(255,255,255,.25); }
-.bar .hdr-links { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.bar .hdr-links .home-link { margin-left: 0; }
 .bar .day-nav { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .bar .nav-link { font-size: .82rem; opacity: .92; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 .bar .nav-link:hover { background: rgba(255,255,255,.25); }
@@ -108,7 +104,7 @@ section.feed { margin-bottom: 36px; }
       <span class="logo">ज</span>
       <span>जयपुर न्यूज़</span>
     </a>
-    <nav class="hdr-links" aria-label="साइट नेविगेशन"><a class="brk-tab" href="/breaking/" aria-label="लाइव ब्रेकिंग न्यूज़">ब्रेकिंग</a><a class="ed-tab" href="/editor/" aria-label="जयपुर संपादकीय">संपादकीय</a><a class="home-link" href="/">← होम</a></nav>
+    <nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड"><a class="sec-tab" href="/" aria-current="true">जयपुर न्यूज़</a><a class="sec-tab sec-brk" href="/breaking/">ब्रेकिंग</a><a class="sec-tab" href="/editor/">संपादकीय</a></nav>
   </div>
 </header>
 <main>

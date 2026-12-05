@@ -63,6 +63,69 @@ PAGE_SCALE_HTML = (
 PAGE_SCALE_RE = re.compile(r"<!--PAGESCALE-->.*?<!--/PAGESCALE-->", re.S)
 
 
+# --------------------------------------------------------------------------- #
+# Header section nav
+# --------------------------------------------------------------------------- #
+# The same three tabs at the right end of every red header on the whole site
+# (News, /breaking, /editor): जयपुर न्यूज़ · ब्रेकिंग · संपादकीय, the current
+# section's tab marked aria-current ("page" on that section's home, "true" on its
+# other pages). Styled by the site's /site-links.css (.sec-nav), which every
+# /breaking page links (SITE_CSS_HTML) because templates/style.css is frozen. The
+# same markup is gen-daily.js sectionNav (News pages) and the editor imports this
+# function; keep them identical. On a /breaking page it sits, between <!--SECNAV-->
+# anchors, last in the banner; refreshed on every published page like PAGESCALE.
+SECTIONS = (
+    ("news", "/", "", "जयपुर न्यूज़"),
+    ("breaking", "/breaking/", " sec-brk", "ब्रेकिंग"),
+    ("editor", "/editor/", "", "संपादकीय"),
+)
+SITE_CSS_HTML = '<link rel="stylesheet" href="/site-links.css">'
+SECNAV_RE = re.compile(r"<!--SECNAV-->.*?<!--/SECNAV-->", re.S)
+_BANNER_END_RE = re.compile(r'(<header class="breaking-banner">.*?)(\s*</div>\s*</header>)', re.S)
+_LIVE_CANONICAL = f'<link rel="canonical" href="{config.BREAKING_URL}">'
+# The banner's own संपादकीय pill (RENDER_VERSION 8, Dec 2026), now one of the tabs.
+_OLD_EDITOR_PILL_RE = re.compile(
+    r'\s*<a class="archive-link" href="/editor/" aria-label="जयपुर संपादकीय">संपादकीय</a>')
+
+
+def section_nav(current: str, is_home: bool) -> str:
+    tabs = "".join(
+        f'<a class="sec-tab{cls}" href="{href}"'
+        + (f' aria-current="{"page" if is_home else "true"}"' if sid == current else "")
+        + f">{label}</a>"
+        for sid, href, cls, label in SECTIONS)
+    return f'<nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड">{tabs}</nav>'
+
+
+def section_nav_html(*, is_home: bool) -> str:
+    """The /breaking banner's anchored section-nav block."""
+    return f"<!--SECNAV-->{section_nav('breaking', is_home)}<!--/SECNAV-->"
+
+
+def ensure_header(html: str) -> str:
+    """Bring a published page's section nav and its /site-links.css link up to
+    date, adding them to a page from before they existed: the stylesheet just
+    before </head>, the nav last in the red banner (after the date strip, or
+    after the label on the oldest pages, which have none). The banner's older
+    संपादकीय pill, which the nav replaces, is dropped."""
+    block = section_nav_html(is_home=_LIVE_CANONICAL in html)
+    html = _OLD_EDITOR_PILL_RE.sub("", html, count=1)
+    if SECNAV_RE.search(html):
+        html = SECNAV_RE.sub(lambda _m: block, html, count=1)
+    else:
+        html = _BANNER_END_RE.sub(lambda m: f"{m.group(1)}\n        {block}{m.group(2)}",
+                                  html, count=1)
+    if 'href="/site-links.css"' not in html and "</head>" in html:
+        html = html.replace("</head>", f"    {SITE_CSS_HTML}\n</head>", 1)
+    return html
+
+
+def ensure_shared_blocks(html: str) -> str:
+    """The blocks every published page carries apart from its story: the page
+    scale and the header section nav (with its stylesheet)."""
+    return ensure_header(ensure_page_scale(html))
+
+
 def ensure_page_scale(html: str) -> str:
     """Bring a published page's page-scale block up to date, adding it (on its
     own line, just before </head>) to a page from before it existed."""
@@ -473,7 +536,7 @@ def refresh_sitemap(html: str, days, *, month_of: str = "") -> str | None:
     if not SITEMAP_RE.search(html):
         return None
     block = sitemap_html(days, month_of=month_of, year=_page_year(html, month_of))
-    return ensure_page_scale(
+    return ensure_shared_blocks(
         _drop_old_footer_tail(SITEMAP_RE.sub(lambda _m: block, html, count=1)))
 
 
@@ -487,8 +550,8 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
                         month_of: str, related_topic: str | None = None) -> str | None:
     """Bring a published dated page's संबंधित खबरें and sitemap up to date.
 
-    These two anchored blocks, and the page-scale block in <head>
-    (ensure_page_scale), are the only part of a dated page that is ever
+    These two anchored blocks, the page-scale block in <head> and the header
+    section nav (ensure_shared_blocks), are the only part of a dated page that is ever
     rewritten after it is frozen (the sitemap block is the whole footer; the
     old footer lines below it are dropped once); everything else stays
     byte-for-byte as it was published. A page from before the blocks existed has them added: the
@@ -515,18 +578,14 @@ def refresh_page_blocks(html: str, *, related_cards: list[dict], days,
         html = f"{head}<footer>\n      {sitemap}{tail}"
     else:
         return None
-    return ensure_page_scale(_drop_old_footer_tail(html))
+    return ensure_shared_blocks(_drop_old_footer_tail(html))
 
 
 def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking/archive",
                archive_label: str = "पुरालेख") -> str:
     return (f"\n          <span>{esc(hindi_date(generated))}</span>"
             f'\n          <a class="archive-link" href="{esc(archive_href)}">'
-            f"{esc(archive_label)}</a>"
-            # The rest of the site's "संपादकीय" tab (gen-daily.js EDITOR_TAB), as the
-            # existing pill class: templates/style.css is a frozen contract.
-            '\n          <a class="archive-link" href="/editor/" aria-label="जयपुर संपादकीय">'
-            "संपादकीय</a>\n        ")
+            f"{esc(archive_label)}</a>\n        ")
 
 
 def livebar_actions(mode: str) -> str:
@@ -613,6 +672,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
                                generated=generated, day_label=day_label),
         "BANNER_LABEL": esc(banner),
         "DATE_STRIP": strip,
+        "SECNAV": section_nav_html(is_home=mode != "archive"),
         "UPDATED": esc(f"अंतिम अपडेट {hindi_datetime(generated)}"),
         "CHECKED": checked_html,
         "LIVEBAR_ACTIONS": livebar_actions(mode),
@@ -683,6 +743,7 @@ def render_archive_index(days: list[dict]) -> str:
     slots = {
         "STYLE": _style(),
         "PAGE_SCALE": PAGE_SCALE_HTML,
+        "SECNAV": section_nav_html(is_home=False),
         "HEAD_META": head_meta(
             title="ब्रेकिंग जयपुर न्यूज़ पुरालेख | रोज़ का रिकॉर्ड",
             description="जयपुर की ब्रेकिंग खबरों का दिन-वार पुरालेख — हर दिन दोपहर "

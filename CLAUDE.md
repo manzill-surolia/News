@@ -19,7 +19,8 @@ There are **two faces** that share one data file (`news.json`) and one visual sy
 Plus a third, separate generator: **`/breaking`** — the live Jaipur accountability page and its
 daily archive (`breaking/`), written by a **Python + Groq** pipeline (`scripts/breaking/`).
 It moved here from `www.manzill.com/breaking` (Manzill repo) in Dec 2026; the old URLs are
-redirect stubs there. See "/breaking" below. Every page here has a **ब्रेकिंग** header tab to it.
+redirect stubs there. See "/breaking" below. Every page here — News, /breaking and /editor — has the same
+three-tab red-header nav (see "Header section nav").
 
 And a fourth: **`/editor`** — the daily Jaipur editorial (07:00 IST), Markdown sources rendered
 to static HTML by a **Python + Gemini** pipeline (`scripts/editor/`). Moved here from
@@ -245,19 +246,26 @@ Key pieces:
   URL shape); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
   enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
   has it at once).
-- **Header ब्रेकिंग tab** — `BREAKING_TAB` (`<a class="brk-tab" href="/breaking/">`), on every
-  page: inside the daily pages' day-nav markers (`dayNavBlock`, so frozen pages get it via
-  `patchDailyPage`), in `headerLinks()` (listing pages + `/sitemap/`, with `← होम`), and
-  hand-written in `index.html`'s `.date-strip` (same markup). Styled only by `/site-links.css`
-  (`header.site .brk-tab`: pill + pulsing gold dot; phones wrap the header links).
-- **Header संपादकीय tab** — `EDITOR_TAB` (`<a class="ed-tab" href="/editor/">`), right after
-  ब्रेकिंग in the same three places (plus the editor pages' header, where it is
-  `aria-current="page"`). Styled by `/site-links.css` (`header.site .ed-tab`: the same pill, no dot).
-  /breaking can't load that class (frozen `style.css`), so its banner uses its own `archive-link`
-  pill: `render.date_strip` (live page + new noon snapshots) and `templates/archive_index.html`;
-  older frozen /breaking pages carry the link only in their footer (`sitemap_html`).
+- **Header section nav** (owner's request, 6 Dec 2026: "all three sections on the red header,
+  the current one highlighted, consistent; minimum on mobile") — the same three tabs at the
+  right end of **every** red header on the site: **जयपुर न्यूज़ · ब्रेकिंग · संपादकीय**
+  (`<nav class="sec-nav">` + `<a class="sec-tab">`, ब्रेकिंग also `sec-brk` for its pulsing
+  gold dot). The current section's tab has `aria-current="page"` on that section's home
+  (`/`, `/breaking`, `/editor/`) and `"true"` on its other pages; it is drawn as a white pill.
+  There is no `← होम` link any more — the जयपुर न्यूज़ tab is the way home.
+  - **One markup, three copies — keep them identical:** `sectionNav(current, isHome)` in
+    `gen-daily.js` (inside the daily pages' day-nav markers, after prev/next, so frozen pages
+    get it via `patchDailyPage`; `headerLinks()` for listing pages + `/sitemap/`), hand-copied
+    in `index.html`'s header, and `section_nav()` in `scripts/breaking/render.py` (used by
+    /breaking and imported by `scripts/editor/render.py`).
+  - **Styles:** only `/site-links.css` (`.sec-nav`, not scoped to `header.site`, so /breaking's
+    `header.breaking-banner` uses it too; /breaking pages link `/site-links.css` for it).
+  - **Phones (≤ 560px): one row only** — the "ज" logo + the three tabs. Title text,
+    `पुराने अंक`, `← पिछला / अगला अंक →`, the editorial picker and /breaking's live chip,
+    label, date and `पुरालेख` are hidden (all are in each page's footer साइट मैप).
+    Measured: 58–61px header, no horizontal scroll at 360px.
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
-  /breaking's `footer` + `.section-head` rules), the header ब्रेकिंग tab and the `/sitemap/` page styles (`.link-card`,
+  /breaking's `footer` + `.section-head` rules), the header section nav and the `/sitemap/` page styles (`.link-card`,
   `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
   `pageHead`, and patched into frozen daily pages — so restyling never needs a backfill.
   Colours come from each page's own `:root` tokens (dark mode included).
@@ -276,7 +284,7 @@ every full run, so template changes to them apply automatically.
 
 **Exceptions — generated strips inside frozen pages**, re-derived and re-patched on every
 full run by `patchDailyPage` (news content is never touched):
-- the header edition-nav strip (between `<!-- day-nav:start/end -->`, incl. the ब्रेकिंग tab) — this is how a page's
+- the header edition-nav strip (between `<!-- day-nav:start/end -->`, incl. the section nav) — this is how a page's
   `अगला अंक →` starts as home and later points to the real next edition. Pages predating
   this feature lack the markers and are skipped; they'd need a one-time backfill (markers +
   nav + `.day-nav`/`.nav-link` CSS).
@@ -320,12 +328,13 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   bump `RENDER_VERSION` in `config.py`. **`templates/style.css` is a frozen contract**: every
   published page carries it byte-for-byte and `check_breaking_page.py --all` holds them to it,
   so new rules would fail ~130 pages; reuse existing classes / inline styles instead.
-- **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only three anchored blocks are ever rewritten
+- **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only four anchored blocks are ever rewritten
   (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
   (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
   which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`: live ·
-  पुरालेख · होम │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days) and
-  `<!--PAGESCALE-->`. The oldest 13 (07/21–08/02) predate the generator and get a reduced
+  पुरालेख · होम │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days),
+  `<!--PAGESCALE-->` and `<!--SECNAV-->` (the header section nav, last in the red banner, plus
+  the `/site-links.css` link; `render.ensure_header`, added to older pages automatically). The oldest 13 (07/21–08/02) predate the generator and get a reduced
   "legacy" contract check. The archive index is built from the pages on disk
   (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
 - **Editorial rules enforced in code — do not relax them:** `validate.py` drops any claim whose
@@ -368,8 +377,8 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   kramdown-style smart quotes); its output matched the old Jekyll site's text for every post.
   Page titles keep the old format `"<headline> | जयपुर संपादकीय — 5 December 2026"`.
 - Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
-  header ब्रेकिंग tab + `← होम`, the page-scale script (imported from
-  `scripts/breaking/render.py` `PAGE_SCALE_HTML`). The header's "पुरानी संपादकीयें" picker is filled
+  the header section nav (`section_nav`, संपादकीय current) and the page-scale script (both
+  imported from `scripts/breaking/render.py`). The header's "पुरानी संपादकीयें" picker is filled
   client-side from `editor/editions.json`, so a new day doesn't rewrite every old page.
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
