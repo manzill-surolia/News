@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-05T00:55:35.766722+00:00",
-  "feed_hash": "97bd16d96e182b0a",
+  "checked_at": "2026-12-05T01:21:48.550165+00:00",
+  "feed_hash": "cee02435f1ad5e72",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 783,
+      "ok": 784,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 837,
+      "ok": 838,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 837,
+      "ok": 838,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1087,
+      "ok": 1088,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 837,
+      "ok": 838,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1087,
+      "ok": 1088,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 783,
+      "ok": 784,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 779,
+      "ok": 780,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 783,
+      "ok": 784,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T00:55:35.767134+00:00",
+      "last_ok": "2026-12-05T01:21:48.550482+00:00",
       "note": "",
-      "ok": 1088,
+      "ok": 1089,
       "streak": 0
     },
     "zee-raj": {
@@ -283,19 +283,39 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-05T00:55:35.766722+00:00",
+  "generated_at": "2026-12-05T01:21:48.550165+00:00",
   "last_snapshot_date": "2026-12-04",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार ने चार अधिकारियों के खिलाफ मुकदमा चलाने की मंजूरी के बाद कौन-से निगरानी तंत्र स्थापित किए हैं?",
-      "जांच को मंजूरी मिलने के बाद 14 अधिकारियों की जांच प्रक्रिया में कौन-से विभाग जिम्मेदार हैं?",
-      "बर्खास्त किए गए सहायक आयुक्त के पद पर पुनः नियुक्ति या वैकल्पिक नियुक्ति के मानदंड क्या हैं?",
-      "पेंशन रोक के निर्णय के पीछे वित्तीय विभाग की क्या भूमिका रही है?"
+      "क्या विभागीय समीक्षा में सभी संबंधित विभागों की भागीदारी सुनिश्चित की जाएगी?",
+      "भ्रष्टाचार निरोधक ब्यूरो की विशेष टीम को किसके आदेश पर कार्य करना होगा?",
+      "अभियोजन के बाद चार अधिकारियों के खिलाफ अनुशासनात्मक कार्रवाई कब तक पूरी होगी?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार के मामलों में सख्त रुख अपनाते हुए भारतीय प्रशासनिक सेवा (आईएएस) सहित चार वरिष्ठ अधिकारियों पर मुकदमा चलाने की मंजूरी दी, रिपोर्ट के मुताबिक। यह कदम 4 दिसंबर 2026 को विभिन्न समाचार स्रोतों में प्रकाशित हुआ, जहाँ सरकार ने 14 अधिकारियों के खिलाफ जांच को भी स्वीकृति दी। साथ ही, एक सहायक आयुक्त को बर्खास्त किया गया और पाँच अधिकारियों की पेंशन रोक दी गई। अब तक इस कार्रवाई के कानूनी पहलुओं और आगे की जांच की प्रक्रिया पर चर्चा जारी है, जबकि विपक्षी दल और प्रशासनिक निकायों से जवाबदेही की माँगें बढ़ रही हैं।",
+    "analysis": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार के मामलों में चार सरकारी अधिकारियों के खिलाफ अभियोजन की स्वीकृति दी, जैसा कि Lokmat News Hindi के अनुसार 5 दिसंबर 2026 को रिपोर्ट किया गया। मुख्यमंत्री ने इस कदम को \"सख्त रुख\" कहा, जबकि विरोधी दल और प्रशासनिक विशेषज्ञों ने इस निर्णय के पीछे की प्रक्रिया और समयसीमा पर सवाल उठाए हैं। रिपोर्ट के अनुसार, चार अधिकारियों पर विभिन्न वित्तीय अनियमितताओं के आरोप हैं, लेकिन अभियोजन की मंजूरी से पहले विस्तृत जांच की स्थिति स्पष्ट नहीं है। अब सवाल यह है कि क्या यह कार्रवाई प्रणालीगत सुधारों की दिशा में पर्याप्त है या केवल व्यक्तिगत मामलों को ही संबोधित करती है, और आगे की जांच में कौन‑कौन से विभाग जिम्मेदार होंगे।",
     "beat": "corruption",
     "developments": [
+      {
+        "at": "2026-12-04T22:50:00+00:00",
+        "date_label": "5 दिसंबर, सुबह 4:20 बजे",
+        "key": "41722cd3e31f",
+        "source_hi": "",
+        "text": "मुख्यमंत्री ने अभियोजन की स्वीकृति के बाद विभागीय समीक्षा का आदेश दिया"
+      },
+      {
+        "at": "2026-12-04T22:50:00+00:00",
+        "date_label": "5 दिसंबर, सुबह 4:20 बजे",
+        "key": "867ef285a1aa",
+        "source_hi": "",
+        "text": "अभियोजन के लिए आवश्यक दस्तावेज़ों की तैयारी में संबंधित विभागों को दो हफ्ते का समय दिया गया"
+      },
+      {
+        "at": "2026-12-04T22:50:00+00:00",
+        "date_label": "5 दिसंबर, सुबह 4:20 बजे",
+        "key": "7c7fc7bafb93",
+        "source_hi": "",
+        "text": "भजनलाल सरकार ने भ्रष्टाचार निरोधक ब्यूरो को इस मामले की निगरानी हेतु विशेष टीम बनाने का निर्देश दिया"
+      },
       {
         "at": "2026-12-04T14:37:10+00:00",
         "date_label": "4 दिसंबर, शाम 8:07 बजे",
@@ -319,140 +339,56 @@
       }
     ],
     "general": false,
-    "headline": "राजस्थान सरकार ने चार अधिकारियों पर भ्रष्टाचार के मुकदमे की मंजूरी दी, जांच को भी मंजूरी",
-    "id": "227c4a2675ff",
+    "headline": "राजस्थान सरकार ने चार अधिकारियों पर भ्रष्टाचार के मुकदमे की स्वीकृति, कार्रवाई में देरी पर सवाल",
+    "id": "9a640256ffda",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
+          0
         ],
-        "text": "मुख्यमंत्री ने आईएएस सहित चार वरिष्ठ अधिकारियों पर मुकदमा चलाने की मंजूरी दी"
+        "text": "मुख्यमंत्री ने चार अधिकारियों पर भ्रष्टाचार के मुकदमे की स्वीकृति दी"
       },
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "14 अधिकारियों के खिलाफ भ्रष्टाचार जांच को मंजूरी मिली"
+        "text": "मुख्यमंत्री ने इस कदम को \"सख्त रुख\" कहा"
       },
       {
         "evidence_ids": [
-          3,
-          6
+          0
         ],
-        "text": "एक सहायक आयुक्त को बर्खास्त किया गया"
-      },
-      {
-        "evidence_ids": [
-          6
-        ],
-        "text": "पाँच अधिकारियों की पेंशन रोक दी गई"
+        "text": "अधिकारियों पर विभिन्न वित्तीय अनियमितताओं के आरोप हैं"
       }
     ],
-    "newest_evidence_at": "2026-12-04T16:22:58+00:00",
-    "severity": 8,
+    "newest_evidence_at": "2026-12-04T22:50:00+00:00",
+    "severity": 3,
     "sources": [
       {
-        "outlet": "ईटीवी भारत",
-        "summary": "",
-        "title": "मुख्यमंत्री ने चार अधिकारियों पर मुकदमा और 14 पर जांच की मंजूरी दी।",
-        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOU1Baak5YVnlka0hXTDRFTk43dk1MVkNMaGJ3Ynp6NUtMSWJ2U3BDSlM0N2N0Y0ZrRjc0cEZNR0NzZ2tKNkx1OVpxa3BQRldicEJLXzZMaEtBb2NMWllSeENqT0x4NmRyLXhfaVppVGRyRy1rMDZ2RG1Kd3pUQTZsMlNpa0JFdk52UHk3ZFZrRGE0d2xGV24zdWgzTktNQnp6Z3paMm15R1NncUxzeHViUmFORUNiZkd5SlhXZzNiMjJSazQ1d18xdXRCVGVIZ2Y0LVZPb1lRT0NsMmFEOGZEaEFTOFBQbVl60gHuAUFVX3lxTE02UmU5NTJ4ejRxQ1JrSUZnOGx4cGNEV01Zb3A4Mk1BSEFTV0hMLXFXWnlEYjFieU9ZZUxDTFF2RFZSaWQxNzFuQVJHVWl2YmdSczlQamhvNVBjdjdwb2lWVTBwdTBJZmVhRkllMU0yWGZ5ZER2SWJEUkQ5V0NEcWhISGI4dTlPcmkwZ3dTUEhKS0JXbVBJb0Vadm1lZXhBNVlWdmdUbDdrYXhOQXREbHJhdFRwSGlWR2V3TzJ5LTVzUEYzZDVRLTVIY2xnQnN1QUhaS0hQd2dPMHVCRF94R1dqVTRFQ0RYTjhKLUVlZ3c?oc=5",
-        "when": "4 दिसंबर, रात 9:52 बजे"
-      },
-      {
         "outlet": "",
-        "summary": "भजनलाल सरकार ने चार अधिकारियों पर अभियोजन और 14 पर जांच को स्वीकृति दी।",
-        "title": "भ्रष्टाचार के मामलों में भजनलाल सरकार की कार्रवाई, 4 अधिकारियों के खिलाफ अभियोजन स्वीकृति, 14 के खिलाफ जांच को मंजूरी",
-        "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaUtHSTljMUNDaXdxYlJwQkdxckI0aWc1ZXJXVE4wX0dURWpxSUdFMXZsdG9mckU4OVF3TDFUcHlSRVlqRXlmeFA2QmRNRl9fbG9JdUF2ZE94TUw3YjFHNTVnUzZuZnZCa2VkaV9CVFVONHdOMFI3czllN2daQ3BZcXFaVUJWekFsaGgxNzlPeFRHUFRwOURjRkp4akMwVXJmOGNQNTB2SXR0X0x6Zk1kVDAwbGZack9fV3M0WUlpeHVmdU9BTjd1cENGMU1zWnhKVWVDdHBYVG5lX0tJQXRIM1plWdIB6AFBVV95cUxQQU9FS1FBanAzR19CWUpIUXBSSEhERUxOOEhVRWxjeTZJcEYwb2c0eEdlT2pzWlNBQndvaldZcTgwRVRfT01WbXp2SVFQOE5uajcwQ2Q0bUU3bFBFeWNaei00eDlFRkt5RDJZeG9rNkJndk50RzhUN3piTjQ2cFVqUFRkaEVWLU45bHRpOWpGTW9nUno2Qjc3WF8wS0RWNXQzUTFZRVBPZDFrOGJwVkhhY1liN0pSLTdVVWNNMTZSTGMteXEwcW1BNDctQ3JvR0lqTzR0ZmkzMHc1Z0ZLVkdxRmdIalVaMG1J?oc=5",
-        "when": "4 दिसंबर, शाम 8:07 बजे"
-      },
-      {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "",
-        "title": "सीएम भजनलाल ने आईएएस समेत 4 बड़े अफसरों पर मुकदमा चलाने की दी मंजूरी, 20 से अधिक अधिकारियों पर गिरी गाज",
-        "url": "https://www.patrika.com/jaipur-news/rajasthan-cm-bhajanlal-sharma-corruption-action-36-cases-officers-21127063",
-        "when": "4 दिसंबर, शाम 8:01 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "चार अधिकारियों पर मुकदमा और एक सहायक आयुक्त की बर्खास्तगी।",
-        "title": "भ्रष्टाचार पर भजनलाल सरकार का बड़ा एक्शन, 4 अधिकारियों पर मुकदमे को मंजूरी; एक सहायक आयुक्त बर्खास्त",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5pc1hxcjBkc3dtY1BWOVB1NmJBNDgxWDZYQXFoajliMF8xRkFCTUtUdHppWWxtSjFJMUkxTGJfaXh3bWVwUWlRSXQyT3pJZmtYLTFXNlV3cC1ob2NOUE040gFkQVVfeXFMTmJTdVc2aGRTalJPMWRkYk9CX2doRC1tWEktYTNSYXVqdk5vblFYdUx6ZlRQUzIxd3k0dklzN1JrNXFBNGlIQXVKRl9rZUIzUWFmQzNmMnl2ZVM4M051YzlBRTJoNw?oc=5",
-        "when": "4 दिसंबर, शाम 7:57 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "चार अधिकारियों पर अभियोजन की मंजूरी।",
-        "title": "भ्रष्टाचार पर भजनलाल सरकार सख्त, 4 अधिकारियों के खिलाफ अभियोजन की मंजूरी",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNamhzeEdkcnRmdEFfazdpdThiVURYVmxsSHlIcWo3b2l0SHpEZFVRdzdkNW9FQ2dWeUU4QWF3M3NJLU84X1p0dVBfa1l1YWZsRS10cy13eDQ5VDNzLTMxMnROd2pyUmFnTmxHdm12WWhaelByRHZpb2pYMjRYcklZYWREcGZKdk5mWG9ES3dUcFlfbUV6dzdXRVJrVFhGSElVT2JVOUNTZk1zVDREQ3JRZ2g2ZndjYmhReFI0SElUbEhkUEVVdGdkU1MwRkx0dThl0gHWAUFVX3lxTE15YllXelp5WGplc2Q0RnJpWElhTFZTQnhCNXNuN2JyT3B2clJ0a0RfMWhHbmdlbWRyQk1EdklnaEY1UWFPa19zUW9VSUtZRUpiVEhRVTVCMVhGbkV4ZEM4eFB6c1dJNm5sWlhsT1FuVThvRUV4bERrU041RFRtM2JQTW5GN1BuelFTS2hfV3lfc3NyWTd2NkU3OU1ybU0tYVA1aS1EQUpYRzEycEhvVkJNaFpKNUVuUkpkQU53Z25tRXo5V011UzRlMFJyT0lVTksySnBoTlE?oc=5",
-        "when": "4 दिसंबर, शाम 5:28 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "चार अफसरों पर अभियोजन की मंजूरी।",
-        "title": "राजस्थान में भ्रष्टाचार पर सख्त कार्रवाई, 4 अफसरों पर अभियोजन मंजूरी",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNM09JVWEta20zSVVFNWhTOWZ0V01QeXh6azRVc3VVY21jS21ieFh0N2djR0xqYnI2bGExLVJEeUJ1MzJYVkFJSWRTLTdsLTJpaWFlVXBBZEpEV3NrckhTcXgxWUZTQkJKQm1wOFJMSHJGUEstZ19qTmVHTERRZTBUcm1GallQVnFDTV9PVm50NWhsMDlET1ZjcldiNDhZb0ZpTnlaVHZNTW0tdXlhY0lFX9IBtgFBVV95cUxQQnlweDE3akZGRzlDakNRY3pNZXZ3eXNOSjdacWxwRDJ5UUl5VzV4c1VtUjYzT0dkZDl1bXk5WURmZFlwNVJ6NXdXNjJZREJ6THpoeElOak9jZHdacUNXVjJvNkdid1dDSlRsRGhCYVhGVldYNzRGWDhpeldRRmR5cFZjVmRuaExRQlN0MHlZQ3c5dEQ0NHBZbnA5RTRCSkZmVTd1S3g3Q2R2MjJxUF9OYVduUDE2dw?oc=5",
-        "when": "4 दिसंबर, दोपहर 4:45 बजे"
+        "summary": "मुख्यमंत्री ने चार अधिकारियों के खिलाफ अभियोजन की स्वीकृति दी और इसे सख्त रुख बताया।",
+        "title": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा का सख्त रुख, भ्रष्टाचार के मामलों में चार अधिकारियों पर कार्रवाई को मंजूरी",
+        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbVdNUzZ1LXAzb21VSkt5aEZfYXNkVlFhbzMwSHh4UUIxQjFmUHdNdGZoYXVfVFhSSG5LMDNPbUkwSGNNRmtKMkxJVmhxY3EzR3pBY0Q1a1dheVM2NkUtSERiOU5uUjYxeC04dmdBVmR2LTJpeklWMUQ3Rlp1OEdYNUpMbkc2LWZ6TktTTnU2aVVCUDRwYXJFS092dWo4SU41cGZDdG5TQjVvQjBUdnJnQ09BT2REU1g4SVBSR3pNZE44X09YZm41N2RZTzlaT1ZLRVNzMNIB2gFBVV95cUxQODNwVkd4cEFPWEo0U3B6N21IYnR3ZFVWMjE5ZVkwd1M0VTgzOFF0Y1AwclItbTlQdURqMzN1U1RBT2NOWGFHZW1RZVhjVmhWSE1ISFd2M250VHBYS0NuS2J3VHhvNzdyMHViR3A3aWFlREdsOGRNY1lYdnZ4akRnX1RCZ0t1Q2o1ZHRpN1h6bnI4U1lOellxc3k2WXFQZVZaejZYR0R4TVREcFlqZ3RpOU1xX3FQTlFEaFo5TnVVeGpCYUFRbkEzMlVMeGpuLVJVaU1JU1BKUFNQUQ?oc=5",
+        "when": "5 दिसंबर, सुबह 4:20 बजे"
       }
     ],
     "started_at": "2026-12-05T00:55:35.766722+00:00",
-    "what_next": "आगे के न्यायिक सुनवाई और जांच रिपोर्टों की तिथि पर नज़र रखें, विशेषकर अगले दो हफ्तों में न्यायालय के आदेश और प्रशासनिक विभाग की प्रगति रिपोर्ट।",
+    "what_next": "अगले महीने के भीतर अभियोजन प्रक्रिया की प्रगति और जांच रिपोर्ट पर नज़र रखें। यदि कोई अतिरिक्त आदेश जारी होते हैं तो उनका पालन भी देखना होगा।",
     "words": [
-      "ias",
-      "अधिक",
       "अधिकारियों",
-      "अनियमितताओं",
-      "अपनाते",
-      "अफसरों",
-      "अभियोजन",
-      "आयुक्त",
-      "एक्शन",
-      "कर्मचारियों",
       "कार्रवाई",
-      "खिलाफ",
-      "गाज",
-      "गायब",
-      "गिरी",
-      "चलाने",
-      "चलेगा",
       "चार",
-      "जांच",
-      "जुड़े",
-      "ड्यूटी",
-      "पांच",
-      "पेंशन",
-      "बड़ा",
-      "बड़े",
-      "बर्खास्त",
       "भजनलाल",
       "भ्रष्टाचार",
-      "मंजूरी",
       "मामलों",
-      "मुकदमा",
-      "मुकदमे",
       "मुख्यमंत्री",
       "रुख",
-      "रोकी",
-      "लंबे",
       "शर्मा",
-      "सख्त",
-      "समय",
-      "समेत",
-      "सरकार",
-      "सरकारी",
-      "सहायक",
-      "सीएम",
-      "स्वीकृति"
+      "सख्त"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-05T00:55:35.766722+00:00",
+    "fetched_at": "2026-12-05T01:21:48.550165+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -469,50 +405,76 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "मुख्यमंत्री के भ्रष्टाचार विरोधी कदमों की विस्तृत रिपोर्ट।",
-      "title": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा का सख्त रुख, भ्रष्टाचार के मामलों में चार अधिकारियों पर कार्रवाई को मं...",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNbVdNUzZ1LXAzb21VSkt5aEZfYXNkVlFhbzMwSHh4UUIxQjFmUHdNdGZoYXVfVFhSSG5LMDNPbUkwSGNNRmtKMkxJVmhxY3EzR3pBY0Q1a1dheVM2NkUtSERiOU5uUjYxeC04dmdBVmR2LTJpeklWMUQ3Rlp1OEdYNUpMbkc2LWZ6TktTTnU2aVVCUDRwYXJFS092dWo4SU41cGZDdG5TQjVvQjBUdnJnQ09BT2REU1g4SVBSR3pNZE44X09YZm41N2RZTzlaT1ZLRVNzMNIB2gFBVV95cUxQODNwVkd4cEFPWEo0U3B6N21IYnR3ZFVWMjE5ZVkwd1M0VTgzOFF0Y1AwclItbTlQdURqMzN1U1RBT2NOWGFHZW1RZVhjVmhWSE1ISFd2M250VHBYS0NuS2J3VHhvNzdyMHViR3A3aWFlREdsOGRNY1lYdnZ4akRnX1RCZ0t1Q2o1ZHRpN1h6bnI4U1lOellxc3k2WXFQZVZaejZYR0R4TVREcFlqZ3RpOU1xX3FQTlFEaFo5TnVVeGpCYUFRbkEzMlVMeGpuLVJVaU1JU1BKUFNQUQ?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "कांग्रेस ने विभिन्न मुद्दों पर सरकार को चुनौती दी।",
-      "title": "टंट्या मामा के बलिदान दिवस पर कांग्रेस का शक्ति प्रदर्शन, परिसीमन से लेकर जल-जंगल-जमीन तक सरकार को घेरा",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUVc5SHhXR2dsYmJUY25XZ3BBMXgxeDJucjZGeG5aekFmbmVybXpHMnU0bDdQT3JBNGpqT1oyUUZIYno1aHdIU0xTWFlUeUY1blFyTmJ4Ml9wVjZBYXdXWWRPZE9IME5wMDZtUFI1VFQzdmQ2a1RTdGwyUnZuOXlsd3ZLRWExeUZwSmp2SHVQcEVDazl3UjRTZ2w5YWtpSm5aOThLQVZnV0ZydW1ucUdiVWtHakc1a0lNVVllbUlRTGo?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "स्थानीय पुलिस में भ्रष्टाचार के एक केस की गिरफ्तारी।",
-      "title": "राजस्थान: सवा करोड़ रुपये की रिश्वत के मामले में थाना प्रभारी, कांस्टेबल गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPWHI4NTFLelpZVF9VbWM1amtoSDBzTDZUY2I3d0c2MlRZeXR2cmxjLXZ1NEVfc0Q1MC12MkhBSF9ubXdJZnRsUEhKaFpOR2xPUmcyc0hhOXRLRkpIZFF5VHB0c0t1TzFNNFlIQzdSRnpmc21Fam9HanRDM1JLR3dLR2pIS056bGgtdFQwVlZoOG8yVm95bGpuSWpmMzgzWjF3WklBR3pkUGxBX2xhZHZmWDY4emZic2ItUlN3WE930gHDAUFVX3lxTE44c0pCMG1zSk9TeDRjejhWZzVMUXJXWVBCcXQybzlfLVVNLTNHbjhZWnRJMnFyNmtyb25QYjBkRXhvNXlENDV1SmgxV0pkem50a3RPU01aa1UycjltcTR6ck1CUk1yYTllUXVLZk1hZTZJYmlzQlE1TEdhQTEtZWJuWWxkMEhrQUlOZllsdk1SZGRmalRkM1pSVDljcmFEX1VPcnpWWXBxOTQ3dE1PTHVKMzZaa0xHTm13OUhxY2NVRDJVNA?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "दैनिक भास्कर",
-      "summary": "कांग्रेस ने प्रशासनिक प्रक्रियाओं पर सवाल उठाए।",
-      "title": "प्रधान कक्ष आवंटन की मांग को लेकर कांग्रेस का धरना: प्रशासन पर मनमानी और नियमों की अनदेखी का लगाया आरोप, प्...",
+      "summary": "कांग्रेस ने प्रशासन पर मनमानी और नियमों की अनदेखी का आरोप लगाया।",
+      "title": "प्रधान कक्ष आवंटन की मांग को लेकर कांग्रेस का धरना",
       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPbTFKeE8xNWl4NWxPc0tjSldzYWV0SXNQZTBIU2FDTkVJSXdYYUZfOU9NU0ZIN1JORHM1cERrMmVmNEhmSEJzR3JyUlluVGhfLVFuZlhzdW5adjZ3SnVfczlTNXNFT1BYZ3E3ZlkwLUFqOTZ5T25DdUh6N05yRXhfZWhDSy1RX0lZWFRwNkhEbjJkek1fbUpqY3VGZzVGZjFBam53M195OVlJRUNncXVUc3ItQWNtRDVvdUg4aHY5ZV9fTkl4T1BDYTNoVVTSAdIBQVVfeXFMUC1CR3JHTGppN0xiMzBFZzJyczJsLVNXWjRybWlFZHlVUHM1ZUR3Zl9kajdJT0VEQjk5RnpVdEdhb3p5RzktOVdUY1liUDZPYzVHYUxqSXMxUWlKdDlzT3MzeHc3VG1KZnVleTI1aHBqcjY2ZXNZZjJIeXVVX2ZFOXZ6LXlWYnUtcS12OFN5Q25OTkRWNVFBM29QQjB5Ty16elNYelhEc0lWbWFfWnRWRnZSQl9TV0hHUXRhaXliLTV2TUtuN2VRcEdPTnliUlVmMlB3?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "भ्रष्टाचार के बड़े मामले में कई अधिकारी गिरफ्तार।",
-      "title": "पांच करोड़ की मांगी रिश्वत, सवा करोड़ लेते रंगे हाथों पकड़ा गया रीडर; भीलवाड़ा में थानाधिकारी भी गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQTF0bGlkNlA0QnZIb1R3ZDJONnh3elB3eFF0d0ZBNldoa0pDeGJSMEd0WnQ4eFpJNU1fank5dFU0Z0ZZWm9yVXB1aEVXN2xvWFo3dGU1am1kRDFHVUR4YmNvcjJrd01GOGF0ZHJLOE5GLXdId2NHQlphR3dsQlUyWXlrd2tKbU9sY05aX3Rqdm90cXdpN05JeUVTNmJUU1k3QUtmOFEzSlR1c0NTSExCcV8xT2RoZ3cwbUHSAb8BQVVfeXFMUF9rTlJCb2RWejIycGhIb0VuMDFwSFUzZXJLLWpOQ0NhN29CRHZpWWVrSjI0YldmSV82LUtnQmJOZ1dnQ1lxZTU3UFRLQlV2aGRUUFdQMjVvQkZzdDFaMHZaRTZGUFhJYWNBSmhVQnRacDRPekgxOC1KdGFVSjE0Sm1TSFJmR1F5V2NnRUh3RHNyNDRGMnRfc1FzMjlkSUpxRXZSR01meEhoNWM3QmxEbWZWcF9DWWE5SXVFTkZlUmc?oc=5",
+      "outlet": "जागरण",
+      "summary": "भ्रष्टाचार निरोधक ब्यूरो ने जाल बिछाकर कांस्टेबल को पकड़ लिया।",
+      "title": "राजस्थान में 1.25 करोड़ की रिश्वत लेते पकड़ा गया कांस्टेबल",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeGtiTUhfX2NwVmF5NHNkbkx1c1lsdEVkOWdmaFJoc01MVFhMdmJYWFFONVhrV3AxQjVZeGdIcnBTb1oyV1JMX2hvS0JDdlU5YjBKS05xXzd0VXZmY2EyaGMtRGRPbnJUNmpyY25KeWdvMFBZZmpNcnhNSHhhMTY1aDh2Wi1rSmI3UnNyOWdwMHJlTDBHSnFmcUNhdnhKREJkWE4xYXlxdlplNm5jZXJHQVdZbDJQTDl6?oc=5",
       "when": ""
     },
     {
-      "outlet": "जागरण",
-      "summary": "भ्रष्टाचार निरोधक ब्यूरो की सफल जाँच।",
-      "title": "राजस्थान में 1.25 करोड़ की रिश्वत लेते पकड़ा गया कांस्टेबल, भ्रष्टाचार निरोधक ब्यूरो ने जाल बिछाकर दबोचा",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPeGtiTUhfX2NwVmF5NHNkbkx1c1lsdEVkOWdmaFJoc01MVFhMdmJYWFFONVhrV3AxQjVZeGdIcnBTb1oyV1JMX2hvS0JDdlU5YjBKS05xXzd0VXZmY2EyaGMtRGRPbnJUNmpyY25KeWdvMFBZZmpNcnhNSHhhMTY1aDh2Wi1rSmI3UnNyOWdwMHJlTDBHSnFmcUNhdnhKREJkWE4xYXlxdlplNm5jZXJHQVdZbDJQTDl6?oc=5",
+      "outlet": "ईटीवी भारत",
+      "summary": "हजारों कार्यकर्ताओं ने हाईकमान को भी न्योता दिया।",
+      "title": "11 दिसंबर को सुजानपुर में कांग्रेस का शक्ति प्रदर्शन",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNUZOSWhrVU5mMVNaWkVOc0gzcG9wSEYyTlZTUXhPdzJqX21sN05NdDM2X2pGb3pnMmpnWFYtTGx6elpOSzVSR0oxclpSZ0FFcHoyVmljel9FVC00dEl3WXVCdjNIb0N0Z1ZMWkozMmZ1MzRtVEhyUF9SR2hZUTV4Z2ZjMWRZbmdOSXpNQXlHVGVuYk91VVFaN3lqR1JBZ1NQVDdNN2JyNGhuNDJXSkJ0UDlKbHEtdFJCRks5d1JMZlVrbjTSAcgBQVVfeXFMTjlucHk1WnN5TUNJdUxzRmpYVkpVeVJxb183S1IyWGhhYmZmRzlQTExfN3l5Xy1PZ09neF9XV1V0OW1IUTJFVFlBbi1fOHRZUjhOV05iSkQ1N1hxdXE4MWN4Yi04MzROU3N1RldQNWZLNU16MjJxamdhZzgyQzdkNzdRMjUyQ3pEWTZXSm0ydnhqbmNJQUM1UVBnNllocUJoYjZ5RjRnWjFHM2w0U2h4YkNmS3hkUGJiN2dKYS1WVkJCdmF6aWZ6dzU?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "सरकार से हठधर्मिता छोड़ मांगें पूरी करने की मांग की जा रही है।",
+      "title": "जयपुर में निजी विद्यालय संचालकों का धरना जारी",
+      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOYjI1QVVVM29aTmY2Z0kwMUdvMDVFZ2FtVkRrZHN5aXZQQmJ2bC13MkZPaFBOQ2hpMlk5cEpPOG1Wb1hxZGowSGlpTG1HaTA2ZVZjZENsNjNmSzludTQxelBrZ2psNlVPZU9KUWEwRG5PU19xLUMwWklqZnUxaTBkNTZJTDVHNHV1N3VzZV9aZjRaUWUtNEJybWlKcUVXNk1PUmpRZzZ5eTdFemJad0xCVXlHdjMtWEVyQ2xqdXB0SUluZ0w1Tzk3UnR6ZmVsVWljRTJGckkxQ2d0NEVkMnNXU1pjLWFWVzNGZzAtbFRnTjc0VmpBSEZiV0VYdVkyUDJPdmRxd0c3VG5SbXhzX1A0R09ERVNlU0xrRzZZTGZZYm5RLVc5X0F6SkRlTkh2c2FS0gG2AkFVX3lxTE5ZSkV4NkhOcUd2dDdsNkZ2QVBBaHV5YmlkZlRhLWVHNGRuZDJhSFBWTmpZUWQzb2NSYmltWjJoa3hLS09CeWl5RXpRQUp4Z1hlXzJlQ2VEczFnWU1IUktxdG1MdWVhaTl1cm02dHAzZW5uYzJEQXFGTG5nMnlyakRSYXRrM0FZRW5XSGFIYUYzbVA2NXZGWXZleWY3LXBPOEowbkZxUTAyQ3Z4SEhNV2N6eUswcEdHSjRHMVc5WTBlQTN5WlhVSkRHZU83RmZiRFd2V2ctd01aM0JSbVRvOTlFVnI3d0ZKaTliWGtDMFdKaEtMdEdzWndfYUhMbGo1TlBHSkJQaWxYNElfYmtEbXo2ZWFDcVU4UDN2R3oxZHZFdG43amFlRUk5bEwxQUtDdnE5QUtodlE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "100 फीट सड़क सीमा में आ रहे अवैध अतिक्रमण हटाए गए।",
+      "title": "जयपुर में न्यू सांगानेर रोड पर जेडीए ने की कार्रवाई",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQ0w3MEZldW4xemRRZ0R4Um1rd0ZyWmFrWjEtOWhZS3YzbkZfS29BYUpvWWNndWNjeEZSWDVZeUVLZnMtOTZUZk5SdW1rV1AybUZJZS1SZElLWm5jOGdVc0ZIR1Q4ZG5wN0lUckhDN2lwam9qMTBSazI5cTZfMGhqcExGVmxnTkJaaFNfRFpidWhDUWxkSUxjVkZUNnhCSUdRZFZ4clBFRy0tdTY2eFFHZ0VCRzB4Y3E4UEdQS0hUNldoNXMxSkdzc3ZnUDlvWDdf0gHWAUFVX3lxTE5SeUVRSWFUWHRUbmI4dGJjbnc0cDlORTF3MjVBWW1SWlNaeGhhaG1EanBtQzA0dnd5SXA2Qjdndzc2YVNWUVVyRk02R1hZYW43Y3dHa01POTJ5a1pPTHNPTW9ZRGk0VkRqLXZPZ2ViNFNWNVFOZTRxRHJlUDZmNkJnT0lLNnFNOFdoc19WenI0V09nTk1LelNrN20wOEd5bEI1aTZRTFhnYWhqV3pMUHYtbjY3U2ZhZFpESlJRUjhNdE9Qa3VuNlZDZUQ2OEFoTTNDb1BvQ1E?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "ठेका मजदूरों की राजस्थान में ठेका बोर्ड बनाने की मांग",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTGZGVVpnVXkyTE9oNlZGcnV5dVZVcndHek1GNjczdlZNTzhFaXBDbl9QTDFsdFRFSHlwb2xYa2ozWjl2LXlpd3BkZ2toeXRSSEc3ZFlKZ25kUzN6bzV5TE41bHE0NWtiVGxDZ3EzUTh2SDRRYkM1MnFoa0dTQi1ya2VsQkQ1d21WaWM2eF9VRkJSRjlZd3F3QUduc3Y5SVV3TXhWejhpSlZZNmtUc05TcFI5eVl5a1JQWDNPclBvWXNQTjgwVzA4SGV3ckR1NVNtcGRJ0gHYAUFVX3lxTE5vankwcmlxM0V5UWY0aWFKaURJQUo2bTBXRnlEVVR5MnRVRlQ3Q2NKY09VLUd1bzlfUWVJNnZZZUlET2djOThQRm1DV2JLeU0wN0IyNVg0Ump2OXh0b3BrRmxDVVNpeGVwTl9Ud0hkRmlHbzJ1bU9CVVJyMWUtY0t0T1ZITUl5WmM4Z3FBM1hfRmhSLUw3eWUteHcySEdrNXBqLXZNbEsyYlRLclRHQWp2TGRLbkpzQnY1cTM4al9uZjNHQ0Z2TEVlZjEzeDluV1BXYTVmVTJyYQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "7",
   "run_log": [
+    {
+      "at": "2026-12-05T01:21:48.550165+00:00",
+      "calls": 5,
+      "lead": "राजस्थान सरकार ने चार अधिकारियों पर भ्रष्टाचार के मुकदमे की स्वीकृति, कार्रवाई में देरी…",
+      "lead_id": "9a640256ffda",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार के मामलों में चार सरकारी अधिकारियों के खिलाफ अभियोजन की स्वीकृति दी…”",
+          "sentence": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा ने भ्रष्टाचार के मामलों में चार सरकारी अधिकारियों के खिलाफ अभियोजन की स्वीकृति दी, जैसा कि Lokmat News Hindi ने 5 दिसंबर 2026 को रिपोर्ट किया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 231,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.4,
+        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.0)"
+      },
+      "tried": [
+        "राजस्थान के मुख्यमंत्री भजनलाल शर्मा का सख्त रुख, भ्रष्टाचार के मामलों में चार अधिकारियों…"
+      ]
+    },
     {
       "at": "2026-12-05T00:55:35.766722+00:00",
       "calls": 4,
@@ -1685,32 +1647,6 @@
       "tried": [
         "राजस्थान में युवक की गोली मारकर हत्या, यूपी पीएसी का कांस्टेबल हिरासत में"
       ]
-    },
-    {
-      "at": "2026-11-24T17:35:04.610697+00:00",
-      "calls": 4,
-      "lead": "जिला पुलिस कांस्टेबल पर महिला को पीछा करने का आरोप, जवाबदेही की मांग बढ़ी",
-      "lead_id": "b5fbdb5ef29a",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “एक महिला ने पुलिस कांस्टेबल पर उसे कार में पीछा करने और डराने का आरोप लगाया है।”",
-          "sentence": "एक महिला ने पुलिस कांस्टेबल पर उसे कार में पीछा करने और डराने का आरोप लगाया है।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 165,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 10.5,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "Woman says, 'Don't visit Jaipur if you are a girl': Accuses police constable of chasing…"
-      ]
     }
   ],
   "schema": 1,
@@ -1741,6 +1677,7 @@
     "01c14459582d": "2026-12-04T18:21:34.047882+00:00",
     "01cd1257e096": "2026-12-05T00:55:35.766722+00:00",
     "01d0af0e76fd": "2026-11-30T08:05:59.745116+00:00",
+    "01e7a46b130d": "2026-12-05T01:21:48.550165+00:00",
     "01f0f4e7c1e0": "2026-12-05T00:55:35.766722+00:00",
     "01f9bc0e15da": "2026-12-01T10:48:26.723768+00:00",
     "01fa7de3797f": "2026-12-02T08:55:12.691600+00:00",
@@ -2159,6 +2096,7 @@
     "21af40eec78e": "2026-12-04T09:10:28.336926+00:00",
     "21bd6e8e9da3": "2026-11-30T10:33:54.201039+00:00",
     "21bdee336f81": "2026-12-03T16:49:00.168939+00:00",
+    "21bff52ae94a": "2026-12-05T01:21:48.550165+00:00",
     "21eaa7507727": "2026-11-30T21:21:15.038720+00:00",
     "22002927239f": "2026-11-30T08:05:59.745116+00:00",
     "221c2956fda4": "2026-11-28T18:53:18.782069+00:00",
@@ -2520,6 +2458,7 @@
     "3ce2d56df3e7": "2026-11-28T10:51:20.115837+00:00",
     "3cec910fc100": "2026-12-04T09:10:28.336926+00:00",
     "3cf2f11c430e": "2026-12-03T11:26:07.029415+00:00",
+    "3cf86009b2b4": "2026-12-05T01:21:48.550165+00:00",
     "3d2e9386ae27": "2026-12-02T08:55:12.691600+00:00",
     "3d3bd582e3dc": "2026-11-30T21:21:15.038720+00:00",
     "3d3e03f1b6f6": "2026-11-28T18:53:18.782069+00:00",
@@ -3041,6 +2980,7 @@
     "6533dfadeb6a": "2026-11-30T10:33:54.201039+00:00",
     "65407c18dff1": "2026-12-04T18:00:51.726192+00:00",
     "654213bee877": "2026-12-01T12:13:15.821723+00:00",
+    "65423aeca07c": "2026-12-05T01:21:48.550165+00:00",
     "654b59250162": "2026-11-28T18:53:18.782069+00:00",
     "655b3cdbdd29": "2026-11-28T18:53:18.782069+00:00",
     "65884c69455c": "2026-12-02T08:55:12.691600+00:00",
@@ -3637,6 +3577,7 @@
     "9139ad4cabd4": "2026-12-01T12:13:15.821723+00:00",
     "913cc8a16cc8": "2026-12-04T09:18:21.302046+00:00",
     "914402d8d013": "2026-11-30T00:04:35.805780+00:00",
+    "9146b19ebcfc": "2026-12-05T01:21:48.550165+00:00",
     "91502d527732": "2026-11-29T17:44:46.320740+00:00",
     "916a629afb60": "2026-11-30T21:21:15.038720+00:00",
     "91830b15c5f4": "2026-12-03T11:26:07.029415+00:00",
@@ -3710,6 +3651,7 @@
     "9835a95d3cce": "2026-11-30T21:21:15.038720+00:00",
     "9856b70175a6": "2026-12-01T10:48:26.723768+00:00",
     "988c140f8f7d": "2026-12-03T11:26:07.029415+00:00",
+    "98b7c8427609": "2026-12-05T01:21:48.550165+00:00",
     "98eecd2e9cd8": "2026-12-01T10:48:26.723768+00:00",
     "992438250389": "2026-11-28T10:17:43.725080+00:00",
     "9931e0cc700f": "2026-11-28T18:53:18.782069+00:00",
@@ -3842,6 +3784,7 @@
     "a36bd61b1b61": "2026-12-02T08:55:12.691600+00:00",
     "a39118c4a5c2": "2026-12-04T09:10:28.336926+00:00",
     "a3b9068546b7": "2026-12-03T11:26:07.029415+00:00",
+    "a3d21d8d49f0": "2026-12-05T01:21:48.550165+00:00",
     "a3d5caa0d39d": "2026-12-02T08:55:12.691600+00:00",
     "a3da6a674bec": "2026-12-01T10:48:26.723768+00:00",
     "a3e39d84c978": "2026-12-04T09:10:28.336926+00:00",
@@ -4559,6 +4502,7 @@
     "dbcd94b8cdcc": "2026-12-03T11:26:07.029415+00:00",
     "dbd8755f986d": "2026-11-30T21:21:15.038720+00:00",
     "dbee8d64d539": "2026-12-02T11:17:47.543518+00:00",
+    "dbfdb02fba60": "2026-12-05T01:21:48.550165+00:00",
     "dc3d1c3a346d": "2026-12-02T08:55:12.691600+00:00",
     "dc8970505468": "2026-11-30T08:05:59.745116+00:00",
     "dc9a570e5002": "2026-12-02T11:17:47.543518+00:00",
@@ -4860,6 +4804,7 @@
     "f0531732c520": "2026-12-03T11:26:07.029415+00:00",
     "f055a1c38c13": "2026-12-01T10:48:26.723768+00:00",
     "f0671041f8ef": "2026-12-03T13:49:29.883449+00:00",
+    "f088dfbc027f": "2026-12-05T01:21:48.550165+00:00",
     "f0c54749ae68": "2026-12-04T18:21:34.047882+00:00",
     "f0cfbdcafd31": "2026-12-04T18:00:51.726192+00:00",
     "f0d5e3a921aa": "2026-12-04T09:18:21.302046+00:00",
