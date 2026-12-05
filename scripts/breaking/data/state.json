@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-05T19:10:48.892678+00:00",
-  "feed_hash": "add7205caf668af9",
+  "checked_at": "2026-12-05T19:31:19.406313+00:00",
+  "feed_hash": "5a878fb8cdba043f",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 789,
+      "ok": 790,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 843,
+      "ok": 844,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 843,
+      "ok": 844,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1093,
+      "ok": 1094,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 843,
+      "ok": 844,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1093,
+      "ok": 1094,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 789,
+      "ok": 790,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 785,
+      "ok": 786,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 789,
+      "ok": 790,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-05T19:10:48.893120+00:00",
+      "last_ok": "2026-12-05T19:31:19.406794+00:00",
       "note": "",
-      "ok": 1094,
+      "ok": 1095,
       "streak": 0
     },
     "zee-raj": {
@@ -283,85 +283,112 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-05T19:10:48.892678+00:00",
+  "generated_at": "2026-12-05T19:31:19.406313+00:00",
   "last_snapshot_date": "2026-12-05",
   "lead": {
     "accountability_questions": [
-      "राज्य सरकार के कौन से विभाग इस धरने के समाधान के लिए जिम्मेदार हैं?",
-      "शिक्षा विभाग ने निजी विद्यालयों की मांगों पर अब तक कौन‑से कदम उठाए हैं?",
-      "क्या स्कूल संचालकों के साथ वार्ता के लिए कोई आधिकारिक मंच स्थापित किया गया है?"
+      "क्या स्कूल बस संचालन के लिए आवश्यक सुरक्षा मानकों का पालन किया गया था?",
+      "ट्रक चालक के लाइसेंस और वाहन की तकनीकी स्थिति की जाँच कौन करेगा?",
+      "स्थानीय पुलिस ने दुर्घटना के कारणों की विस्तृत रिपोर्ट कब तक पेश करनी है?",
+      "शिक्षा विभाग को स्कूल यात्राओं के लिए अतिरिक्त निरीक्षण करने का आदेश देना चाहिए?"
     ],
     "against_state": true,
-    "analysis": "जयपुर में निजी विद्यालय संचालकों ने 5 दिसंबर 2026 को धरना जारी रखा, जिसमें उन्होंने सरकार से हठधर्मिता छोड़ सभी मांगें पूरी करने की मांग की। दैनिक भास्कर के अनुसार, यह धरना शिक्षा नीति में राज्य के दबाव के खिलाफ है। संचालकों ने कहा कि निजी स्कूलों को अनुचित नियमों और शुल्क नियंत्रण के तहत लाया जा रहा है, जबकि सरकार ने इस पर कोई स्पष्ट जवाब नहीं दिया। अब तक कोई औपचारिक वार्ता नहीं हुई, और स्थिति में तनाव बना हुआ है।",
-    "beat": "school protest",
+    "analysis": "हिनुमानगढ़ के टाउन थाना क्षेत्र में कोहला के पास भारतमाला रोड पर सुबह साढ़े चार बजे स्कूल बस का टकराव ट्रक से हुआ। इस टक्कर में बस के कंडक्टर राकेश की मृत्यु हो गई और 12 छात्र घायल हुए। घटना के बाद स्थानीय पुलिस ने दुर्घटना स्थल पर जांच शुरू की, पर अभी तक कारणों पर स्पष्ट रिपोर्ट नहीं आई। प्रशासनिक अधिकारियों से पूछताछ जारी है, जबकि माता‑पिता और स्कूल प्रबंधन ने सुरक्षा उपायों की कमी पर सवाल उठाए हैं। अब इस मामले में जिम्मेदारियों की पहचान और भविष्य में ऐसी घटनाओं को रोकने के उपायों की जाँच में अटका है।",
+    "beat": "stubbornness",
     "developments": [
       {
-        "at": "2026-12-05T15:56:52+00:00",
-        "date_label": "5 दिसंबर, रात 9:26 बजे",
-        "key": "3d47a2f301a9",
-        "source_hi": "दैनिक भास्कर",
-        "text": "धरना जारी है और कोई सरकारी प्रतिक्रिया नहीं मिली।"
+        "at": "2026-12-05T14:04:51+00:00",
+        "date_label": "5 दिसंबर, शाम 7:34 बजे",
+        "key": "3c53481506e2",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "हिमाचल प्रदेश से बीकानेर घूमने आ रहे स्कूली बच्चों की बस शनिवार तड़के हादसे का शिकार हुई"
       },
       {
-        "at": "2026-12-05T15:56:52+00:00",
-        "date_label": "5 दिसंबर, रात 9:26 बजे",
-        "key": "13b90b83e1b2",
-        "source_hi": "दैनिक भास्कर",
-        "text": "निजी स्कूलों पर राज्य द्वारा नई शिक्षा नीतियों का दबाव बढ़ा है।"
+        "at": "2026-12-05T14:04:51+00:00",
+        "date_label": "5 दिसंबर, शाम 7:34 बजे",
+        "key": "e878a873964c",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "स्थानीय पुलिस ने दुर्घटना स्थल पर त्वरित जांच शुरू की"
+      },
+      {
+        "at": "2026-12-05T14:04:51+00:00",
+        "date_label": "5 दिसंबर, शाम 7:34 बजे",
+        "key": "9670db3125d2",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "ट्रक और बस दोनों के ड्राइवरों से पूछताछ जारी है, पर कारणों पर स्पष्ट रिपोर्ट नहीं आई"
       }
     ],
     "general": false,
-    "headline": "निजी विद्यालय संचालकों के धरने पर सरकार की हठधर्मिता पर सवाल",
-    "id": "8c7156e53edb",
+    "headline": "राजस्थान में स्कूल बस‑ट्रक टक्कर में कंडक्टर की मौत, 12 बच्चे घायल",
+    "id": "a04af778b0d9",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "निजी विद्यालय संचालकों ने सरकार से हठधर्मिता छोड़ सभी मांगें पूरी करने की मांग की।"
+        "text": "स्कूल बस और ट्रक का टक्कर हिनुमानगढ़ के टाउन थाना क्षेत्र में कोहला के पास भारतमाला रोड पर हुआ"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "धरना 5 दिसंबर 2026 को जारी है।"
+        "text": "टक्कर में बस के कंडक्टर राकेश की मौत हुई"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "धरने में कई अभिभावकों ने भी भाग लिया।"
+        "text": "12 छात्र इस दुर्घटना में घायल हुए"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "हादसे का समय सुबह करीब साढ़े चार बजे बताया गया है"
       }
     ],
-    "newest_evidence_at": "2026-12-05T15:56:52+00:00",
+    "newest_evidence_at": "2026-12-05T14:04:51+00:00",
     "severity": 6,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "जयपुर में निजी विद्यालय संचालकों का धरना जारी, सरकार से हठधर्मिता छोड़ मांगें पूरी करने की मांग",
-        "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOYjI1QVVVM29aTmY2Z0kwMUdvMDVFZ2FtVkRrZHN5aXZQQmJ2bC13MkZPaFBOQ2hpMlk5cEpPOG1Wb1hxZGowSGlpTG1HaTA2ZVZjZENsNjNmSzludTQxelBrZ2psNlVPZU9KUWEwRG5PU19xLUMwWklqZnUxaTBkNTZJTDVHNHV1N3VzZV9aZjRaUWUtNEJybWlKcUVXNk1PUmpRZzZ5eTdFemJad0xCVXlHdjMtWEVyQ2xqdXB0SUluZ0w1Tzk3UnR6ZmVsVWljRTJGckkxQ2d0NEVkMnNXU1pjLWFWVzNGZzAtbFRnTjc0VmpBSEZiV0VYdVkyUDJPdmRxd0c3VG5SbXhzX1A0R09ERVNlU0xrRzZZTGZZYm5RLVc5X0F6SkRlTkh2c2FS0gG2AkFVX3lxTE5ZSkV4NkhOcUd2dDdsNkZ2QVBBaHV5YmlkZlRhLWVHNGRuZDJhSFBWTmpZUWQzb2NSYmltWjJoa3hLS09CeWl5RXpRQUp4Z1hlXzJlQ2VEczFnWU1IUktxdG1MdWVhaTl1cm02dHAzZW5uYzJEQXFGTG5nMnlyakRSYXRrM0FZRW5XSGFIYUYzbVA2NXZGWXZleWY3LXBPOEowbkZxUTAyQ3Z4SEhNV2N6eUswcEdHSjRHMVc5WTBlQTN5WlhVSkRHZU83RmZiRFd2V2ctd01aM0JSbVRvOTlFVnI3d0ZKaTliWGtDMFdKaEtMdEdzWndfYUhMbGo1TlBHSkJQaWxYNElfYmtEbXo2ZWFDcVU4UDN2R3oxZHZFdG43amFlRUk5bEwxQUtDdnE5QUtodlE?oc=5",
-        "when": "5 दिसंबर, रात 9:26 बजे"
+        "outlet": "राजस्थान पत्रिका",
+        "summary": "हिनुमानगढ़ में स्कूल बस का ट्रक से टकराव, कंडक्टर की मौत और 12 बच्चों की चोटें।",
+        "title": "राजस्थान में स्कूली बच्चों को पिकनिक पर ले जा रही बस और ट्रक में भीषण टक्कर, शिक्षिका और कंडक्टर की मौत; 12 बच्चे घायल",
+        "url": "https://www.patrika.com/hanumangarh-news/hanumangarh-school-bus-accident-bharatmala-road-kohla-truck-crash-21136773",
+        "when": "5 दिसंबर, शाम 7:34 बजे"
       }
     ],
-    "started_at": "2026-12-05T19:10:48.892678+00:00",
-    "what_next": "आगामी हफ्ते में शिक्षा विभाग की आधिकारिक प्रतिक्रिया और संभावित वार्ता की तिथि पर नज़र रखें।",
+    "started_at": "2026-12-05T19:31:19.406313+00:00",
+    "what_next": "आगे की सुनवाई और विस्तृत दुर्घटना रिपोर्ट के लिए पुलिस की अंतिम रिपोर्ट पर नज़र रखें, जो अगले दो हफ्तों में जारी होने की संभावना है।",
     "words": [
-      "छोड़",
-      "जारी",
-      "धरना",
-      "निजी",
-      "पूरी",
-      "मांग",
-      "मांगें",
-      "विद्यालय",
-      "संचालकों",
-      "सरकार",
-      "हठधर्मिता"
+      "कंडक्टर",
+      "कोहला",
+      "क्षेत्र",
+      "घायल",
+      "घूमने",
+      "टक्कर",
+      "टाउन",
+      "ट्रक",
+      "तड़के",
+      "थाना",
+      "पिकनिक",
+      "प्रदेश",
+      "बच्चे",
+      "बच्चों",
+      "बीकानेर",
+      "भीषण",
+      "मौत",
+      "शनिवार",
+      "शिकार",
+      "शिक्षिका",
+      "स्कूली",
+      "हनुमानगढ़",
+      "हादसे",
+      "हिमाचल"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-05T19:10:48.892678+00:00",
+    "fetched_at": "2026-12-05T19:31:19.406313+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -378,36 +405,49 @@
   },
   "other_stories": [
     {
-      "outlet": "",
+      "outlet": "दैनिक भास्कर",
       "summary": "",
-      "title": "जयपुर में कांग्रेस सार्वजनिक रैली की फोटो गैलरी।",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOVh0NktRV1hqcGg4OEFha1BsZDVIaV9hTWw1T3hpREdoVmRyQ3NUbklTNEM5NHB2Q29FT1VsUlp0dDVRaEEwUDV6RXdPUWNCdWUxMDFVbkl1V3NIY19QdXZBeERhUlBFWXRkSnJkTnNoaEk4MzJzU1RsVW14a0hDUkdTdjVnT1Fm0gGIAUFVX3lxTE85WHQ2S1FXWGpwaDg4QWFrUGxkNUhpX2FNbDVPeGlER2hWZHJDc1RuSVM0Qzk0cHZDb0VPVWxSWnR0NVFoQTBQNXpFd09RY0J1ZTEwMVVuSXVXc0hjX1B1dkF4RGFSUEVZdGRKcmROc2hoSTgzMnNTVGxVbXhrSENSR1N2NWdPUWY?oc=5",
+      "title": "जयपुर में निजी विद्यालय संचालकों का धरना जारी, सरकार से हठधर्मिता छोड़ मांगें पूरी करने की मांग",
+      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOYjI1QVVVM29aTmY2Z0kwMUdvMDVFZ2FtVkRrZHN5aXZQQmJ2bC13MkZPaFBOQ2hpMlk5cEpPOG1Wb1hxZGowSGlpTG1HaTA2ZVZjZENsNjNmSzludTQxelBrZ2psNlVPZU9KUWEwRG5PU19xLUMwWklqZnUxaTBkNTZJTDVHNHV1N3VzZV9aZjRaUWUtNEJybWlKcUVXNk1PUmpRZzZ5eTdFemJad0xCVXlHdjMtWEVyQ2xqdXB0SUluZ0w1Tzk3UnR6ZmVsVWljRTJGckkxQ2d0NEVkMnNXU1pjLWFWVzNGZzAtbFRnTjc0VmpBSEZiV0VYdVkyUDJPdmRxd0c3VG5SbXhzX1A0R09ERVNlU0xrRzZZTGZZYm5RLVc5X0F6SkRlTkh2c2FS0gG2AkFVX3lxTE5ZSkV4NkhOcUd2dDdsNkZ2QVBBaHV5YmlkZlRhLWVHNGRuZDJhSFBWTmpZUWQzb2NSYmltWjJoa3hLS09CeWl5RXpRQUp4Z1hlXzJlQ2VEczFnWU1IUktxdG1MdWVhaTl1cm02dHAzZW5uYzJEQXFGTG5nMnlyakRSYXRrM0FZRW5XSGFIYUYzbVA2NXZGWXZleWY3LXBPOEowbkZxUTAyQ3Z4SEhNV2N6eUswcEdHSjRHMVc5WTBlQTN5WlhVSkRHZU83RmZiRFd2V2ctd01aM0JSbVRvOTlFVnI3d0ZKaTliWGtDMFdKaEtMdEdzWndfYUhMbGo1TlBHSkJQaWxYNElfYmtEbXo2ZWFDcVU4UDN2R3oxZHZFdG43amFlRUk5bEwxQUtDdnE5QUtodlE?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "हिटलर ने जर्मनी और मुसोलिनी ने इटली में जो किया वही भारत में करना चाहती है भाजपा: मल्लिकार्जुन खरगे",
+      "url": "https://www.patrika.com/jaipur-news/mallikarjun-kharge-jaipur-bjp-dictatorship-hitler-mussolini-remark-21137126",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "राज्यपाल ने जयपुर बाल महोत्सव के पोस्टर का विमोचन किया।",
+      "summary": "",
       "title": "12 से 14 जनवरी तक होगा जयपुर बाल महोत्सव: राज्यपाल ने किया पोस्टर विमोचन, कला-संस्कृति में करियर बनाने वाले...",
       "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQWJfTi1MczluRER2cHhjODIzNmF4aXJsYzFTLVFULXBkTXVOUXlfT1R2QVQtTlROdFY4Y3Z6UEx1em1mV3NOSi1icEFXRVRVQTRMXzdaRGpVY3VESGVHVFd4STU3dFh1VVk5U21JN2dJTzBFd2tzZnhrVDdIcnpNbl9TdWllanZzUXB5ZFhNV29HOTVKLW1ORjVySVVqS0JQSDQtQTZQY1ppVlpzZWlkeTF2aTJXcWpjdVdzcEZGcHRMVkpaNkNlbjRjaUpkajBsakHSAdcBQVVfeXFMT3pKUkhlZDhPMENIWnNFRExpR0xmZF9HN05UNldOMFVBb3Z0NFVKQ09vMUZuck94dWxOUW82X2x1TU5GZVV2LTJuMDdMQ0ZYV1MyMXFpSDhHX2plZEVJOTFNdGhHeUpNUUlkOG9NbEFHeVNjdzdRSnVERjY4NlhPdmc4ZHZGSTM4aHVya1Fwa2VDS19OMXNkSXR6S1R6cVZfbklkTy1PZU90MFJTaEJ4ZWlZZ2h6WTQ3dzQyOUpXUk1yMUNkU0UxUUZaUVUyVTdMZDkzUWxoZXc?oc=5",
       "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दो आरोपियों को युवक पर जानलेवा हमले के लिए गिरफ्तार किया गया।",
-      "title": "युवक पर ​जानलेवा हमला करने वाले दो आरोपी गिरफ्तार: लोहे के सरियों से किए थे वार, घायल के सिर का जयपुर में ह...",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPM2Y0LXlBSVpMWnhTUHpLRWNHa1ItVGVkdHpLTzRZT2dxZnNSakI4Z3RhenBiSlFFOU8tVUJhX1NqUThLNmJCeWF0bHo4azJLOXluWWJ5d0Z0M1l1TGoxQ2wtaV9rOGtsWUdCUnV2emNuVkpYVlR5dEZrTS1UZVNtUDJiQW1TZ1lka3IzZUZRUXl5SmxSZjh3Rk9YeTRqd2lOZjRONWxGRXlNRlhpZGFHY2d2S2QxVGl1WVptN1E4ekVyR1NJeVBYTDFkWElDTGREdXY40gHYAUFVX3lxTE1JUHJWdG9ZdlktY1hZbmVJZGZsWkdoaWRhOTBkeVcyYkJDMndmYTEtd2UwdzZPS01BVkRyaHd1XzRWdVBIdnM4bHZsQ2xfS3BEajhTN3BxT256R2MzYlc5OUFTaTZONWVWMjN3TGlJZXQxWmM2UnFjVEpzb1I4dHJ3Q0E2QXVyRkNvWWk5dW9pTnpxUUJibG9NR3owTFlxUWZUSGo1NzA0OGZSclZwUVZ0b2xuVmVYMDVZYmVNRmIyYnU2VmJ0ekpScUtLd21aMXRNbkVLWlZ0Vw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "परिसीमन और महिला आरक्षण बिल के पारित होने की तैयारी।",
-      "title": "​अब विधानसभा में पारित होंगे परिसीमन और महिला आरक्षण बिल: इसी महीने बैठक बुलाने की तैयारी; कानून मंत्री बोल...",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOY3F4WlJENGlSWFFkUDZDbi1qTTllam5seEM2SkhZSTRIRHNoOHltSUJrNE9BSkktNk1BNWVITDd1SElpYk5LZkVYRlNsTnozR0ZEUDFGbEdRMktJendyakx4X3JseDBRTTVtaEM0Y1Q5d21YUXNBc1BxNlJxMGtBTHQwYVBIOWpQZEdqUkhRZDlMS0xMTFRDQ0xlNFcwT3VYWHZPaWxPZUhBSlF3cFdrTTlObkNtV0dlQXVaZk11UnRiRHBiOGlPSXNCLU9RNEg4X2JwOdIB2gFBVV95cUxQNVNZaUpNYVoxUkFPdThxV2FFWnZBR29jSkhFTmJSZVBwSGRsSXVQY0J1a3JhT1NsTFRqZXVoQnFScmtfazJMRWxfTVgzN0pjUk5FQVU0MFFlb2hqcWE1dndQV1RrZjVpeTZhU2pBYXducm5LdDVoZFB1aldWZWZTaDQ2dUpITnpQX0F2cXpyZUItWGpEX1owcF94NDNoZ09xbnliUlJybVpVN0txSmFlOEhJQW16aER4djlQNGtkem80MWNpWHhsRUtuVjdyUS1udHFGd0xseThEZw?oc=5",
-      "when": ""
     }
   ],
-  "render_version": "8",
+  "render_version": "9",
   "run_log": [
+    {
+      "at": "2026-12-05T19:31:19.406313+00:00",
+      "calls": 3,
+      "lead": "राजस्थान में स्कूल बस‑ट्रक टक्कर में कंडक्टर की मौत, 12 बच्चे घायल",
+      "lead_id": "a04af778b0d9",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 98,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 0.3,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "राजस्थान में स्कूली बच्चों को पिकनिक पर ले जा रही बस और ट्रक में भीषण टक्कर, शिक्षिका और…"
+      ]
+    },
     {
       "at": "2026-12-05T19:10:48.892678+00:00",
       "calls": 4,
@@ -1593,49 +1633,6 @@
       "tried": [
         "जयपुर में पुलिस की गाड़ी से लड़की का पीछा, कांस्टेबल पर अश्लील इशारे करने का आरोप, देखें…"
       ]
-    },
-    {
-      "at": "2026-11-25T22:28:08.404175+00:00",
-      "calls": 8,
-      "lead": "राजस्थान में भाजपा सरकार पर जनता का आईना: पुलिस के कार्य‑प्रणाली पर सवाल",
-      "lead_id": "6db12fdac8d4",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “जयपुर में एक युवती ने पुलिस कांस्टेबल द्वारा पीछा, अश्लील इशारे और फोन नंबर माँगने का आरोप लगाया।”",
-          "sentence": "जयपुर में एक युवती ने पुलिस कांस्टेबल द्वारा पीछा, अश्लील इशारे और फोन नंबर माँगने का आरोप लगाया।",
-          "stage": "writer"
-        },
-        {
-          "reason": "unattributed allegation — “दोनों स्रोतों में आरोपियों की पहचान नहीं दी गई, परन्तु घटना के समय और स्थान की पुष्टि Navbharat Live और मोहम्मद मोईन ने…”",
-          "sentence": "दोनों स्रोतों में आरोपियों की पहचान नहीं दी गई, परन्तु घटना के समय और स्थान की पुष्टि Navbharat Live और मोहम्मद मोईन ने की है।",
-          "stage": "fixer"
-        },
-        {
-          "reason": "unattributed allegation — “राजस्थान जल जीवन घोटाले के तीन आरोपी को 25 नवंबर 2026 को जमानत मिली, जैसा कि हिंदुस्तान ने रिपोर्ट किया।”",
-          "sentence": "राजस्थान जल जीवन घोटाले के तीन आरोपी को 25 नवंबर 2026 को जमानत मिली, जैसा कि हिंदुस्तान ने रिपोर्ट किया।",
-          "stage": "writer"
-        },
-        {
-          "reason": "only 1 sourced facts survived",
-          "sentence": "",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 425,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 9.0,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "जयपुर में पुलिस की गाड़ी से लड़की का पीछा, कांस्टेबल पर अश्लील इशारे करने का आरोप, देखें…",
-        "राजस्थान जल जीवन घोटाले के तीन आरोपियों को जमानत",
-        "राजस्थान की जनता ने भाजपा सरकार को आईना दिखाया : सचिन पायलट"
-      ]
     }
   ],
   "schema": 1,
@@ -1826,6 +1823,7 @@
     "0e6752ae8aec": "2026-12-04T09:18:21.302046+00:00",
     "0e7b24e60f0c": "2026-12-03T13:49:29.883449+00:00",
     "0e95f3a2198f": "2026-12-03T13:49:29.883449+00:00",
+    "0eb0f985d63d": "2026-12-05T19:31:19.406313+00:00",
     "0ec835f274c1": "2026-11-30T10:33:54.201039+00:00",
     "0ed575cb0e14": "2026-12-04T09:10:28.336926+00:00",
     "0f1fe5543c72": "2026-12-03T11:26:07.029415+00:00",
@@ -2015,6 +2013,7 @@
     "1d1ee515cd15": "2026-12-01T10:48:26.723768+00:00",
     "1d22200b7fbf": "2026-11-30T21:21:15.038720+00:00",
     "1d2afe0d6e8d": "2026-11-30T21:21:15.038720+00:00",
+    "1d328fc3116e": "2026-12-05T19:31:19.406313+00:00",
     "1d3d48c5122b": "2026-12-05T09:00:05.299723+00:00",
     "1d404aa7d44a": "2026-12-02T08:55:12.691600+00:00",
     "1db66e558445": "2026-12-02T08:55:12.691600+00:00",
@@ -3282,6 +3281,7 @@
     "7db7ccc99fcc": "2026-12-01T12:13:15.821723+00:00",
     "7dc1ee57717c": "2026-12-03T13:49:29.883449+00:00",
     "7dcef9c8cacd": "2026-11-30T21:21:15.038720+00:00",
+    "7de8e4d158f9": "2026-12-05T19:31:19.406313+00:00",
     "7df6bf745380": "2026-12-05T17:56:39.805773+00:00",
     "7dfb913a48b4": "2026-12-05T09:00:05.299723+00:00",
     "7e10e40c81e6": "2026-12-05T17:56:39.805773+00:00",
@@ -4537,6 +4537,7 @@
     "e02364d8246d": "2026-11-30T21:21:15.038720+00:00",
     "e03e34ba139d": "2026-11-30T21:21:15.038720+00:00",
     "e0407a23bf74": "2026-12-04T09:10:28.336926+00:00",
+    "e042b9dddc00": "2026-12-05T19:31:19.406313+00:00",
     "e054f3b96f13": "2026-12-03T11:26:07.029415+00:00",
     "e057980aad6a": "2026-12-03T16:49:00.168939+00:00",
     "e061e0a446b4": "2026-12-05T18:57:39.745236+00:00",
@@ -4982,6 +4983,44 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "school protest",
+      "developments": [
+        {
+          "at": "2026-12-05T15:56:52+00:00",
+          "date_label": "5 दिसंबर, रात 9:26 बजे",
+          "key": "3d47a2f301a9",
+          "source_hi": "दैनिक भास्कर",
+          "text": "धरना जारी है और कोई सरकारी प्रतिक्रिया नहीं मिली।"
+        },
+        {
+          "at": "2026-12-05T15:56:52+00:00",
+          "date_label": "5 दिसंबर, रात 9:26 बजे",
+          "key": "13b90b83e1b2",
+          "source_hi": "दैनिक भास्कर",
+          "text": "निजी स्कूलों पर राज्य द्वारा नई शिक्षा नीतियों का दबाव बढ़ा है।"
+        }
+      ],
+      "headline": "निजी विद्यालय संचालकों के धरने पर सरकार की हठधर्मिता पर सवाल",
+      "id": "8c7156e53edb",
+      "led_from": "2026-12-05T19:10:48.892678+00:00",
+      "led_to": "2026-12-05T19:31:19.406313+00:00",
+      "severity": 6,
+      "words": [
+        "छोड़",
+        "जारी",
+        "धरना",
+        "निजी",
+        "पूरी",
+        "मांग",
+        "मांगें",
+        "विद्यालय",
+        "संचालकों",
+        "सरकार",
+        "हठधर्मिता"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "corruption",
       "developments": [
         {
@@ -5185,43 +5224,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-12-04T17:06:07+00:00",
-          "date_label": "4 दिसंबर, रात 10:36 बजे",
-          "key": "e3ce1dc80b2a",
-          "source_hi": "",
-          "text": "एसीबी ने गिरफ्तार किए गए अधिकारियों को जेल में भेजा और जाँच जारी रखी"
-        },
-        {
-          "at": "2026-12-04T16:24:18+00:00",
-          "date_label": "4 दिसंबर, रात 9:54 बजे",
-          "key": "abb1dfdfdfb0",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "भिलवाड़ा में एसीबी ने पहले भी कई ट्रैप कार्रवाई की हैं, पर यह सबसे बड़ी वित्तीय राशि वाली है"
-        },
-        {
-          "at": "2026-12-04T16:24:18+00:00",
-          "date_label": "4 दिसंबर, रात 9:54 बजे",
-          "key": "b462419ba76a",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "भिलवाड़ा में एसीबी ने अब तक की सबसे बड़ी वित्तीय राशि वाली ट्रैप कार्रवाई की"
-        },
-        {
-          "at": "2026-12-04T16:17:00+00:00",
-          "date_label": "4 दिसंबर, रात 9:47 बजे",
-          "key": "fced13da9167",
-          "source_hi": "",
-          "text": "जाँच में पता चला कि आरोपी ने 5 करोड़ रुपये की अतिरिक्त रिश्वत की मांग की थी"
-        },
-        {
-          "at": "2026-12-04T15:56:33+00:00",
-          "date_label": "4 दिसंबर, रात 9:26 बजे",
-          "key": "77d8b57e5e28",
-          "source_hi": "",
-          "text": "गिरफ्तारी के बाद एसीबी ने मामले की विस्तृत रिपोर्ट तैयार करने का वादा किया"
-        }
-      ],
       "headline": "भिलवाड़ा में एसीबी ने थानाधिकारी और कांस्टेबल को सवा करोड़ की रिश्वत के आरोप में गिरफ्तार किया",
       "id": "d92e81b5dd65",
       "led_from": "2026-12-04T18:00:51.726192+00:00",
