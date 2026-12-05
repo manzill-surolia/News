@@ -49,6 +49,11 @@ header.site .brk-tab:hover { background: rgba(255,255,255,.25); }
 header.site .brk-tab::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #f5b400); animation: brk-ping 1.6s ease-out infinite; }
 @keyframes brk-ping { 0% { box-shadow: 0 0 0 0 rgba(245,180,0,.75); } 70% { box-shadow: 0 0 0 6px rgba(245,180,0,0); } 100% { box-shadow: 0 0 0 0 rgba(245,180,0,0); } }
 @media (prefers-reduced-motion: reduce) { header.site .brk-tab::before { animation: none; } }
+/* Header "संपादकीय" tab (gen-daily.js EDITOR_TAB) — right after ब्रेकिंग on every page; the
+   same pill, without the live dot. On an editor page it is the current section (aria-current). */
+header.site .ed-tab { display: inline-flex; align-items: center; font-size: .82rem; font-weight: 700; line-height: 1.55; opacity: 1; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+header.site .ed-tab:hover { background: rgba(255,255,255,.25); }
+header.site .ed-tab[aria-current="page"] { background: #fff; color: var(--brand, #b71c1c); border-color: #fff; }
 /* Phones: brand + three pills don't fit one row, so the links wrap under the brand. */
 @media (max-width: 560px) {
   header.site .bar { flex-wrap: wrap; row-gap: 8px; }

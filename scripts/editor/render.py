@@ -54,6 +54,9 @@ FONT_TAGS = (
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:'
     'wght@400;500;600;700;800;900&display=swap">')
 BREAKING_TAB = '<a class="brk-tab" href="/breaking/" aria-label="लाइव ब्रेकिंग न्यूज़">ब्रेकिंग</a>'
+# The संपादकीय tab (gen-daily.js EDITOR_TAB), marked as the current section on these pages.
+EDITOR_TAB = ('<a class="ed-tab" href="/editor/" aria-label="जयपुर संपादकीय" '
+              'aria-current="page">संपादकीय</a>')
 
 
 def _page_scale_html() -> str:
@@ -376,7 +379,7 @@ def header() -> str:
       <select id="edition-picker" onchange="if(this.value)location.href=this.value;">
         <option value="">पुरानी संपादकीयें</option>
       </select>
-      <nav class="hdr-links" aria-label="साइट नेविगेशन">{BREAKING_TAB}<a class="home-link" href="/">← होम</a></nav>
+      <nav class="hdr-links" aria-label="साइट नेविगेशन">{BREAKING_TAB}{EDITOR_TAB}<a class="home-link" href="/">← होम</a></nav>
     </div>
   </div>
 </header>"""
