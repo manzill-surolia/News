@@ -1043,6 +1043,8 @@ class Runner:
         wrote: list[str] = []
         self.write("breaking/archive/index.html",
                    render.render_archive_index([d.as_dict() for d in days]), wrote)
+        # The banner's "पुरानी ब्रेकिंग" dropdown (render.section_nav) reads this.
+        self.write("breaking/archive/editions.json", render.editions_json(days), wrote)
         self.log(f"  archive index: {len(days)} day(s)")
         return wrote
 

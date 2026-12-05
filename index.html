@@ -401,11 +401,8 @@ section.feed { margin-bottom: 36px; }
       <span class="logo">ज</span>
       <span>जयपुर न्यूज़</span>
     </a>
-    <div class="date-strip">
-      <a class="archive-link" href="/archive/">पुराने अंक</a>
-    </div>
-    <!-- Section nav: the same markup as gen-daily.js sectionNav('news', true). -->
-    <nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड"><span class="sec-tab" aria-current="page">जयपुर न्यूज़</span><a class="sec-tab sec-brk" href="/breaking/">ब्रेकिंग</a><a class="sec-tab" href="/editor/">संपादकीय</a></nav>
+    <!-- Section nav: the same markup as gen-daily.js sectionNav('news'). -->
+    <nav class="sec-nav" aria-label="साइट नेविगेशन"><select class="sec-pick" data-src="/archive/editions.json" aria-label="पुराने अंक"><option value="">पुराने अंक</option><option value="/archive/">सभी अंक →</option></select><a class="sec-tab sec-brk" href="/breaking/">ब्रेकिंग</a><a class="sec-tab" href="/editor/">संपादकीय</a></nav><script src="/sec-nav.js" defer></script>
   </div>
 </header>
 

@@ -61,25 +61,35 @@ const BREAKING_DIR = path.join(ROOT, 'breaking');
 // date) plus editor/, editor/archive/ and four static pages, all with a trailing slash.
 const EDITOR_DIR = path.join(ROOT, 'editor');
 const EDITOR_STATIC = ['about', 'contact', 'privacy', 'terms'];
-// Header section nav — the same three tabs at the right end of every red header on the
-// whole site (News, /breaking, /editor): जयपुर न्यूज़ · ब्रेकिंग · संपादकीय, the current
-// section's tab marked aria-current: "true" (still a link to the section's home) on its
-// inner pages; on the section's home itself it is plain text (aria-current="page"). Styled by /site-links.css (.sec-nav), which every page loads. The same markup is
-// scripts/breaking/render.py section_nav_html (used by /breaking and /editor) and is
-// hand-copied in index.html's header — keep all three identical.
+// Header section nav — every red header on the site (News, /breaking, /editor) ends with the
+// same row: the section's own "पुराने …" dropdown of past editions, then links to the OTHER two
+// sections in the fixed site order जयपुर न्यूज़ → ब्रेकिंग → संपादकीय (the section you are in is
+// named by the brand, so it has no tab). The dropdown is filled in the browser by /sec-nav.js
+// from the section's editions.json (News: archive/editions.json, written by rebuildSitePages).
+// Styled by /site-links.css (.sec-nav). The same markup is scripts/breaking/render.py
+// section_nav (used by /breaking and /editor) and is hand-copied in index.html's header —
+// keep all three identical.
 const SECTIONS = [
-  ['news', '/', '', 'जयपुर न्यूज़'],
-  ['breaking', '/breaking/', ' sec-brk', 'ब्रेकिंग'],
-  ['editor', '/editor/', '', 'संपादकीय'],
+  // id, home, tab label, tab class, dropdown label, "all" option, archive, editions list
+  ['news', '/', 'जयपुर न्यूज़', '', 'पुराने अंक', 'सभी अंक →', '/archive/', '/archive/editions.json'],
+  ['breaking', '/breaking/', 'ब्रेकिंग', ' sec-brk', 'पुरानी ब्रेकिंग', 'सभी ब्रेकिंग →', '/breaking/archive/', '/breaking/archive/editions.json'],
+  ['editor', '/editor/', 'संपादकीय', '', 'पुरानी संपादकीयें', 'सभी संपादकीयें →', '/editor/archive/', '/editor/editions.json'],
 ];
-function sectionNav(current, isHome) {
-  const tabs = SECTIONS.map(([id, href, cls, label]) => {
-    // On a section's own home its tab is plain text: a link to the page you are on is noise.
-    if (id === current && isHome) return `<span class="sec-tab${cls}" aria-current="page">${label}</span>`;
-    const cur = id === current ? ' aria-current="true"' : '';
-    return `<a class="sec-tab${cls}" href="${href}"${cur}>${label}</a>`;
-  }).join('');
-  return `<nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड">${tabs}</nav>`;
+function sectionNav(current = 'news') {
+  const items = [];
+  for (const [id, home, label, cls, pick, every, archive, src] of SECTIONS) {
+    if (id === current) {
+      items.unshift(`<select class="sec-pick" data-src="${src}" aria-label="${pick}"><option value="">${pick}</option><option value="${archive}">${every}</option></select>`);
+    } else {
+      items.push(`<a class="sec-tab${cls}" href="${home}">${label}</a>`);
+    }
+  }
+  return `<nav class="sec-nav" aria-label="साइट नेविगेशन">${items.join('')}</nav><script src="/sec-nav.js" defer></script>`;
+}
+
+// archive/editions.json — the News editions for the header's "पुराने अंक" dropdown, newest first.
+function buildEditionsJson(editions) {
+  return JSON.stringify(editions.map(e => ({ url: `/${editionPath(e)}/`, label: hindiDateLabel(e) })), null, 0) + '\n';
 }
 
 // Footer "सुधार/आपत्ति" (corrections) contact — same as /breaking's footer.
@@ -420,7 +430,7 @@ function newsArticleJsonLd(e, { title, description, canonical }) {
 // Header of the listing pages (archive, year, month) and /sitemap/: just the section nav
 // (its जयपुर न्यूज़ tab is the way home).
 function headerLinks() {
-  return sectionNav('news', false);
+  return sectionNav('news');
 }
 
 // Header edition nav for a daily page: "← पिछला अंक"
@@ -436,7 +446,7 @@ function dayNavBlock(e, prevE, nextE) {
   const nextHref = nextE ? `/${editionPath(nextE)}/` : '/';
   const nextAria = nextE ? `अगला अंक — ${hindiDateLabel(nextE)}` : 'होम — नवीनतम खबरें';
   const next = `<a class="nav-link nav-next" href="${nextHref}"${nextE ? ' rel="next"' : ''} aria-label="${escapeHtml(nextAria)}">अगला अंक →</a>`;
-  return `<!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन">${prev}${next}</nav>${sectionNav('news', false)}<!-- day-nav:end -->`;
+  return `<!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन">${prev}${next}</nav>${sectionNav('news')}<!-- day-nav:end -->`;
 }
 
 // Refresh the generated parts of an already-written daily page in place, in one
@@ -1332,6 +1342,7 @@ function rebuildSitePages(editions, today) {
 
   fs.mkdirSync(path.join(ROOT, 'archive'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions, footer));
+  fs.writeFileSync(path.join(ROOT, 'archive', 'editions.json'), buildEditionsJson(editions));
   fs.mkdirSync(path.join(ROOT, 'sitemap'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'sitemap', 'index.html'), buildSitemapPage(editions, footer, bdays, edays));
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions, bdays, edays));
@@ -1358,4 +1369,4 @@ if (require.main === module) main();
 // Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
 // the exact daily metadata logic instead of duplicating it, and so the site-wide
 // pages can be rebuilt on their own (see rebuildSitePages).
-module.exports = { sectionNav, dailyMeta, homeMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };
+module.exports = { sectionNav, buildEditionsJson, dailyMeta, homeMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };

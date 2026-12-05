@@ -89,13 +89,7 @@
       <span class="logo">ज</span>
       <span>जयपुर संपादकीय</span>
     </a>
-    <div class="date-strip">
-      <label for="edition-picker" class="visually-hidden">पुरानी संपादकीयें</label>
-      <select id="edition-picker" onchange="if(this.value)location.href=this.value;">
-        <option value="">पुरानी संपादकीयें</option>
-      </select>
-    </div>
-    <nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड"><a class="sec-tab" href="/">जयपुर न्यूज़</a><a class="sec-tab sec-brk" href="/breaking/">ब्रेकिंग</a><a class="sec-tab" href="/editor/" aria-current="true">संपादकीय</a></nav>
+    <nav class="sec-nav" aria-label="साइट नेविगेशन"><select class="sec-pick" data-src="/editor/editions.json" aria-label="पुरानी संपादकीयें"><option value="">पुरानी संपादकीयें</option><option value="/editor/archive/">सभी संपादकीयें →</option></select><a class="sec-tab" href="/">जयपुर न्यूज़</a><a class="sec-tab sec-brk" href="/breaking/">ब्रेकिंग</a></nav><script src="/sec-nav.js" defer></script>
   </div>
 </header>
 <main>
@@ -135,6 +129,5 @@
     </p>
   </nav>
 </footer>
-<script>(function(){var s=document.getElementById('edition-picker');fetch('/editor/editions.json').then(function(r){return r.json()}).then(function(l){l.forEach(function(e){var o=document.createElement('option');o.value=e.url;o.textContent=e.label;if(e.url===location.pathname)o.selected=true;s.appendChild(o)})}).catch(function(){})})();</script>
 </body>
 </html>

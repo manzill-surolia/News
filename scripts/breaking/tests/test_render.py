@@ -71,48 +71,51 @@ class PageScaleTest(unittest.TestCase):
 
 
 class SectionNavTest(unittest.TestCase):
-    """The site-wide red-header tabs (जयपुर न्यूज़ · ब्रेकिंग · संपादकीय), ब्रेकिंग current."""
+    """The site-wide red-header row: the section's "पुराने …" dropdown, then the
+    other two sections in the fixed order जयपुर न्यूज़ → ब्रेकिंग → संपादकीय."""
 
-    CURRENT_RE = re.compile(r'aria-current="(page|true)">([^<]+)<')
+    ITEM_RE = re.compile(r'<select class="sec-pick" data-src="([^"]+)"[^>]*>|<a class="sec-tab[^"]*" href="([^"]+)">')
 
-    def current(self, html: str) -> tuple[str, str]:
-        block = render.SECNAV_RE.search(html).group(0)
-        found = self.CURRENT_RE.findall(block)
-        self.assertEqual(len(found), 1)
-        return found[0]
+    def items(self, html: str) -> list[str]:
+        nav = re.search(r'<nav class="sec-nav".*?</nav>', html, re.S).group(0)
+        return [m.group(1) or m.group(2) for m in self.ITEM_RE.finditer(nav)]
 
-    def assert_one_nav(self, html: str) -> None:
+    def assert_breaking_row(self, html: str) -> None:
         self.assertEqual(html.count('class="sec-nav"'), 1)
         self.assertEqual(html.count('href="/site-links.css"'), 1)
-        nav = render.SECNAV_RE.search(html).group(0)
-        for href in ('href="/"', 'href="/editor/"'):
-            self.assertIn(href, nav)
-        for label in ("जयपुर न्यूज़", "ब्रेकिंग", "संपादकीय"):
-            self.assertIn(f">{label}</", nav)
+        self.assertEqual(html.count('src="/sec-nav.js"'), 1)
+        self.assertEqual(self.items(html), ["/breaking/archive/editions.json", "/", "/editor/"])
+        self.assertNotIn("aria-current", render.SECNAV_RE.search(html).group(0))
 
-    def test_live_page_marks_breaking_as_the_current_page_without_a_self_link(self):
-        html = render.render_page(support.sample_state(), mode="live")
-        self.assert_one_nav(html)
-        self.assertEqual(self.current(html), ("page", "ब्रेकिंग"))
-        nav = render.SECNAV_RE.search(html).group(0)
-        self.assertIn('<span class="sec-tab sec-brk" aria-current="page">ब्रेकिंग</span>', nav)
-        self.assertNotIn('href="/breaking/"', nav)
+    def test_rows_of_all_three_sections(self):
+        rows = {sid: self.items(render.section_nav(sid)) for sid in ("news", "breaking", "editor")}
+        self.assertEqual(rows, {
+            "news": ["/archive/editions.json", "/breaking/", "/editor/"],
+            "breaking": ["/breaking/archive/editions.json", "/", "/editor/"],
+            "editor": ["/editor/editions.json", "/", "/breaking/"],
+        })
 
-    def test_inner_pages_keep_the_link_to_the_section_home(self):
+    def test_dropdown_offers_the_archive_without_javascript(self):
+        nav = render.section_nav("breaking")
+        self.assertIn('<option value="">पुरानी ब्रेकिंग</option>'
+                      '<option value="/breaking/archive/">सभी ब्रेकिंग →</option>', nav)
+
+    def test_every_page_kind_carries_the_row(self):
+        for html in (render.render_page(support.sample_state(), mode="live"),
+                     render.render_page(support.sample_state(), mode="archive", slug="2026/10/08"),
+                     render.render_archive_index([])):
+            self.assert_breaking_row(html)
+
+    def test_the_banner_drops_the_pills_the_row_replaced(self):
         html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
-        self.assertIn('<a class="sec-tab sec-brk" href="/breaking/" aria-current="true">ब्रेकिंग</a>',
-                      render.SECNAV_RE.search(html).group(0))
-
-    def test_dated_pages_and_the_archive_mark_the_section(self):
-        dated = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
-        index = render.render_archive_index([])
-        for html in (dated, index):
-            self.assert_one_nav(html)
-            self.assertEqual(self.current(html), ("true", "ब्रेकिंग"))
-
-    def test_the_banner_no_longer_carries_its_own_editor_pill(self):
-        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
-        self.assertNotIn('class="archive-link" href="/editor/"', html)
+        banner = re.search(r'<header class="breaking-banner">.*?</header>', html, re.S).group(0)
+        self.assertNotIn('class="archive-link"', banner)
+        older = html.replace("</span>\n        </span>",
+                             '</span>\n          <a class="archive-link" href="/breaking/archive">पुरालेख</a>'
+                             '\n          <a class="archive-link" href="/editor/" aria-label="जयपुर संपादकीय">'
+                             'संपादकीय</a>\n        </span>', 1)
+        self.assertNotEqual(older, html)
+        self.assertEqual(render.ensure_header(older), html)
 
     def test_fresh_render_is_a_fixed_point_of_ensure_header(self):
         for mode in ("live", "archive"):
@@ -125,7 +128,7 @@ class SectionNavTest(unittest.TestCase):
                  .replace('    <link rel="stylesheet" href="/site-links.css">\n', ""))
         self.assertNotIn("sec-nav", older)
         added = render.ensure_header(older)
-        self.assert_one_nav(added)
+        self.assert_breaking_row(added)
         banner = re.search(r'<header class="breaking-banner">.*?</header>', added, re.S).group(0)
         self.assertLess(banner.index('class="date-strip"'), banner.index("<!--SECNAV-->"))
         self.assertEqual(render.ensure_header(added), added)
@@ -137,16 +140,9 @@ class SectionNavTest(unittest.TestCase):
                   '        <span class="bn-label">लाइव ब्रेकिंग न्यूज़</span>\n'
                   '      </div>\n    </header>\n</body></html>')
         added = render.ensure_header(legacy)
-        self.assert_one_nav(added)
-        self.assertEqual(self.current(added), ("true", "ब्रेकिंग"))
+        self.assert_breaking_row(added)
         self.assertIn('ब्रेकिंग न्यूज़</span>\n        <!--SECNAV-->', added)
         self.assertEqual(render.ensure_header(added), added)
-
-    def test_the_old_editor_pill_is_dropped(self):
-        html = render.render_page(support.sample_state(), mode="live")
-        older = html.replace('पुरालेख</a>', 'पुरालेख</a>\n          <a class="archive-link" '
-                             'href="/editor/" aria-label="जयपुर संपादकीय">संपादकीय</a>', 1)
-        self.assertEqual(render.ensure_header(older), html)
 
     def test_the_dated_page_refresh_adds_it(self):
         html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
@@ -154,6 +150,15 @@ class SectionNavTest(unittest.TestCase):
         refreshed = render.refresh_page_blocks(older, related_cards=[], days=[],
                                                month_of="2026-10")
         self.assertEqual(refreshed.count('class="sec-nav"'), 1)
+
+    def test_editions_json_lists_dated_pages_newest_first(self):
+        from breaking import syndicate
+        days = [syndicate.ArchiveDay(slug=s, headline="h", description="d",
+                                     date=syndicate.snapshot_date(s))
+                for s in ("2026/12/05", "2026/12/04")]
+        self.assertEqual(json.loads(render.editions_json(days)), [
+            {"url": "/breaking/2026/12/05/", "label": "5 दिसंबर 2026"},
+            {"url": "/breaking/2026/12/04/", "label": "4 दिसंबर 2026"}])
 
 
 class RenderTest(unittest.TestCase):
@@ -222,9 +227,10 @@ class EscapingTest(unittest.TestCase):
         html = render.render_page(self.state, mode="live")
         self.assertNotIn("<img src=x", html)
         self.assertNotIn("onerror=alert", html)
-        # Exactly one real script element pair plus the JSON-LD block and the
-        # page-scale script; a title that closes <script> would add more.
-        self.assertEqual(html.count("</script>"), 3)
+        # Exactly one real script element pair plus the JSON-LD block, the
+        # page-scale script and the header's /sec-nav.js; a title that closes
+        # <script> would add more.
+        self.assertEqual(html.count("</script>"), 4)
 
     def test_javascript_urls_never_reach_an_href(self):
         html = render.render_page(self.state, mode="live")
