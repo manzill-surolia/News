@@ -22,7 +22,7 @@ It moved here from `www.manzill.com/breaking` (Manzill repo) in Dec 2026; the ol
 redirect stubs there. See "/breaking" below. Every page here has a **ब्रेकिंग** header tab to it.
 
 And a fourth: **`/editor`** — the daily Jaipur editorial (07:00 IST), Markdown sources rendered
-to static HTML by a **Python + Gemini/Groq** pipeline (`scripts/editor/`). Moved here from
+to static HTML by a **Python + Gemini** pipeline (`scripts/editor/`). Moved here from
 `editor.manzill.com` (manzill-surolia/Editorial, a Jekyll site) in Dec 2026. See "/editor" below.
 
 ## Repository layout
@@ -373,11 +373,10 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   client-side from `editor/editions.json`, so a new day doesn't rewrite every old page.
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
-  `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2 → Groq),
+  `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),
   then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
-  **Secrets:** `GEMINI_API_KEY` alone is enough. Optional `GEMINI_API_KEY_2`; the Groq fallback
-  uses `GROQ_API_KEY`, else /breaking's `NEWSBREAKING1`. The job fails red only when no key is set.
-  Optional variables `GEMINI_MODEL`, `GROQ_MODEL`.
+  **Secrets:** `GEMINI_API_KEY` and `GEMINI_API_KEY_2` (both set; either alone is enough). The job
+  fails red when neither is set, or when both keys fail that day. Optional variable `GEMINI_MODEL`.
 - **News integration** (`gen-daily.js`): `EDITOR_DIR`/`scanEditorDays()`; `/editor/` in the footer's
   first group, `/editor/rss.xml` in `FEED_LINKS`, `/editor/news-sitemap.xml` in `SITEMAP_FILES` +
   `robots.txt`; `sitemap.xml` and `/sitemap/` list every editor page. A new editorial enters them at
