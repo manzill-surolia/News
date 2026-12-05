@@ -68,8 +68,8 @@ PAGE_SCALE_RE = re.compile(r"<!--PAGESCALE-->.*?<!--/PAGESCALE-->", re.S)
 # --------------------------------------------------------------------------- #
 # The same three tabs at the right end of every red header on the whole site
 # (News, /breaking, /editor): जयपुर न्यूज़ · ब्रेकिंग · संपादकीय, the current
-# section's tab marked aria-current ("page" on that section's home, "true" on its
-# other pages). Styled by the site's /site-links.css (.sec-nav), which every
+# section's tab marked aria-current: "true" (still a link to the section's home)
+# on its inner pages; on the section's home itself it is plain text ("page"). Styled by the site's /site-links.css (.sec-nav), which every
 # /breaking page links (SITE_CSS_HTML) because templates/style.css is frozen. The
 # same markup is gen-daily.js sectionNav (News pages) and the editor imports this
 # function; keep them identical. On a /breaking page it sits, between <!--SECNAV-->
@@ -89,11 +89,12 @@ _OLD_EDITOR_PILL_RE = re.compile(
 
 
 def section_nav(current: str, is_home: bool) -> str:
-    tabs = "".join(
-        f'<a class="sec-tab{cls}" href="{href}"'
-        + (f' aria-current="{"page" if is_home else "true"}"' if sid == current else "")
-        + f">{label}</a>"
-        for sid, href, cls, label in SECTIONS)
+    def tab(sid: str, href: str, cls: str, label: str) -> str:
+        if sid == current and is_home:  # no link to the page you are on
+            return f'<span class="sec-tab{cls}" aria-current="page">{label}</span>'
+        cur = ' aria-current="true"' if sid == current else ""
+        return f'<a class="sec-tab{cls}" href="{href}"{cur}>{label}</a>'
+    tabs = "".join(tab(*section) for section in SECTIONS)
     return f'<nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड">{tabs}</nav>'
 
 

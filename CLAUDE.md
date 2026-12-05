@@ -250,8 +250,10 @@ Key pieces:
   the current one highlighted, consistent; minimum on mobile") — the same three tabs at the
   right end of **every** red header on the site: **जयपुर न्यूज़ · ब्रेकिंग · संपादकीय**
   (`<nav class="sec-nav">` + `<a class="sec-tab">`, ब्रेकिंग also `sec-brk` for its pulsing
-  gold dot). The current section's tab has `aria-current="page"` on that section's home
-  (`/`, `/breaking`, `/editor/`) and `"true"` on its other pages; it is drawn as a white pill.
+  gold dot). The current section's tab is drawn as a white pill. On that section's home
+  (`/`, `/breaking`, `/editor/`) it is **plain text** (`<span … aria-current="page">`; no link to
+  the page you are on — owner's request); on its inner pages it stays a link back to the home
+  (`aria-current="true"`).
   There is no `← होम` link any more — the जयपुर न्यूज़ tab is the way home.
   - **One markup, three copies — keep them identical:** `sectionNav(current, isHome)` in
     `gen-daily.js` (inside the daily pages' day-nav markers, after prev/next, so frozen pages

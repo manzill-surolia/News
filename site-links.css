@@ -42,8 +42,8 @@ footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left
 
 /* Header section nav — the same three tabs, in the same order, at the right end of
    every red header on the whole site: जयपुर न्यूज़ · ब्रेकिंग · संपादकीय. The current
-   section's tab carries aria-current ("page" on its home, "true" on its other pages)
-   and is drawn as a white pill. Markup: gen-daily.js sectionNav (News pages, also
+   section's tab is drawn as a white pill: a link back to the section's home on its inner
+   pages (aria-current="true"), plain text on that home itself (aria-current="page"). Markup: gen-daily.js sectionNav (News pages, also
    hand-copied in index.html) and scripts/breaking/render.py section_nav_html
    (/breaking, also imported by the editor) — keep the two identical. Not scoped to
    header.site, so /breaking's banner (header.breaking-banner) uses it too. */
@@ -52,6 +52,8 @@ footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left
 .sec-nav .sec-tab { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; line-height: 1.55; opacity: 1; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.28); color: #fff; padding: 6px 12px; border-radius: 999px; white-space: nowrap; text-decoration: none; }
 .sec-nav .sec-tab:hover { background: rgba(255,255,255,.25); }
 .sec-nav .sec-tab[aria-current] { background: #fff; color: var(--brand, #b71c1c); border-color: #fff; }
+/* On a section's own home its tab is plain text (a <span>), not a link to itself. */
+.sec-nav span.sec-tab { cursor: default; }
 /* ब्रेकिंग keeps its pulsing gold "live" dot (red would vanish on the red bar). */
 .sec-nav .sec-brk::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #f5b400); animation: brk-ping 1.6s ease-out infinite; }
 @keyframes brk-ping { 0% { box-shadow: 0 0 0 0 rgba(245,180,0,.75); } 70% { box-shadow: 0 0 0 6px rgba(245,180,0,0); } 100% { box-shadow: 0 0 0 0 rgba(245,180,0,0); } }

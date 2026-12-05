@@ -59,9 +59,10 @@ class SiteTest(unittest.TestCase):
         """Same red-header tabs as News and /breaking, संपादकीय current; no ← होम."""
         post = render.editorial_page(self.eds[0], self.eds)
         home = render.home_page(self.eds)
-        for html, cur in ((post, "true"), (home, "page")):
+        for html, tab in ((post, '<a class="sec-tab" href="/editor/" aria-current="true">संपादकीय</a>'),
+                          (home, '<span class="sec-tab" aria-current="page">संपादकीय</span>')):
             self.assertEqual(html.count('class="sec-nav"'), 1)
-            self.assertIn(f'<a class="sec-tab" href="/editor/" aria-current="{cur}">संपादकीय</a>', html)
+            self.assertIn(tab, html)
             self.assertIn('<a class="sec-tab" href="/">जयपुर न्यूज़</a>', html)
             self.assertEqual(html.count("aria-current="), 1)
             self.assertNotIn("← होम", html)

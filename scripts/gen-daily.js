@@ -63,8 +63,8 @@ const EDITOR_DIR = path.join(ROOT, 'editor');
 const EDITOR_STATIC = ['about', 'contact', 'privacy', 'terms'];
 // Header section nav — the same three tabs at the right end of every red header on the
 // whole site (News, /breaking, /editor): जयपुर न्यूज़ · ब्रेकिंग · संपादकीय, the current
-// section's tab marked aria-current ("page" on that section's home, "true" on its other
-// pages). Styled by /site-links.css (.sec-nav), which every page loads. The same markup is
+// section's tab marked aria-current: "true" (still a link to the section's home) on its
+// inner pages; on the section's home itself it is plain text (aria-current="page"). Styled by /site-links.css (.sec-nav), which every page loads. The same markup is
 // scripts/breaking/render.py section_nav_html (used by /breaking and /editor) and is
 // hand-copied in index.html's header — keep all three identical.
 const SECTIONS = [
@@ -74,7 +74,9 @@ const SECTIONS = [
 ];
 function sectionNav(current, isHome) {
   const tabs = SECTIONS.map(([id, href, cls, label]) => {
-    const cur = id === current ? ` aria-current="${isHome ? 'page' : 'true'}"` : '';
+    // On a section's own home its tab is plain text: a link to the page you are on is noise.
+    if (id === current && isHome) return `<span class="sec-tab${cls}" aria-current="page">${label}</span>`;
+    const cur = id === current ? ' aria-current="true"' : '';
     return `<a class="sec-tab${cls}" href="${href}"${cur}>${label}</a>`;
   }).join('');
   return `<nav class="sec-nav" aria-label="जयपुर न्यूज़ के खंड">${tabs}</nav>`;

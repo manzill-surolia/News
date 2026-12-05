@@ -85,13 +85,23 @@ class SectionNavTest(unittest.TestCase):
         self.assertEqual(html.count('class="sec-nav"'), 1)
         self.assertEqual(html.count('href="/site-links.css"'), 1)
         nav = render.SECNAV_RE.search(html).group(0)
-        for href in ('href="/"', 'href="/breaking/"', 'href="/editor/"'):
+        for href in ('href="/"', 'href="/editor/"'):
             self.assertIn(href, nav)
+        for label in ("जयपुर न्यूज़", "ब्रेकिंग", "संपादकीय"):
+            self.assertIn(f">{label}</", nav)
 
-    def test_live_page_marks_breaking_as_the_current_page(self):
+    def test_live_page_marks_breaking_as_the_current_page_without_a_self_link(self):
         html = render.render_page(support.sample_state(), mode="live")
         self.assert_one_nav(html)
         self.assertEqual(self.current(html), ("page", "ब्रेकिंग"))
+        nav = render.SECNAV_RE.search(html).group(0)
+        self.assertIn('<span class="sec-tab sec-brk" aria-current="page">ब्रेकिंग</span>', nav)
+        self.assertNotIn('href="/breaking/"', nav)
+
+    def test_inner_pages_keep_the_link_to_the_section_home(self):
+        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        self.assertIn('<a class="sec-tab sec-brk" href="/breaking/" aria-current="true">ब्रेकिंग</a>',
+                      render.SECNAV_RE.search(html).group(0))
 
     def test_dated_pages_and_the_archive_mark_the_section(self):
         dated = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
