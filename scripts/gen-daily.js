@@ -65,6 +65,9 @@ const BREAKING_TAB = '<a class="brk-tab" href="/breaking/" aria-label="लाइ
 // date) plus editor/, editor/archive/ and four static pages, all with a trailing slash.
 const EDITOR_DIR = path.join(ROOT, 'editor');
 const EDITOR_STATIC = ['about', 'contact', 'privacy', 'terms'];
+// Header "संपादकीय" tab, right after the ब्रेकिंग tab on every page (dayNavBlock, headerLinks,
+// index.html's .date-strip, the editor pages and /breaking's banner). Styled by /site-links.css.
+const EDITOR_TAB = '<a class="ed-tab" href="/editor/" aria-label="जयपुर संपादकीय">संपादकीय</a>';
 
 // Footer "सुधार/आपत्ति" (corrections) contact — same as /breaking's footer.
 const CORRECTIONS_URL = 'https://x.com/manzill';
@@ -413,7 +416,7 @@ function newsArticleJsonLd(e, { title, description, canonical }) {
 // Header links of the listing pages (archive, year, month) and /sitemap/: the
 // "ब्रेकिंग" tab, then "← होम", right-aligned as one group.
 function headerLinks() {
-  return `<nav class="hdr-links" aria-label="साइट नेविगेशन">${BREAKING_TAB}<a class="home-link" href="/">← होम</a></nav>`;
+  return `<nav class="hdr-links" aria-label="साइट नेविगेशन">${BREAKING_TAB}${EDITOR_TAB}<a class="home-link" href="/">← होम</a></nav>`;
 }
 
 function dayNavBlock(e, prevE, nextE) {
@@ -423,7 +426,7 @@ function dayNavBlock(e, prevE, nextE) {
   const nextHref = nextE ? `/${editionPath(nextE)}/` : '/';
   const nextAria = nextE ? `अगला अंक — ${hindiDateLabel(nextE)}` : 'होम — नवीनतम खबरें';
   const next = `<a class="nav-link nav-next" href="${nextHref}"${nextE ? ' rel="next"' : ''} aria-label="${escapeHtml(nextAria)}">अगला अंक →</a>`;
-  return `<!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन">${BREAKING_TAB}${prev}${next}</nav><!-- day-nav:end -->`;
+  return `<!-- day-nav:start --><nav class="day-nav" aria-label="अंक नेविगेशन">${BREAKING_TAB}${EDITOR_TAB}${prev}${next}</nav><!-- day-nav:end -->`;
 }
 
 // Refresh the generated parts of an already-written daily page in place, in one

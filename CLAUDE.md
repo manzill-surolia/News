@@ -250,6 +250,12 @@ Key pieces:
   `patchDailyPage`), in `headerLinks()` (listing pages + `/sitemap/`, with `← होम`), and
   hand-written in `index.html`'s `.date-strip` (same markup). Styled only by `/site-links.css`
   (`header.site .brk-tab`: pill + pulsing gold dot; phones wrap the header links).
+- **Header संपादकीय tab** — `EDITOR_TAB` (`<a class="ed-tab" href="/editor/">`), right after
+  ब्रेकिंग in the same three places (plus the editor pages' header, where it is
+  `aria-current="page"`). Styled by `/site-links.css` (`header.site .ed-tab`: the same pill, no dot).
+  /breaking can't load that class (frozen `style.css`), so its banner uses its own `archive-link`
+  pill: `render.date_strip` (live page + new noon snapshots) and `templates/archive_index.html`;
+  older frozen /breaking pages carry the link only in their footer (`sitemap_html`).
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
   /breaking's `footer` + `.section-head` rules), the header ब्रेकिंग tab and the `/sitemap/` page styles (`.link-card`,
   `.chip`, `.badge-tag`, `.day-grid`, …). Linked from `index.html`'s `<head>`, from
@@ -369,8 +375,9 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2 → Groq),
   then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
-  **Secrets:** `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GROQ_API_KEY` (any one is enough; the job
-  fails red when none is set); optional variables `GEMINI_MODEL`, `GROQ_MODEL`.
+  **Secrets:** `GEMINI_API_KEY` alone is enough. Optional `GEMINI_API_KEY_2`; the Groq fallback
+  uses `GROQ_API_KEY`, else /breaking's `NEWSBREAKING1`. The job fails red only when no key is set.
+  Optional variables `GEMINI_MODEL`, `GROQ_MODEL`.
 - **News integration** (`gen-daily.js`): `EDITOR_DIR`/`scanEditorDays()`; `/editor/` in the footer's
   first group, `/editor/rss.xml` in `FEED_LINKS`, `/editor/news-sitemap.xml` in `SITEMAP_FILES` +
   `robots.txt`; `sitemap.xml` and `/sitemap/` list every editor page. A new editorial enters them at

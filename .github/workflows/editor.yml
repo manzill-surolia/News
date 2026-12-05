@@ -6,8 +6,10 @@ name: Daily Jaipur Editorial
 # render editor/ (python scripts/build_editor.py). Moved here from
 # editor.manzill.com (manzill-surolia/Editorial) in Dec 2026.
 #
-# Keys: repository secrets GEMINI_API_KEY, GEMINI_API_KEY_2, GROQ_API_KEY (any one
-# is enough); optional repository variables GEMINI_MODEL / GROQ_MODEL.
+# Keys: repository secret GEMINI_API_KEY is enough. Optional GEMINI_API_KEY_2 (second
+# Gemini key) and GROQ_API_KEY; without GROQ_API_KEY the Groq fallback borrows /breaking's
+# NEWSBREAKING1, so a day Gemini fails still gets an editorial. Optional repository
+# variables GEMINI_MODEL / GROQ_MODEL.
 #
 # The new day reaches sitemap.xml, /sitemap/ and the site-wide footer at the next
 # full gen-daily.js run (the noon daily-snapshot job); editor/news-sitemap.xml and
@@ -80,11 +82,11 @@ jobs:
         env:
           GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
-          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY || secrets.NEWSBREAKING1 }}
         run: |
           [ -n "$GEMINI_API_KEY"   ] && echo "::notice::GEMINI_API_KEY set"   || echo "::warning::GEMINI_API_KEY not set"
           [ -n "$GEMINI_API_KEY_2" ] && echo "::notice::GEMINI_API_KEY_2 set" || echo "::warning::GEMINI_API_KEY_2 not set"
-          [ -n "$GROQ_API_KEY"     ] && echo "::notice::GROQ_API_KEY set"     || echo "::warning::GROQ_API_KEY not set"
+          [ -n "$GROQ_API_KEY"     ] && echo "::notice::Groq fallback key set (GROQ_API_KEY or NEWSBREAKING1)" || echo "::warning::no Groq fallback key"
           if [ -z "$GEMINI_API_KEY" ] && [ -z "$GEMINI_API_KEY_2" ] && [ -z "$GROQ_API_KEY" ]; then
             echo "::error::No API key found. Add GEMINI_API_KEY, GEMINI_API_KEY_2 or GROQ_API_KEY under Settings → Secrets and variables → Actions."
             exit 1
@@ -95,7 +97,7 @@ jobs:
           GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_MODEL:     ${{ vars.GEMINI_MODEL }}
-          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY }}
+          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY || secrets.NEWSBREAKING1 }}
           GROQ_MODEL:       ${{ vars.GROQ_MODEL }}
           INPUT_DATE:       ${{ inputs.date }}
         run: |

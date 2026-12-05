@@ -396,7 +396,8 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     groups = [
         f'<a href="/breaking" style="{_SM_NOWRAP}">लाइव ब्रेकिंग न्यूज़</a>{_SM_DOT}'
         f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरालेख — सभी दिन</a>{_SM_DOT}'
-        f'<a href="/" style="{_SM_NOWRAP}">होम — जयपुर न्यूज़</a>',
+        f'<a href="/" style="{_SM_NOWRAP}">होम — जयपुर न्यूज़</a>{_SM_DOT}'
+        f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय — जयपुर</a>',
         f'<strong>फ़ीड:</strong>&nbsp;'
         f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
         _DISCLAIMER,
@@ -521,7 +522,11 @@ def date_strip(*, mode: str, generated: datetime, archive_href: str = "/breaking
                archive_label: str = "पुरालेख") -> str:
     return (f"\n          <span>{esc(hindi_date(generated))}</span>"
             f'\n          <a class="archive-link" href="{esc(archive_href)}">'
-            f"{esc(archive_label)}</a>\n        ")
+            f"{esc(archive_label)}</a>"
+            # The rest of the site's "संपादकीय" tab (gen-daily.js EDITOR_TAB), as the
+            # existing pill class: templates/style.css is a frozen contract.
+            '\n          <a class="archive-link" href="/editor/" aria-label="जयपुर संपादकीय">'
+            "संपादकीय</a>\n        ")
 
 
 def livebar_actions(mode: str) -> str:
