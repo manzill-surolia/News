@@ -1,4 +1,4 @@
-"""Generate the daily Jaipur editorial markdown post (Gemini, Groq fallback).
+"""Generate the daily Jaipur editorial markdown post (Gemini: key 1, then key 2).
 
 Writes scripts/editor/_editorials/YYYY/MM/YYYY-MM-DD.md; scripts/build_editor.py
 calls main() and then renders the HTML under editor/.
@@ -24,19 +24,10 @@ from openai import (
 from .fetch_news import IST, Article, fetch
 from .paths import REPO_ROOT, output_path
 
-# LLM backends. Both are free and speak the OpenAI-compatible chat API, so the
-# same `openai` client drives either one — only the base URL, key and model
-# differ. Gemini is the default (cleaner Hindi); override per-run with the
-# LLM_PROVIDER repo variable (e.g. set it to "groq" to fall back).
+# LLM backend: Gemini through its OpenAI-compatible chat API, driven by the
+# `openai` client. Two keys (GEMINI_API_KEY, then GEMINI_API_KEY_2) share one
+# config. (A Groq fallback existed on editor.manzill.com; dropped Dec 2026.)
 PROVIDERS = {
-    "groq": {
-        "base_url": "https://api.groq.com/openai/v1",
-        "api_key_env": "GROQ_API_KEY",
-        "model_env": "GROQ_MODEL",
-        "default_model": "openai/gpt-oss-120b",
-        "supports_penalties": True,
-        "max_tokens": 4000,
-    },
     "gemini": {
         # Google's OpenAI-compatibility layer.
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
@@ -56,8 +47,7 @@ DEFAULT_PROVIDER = "gemini"
 _RETRYABLE = (InternalServerError, RateLimitError, APITimeoutError, APIConnectionError)
 MAX_ATTEMPTS = 4
 
-# Cap articles sent to the model to keep a single request under Groq's free-tier
-# token-per-minute limit (8K for gpt-oss-120b). Gemini's free tier is far higher,
+# Cap articles sent to the model. Gemini's free tier would take more,
 # but the trim also keeps the model focused on the day's strongest stories.
 MAX_PROMPT_ARTICLES = 12
 
@@ -193,8 +183,6 @@ def _paragraph_target(article_count: int) -> tuple[int, int]:
 def generate(articles: list[Article], model: str, api_key: str,
              base_url: str, supports_penalties: bool, max_tokens: int) -> str:
     client = OpenAI(api_key=api_key, base_url=base_url)
-    # On Groq's free tier gpt-oss-120b is capped at 8K tokens/minute; sending all
-    # ~25 fetched articles plus the output ceiling would blow that in one request.
     # The feed is sorted newest-first, so the top dozen carries the day's signal.
     articles = articles[:MAX_PROMPT_ARTICLES]
     lo, hi = _paragraph_target(len(articles))
@@ -254,15 +242,13 @@ def build_post(articles: list[Article], date_str: str, body: str) -> str:
 def _provider_candidates() -> list[tuple[str, dict, str]]:
     """Return (label, config, api_key) in priority order, skipping missing keys.
 
-    Priority: Gemini key-1 → Gemini key-2 → Groq (last resort).
-    Both Gemini slots share the same model config; only the API key differs.
+    Priority: Gemini key-1 → Gemini key-2. Both share one model config;
+    only the API key differs.
     """
     gemini_cfg = PROVIDERS["gemini"]
-    groq_cfg = PROVIDERS["groq"]
     slots = [
         ("gemini",       gemini_cfg, "GEMINI_API_KEY"),
         ("gemini-key-2", gemini_cfg, "GEMINI_API_KEY_2"),
-        ("groq",         groq_cfg,   "GROQ_API_KEY"),
     ]
     return [
         (label, cfg, key)
@@ -294,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
     if not candidates:
         print(
             "ERROR: no LLM provider has a valid API key. "
-            "Set GEMINI_API_KEY or GROQ_API_KEY under Repo Settings → Secrets.",
+            "Set GEMINI_API_KEY (or GEMINI_API_KEY_2) under Repo Settings → Secrets.",
             file=sys.stderr,
         )
         return 2

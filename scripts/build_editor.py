@@ -6,8 +6,8 @@
     python scripts/build_editor.py --date 2026-12-05 --force
     python scripts/build_editor.py --dry-run       # print today's generated post; write nothing
 
-AI keys (env): GEMINI_API_KEY, GEMINI_API_KEY_2, GROQ_API_KEY (tried in that order);
-optional GEMINI_MODEL / GROQ_MODEL. Generation needs scripts/editor/requirements.txt;
+AI keys (env): GEMINI_API_KEY, then GEMINI_API_KEY_2 if the first fails;
+optional GEMINI_MODEL. Generation needs scripts/editor/requirements.txt;
 --render-only needs nothing outside the standard library.
 """
 from __future__ import annotations
