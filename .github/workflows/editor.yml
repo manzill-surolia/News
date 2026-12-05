@@ -1,0 +1,137 @@
+name: Daily Jaipur Editorial
+
+# news.manzill.com/editor — every morning at 07:00 IST: fetch the day's Jaipur
+# news from public RSS, ask Gemini (key 1 → key 2) or Groq (fallback) to write
+# the editorial, save it as scripts/editor/_editorials/YYYY/MM/YYYY-MM-DD.md and
+# render editor/ (python scripts/build_editor.py). Moved here from
+# editor.manzill.com (manzill-surolia/Editorial) in Dec 2026.
+#
+# Keys: repository secrets GEMINI_API_KEY, GEMINI_API_KEY_2, GROQ_API_KEY (any one
+# is enough); optional repository variables GEMINI_MODEL / GROQ_MODEL.
+#
+# The new day reaches sitemap.xml, /sitemap/ and the site-wide footer at the next
+# full gen-daily.js run (the noon daily-snapshot job); editor/news-sitemap.xml and
+# editor/rss.xml have it at once.
+
+on:
+  schedule:
+    # 01:30 UTC = 07:00 IST, daily
+    - cron: "30 1 * * *"
+  # A merge that changes the renderer or a source re-renders editor/ straight away
+  # (no AI call). The bot's own commits use GITHUB_TOKEN and never trigger this.
+  push:
+    branches: [main]
+    paths:
+      - "scripts/editor/**"
+      - "!scripts/editor/tests/**"
+      - "scripts/build_editor.py"
+      - ".github/workflows/editor.yml"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Override date (YYYY-MM-DD, IST). Leave blank for today."
+        required: false
+      force:
+        description: "Overwrite an existing editorial for that date"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+      render_only:
+        description: "Only re-render editor/ from the Markdown sources (no AI call)"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: editor
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/editor/requirements.txt
+
+      - name: Decide the mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.render_only }}" = "true" ]; then
+            echo "render_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "render_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.mode.outputs.render_only != 'true'
+        run: pip install -r scripts/editor/requirements.txt
+
+      - name: Verify at least one API key is set
+        if: steps.mode.outputs.render_only != 'true'
+        env:
+          GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY }}
+        run: |
+          [ -n "$GEMINI_API_KEY"   ] && echo "::notice::GEMINI_API_KEY set"   || echo "::warning::GEMINI_API_KEY not set"
+          [ -n "$GEMINI_API_KEY_2" ] && echo "::notice::GEMINI_API_KEY_2 set" || echo "::warning::GEMINI_API_KEY_2 not set"
+          [ -n "$GROQ_API_KEY"     ] && echo "::notice::GROQ_API_KEY set"     || echo "::warning::GROQ_API_KEY not set"
+          if [ -z "$GEMINI_API_KEY" ] && [ -z "$GEMINI_API_KEY_2" ] && [ -z "$GROQ_API_KEY" ]; then
+            echo "::error::No API key found. Add GEMINI_API_KEY, GEMINI_API_KEY_2 or GROQ_API_KEY under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - name: Generate and render
+        env:
+          GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_MODEL:     ${{ vars.GEMINI_MODEL }}
+          GROQ_API_KEY:     ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL:       ${{ vars.GROQ_MODEL }}
+          INPUT_DATE:       ${{ inputs.date }}
+        run: |
+          ARGS=""
+          if [ "${{ steps.mode.outputs.render_only }}" = "true" ]; then
+            ARGS="--render-only"
+          else
+            if [ -n "$INPUT_DATE" ]; then
+              ARGS="$ARGS --date $INPUT_DATE"
+            fi
+            if [ "${{ inputs.force }}" = "true" ]; then
+              ARGS="$ARGS --force"
+            fi
+          fi
+          python scripts/build_editor.py $ARGS
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A editor scripts/editor/_editorials
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Editorial: $(TZ=Asia/Kolkata date +%Y-%m-%d)"
+          # Other jobs (news feed every 20 min, /breaking twice an hour) push to
+          # main too; they touch other files, so a rebase always applies.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected — rebasing onto origin/main and retrying."
+            git pull --rebase --autostash origin main || exit 1
+            sleep $((attempt * 3))
+          done
+          echo "Still could not push after 5 attempts."
+          exit 1

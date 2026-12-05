@@ -1,0 +1,29 @@
+{
+  "name": "जयपुर संपादकीय",
+  "short_name": "संपादकीय",
+  "description": "प्रतिदिन सुबह 7 बजे की जयपुर संपादकीय",
+  "lang": "hi",
+  "start_url": "/editor/",
+  "scope": "/editor/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#b71c1c",
+  "icons": [
+    {
+      "src": "/editor/assets/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/editor/assets/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "/editor/assets/icons/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

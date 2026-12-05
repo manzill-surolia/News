@@ -21,6 +21,10 @@ daily archive (`breaking/`), written by a **Python + Groq** pipeline (`scripts/b
 It moved here from `www.manzill.com/breaking` (Manzill repo) in Dec 2026; the old URLs are
 redirect stubs there. See "/breaking" below. Every page here has a **ब्रेकिंग** header tab to it.
 
+And a fourth: **`/editor`** — the daily Jaipur editorial (07:00 IST), Markdown sources rendered
+to static HTML by a **Python + Gemini/Groq** pipeline (`scripts/editor/`). Moved here from
+`editor.manzill.com` (manzill-surolia/Editorial, a Jekyll site) in Dec 2026. See "/editor" below.
+
 ## Repository layout
 
 ```
@@ -48,6 +52,13 @@ scripts/breaking/          The /breaking generator package (stdlib-only Python),
                            tests/, data/ (state.json, feeds.json, topics.json)
 scripts/build_breaking.py, build_breaking_archive.py, check_breaking_page.py, check_breaking_health.py
                            /breaking CLIs; scripts/requirements.txt = tzdata only
+editor/                    /editor output (see "/editor"): index.html (latest), YYYYMMDD/, archive/,
+                           about|contact|privacy|terms/, rss.xml, feed.xml (Atom), news-sitemap.xml,
+                           editions.json, assets/ (style.css, icons), site.webmanifest
+scripts/editor/            The /editor generator package: _editorials/YYYY/MM/YYYY-MM-DD.md (sources),
+                           pages/*.md, render.py, generate_editorial.py, fetch_news.py, tests/,
+                           requirements.txt (feedparser, openai, python-dateutil — generation only)
+scripts/build_editor.py    /editor CLI
 CNAME                      news.manzill.com
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
 .github/workflows/
@@ -56,6 +67,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   breaking.yml             Cron :11 + :41 UTC: regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
+  editor.yml               Cron 01:30 UTC (= 07:00 IST): write + render the daily editorial (/editor)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -306,6 +318,43 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   `python scripts/check_breaking_health.py` ("why is the same news showing?"). Most sandboxes
   can't reach news.google.com / api.groq.com; prove the network path with a `workflow_dispatch`
   run of `breaking.yml` with `dry_run: true` (builds for real, commits nothing, uploads an artifact).
+
+## /editor — daily Jaipur editorial (Python pipeline)
+
+Moved from `editor.manzill.com` (repo manzill-surolia/Editorial, Jekyll) in Dec 2026 with all
+posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
+`news.manzill.com/editor/20261205/`) until the owner deletes that repo.
+
+- **URLs** (trailing slash): `/editor/` (latest), **`/editor/YYYYMMDD/`** (compact date, e.g.
+  `/editor/20261205/`), `/editor/archive/`, `/editor/about|contact|privacy|terms/`, feeds
+  `/editor/rss.xml` + `/editor/feed.xml` (Atom), `/editor/news-sitemap.xml` (today + yesterday).
+- **Sources are the truth; `editor/` is generated.** Never hand-edit `editor/`: change
+  `scripts/editor/_editorials/YYYY/MM/YYYY-MM-DD.md` (a post) or `scripts/editor/pages/*.md`, or
+  `scripts/editor/render.py` (markup) / `editor/assets/style.css` (look), then
+  `python scripts/build_editor.py --render-only` (stdlib only; writes only changed files; a re-run
+  is a no-op). Unlike the News daily pages, **every** editor page is re-rendered from its source, so
+  template changes need no backfill. The sources folder starts with `_` on purpose: GitHub Pages
+  runs Jekyll over this repo and Jekyll skips `_` folders, so the `.md` files are never published.
+- `render.py` has a tiny Markdown renderer (headings, paragraphs, `*` lists, bold/italic, links,
+  kramdown-style smart quotes); its output matched the old Jekyll site's text for every post.
+  Page titles keep the old format `"<headline> | जयपुर संपादकीय — 5 December 2026"`.
+- Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
+  header ब्रेकिंग tab + `← होम`, the page-scale script (imported from
+  `scripts/breaking/render.py` `PAGE_SCALE_HTML`). The header's "पुरानी संपादकीयें" picker is filled
+  client-side from `editor/editions.json`, so a new day doesn't rewrite every old page.
+- **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
+  `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
+  `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2 → Groq),
+  then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
+  **Secrets:** `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GROQ_API_KEY` (any one is enough; the job
+  fails red when none is set); optional variables `GEMINI_MODEL`, `GROQ_MODEL`.
+- **News integration** (`gen-daily.js`): `EDITOR_DIR`/`scanEditorDays()`; `/editor/` in the footer's
+  first group, `/editor/rss.xml` in `FEED_LINKS`, `/editor/news-sitemap.xml` in `SITEMAP_FILES` +
+  `robots.txt`; `sitemap.xml` and `/sitemap/` list every editor page. A new editorial enters them at
+  the next full run (the noon job).
+- **Local:** `cd scripts && python -m unittest discover -s editor/tests -t .` ·
+  `python scripts/build_editor.py --render-only` · `python scripts/build_editor.py --dry-run`
+  (needs a key + `pip install -r scripts/editor/requirements.txt`).
 
 ## Conventions
 

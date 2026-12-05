@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://news.manzill.com/sitemap.xml
 Sitemap: https://news.manzill.com/news-sitemap.xml
 Sitemap: https://news.manzill.com/breaking/news-sitemap.xml
+Sitemap: https://news.manzill.com/editor/news-sitemap.xml
