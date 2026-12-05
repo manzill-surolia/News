@@ -516,44 +516,84 @@ function dailyMeta(e, data) {
 
 // ── Homepage <title> + meta description: refreshed from news.json on every run ──
 // A fixed homepage title gave searchers no reason to click, so the title now leads
-// with a live Jaipur headline: "<headline> | जयपुर न्यूज़ हिंदी में" (≤ TITLE_MAX), and
-// the description lists the current headlines (DESC_MIN–DESC_MAX). The keyword
-// stays in the title — it is what the homepage ranks for. On an empty feed both
-// fall back to the fixed brand text below.
+// with a live headline: "<headline> | जयपुर न्यूज़ हिंदी में" (≤ HOME_TITLE_MAX), and the
+// description lists the current headlines (DESC_MIN–DESC_MAX). The keyword stays in
+// the title — it is what the homepage ranks for. On an empty feed both fall back to
+// the fixed brand text below.
 const HOME_KEYWORD = 'जयपुर न्यूज़ हिंदी में';
+// Homepage-only title cap, in code points. Google's desktop title line fits ~75
+// Devanagari code points, so the homepage uses all of it (owner's choice, Dec 2026)
+// and keeps "हिंदी में" for the "hindi" queries that bring its clicks. Known cost: one
+// Ahrefs "Title too long" warning, on the homepage only — don't "fix" it. Daily pages
+// keep TITLE_MAX = 60.
+const HOME_TITLE_MAX = 75;
 const HOME_TITLE_FALLBACK = 'जयपुर न्यूज़ हिंदी में | संपादक: मंज़िल सुरोलिया';
 const HOME_DESC_FALLBACK = 'जयपुर न्यूज़ — जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में। राजनीति, खेल, मनोरंजन, व्यापार और तकनीक से जुड़े समाचार हर 20 मिनट पर अपडेट।';
 const HOME_META_RE = /<!-- home-meta:start -->[\s\S]*?<!-- home-meta:end -->/;
-// How many of the newest Jaipur headlines (news.json is newest-first; the top 10
-// span well under an hour) may be tried for a title that fits whole.
+// How many of the newest headlines (news.json is newest-first; the top 10 span
+// about an hour) compete for the title.
 const HOME_TITLE_TRIES = 10;
 // Words a clipped title must not end on (a dangling postposition/conjunction reads broken).
 const DANGLING_WORDS = new Set(['के', 'की', 'का', 'को', 'से', 'में', 'ने', 'पर', 'और', 'या', 'एवं', 'व', 'तक', 'लिए']);
 const TRAILING_PUNCT = /[\s,;:|।.\-–—]+$/u;
 const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
+const mostlyHindi = (s) => {
+  const deva = (s.match(/[ऀ-ॿ]/g) || []).length;
+  const latin = (s.match(/[A-Za-z]/g) || []).length;
+  return deva > 0 && deva >= latin * 2;
+};
 
-// A headline's lead clause: drop a "वीडियो:"/"BBC News हिन्दी" prefix and a "जयपुर- "
-// dateline, then keep the part before the first "X: Y" colon (Bhaskar-style kicker)
-// — unless that part is a one- or two-word topic label ("राजस्थान: …"), in which case
-// the clause after it. Returns '' for titles that are mostly Latin script (English
-// headlines don't belong in a Hindi title).
-function headlineKicker(t) {
-  const s = String(t || '')
+// Split a feed headline into clean clauses. Drops a "वीडियो:" / "BBC News हिन्दी"
+// prefix, an English topic label ("Jaipur News:", "Jaipur Crime News:" — with or
+// without a space after the colon) and a "जयपुर- " dateline; splits at "X: Y" colons,
+// ";" / "|" and after "?" / "!" / "।" ("?" and "!" are kept). A source-truncated
+// headline ("… निकला मास्टरमा...") loses its partial last word, and `truncated` marks
+// its last clause as incomplete.
+function headlineClauses(t) {
+  let s = String(t || '')
     .replace(/^\s*(?:video|वीडियो)\s*[:：]\s*/i, '')
     .replace(/^\s*BBC\s+News\s+हिन्दी[\s.।:|\-–—]*/i, '')
+    .replace(/^\s*[A-Za-z][A-Za-z .&'’-]{0,40}[:：]\s*/, '')
     .replace(/^[ऀ-ॿ]+-\s+/u, '')
     .trim();
-  const parts = s.split(/\s*[:：]\s+/);
-  let k = parts[0];
-  if (wordCount(k) <= 2 && parts[1]) k = parts[1];
-  k = k.replace(TRAILING_PUNCT, '').trim();
-  const deva = (k.match(/[ऀ-ॿ]/g) || []).length;
-  const latin = (k.match(/[A-Za-z]/g) || []).length;
-  return deva && deva >= latin * 2 ? k : '';
+  const truncated = /(?:…|\.{2,})\s*$/.test(s);
+  if (truncated) s = s.replace(/(?:…|\.{2,})\s*$/, '').replace(/\s*\S+$/, '');
+  const clauses = s.split(/\s*[:：]\s+|\s*[;|]\s*|(?<=[?!।])\s+/)
+    .map((c) => c.replace(TRAILING_PUNCT, '').trim())
+    .filter(Boolean);
+  return { whole: s.replace(TRAILING_PUNCT, '').trim(), clauses, truncated };
 }
 
-// A kicker's first comma clause ("राजस्थान DGP का बड़ा आदेश, अब रोजाना …" → "राजस्थान DGP का बड़ा आदेश").
+// A clause's first comma clause ("राजस्थान DGP का बड़ा आदेश, अब रोजाना …" → "राजस्थान DGP का बड़ा आदेश").
 const firstClause = (k) => k.split(/\s*[,،]\s+/)[0].replace(TRAILING_PUNCT, '').trim();
+
+// A headline's lead clause for the description: the first clause, or the one after
+// it when the first is a one- or two-word topic label ("राजस्थान: …") — cut back to its
+// first comma clause when the source truncated it; '' if mostly Latin script (English
+// headlines don't belong in a Hindi title or description).
+function headlineKicker(t) {
+  const { clauses, truncated } = headlineClauses(t);
+  const i = (wordCount(clauses[0] || '') <= 2 && clauses[1]) ? 1 : 0;
+  let k = clauses[i] || '';
+  if (truncated && i === clauses.length - 1 && firstClause(k) !== k) k = firstClause(k);
+  return mostlyHindi(k) ? k : '';
+}
+
+// Every complete phrase of a headline that could stand as a title: the whole
+// headline, each clause and each clause's first comma clause — but nothing that
+// ends where the source cut the headline off.
+function headlinePhrases(t) {
+  const { whole, clauses, truncated } = headlineClauses(t);
+  const out = new Set();
+  if (!truncated) out.add(whole);
+  clauses.forEach((c, i) => {
+    const cut = truncated && i === clauses.length - 1;
+    if (!cut) out.add(c);
+    const first = firstClause(c);
+    if (!cut || first !== c) out.add(first);
+  });
+  return [...out].filter((p) => p && mostlyHindi(p));
+}
 
 // Whole words of `s` that fit in `max` code points, cut back to the last comma if
 // there is one, without a dangling last word or trailing punctuation.
@@ -575,25 +615,30 @@ function homeMeta(data) {
   const secs = data.sections || [];
   const sec = secs.find((s) => s.id === 'jaipur' && (s.items || []).length)
     || secs.find((s) => (s.items || []).length);
+  const titles = (sec?.items || []).map((it) => it.title);
   const seen = new Set();
   const kickers = [];
-  for (const it of sec?.items || []) {
-    const k = headlineKicker(it.title);
+  for (const t of titles) {
+    const k = headlineKicker(t);
     const key = k.replace(/\s+/g, ' ');
     if (k && !seen.has(key)) { seen.add(key); kickers.push(k); }
   }
   const suffix = ` | ${HOME_KEYWORD}`;
-  const budget = TITLE_MAX - [...suffix].length;
-  // Prefer a complete phrase over a clipped one: walking the newest few headlines,
-  // take the first whose kicker — or failing that its first comma clause — fits
-  // whole with 3+ words; else cut the newest one at a word boundary.
-  const fits = (c) => c && [...c].length <= budget && wordCount(c) >= 3;
-  let lead = '';
-  for (const k of kickers.slice(0, HOME_TITLE_TRIES)) {
-    lead = [k, firstClause(k)].find(fits) || '';
-    if (lead) break;
-  }
-  if (!lead && kickers[0]) lead = fitWords(kickers[0], budget);
+  const budget = HOME_TITLE_MAX - [...suffix].length;
+  // The most informative complete phrase that fits: among the newest headlines'
+  // phrases (3+ words, within budget), score = length + a bonus for naming जयपुर
+  // (or राजस्थान) − the headline's position, so a long Jaipur story beats a short
+  // teaser or an out-of-state item. Else cut the newest lead clause at a word.
+  let best = null;
+  titles.slice(0, HOME_TITLE_TRIES).forEach((t, i) => {
+    for (const p of headlinePhrases(t)) {
+      const n = [...p].length;
+      if (n > budget || wordCount(p) < 3) continue;
+      const score = n + (/जयपुर/.test(p) ? 12 : /राजस्थान/.test(p) ? 6 : 0) - i;
+      if (!best || score > best.score) best = { p, score };
+    }
+  });
+  const lead = best ? best.p : (kickers[0] ? fitWords(kickers[0], budget) : '');
   const title = lead ? lead + suffix : HOME_TITLE_FALLBACK;
   let description = HOME_DESC_FALLBACK;
   if (kickers.length) {
@@ -942,18 +987,22 @@ ${footer}
 }
 
 function buildSitemap(editions, bdays = [], edays = []) {
+  // Home, archive and /sitemap/ change with every edition (the homepage all day), so
+  // they carry the newest edition's date: Google ignores changefreq/priority and goes
+  // by <lastmod> to decide when to re-crawl.
+  const latestMod = editions[0] ? `\n    <lastmod>${lastmod(editions[0])}</lastmod>` : '';
   const urls = [`  <url>
-    <loc>${SITE}/</loc>
+    <loc>${SITE}/</loc>${latestMod}
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>`,
   `  <url>
-    <loc>${SITE}/archive/</loc>
+    <loc>${SITE}/archive/</loc>${latestMod}
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>`,
   `  <url>
-    <loc>${SITE}/sitemap/</loc>
+    <loc>${SITE}/sitemap/</loc>${latestMod}
     <changefreq>daily</changefreq>
     <priority>0.4</priority>
   </url>`];

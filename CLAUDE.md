@@ -142,19 +142,42 @@ Key pieces:
   followed by the `rebuildSitePages` one-off (refreshes `editions.xml` titles + footer tooltips).
 - `homeMeta(data)` — the **homepage's** `<title>`/description, patched into `index.html` between
   `<!-- home-meta:start/end -->` by `patchHomeMeta` (don't hand-edit inside the markers). Title is
-  **`<live Jaipur headline> | जयपुर न्यूज़ हिंदी में`** (≤ `TITLE_MAX`): added Dec 2026 because the
-  fixed homepage title gave searchers no reason to click (Search Console baseline, 3–30 Nov:
-  homepage CTR 0.30%, avg position 9.2; "jaipur news" CTR 0.21%, position 9). The keyword
-  suffix is what the homepage ranks for — keep it. The headline is a complete phrase where
-  possible: `headlineKicker` takes the clause before a Bhaskar-style `X: Y` colon (or after it,
-  for a ≤2-word topic label), drops `वीडियो:` / `BBC News हिन्दी` / `जयपुर- ` prefixes and
-  mostly-Latin titles; the first of the newest `HOME_TITLE_TRIES` (10) whose kicker — or its
-  first comma clause — fits whole with 3+ words wins, else `fitWords` cuts the newest at a word
-  boundary (no dangling `के/की/में…`). Description: `जयपुर की ताज़ा खबरें हिंदी में: <kicker · …>`
-  in 110–160. Empty feed → the old fixed title/description (`HOME_TITLE_FALLBACK`/`HOME_DESC_FALLBACK`).
-  **Rollback if rankings slip:** swap to keyword-first (`जयपुर न्यूज़ हिंदी में | <headline>`) in
-  `homeMeta` — one line; the dynamic description carries no ranking risk. `og:`/`twitter:` titles
-  stay fixed (brand).
+  **`<live headline> | जयपुर न्यूज़ हिंदी में`**, capped at **`HOME_TITLE_MAX` = 75** code points.
+  It was added in Dec 2026 because the fixed homepage title gave searchers no reason to click.
+  Search Console baseline, 3–30 Nov: homepage CTR 0.30%, avg position 9.2; "jaipur news" CTR 0.21%,
+  position 9.
+  - **The keyword suffix is what the homepage ranks for — keep it.** The "hindi" queries bring most
+    of its clicks.
+  - **The cap of 75, not 60, is deliberate (owner's choice, 5 Dec 2026).**
+    - Google's desktop title line fits about 75 Devanagari code points. At 60, the headline only
+      got about 30 code points, which was too short to be worth clicking.
+    - The cost is **one** Ahrefs "Title too long" warning, on the homepage. Don't "fix" it.
+    - Daily pages keep `TITLE_MAX` = 60.
+  - **The headline is the most informative complete phrase that fits.**
+    - `headlineClauses` cleans each of the newest `HOME_TITLE_TRIES` (10) headlines:
+      - it drops `वीडियो:` / `BBC News हिन्दी` prefixes, English topic labels (`Jaipur News:`,
+        `Jaipur Crime News:`, even without a space after the colon) and the `जयपुर- ` dateline;
+      - it splits at `X: Y` colons, `;` / `|` and after `?` / `!` / `।`;
+      - for a source-truncated headline (`…निकला मास्टरमा...`), it drops the partial word and marks
+        the last clause as incomplete.
+    - `headlinePhrases` offers the whole headline, each clause and each clause's first comma clause,
+      never one that ends at the cut.
+    - Phrases of 3+ words that fit and are mostly Devanagari are scored:
+      length + 12 if it names जयपुर (+6 for राजस्थान) − the headline's position.
+    - The highest score wins, so a long Jaipur story beats a short teaser or an out-of-state item.
+      Otherwise `fitWords` cuts the newest lead clause at a word boundary (no dangling `के/की/में…`).
+  - Measured on 152 past daily feeds: the median headline is about 46 code points, and about 70%
+    name जयपुर.
+  - Description: `जयपुर की ताज़ा खबरें हिंदी में: <kicker · …>` in 110–160. `headlineKicker` gives
+    each headline's lead clause, or its first comma clause when the source truncated it.
+  - Empty feed → the old fixed title/description (`HOME_TITLE_FALLBACK`/`HOME_DESC_FALLBACK`).
+  - **Rollback if rankings slip:** swap to keyword-first (`जयपुर न्यूज़ हिंदी में | <headline>`) in
+    `homeMeta`. It is one line; the dynamic description carries no ranking risk.
+  - `og:`/`twitter:` titles stay fixed (brand).
+  - **Google re-crawls the homepage only every few days.** After a title change, ask the owner to
+    use URL inspection → **Request indexing** in Search Console (only possible in its UI). That is
+    why `sitemap.xml` gives home, `archive/` and `sitemap/` a `<lastmod>`: the newest edition's
+    date.
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
 - `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
   (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.
