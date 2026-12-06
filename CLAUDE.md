@@ -202,17 +202,18 @@ Key pieces:
 - **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text **साइट मैप**
   block that mirrors /breaking's own footer (`render.sitemap_html`; same markup + CSS: a faint
   `--border` rule above the heading; heading with red left bar; red inline links; small muted
-  text). **Everything** — © line included — sits inline in **one full-width flowing paragraph**
-  (`<p class="sl-flow">`) that wraps across the page; nothing is stacked under it. Groups are
-  split by a thin `│` (`.sl-sep`), links within a group by " · "; each separator is glued to the
-  item before it with `&nbsp;` (a label to its first link) and links/labels are `nowrap`, so a
-  wrapped line never starts with a separator or splits a link. Groups, in order — **fixed groups
+  text). **Everything** — © line included — sits in **one paragraph** (`<p class="sl-flow">`),
+  nothing stacked under it, with **one line per group** (owner, 6 Dec 2026): the markup splits
+  groups by a thin `│` (`<span class="sl-sep">`) and `/site-links.css` turns each one into a line
+  break (`.sitemap .sl-sep { display:block; height:0 }`, also used by /breaking's footer). Links
+  within a group are split by " · "; each separator is glued to the item before it with `&nbsp;`
+  and links/labels are `nowrap`, so a long group that wraps never starts a line with a separator
+  or splits a link. Groups, in order — **fixed groups
   first, the growing date groups last** (so daily growth only lengthens the end): होम · ब्रेकिंग
   न्यूज़ · पुराने अंक · पूरा साइटमैप │ `फ़ीड:` RSS feeds (`FEED_LINKS[].short`, incl.
   `/breaking/rss.xml`) │ `सर्च इंजन:` XML sitemaps (`SITEMAP_FILES`, incl.
   `/breaking/news-sitemap.xml`) │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`;
-  © year = newest edition's year; plain text, *not* nowrap, so it fills the line end instead of
-  jumping to the next line) │ **`<month> — <day> · …`** — only the month's **7 newest days**
+  © year = newest edition's year; plain text, *not* nowrap) │ **`<month> — <day> · …`** — only the month's **7 newest days**
   (`DAY_LINKS_MAX`, the same cap as /breaking's `SITEMAP_DAYS`), newest first, each day
   link with an `aria-label` date and a `title` "date — headline" lifted from that edition's
   `<title>`, as /breaking does) │ one group per year (`2026 — नवंबर · अक्टूबर · …`). **Contextual like
@@ -276,8 +277,15 @@ Key pieces:
     `header.site`, so /breaking's banner uses it; /breaking pages link `/site-links.css`).
     It also sets **one header type scale**: title (brand / /breaking's `.bn-label`) 1.4rem/800,
     everything else (tabs, dropdown, prev/next, /breaking's date) .82rem/700.
+  - **/breaking's header is drawn like News' (owner, 6 Dec 2026), CSS only** in
+    `/site-links.css`: solid `--brand` red (not style.css's gradient), no letter-spacing, and its
+    `.live-chip` (frozen contract markup, text "लाइव" kept for screen readers) shown as the white
+    "ज" logo (34px, same as `.brand .logo`). Same look on desktop and phones.
+  - **One headline size: 1.1rem (17.6px)**, News' section-title size. /breaking's `h1` and
+    in-page `.section-head h2` get it from `/site-links.css` (`.breaking-banner ~ main …`);
+    /editor's `.editorial-card h1` in `editor/assets/style.css`. Don't enlarge them again.
   - **Phones (≤ 560px): one row** — "ज" logo + the three items. Title text, `← पिछला / अगला
-    अंक →` and /breaking's live chip, label and date are hidden. Measured: 58–61px header, no
+    अंक →` and /breaking's label and date are hidden (its chip stays, drawn as the "ज" logo). Measured: 58–61px header, no
     horizontal scroll at 360px.
 - **`/site-links.css`** is the single source for the footer (`footer.site-links`, mirroring
   /breaking's `footer` + `.section-head` rules), the header section nav and the `/sitemap/` page styles (`.link-card`,
@@ -346,8 +354,9 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
 - **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only four anchored blocks are ever rewritten
   (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
   (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
-  which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`: live ·
-  पुरालेख · होम │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days),
+  which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`, one line
+  per group: होम · ब्रेकिंग न्यूज़ · संपादकीय · पुरानी ब्रेकिंग · पूरा साइटमैप — the same first line
+  as News and /editor │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days),
   `<!--PAGESCALE-->` and `<!--SECNAV-->` (the header section nav, last in the red banner, plus
   the `/site-links.css` link; `render.ensure_header`, added to older pages automatically, and
   it drops the banner's old पुरालेख/संपादकीय pills). The oldest 13 (07/21–08/02) predate the generator and get a reduced

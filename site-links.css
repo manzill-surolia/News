@@ -4,17 +4,19 @@
    file is the single source for these rules. Colours come from each page's own
    :root tokens (which also handle dark mode); the fallbacks are the light theme. */
 
-/* Footer — plain-text "साइट मैप" block, matching /breaking's own footer:
-   a faint rule above the heading, then everything — every link group and the © line
-   (plain text, free to wrap so it fills the line end) — in ONE paragraph (.sl-flow)
-   that wraps across the full width, groups split by a thin "│" (.sl-sep). */
+/* Footer — plain-text "साइट मैप" block, the same on News, /breaking and /editor:
+   a faint rule above the heading, then one paragraph (.sl-flow) with ONE LINE PER GROUP
+   (pages · feeds · sitemaps · © · the month's days · years). The markup still puts a
+   thin "│" (.sl-sep) between groups; here it becomes the line break (owner, 6 Dec 2026).
+   A long group wraps within its own line. */
 footer.site-links { max-width: var(--maxw, 1100px); margin: 0 auto; padding: 0 16px 48px; font-size: .82rem; color: var(--muted, #6b6b6b); }
 footer.site-links a { color: var(--brand, #b71c1c); font-weight: 600; }
 footer.site-links .sitemap { border-top: 1px solid var(--border, #e5e5e5); padding-top: 24px; }
 footer.site-links .sl-flow { line-height: 2; margin: 0 0 12px; }
 /* Wrap only between items, never inside a link or a label ("नवंबर 2026"). */
 footer.site-links .sl-flow a, footer.site-links .sl-flow strong { white-space: nowrap; }
-footer.site-links .sl-sep { color: var(--muted, #6b6b6b); opacity: .45; margin: 0 .55em; font-weight: 400; }
+/* Not scoped to footer.site-links: /breaking's footer (render.sitemap_html) uses it too. */
+.sitemap .sl-sep { display: block; height: 0; margin: 0; overflow: hidden; }
 /* The year label ("2026 — …") reads like /breaking's muted bold "नवंबर 2026", but stays a link. */
 footer.site-links strong a { color: inherit; font-weight: inherit; }
 footer.site-links .section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
@@ -64,12 +66,28 @@ footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left
    (.98rem, letter-spaced), so it is overridden here. */
 .breaking-banner .bn-label { font-size: 1.4rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
 .breaking-banner .date-strip, header.site .day-nav .nav-link { font-size: .82rem; font-weight: 700; }
+/* /breaking's header looks like News and /editor (owner, 6 Dec 2026): the same solid red
+   (style.css drew a brighter gradient), no extra letter-spacing (it widened the tabs), and
+   the "● लाइव" chip drawn as the white "ज" logo — the same numbers as .brand .logo in
+   index.html. CSS only: the chip markup and style.css are /breaking's frozen page contract.
+   The chip keeps its text "लाइव" for screen readers. */
+.breaking-banner { background: var(--brand, #b71c1c); }
+.breaking-banner .bn-inner { letter-spacing: 0; gap: 12px; }
+.breaking-banner .live-chip { width: 34px; height: 34px; padding: 0; gap: 0; border-radius: 8px; justify-content: center; font-size: 0; animation: none; text-transform: none; }
+.breaking-banner .live-chip .ping { display: none; }
+.breaking-banner .live-chip::before { content: "ज"; font-size: 1.15rem; font-weight: 900; line-height: 1; color: var(--brand, #b71c1c); }
+/* One headline scale: News' section titles are 1.1rem (17.6px), so /breaking's headline and
+   its section headings (घटनाक्रम, मुख्य तथ्य, …) use it too instead of 1.5rem / 1.25rem.
+   /editor's own style.css does the same for its headline. */
+.breaking-banner ~ main .hero h1, .breaking-banner ~ main h1 { font-size: 1.1rem; }
+.breaking-banner ~ main .section-head h2 { font-size: 1.1rem; }
 /* Phones: the red header stays ONE short row — the "ज" logo and the three items. The
-   extras (title text, ← पिछला / अगला अंक →, /breaking's live chip, label and date) hide. */
+   extras (title text, ← पिछला / अगला अंक →, /breaking's label and date) hide; /breaking's
+   chip stays, drawn as the "ज" logo. */
 @media (max-width: 560px) {
   header.site .bar, .breaking-banner .bn-inner { flex-wrap: nowrap; gap: 8px; }
   header.site .brand > span:not(.logo), header.site .date-strip, header.site .day-nav,
-  .breaking-banner .live-chip, .breaking-banner .bn-label, .breaking-banner .date-strip { display: none; }
+  .breaking-banner .bn-label, .breaking-banner .date-strip { display: none; }
   .sec-nav { margin-left: auto; gap: 6px; }
   .sec-nav .sec-tab { font-size: .78rem; padding: 5px 10px; }
   .sec-nav .sec-pick { font-size: .78rem; padding: 5px 24px 5px 10px; background-position: calc(100% - 13px) 55%, calc(100% - 8px) 55%; }
