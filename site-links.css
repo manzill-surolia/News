@@ -71,6 +71,11 @@ footer .sitemap .section-head h2 { font-size: inherit; line-height: 2; margin: 0
    (.98rem, letter-spaced), so it is overridden here. */
 .breaking-banner .bn-label { font-size: 1.4rem; font-weight: 800; letter-spacing: 0; text-transform: none; }
 .breaking-banner .date-strip, header.site .day-nav .nav-link { font-size: .82rem; font-weight: 700; }
+/* The /breaking and /editor title is a breadcrumb back to News (owner, 6 Dec 2026):
+   "जयपुर न्यूज़ / ब्रेकिंग" and "जयपुर न्यूज़ / संपादकीय". Its links stay white on the red bar
+   (/breaking's frozen style.css would colour them), underlined only on hover. */
+.brand .crumbs a, .breaking-banner .bn-label a { color: #fff; text-decoration: none; }
+.brand .crumbs a:hover, .breaking-banner .bn-label a:hover { text-decoration: underline; }
 /* /breaking's header looks like News and /editor (owner, 6 Dec 2026): the same solid red
    (style.css drew a brighter gradient), no extra letter-spacing (it widened the tabs), and
    the "● लाइव" chip drawn as the white "ज" logo — the same numbers as .brand .logo in

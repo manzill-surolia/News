@@ -255,6 +255,12 @@ Key pieces:
   dropdown** of past editions, then links to the **other two** sections in the fixed site order
   जयपुर न्यूज़ → ब्रेकिंग → संपादकीय. The section you are in is named by the brand/label, so it
   has no tab; nothing is `aria-current`.
+  - **Title = breadcrumb back to News** (owner, 6 Dec 2026): /breaking's `.bn-label` reads
+    **`<a href="/">जयपुर न्यूज़</a> / ब्रेकिंग`** (`render.banner_label`; "ब्रेकिंग" links to
+    `/breaking/` on dated and archive pages, plain text on the live page), and /editor's brand is
+    the "ज" logo (→ `/editor/`) + `<span class="crumbs"><a href="/">जयपुर न्यूज़</a> /
+    <a href="/editor/">संपादकीय</a></span>` (`render.header()`). The links stay white via
+    `/site-links.css`; phones hide the breadcrumb like any title text.
 
   | Section | Dropdown (`select.sec-pick`, `data-src`) | Then |
   |---|---|---|
@@ -340,6 +346,11 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     mapped onto the `GROQ_API_KEY`, `_2`, `_3` env names the code reads (third = reserve, used
     only when both others fail). Optional repo variable `GROQ_MODEL`. A `keys` job skips the run
     (green, no issue) while `NEWSBREAKING1` is unset.
+  - **Models** (`config.WRITER_MODELS` / `EDITOR_MODELS`): `openai/gpt-oss-120b` →
+    `openai/gpt-oss-20b` → `qwen/qwen3.8-27b`, intersected with Groq's live `/models` list (cached
+    in `state.json` `models`). Dec 2026: `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` were
+    no longer listed (retired) and were dropped. `MODEL_EXCLUDE` keeps the "nothing preferred is
+    live" fallback off speech/guard/vision models and Arabic-only `allam` (alphabetically first).
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
 - **Daily** — `scripts/build_breaking_archive.py` ← `breaking-archive.yml` (`30 6 * * *` = noon
@@ -363,6 +374,15 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   it drops the banner's old पुरालेख/संपादकीय pills). The oldest 13 (07/21–08/02) predate the generator and get a reduced
   "legacy" contract check. The archive index is built from the pages on disk
   (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
+- **Titles and descriptions** (owner, 6 Dec 2026; `render.page_title` / `page_description`):
+  live `<headline> | जयपुर न्यूज़ / ब्रेकिंग`, dated `<headline> | ब्रेकिंग, 6 दिसंबर 2026` (the date
+  keeps a story that led several days from giving those pages one title), both ≤ `TITLE_MAX` = 75
+  code points (headline word-clipped with "…", like the News homepage); description 110–160
+  (headline-led when short, then a section tail). `render.ensure_identity`, run by
+  `ensure_shared_blocks`, re-derives the banner breadcrumb, `<title>`, description and their
+  og:/twitter: copies on every published page (frozen dated pages included) from the page's own
+  `<h1>`, canonical URL and description — so changing the format needs only the
+  `--refresh-pages` run (it settles on the 2nd run, as related cards read the new descriptions).
 - **Editorial rules enforced in code — do not relax them:** `validate.py` drops any claim whose
   numbers are not in its cited sources and any uncited fact, and rejects the whole response if
   an allegation lacks an attributing phrase. `score.barred` keeps promotional, entertainment
@@ -401,7 +421,11 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   runs Jekyll over this repo and Jekyll skips `_` folders, so the `.md` files are never published.
 - `render.py` has a tiny Markdown renderer (headings, paragraphs, `*` lists, bold/italic, links,
   kramdown-style smart quotes); its output matched the old Jekyll site's text for every post.
-  Page titles keep the old format `"<headline> | जयपुर संपादकीय — 5 December 2026"`.
+  Section name `TITLE` = **`जयपुर न्यूज़ / संपादकीय`** (owner, 6 Dec 2026; was "जयपुर संपादकीय").
+  Post titles `<headline> | जयपुर न्यूज़ / संपादकीय` (≤ 75 code points, headline word-clipped),
+  home `आज का संपादकीय | …`, archive/static pages `<page> | …`; every description goes through
+  `seo_description` (110–160, section tail when short). og:site_name / JSON-LD publisher are
+  `SITE_NAME` "जयपुर न्यूज़"; `news-sitemap.xml`'s `<news:name>` is `PUBLICATION`, the same as News.
 - Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
   the header section nav (`section_nav("editor")`: the "पुरानी संपादकीयें" dropdown, filled by
   `/sec-nav.js` from `editor/editions.json`, then जयपुर न्यूज़ · ब्रेकिंग) and the page-scale script

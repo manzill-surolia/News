@@ -479,10 +479,12 @@ class DatedPageBlocksTest(unittest.TestCase):
         # The sitemap block is the whole footer now: nothing stacked under it.
         self.assertRegex(after.split("<footer>", 1)[1],
                          r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
-        # Outside the two blocks and the footer, nothing moved.
+        # Outside the two blocks, the footer and the page identity (banner
+        # breadcrumb, title, description — render.ensure_identity), nothing moved.
         no_footer = lambda h: re.sub(r"<footer>.*?</footer>", "<footer></footer>",
                                      h, count=1, flags=re.S)
         stripped = no_footer(self.BLOCKS.sub("", after))
+        before = render.ensure_identity(before)
         self.assertEqual(stripped, no_footer(self.BLOCKS.sub("", before)).replace(
             "\n\n    </main>", "\n    </main>"))
         self.assertEqual(len(re.findall(r'<a href="/breaking/rss\.xml"[\s>]', after)), 1)
