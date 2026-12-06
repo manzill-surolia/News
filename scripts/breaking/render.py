@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import datetime
+from html import unescape
 
 from . import config, related, syndicate, topics
 from .hindi import HINDI_MONTHS, hindi_date, hindi_datetime, hindi_day_label
@@ -143,7 +144,7 @@ def ensure_header(html: str) -> str:
 def ensure_shared_blocks(html: str) -> str:
     """The blocks every published page carries apart from its story: the page
     scale and the header section nav (with its stylesheet)."""
-    return ensure_header(ensure_page_scale(html))
+    return ensure_identity(ensure_header(ensure_page_scale(html)))
 
 
 def ensure_page_scale(html: str) -> str:
@@ -159,6 +160,106 @@ def ensure_page_scale(html: str) -> str:
 # --------------------------------------------------------------------------- #
 # Head
 # --------------------------------------------------------------------------- #
+# Page identity: the banner's "जयपुर न्यूज़ / ब्रेकिंग" breadcrumb and the SEO
+# title/description. render_page builds them with these helpers and
+# ensure_identity re-derives them on every published page (frozen dated pages
+# included) from the page's own <h1>, canonical URL and description, so the two
+# always agree and a re-run changes nothing.
+SECTION_NAME = "जयपुर न्यूज़ / ब्रेकिंग"
+TITLE_MAX = 75                    # code points; the News homepage's cap
+DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
+DESC_TAIL = ("जयपुर न्यूज़ / ब्रेकिंग — जयपुर और राजस्थान में सरकार, पुलिस और प्रशासन "
+             "की जवाबदेही की ताज़ा खबरें हिंदी में।")
+
+
+def clip_words(text: str, limit: int) -> str:
+    """`text` cut at a word boundary to at most `limit` code points, "…" included."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:।|-—–") + "…"
+
+
+def page_title(headline: str, day: datetime | None = None) -> str:
+    """Live: "<headline> | जयपुर न्यूज़ / ब्रेकिंग". A dated page carries its date
+    instead ("<headline> | ब्रेकिंग, 6 दिसंबर 2026"), so a story that led on
+    several days no longer gives those pages one shared title."""
+    suffix = f" | ब्रेकिंग, {hindi_date(day)}" if day else f" | {SECTION_NAME}"
+    return clip_words(headline, TITLE_MAX - len(suffix)) + suffix
+
+
+def page_description(text: str, headline: str = "") -> str:
+    """110–160 code points: the analysis (or the old description), led by the
+    headline when it is short, and closed with the section tail if still short."""
+    text = " ".join((text or "").split())
+    if len(text) < DESC_MIN and headline and headline not in text:
+        text = f"{headline} — {text}" if text else headline
+    text = clip_words(text, DESC_MAX)
+    if len(text) < DESC_MIN:
+        sep = " " if text.endswith(("।", "…", ".", "?", "!")) else "। "
+        text = clip_words(f"{text}{sep}{DESC_TAIL}", DESC_MAX)
+    return text
+
+
+def banner_label(*, live: bool) -> str:
+    """The banner's breadcrumb: "जयपुर न्यूज़" goes home; "ब्रेकिंग" links to the
+    live page except on the live page itself."""
+    section = "ब्रेकिंग" if live else '<a href="/breaking/">ब्रेकिंग</a>'
+    return f'<a href="/">जयपुर न्यूज़</a> / {section}'
+
+
+BN_LABEL_RE = re.compile(r'<span class="bn-label">.*?</span>', re.S)
+_CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
+_H1_TEXT_RE = re.compile(r"<h1>(.*?)</h1>", re.S)
+_TAG_RE = re.compile(r"<[^>]+>")
+_TITLE_RE = re.compile(r"<title>.*?</title>", re.S)
+
+
+def _meta_re(attr: str, name: str) -> re.Pattern:
+    return re.compile(rf'(<meta {attr}="{re.escape(name)}" content=")([^"]*)(">)')
+
+
+_DESC_META = _meta_re("name", "description")
+_TITLE_METAS = (_meta_re("property", "og:title"), _meta_re("property", "og:image:alt"),
+                _meta_re("name", "twitter:title"))
+_DESC_METAS = (_DESC_META, _meta_re("property", "og:description"),
+               _meta_re("name", "twitter:description"))
+
+
+def ensure_identity(html: str) -> str:
+    """Bring a published page's banner breadcrumb and, on the live and dated
+    pages, its <title>, description and og:/twitter: copies of them up to date.
+    Nothing else on the page changes."""
+    canon = _CANONICAL_RE.search(html)
+    if not canon:
+        return html
+    tail = canon.group(1).removeprefix(config.SITE).rstrip("/")
+    day = syndicate.snapshot_date(tail.removeprefix("/breaking/")) \
+        if tail.startswith("/breaking/") else None
+    live = tail == "/breaking"
+    if not (live or day or tail == "/breaking/archive"):
+        return html
+    label = f'<span class="bn-label">{banner_label(live=live)}</span>'
+    html = BN_LABEL_RE.sub(lambda _m: label, html, count=1)
+    h1 = _H1_TEXT_RE.search(html)
+    if not (live or day) or not h1:
+        return html
+    headline = " ".join(unescape(_TAG_RE.sub("", h1.group(1))).split())
+    old = _DESC_META.search(html)
+    old_desc = unescape(old.group(2)) if old else ""
+    title = esc(page_title(headline, day))
+    desc = esc(page_description(old_desc, headline))
+    html = _TITLE_RE.sub(lambda _m: f"<title>{title}</title>", html, count=1)
+    for pat in _TITLE_METAS:
+        html = pat.sub(lambda m: f"{m.group(1)}{title}{m.group(3)}", html, count=1)
+    for pat in _DESC_METAS:
+        html = pat.sub(lambda m: f"{m.group(1)}{desc}{m.group(3)}", html, count=1)
+    return html
+
+
 def _meta(name: str, content: str, *, prop: bool = False) -> str:
     attr = "property" if prop else "name"
     return f'    <meta {attr}="{name}" content="{esc(content)}">'
@@ -647,7 +748,8 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     if mode == "archive":
         canonical = f"{config.SITE}/breaking/{slug}"
         og_image = f"{config.SITE}/breaking/{slug}/og.png"
-        banner = "जयपुर ब्रेकिंग — सहेजा हुआ पन्ना"
+        banner = banner_label(live=False)
+        title_day = syndicate.snapshot_date(slug) or generated
         day_label = hindi_day_label(generated)
         strip = date_strip(mode=mode, generated=generated)
         note = ("यह पन्ना " + hindi_datetime(generated) +
@@ -655,15 +757,17 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     else:
         canonical = config.BREAKING_URL
         og_image = f"{config.SITE}/breaking/og.png"
-        banner = "लाइव ब्रेकिंग न्यूज़"
+        banner = banner_label(live=True)
+        title_day = None
         day_label = ""
         strip = date_strip(mode=mode, generated=generated)
         note = "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
 
     headline = lead.get("headline") or "ब्रेकिंग जयपुर न्यूज़"
-    title = f"{headline} | ब्रेकिंग जयपुर न्यूज़"
-    description = truncate(lead.get("analysis") or
-                           "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।", 200)
+    title = page_title(headline, title_day)
+    description = page_description(lead.get("analysis") or
+                                   "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।",
+                                   headline)
 
     # "अंतिम जाँच" appears only when the bot checked more recently than the story
     # changed, so a quiet hour reads as "checked, nothing new" instead of a
@@ -701,7 +805,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         "LDJSON": build_jsonld(lead, mode=mode, canonical=canonical,
                                og_image=og_image, timeline=timeline,
                                generated=generated, day_label=day_label),
-        "BANNER_LABEL": esc(banner),
+        "BANNER_LABEL": banner,
         "DATE_STRIP": strip,
         "SECNAV": section_nav_html(),
         "UPDATED": esc(f"अंतिम अपडेट {hindi_datetime(generated)}"),
@@ -776,9 +880,10 @@ def render_archive_index(days: list[dict]) -> str:
         "PAGE_SCALE": PAGE_SCALE_HTML,
         "SECNAV": section_nav_html(),
         "HEAD_META": head_meta(
-            title="ब्रेकिंग जयपुर न्यूज़ पुरालेख | रोज़ का रिकॉर्ड",
+            title=f"पुरानी ब्रेकिंग | {SECTION_NAME}",
             description="जयपुर की ब्रेकिंग खबरों का दिन-वार पुरालेख — हर दिन दोपहर "
-                        "12 बजे (IST) सहेजा गया पन्ना।",
+                        "12 बजे सहेजा गया पन्ना: सरकार, पुलिस और प्रशासन की "
+                        "जवाबदेही से जुड़ी दिन की सबसे बड़ी खबर, एक जगह।",
             canonical=config.ARCHIVE_URL,
             og_image=f"{config.SITE}/breaking/og.png", mode="archive",
             published=days[-1]["date"] if days else newest, modified=newest),

@@ -69,17 +69,22 @@ GROQ_KEY_ENV = ("GROQ_API_KEY", "GROQ_API_KEY_2", "GROQ_API_KEY_3")
 
 # Groq retires model IDs with little notice, so treat these as preferences, not
 # guarantees: the client intersects them with a live GET /models before use.
-WRITER_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
-                 "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+# Dec 2026: Groq's live list no longer has llama-3.3-70b-versatile or
+# llama-3.1-8b-instant (retired), so they are gone from both chains; the
+# Qwen model is the last resort that is live today.
+WRITER_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 # The editor must go first to a model that accepts `response_format:
 # json_schema`. Groq answers 400 "parameter refused" for gpt-oss-20b, and the
 # client then drops to unconstrained json_object mode — where a 20b model
 # returns answers malformed enough that the gate reads them as "nothing
 # qualifies" and the page leads with a press release. 120b takes the schema; it
 # is what the writer has been using successfully all along.
-EDITOR_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b",
-                 "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
-MODEL_EXCLUDE = ("whisper", "embed", "tts", "guard", "vision", "distil")
+EDITOR_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+# Never fall back to these when no preferred model is live: speech, embedding,
+# safety-classifier and vision models, and Arabic-only allam (first in the list
+# alphabetically, so it would otherwise be the pick).
+MODEL_EXCLUDE = ("whisper", "embed", "tts", "guard", "vision", "distil",
+                 "orpheus", "allam")
 
 # The editor's answer is small — an index, a beat, a severity, a clause, and a
 # partition of the slate. 2500 was headroom nobody used, and it was headroom
@@ -338,7 +343,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "10"
+RENDER_VERSION = "11"
 
 # संबंधित खबरें — other dated pages with the same topic as the page's lead (see
 # related.py and topics.py), at most RELATED_LIMIT. When no other day shares the

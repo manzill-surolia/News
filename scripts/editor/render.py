@@ -30,10 +30,19 @@ from . import paths
 
 SITE = "https://news.manzill.com"
 BASE = "/editor/"
-TITLE = "जयपुर संपादकीय"
+# The section's name everywhere a reader sees it (header breadcrumb, page titles,
+# dateline, feed titles): it is part of the News site (owner, 6 Dec 2026).
+TITLE = "जयपुर न्यूज़ / संपादकीय"
+# One publication for Google News / og:site_name, as on News and /breaking.
+SITE_NAME = "जयपुर न्यूज़"
+PUBLICATION = "जयपुर न्यूज़ | Jaipur News"
 DESCRIPTION = "प्रतिदिन सुबह 7 बजे की जयपुर संपादकीय"
 HOME_DESCRIPTION = ("जयपुर संपादकीय — गुलाबी नगर की हर सुबह की बेबाक राय; शहर की राजनीति, "
                     "व्यवस्था, समाज और भ्रष्टाचार पर प्रतिदिन प्रकाशित एक तीखा संपादकीय।")
+TITLE_MAX = 75                    # code points, as the News homepage and /breaking
+DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
+DESC_TAIL = ("जयपुर न्यूज़ / संपादकीय — गुलाबी नगर की राजनीति, व्यवस्था और समाज पर "
+             "हर सुबह 7 बजे एक बेबाक राय।")
 AUTHOR = "मंज़िल सुरोलिया"
 CORRECTIONS_URL = "https://x.com/manzill"
 DISCLAIMER = ("यह संपादकीय संपादक की राय है, सार्वजनिक समाचार स्रोतों पर आधारित। "
@@ -282,6 +291,26 @@ def load_pages(src: Path | None = None) -> list[StaticPage]:
 
 # -------------------------------------------------------------------- Pages --
 
+def clip_words(text: str, limit: int) -> str:
+    """`text` cut at a word boundary to at most `limit` code points, "…" included."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,;:।|-—–") + "…"
+
+
+def seo_description(text: str) -> str:
+    """110–160 code points: clipped at a word, the section tail added if short."""
+    text = clip_words(text, DESC_MAX)
+    if len(text) < DESC_MIN:
+        sep = " " if text.endswith(("।", "…", ".", "?", "!")) else "। "
+        text = clip_words(f"{text}{sep}{DESC_TAIL}" if text else DESC_TAIL, DESC_MAX)
+    return text
+
+
 def json_ld(obj: dict) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
@@ -289,7 +318,7 @@ def json_ld(obj: dict) -> str:
 def head(*, title: str, description: str, path: str, ed: Editorial | None = None) -> str:
     url = abs_url(path)
     og_image = abs_url(f"{BASE}assets/icons/og-image.png")
-    t, d = esc(title), esc(description)
+    t, d = esc(title), esc(seo_description(description))
     og_title = esc(ed.title if ed else title)
     if ed:
         iso = published(ed.date).isoformat()
@@ -307,7 +336,7 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
             "dateModified": iso,
             "inLanguage": "hi",
             "author": {"@type": "Person", "name": AUTHOR},
-            "publisher": {"@type": "Organization", "name": TITLE,
+            "publisher": {"@type": "Organization", "name": SITE_NAME,
                           "logo": {"@type": "ImageObject", "url": og_image}},
             "image": [og_image],
             "description": ed.description,
@@ -331,7 +360,7 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
 <link rel="manifest" href="{BASE}site.webmanifest">
 <meta name="theme-color" content="#b71c1c">
 {og}
-<meta property="og:site_name" content="{esc(TITLE)}">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{esc(url)}">
@@ -368,13 +397,14 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
 # The picker's options come from /editor/editions.json, so a new editorial does not
 # rewrite every older page just to add one <option>.
 def header() -> str:
-    """Brand, then the site-wide row: "पुरानी संपादकीयें" dropdown · जयपुर न्यूज़ · ब्रेकिंग."""
+    """Brand — the "ज" logo (to /editor/) and the breadcrumb जयपुर न्यूज़ / संपादकीय —
+    then the site-wide row: "पुरानी संपादकीयें" dropdown · जयपुर न्यूज़ · ब्रेकिंग."""
     return f"""<header class="site">
   <div class="bar">
-    <a class="brand" href="{BASE}">
-      <span class="logo">ज</span>
-      <span>{TITLE}</span>
-    </a>
+    <div class="brand">
+      <a class="logo" href="{BASE}" aria-label="संपादकीय — होम">ज</a>
+      <span class="crumbs"><a href="/">जयपुर न्यूज़</a> / <a href="{BASE}">संपादकीय</a></span>
+    </div>
     {section_nav()}
   </div>
 </header>"""
@@ -443,14 +473,16 @@ def article(ed: Editorial) -> str:
 
 
 def editorial_page(ed: Editorial, eds: list[Editorial]) -> str:
-    title = f"{ed.title} | {TITLE} — {en_date(ed.date)}"
+    suffix = f" | {TITLE}"
+    title = clip_words(ed.title, TITLE_MAX - len(suffix)) + suffix
     return page(head(title=title, description=ed.description, path=ed.url, ed=ed),
                 article(ed), footer(eds, ed))
 
 
 def home_page(eds: list[Editorial]) -> str:
     main = article(eds[0]) if eds else '<article class="editorial-card"><p>अभी कोई संपादकीय उपलब्ध नहीं है।</p></article>'
-    return page(head(title=TITLE, description=HOME_DESCRIPTION, path=BASE), main, footer(eds, None))
+    return page(head(title=f"आज का संपादकीय | {TITLE}", description=HOME_DESCRIPTION, path=BASE),
+                main, footer(eds, None))
 
 
 def archive_page(eds: list[Editorial]) -> str:
@@ -458,8 +490,10 @@ def archive_page(eds: list[Editorial]) -> str:
     main = (f'<article class="editorial-card">\n<h1>सभी संपादकीयें</h1>\n'
             f'<p>प्रतिदिन सुबह 7 बजे प्रकाशित जयपुर संपादकीय का पूरा संग्रह।</p>\n'
             f'<ul class="archive-list">\n{items}\n</ul>\n</article>')
-    return page(head(title=f"सभी संपादकीयें — {TITLE}",
-                     description="जयपुर संपादकीय का पूरा संग्रह — प्रतिदिन प्रकाशित हर संपादकीय एक जगह।",
+    return page(head(title=f"सभी संपादकीयें | {TITLE}",
+                     description="जयपुर संपादकीय का पूरा संग्रह — प्रतिदिन सुबह 7 बजे प्रकाशित हर "
+                                 "संपादकीय एक जगह: शहर की राजनीति, व्यवस्था, समाज और भ्रष्टाचार पर "
+                                 "बेबाक राय।",
                      path=f"{BASE}archive/"), main, footer(eds, None))
 
 
@@ -542,7 +576,7 @@ def news_sitemap(eds: list[Editorial], today: date) -> str:
     <loc>{abs_url(e.url)}</loc>
     <news:news>
       <news:publication>
-        <news:name>{xml(TITLE)}</news:name>
+        <news:name>{xml(PUBLICATION)}</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>{published(e.date).isoformat()}</news:publication_date>
