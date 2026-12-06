@@ -15,8 +15,18 @@ name: Daily Jaipur Editorial
 
 on:
   schedule:
-    # 01:30 UTC = 07:00 IST, daily
-    - cron: "30 1 * * *"
+    # 01:30 UTC = 07:00 IST, daily. GitHub drops most scheduled runs in this repo
+    # (and in the old Editorial repo, which missed 2 Dec 2026; 6 Dec's 07:00 run never
+    # started), so later backup slots retry until 15:07 IST. Once the day's post
+    # exists, a backup run stops at the "Already published today?" step.
+    - cron: "30 1 * * *"   # 07:00 IST
+    - cron: "17 2 * * *"   # 07:47 IST
+    - cron: "13 3 * * *"   # 08:43 IST
+    - cron: "7 4 * * *"    # 09:37 IST
+    - cron: "23 5 * * *"   # 10:53 IST
+    - cron: "47 6 * * *"   # 12:17 IST
+    - cron: "11 8 * * *"   # 13:41 IST
+    - cron: "37 9 * * *"   # 15:07 IST
   # A merge that changes the renderer or a source re-renders editor/ straight away
   # (no AI call). The bot's own commits use GITHUB_TOKEN and never trigger this.
   push:
@@ -56,13 +66,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Already published today?
+        id: done
+        if: github.event_name == 'schedule'
+        run: |
+          post="scripts/editor/_editorials/$(TZ=Asia/Kolkata date +%Y/%m/%Y-%m-%d).md"
+          if [ -f "$post" ]; then
+            echo "::notice::$post already exists; nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.done.outputs.skip != 'true'
         with:
           python-version: "3.12"
           # No pip cache: render-only runs install nothing, and setup-python's
           # post step then fails the job on the missing cache folder.
 
       - name: Decide the mode
+        if: steps.done.outputs.skip != 'true'
         id: mode
         run: |
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.render_only }}" = "true" ]; then
@@ -72,11 +94,11 @@ jobs:
           fi
 
       - name: Install dependencies
-        if: steps.mode.outputs.render_only != 'true'
+        if: steps.done.outputs.skip != 'true' && steps.mode.outputs.render_only != 'true'
         run: pip install -r scripts/editor/requirements.txt
 
       - name: Verify at least one API key is set
-        if: steps.mode.outputs.render_only != 'true'
+        if: steps.done.outputs.skip != 'true' && steps.mode.outputs.render_only != 'true'
         env:
           GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -89,6 +111,7 @@ jobs:
           fi
 
       - name: Generate and render
+        if: steps.done.outputs.skip != 'true'
         env:
           GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -109,6 +132,7 @@ jobs:
           python scripts/build_editor.py $ARGS
 
       - name: Commit and push if anything changed
+        if: steps.done.outputs.skip != 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
