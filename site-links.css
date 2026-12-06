@@ -4,23 +4,28 @@
    file is the single source for these rules. Colours come from each page's own
    :root tokens (which also handle dark mode); the fallbacks are the light theme. */
 
-/* Footer — plain-text "साइट मैप" block, the same on News, /breaking and /editor:
-   a faint rule above the heading, then one paragraph (.sl-flow) with ONE LINE PER GROUP
-   (pages · feeds · sitemaps · © · the month's days · years). The markup still puts a
-   thin "│" (.sl-sep) between groups; here it becomes the line break (owner, 6 Dec 2026).
-   A long group wraps within its own line. */
+/* Footer — the same on News, /breaking and /editor (owner, 6 Dec 2026): under a faint rule,
+   three blocks, each under a small heading — साइट मैप (pages · feeds · sitemaps), the archive
+   (पुराने अंक / पुरानी ब्रेकिंग / पुरानी संपादकीयें: the month's days · years) and अस्वीकरण व
+   संपर्क (disclaimer · ©) — with a gap between blocks. In a block, the markup puts a thin "│"
+   (.sl-sep) between groups; here it becomes a line break, so each group has its own line.
+   Markup: gen-daily.js siteLinksBlock, scripts/breaking/render.py sitemap_html (plain
+   <footer>, inline styles), scripts/editor/render.py footer — keep them in step. */
 footer.site-links { max-width: var(--maxw, 1100px); margin: 0 auto; padding: 0 16px 48px; font-size: .82rem; color: var(--muted, #6b6b6b); }
 footer.site-links a { color: var(--brand, #b71c1c); font-weight: 600; }
 footer.site-links .sitemap { border-top: 1px solid var(--border, #e5e5e5); padding-top: 24px; }
-footer.site-links .sl-flow { line-height: 2; margin: 0 0 12px; }
+footer.site-links .sl-flow { line-height: 2; margin: 0; }
 /* Wrap only between items, never inside a link or a label ("नवंबर 2026"). */
 footer.site-links .sl-flow a, footer.site-links .sl-flow strong { white-space: nowrap; }
-/* Not scoped to footer.site-links: /breaking's footer (render.sitemap_html) uses it too. */
+/* The rest is not scoped to footer.site-links: /breaking's plain <footer> uses it too. */
 .sitemap .sl-sep { display: block; height: 0; margin: 0; overflow: hidden; }
 /* The year label ("2026 — …") reads like /breaking's muted bold "नवंबर 2026", but stays a link. */
 footer.site-links strong a { color: inherit; font-weight: inherit; }
-footer.site-links .section-head { display: flex; align-items: baseline; gap: 12px; margin: 8px 0 14px; }
-footer.site-links .section-head h2 { font-size: 1.25rem; margin: 0; padding-left: 12px; border-left: 4px solid var(--brand, #b71c1c); font-weight: 800; }
+/* Block headings: the footer's own text size, bold, no red bar; the top margin is the gap
+   between blocks. Beats /breaking's frozen style.css (.section-head h2: 1.25rem + bar). */
+footer .sitemap .section-head { display: block; margin: 18px 0 2px; }
+footer .sitemap .section-head:first-child { margin-top: 0; }
+footer .sitemap .section-head h2 { font-size: inherit; line-height: 2; margin: 0; padding-left: 0; border-left: 0; font-weight: 800; color: var(--text, #1a1a1a); }
 
 /* /sitemap/ page: link cards (main pages, feeds, XML sitemaps). */
 .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

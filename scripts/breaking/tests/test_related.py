@@ -333,14 +333,17 @@ class SitemapTest(unittest.TestCase):
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
         self.assertNotIn("पन्ने", block)
 
-    def test_the_days_close_the_footer(self):
-        # The month's days grow every day, so they come last: the fixed groups
-        # (pages, feed, disclaimer, ©) never move as the month fills in.
+    def test_the_days_sit_between_the_site_links_and_the_disclaimer(self):
+        # Three blocks, as on News and /editor: pages and feed, then the month's
+        # days (पुरानी ब्रेकिंग), then the disclaimer and the © line.
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
         first_day = block.index('href="/breaking/2026/')
-        for fixed in ('href="/breaking/rss.xml"', "संकलित", "&copy;", "X.com/Manzill"):
-            self.assertLess(block.index(fixed), first_day, fixed)
+        for before in ('href="/breaking/rss.xml"', ">पुरानी ब्रेकिंग<"):
+            self.assertLess(block.index(before), first_day, before)
+        for after in (">अस्वीकरण व संपर्क<", "संकलित", "&copy;", "X.com/Manzill"):
+            self.assertGreater(block.index(after), first_day, after)
+        self.assertIn('<a href="/editor/">संपादक</a>: <a href="https://x.com/manzill">', block)
         # One RSS link in the footer, not two.
         self.assertEqual(footer.count('href="/breaking/rss.xml"'), 1)
 
@@ -359,15 +362,18 @@ class SitemapTest(unittest.TestCase):
                              self.footer(html), re.S).group(1)
         self.assertIn('href="/breaking/2026/11/02"', november)
 
-    def test_the_groups_flow_in_one_paragraph_under_a_faint_rule(self):
-        # Same look as the news.manzill.com footer: a rule above the heading,
-        # then one paragraph that wraps across the width, groups split by "│".
+    def test_three_headed_blocks_under_a_faint_rule(self):
+        # Same look as the news.manzill.com footer: a rule above, then three
+        # blocks, each a heading and one paragraph whose groups are split by
+        # "│" (a line break in /site-links.css).
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
         self.assertIn("border-top:1px solid var(--border)", block)
-        self.assertEqual(block.count("<p"), 1)
-        # pages │ feed │ disclaimer │ © │ days
-        self.assertEqual(block.count("│"), 4)
+        self.assertEqual(re.findall(r"<h2>(.*?)</h2>", block),
+                         ["साइट मैप", "पुरानी ब्रेकिंग", "अस्वीकरण व संपर्क"])
+        self.assertEqual(block.count("<p"), 3)
+        # pages │ feed, then the days, then disclaimer │ ©
+        self.assertEqual(block.count("│"), 2)
         # Everything is inline: nothing is stacked under the block.
         self.assertRegex(footer, r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
         # Every separator is glued to the item before it, so no wrapped line
