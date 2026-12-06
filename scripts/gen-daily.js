@@ -854,8 +854,9 @@ function dayChipLabel(e) {
 
 // The footer, wrapped in site-links markers — a plain-text "साइट मैप" block that
 // mirrors /breaking's own footer (render.sitemap_html: markup, red inline links, small muted
-// text; CSS in /site-links.css). Under a faint top rule, EVERYTHING runs inline in ONE
-// paragraph that wraps across the full width, groups split by a thin "│" divider:
+// text; CSS in /site-links.css). Under a faint top rule, EVERYTHING sits in ONE paragraph,
+// groups split by a thin "│" (.sl-sep) that /site-links.css turns into a line break, so
+// each group gets its own line:
 // the fixed groups first (main pages · feeds · XML sitemaps · ©/corrections), then the
 // groups that grow — the month's days, then each year's months — last, so growth only
 // ever lengthens the end of the block.

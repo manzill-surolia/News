@@ -433,8 +433,9 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     year).
 
     Looks the same as the rest of the site's footer (siteLinksBlock in gen-daily.js): a faint rule above the
-    heading, then EVERYTHING in ONE paragraph that wraps across the full width,
-    groups split by a thin "│" and nothing stacked under it. The fixed groups
+    heading, then EVERYTHING in ONE paragraph, nothing stacked under it, groups
+    split by a thin "│" that /site-links.css (.sl-sep) turns into a line break,
+    so each group sits on its own line. The fixed groups
     come first (pages · feed · disclaimer · ©) and the month's days, which grow
     every day, last. Each " · " / "│" is glued to the item before it with
     &nbsp; (a label to its first link), and multi-word links and the month
@@ -477,10 +478,13 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     if year is None:
         year = month_of[:4] if month_of else to_ist(now_utc()).year
     groups = [
-        f'<a href="/breaking" style="{_SM_NOWRAP}">लाइव ब्रेकिंग न्यूज़</a>{_SM_DOT}'
-        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरालेख — सभी दिन</a>{_SM_DOT}'
-        f'<a href="/" style="{_SM_NOWRAP}">होम — जयपुर न्यूज़</a>{_SM_DOT}'
-        f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय — जयपुर</a>',
+        # The same first line as News and /editor (siteLinksBlock in gen-daily.js):
+        # home · the three sections · this section's archive · the full sitemap.
+        f'<a href="/" style="{_SM_NOWRAP}">होम — ताज़ा खबरें</a>{_SM_DOT}'
+        f'<a href="/breaking" style="{_SM_NOWRAP}">ब्रेकिंग न्यूज़</a>{_SM_DOT}'
+        f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय</a>{_SM_DOT}'
+        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरानी ब्रेकिंग — सभी दिन</a>{_SM_DOT}'
+        f'<a href="/sitemap/" style="{_SM_NOWRAP}">पूरा साइटमैप</a>',
         f'<strong>फ़ीड:</strong>&nbsp;'
         f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
         _DISCLAIMER,
@@ -507,7 +511,8 @@ _SM_NAV = "border-top:1px solid var(--border);padding-top:24px"
 _SM_FLOW = "line-height:2;margin:0 0 12px"
 _SM_NOWRAP = "white-space:nowrap"
 _SM_DOT = "&nbsp;&middot; "
-_SM_SEP = ('&nbsp;<span aria-hidden="true" style="color:var(--muted);opacity:.45;'
+# class="sl-sep": /site-links.css turns each "│" into a line break (one line per group).
+_SM_SEP = ('&nbsp;<span aria-hidden="true" class="sl-sep" style="color:var(--muted);opacity:.45;'
            'margin:0 .55em;font-weight:400">│</span>\n          ')
 _DISCLAIMER = ("जयपुर की ब्रेकिंग खबरें सार्वजनिक न्यूज़ फ़ीड से संकलित। रिपोर्टें प्रारंभिक "
                "हो सकती हैं &mdash; महत्वपूर्ण जानकारी की पुष्टि आधिकारिक स्रोतों से करें।")
