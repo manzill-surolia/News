@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking</loc>
-    <lastmod>2026-12-06T06:44:08.642666+05:30</lastmod>
+    <lastmod>2026-12-06T12:24:01.223083+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-06T01:14:08.642666+00:00</news:publication_date>
-      <news:title>केंद्रीय मंत्री भगीरथ चौधरी को बिजली अनियमितताओं पर 4.46 लाख रुपये का जुर्माना</news:title>
+      <news:publication_date>2026-12-06T06:54:01.223083+00:00</news:publication_date>
+      <news:title>भीलवाड़ा में एसीबी ने सुभाषनगर एसएचओ और रीडर को 1.25 करोड़ की रिश्वत लेने के आरोप में गिरफ्तार किया</news:title>
     </news:news>
   </url>
   <url>
@@ -23,18 +23,6 @@
       </news:publication>
       <news:publication_date>2026-12-05T06:30:00+00:00</news:publication_date>
       <news:title>राज्य सरकार ने चार अफसरों पर अभियोजन स्वीकृति दी, लेकिन 14 के खिलाफ जांच में देरी का सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/2026/12/04</loc>
-    <lastmod>2026-12-04T12:00:00+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T06:30:00+00:00</news:publication_date>
-      <news:title>बिहार विधानसभा में प्रशांत किशोर के बयान पर हंगामा, स्पीकर ने जांच का आदेश दिया</news:title>
     </news:news>
   </url>
 </urlset>
