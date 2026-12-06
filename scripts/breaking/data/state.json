@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-06T18:14:06.942838+00:00",
-  "feed_hash": "181b64f70311356c",
+  "checked_at": "2026-12-06T23:20:06.936405+00:00",
+  "feed_hash": "c5ac84b9d728d821",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 854,
+      "ok": 855,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "etv-raj": {
@@ -109,137 +109,137 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 854,
+      "ok": 855,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1104,
+      "ok": 1105,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 854,
+      "ok": 855,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1104,
+      "ok": 1105,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "ie-jaipur": {
-      "disabled_until": "2026-12-06T18:57:39.745758+00:00",
-      "fail": 103,
+      "disabled_until": "2026-12-07T23:20:06.936901+00:00",
+      "fail": 104,
       "last_ok": "2026-11-19T13:52:48.978117+00:00",
       "note": "HTTP 403",
       "ok": 2,
-      "streak": 18
+      "streak": 19
     },
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 796,
+      "ok": 797,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 800,
+      "ok": 801,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T18:14:06.943127+00:00",
+      "last_ok": "2026-12-06T23:20:06.936901+00:00",
       "note": "",
-      "ok": 1105,
+      "ok": 1106,
       "streak": 0
     },
     "zee-raj": {
@@ -283,175 +283,109 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-06T18:14:06.942838+00:00",
+  "generated_at": "2026-12-06T23:20:06.936405+00:00",
   "last_snapshot_date": "2026-12-06",
   "lead": {
     "accountability_questions": [
-      "हाईकोर्ट ने सोशल मीडिया पर कार्यवाही प्रसारित करने की नीति को स्पष्ट करने के लिए कौन‑से नियामक निर्देश जारी करने चाहिए?",
-      "मेटा‑प्लेटफ़ॉर्म को अदालत के आदेश के बाद वीडियो हटाने में कितनी देर लगी और क्या वह प्रक्रिया पारदर्शी थी?",
-      "क्या न्यायालय की कार्यवाही को सार्वजनिक प्लेटफ़ॉर्म पर प्रसारित करने से न्यायिक स्वतंत्रता या पक्षपात पर कोई प्रभाव पड़ता है?"
+      "क्या पुलिस ने इस बड़े ऑपरेशन के लिए उचित कानूनी अनुमति प्राप्त की?",
+      "स्पा सेंटरों में किन अवैध गतिविधियों के संदेह को आधार बनाया गया?",
+      "हिरासत में लिए गए 24 व्यक्तियों के अधिकारों की रक्षा के लिए कौन सी प्रक्रिया अपनाई जाएगी?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान हाईकोर्ट ने 4 दिसंबर से 6 दिसंबर 2026 तक कई बार अपनी कार्यवाही को फेसबुक‑इंस्टाग्राम पर लाइव किया। प्रत्येक स्ट्रीमिंग के बाद कोर्ट ने युवक को अवमानना नोटिस भेजा और मेटा‑यूट्यूब को वीडियो हटाने का आदेश दिया। हाईकोर्ट ने कहा कि वीसी की सुविधा का मतलब लाइव स्ट्रीमिंग की अनुमति नहीं है, परंतु सोशल मीडिया पर सार्वजनिक प्रसारण की आवश्यकता को लेकर कोर्ट ने स्वतः संज्ञान लिया। अब सवाल यह है कि क्या अदालत की कार्यवाही को सार्वजनिक प्लेटफ़ॉर्म पर प्रसारित करने की नीति स्पष्ट है और इस प्रक्रिया में कौन‑से नियामक प्रावधान लागू होते हैं।",
-    "beat": "oversight",
+    "analysis": "5 दिसंबर 2026 को जयपुर पुलिस ने तीन अलग‑अलग स्पा सेंटरों पर एक साथ छापा मारते हुए कुल 24 व्यक्तियों, जिनमें 14 महिलाएँ शामिल थीं, को हिरासत में ले लिया। पुलिस ने अवैध गतिविधियों के संदेह को कारण बताया, जबकि केंद्रों के मालिकों को भी गिरफ्तार किया गया। दो समाचार स्रोतों ने इस घटना को समान रूप से रिपोर्ट किया, परन्तु यह स्पष्ट नहीं है कि किन विशिष्ट अवैध कार्यों की जांच चल रही है और क्या कोई कानूनी प्रक्रिया शुरू हुई है। अब तक कोई आधिकारिक बयान या न्यायिक आदेश सार्वजनिक नहीं हुआ है, जिससे यह सवाल उठता है कि इस बड़े ऑपरेशन की वैधता और पारदर्शिता किस हद तक सुनिश्चित की गई है।",
+    "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-12-06T14:53:40+00:00",
-        "date_label": "6 दिसंबर, शाम 8:23 बजे",
-        "key": "f249bb01df13",
-        "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने दोबारा बताया कि हाईकोर्ट की सुनवाई को फेसबुक पर लाइव किया गया और युवक को अवमानना नोटिस भेजा गया"
+        "at": "2026-12-06T07:29:00+00:00",
+        "date_label": "6 दिसंबर, दोपहर 12:59 बजे",
+        "key": "74ab45759752",
+        "source_hi": "",
+        "text": "संजेवीनी टुडे ने बताया कि 14 महिलाएँ सहित कुल 24 लोग हिरासत में हैं"
       },
       {
-        "at": "2026-12-06T03:09:16+00:00",
-        "date_label": "6 दिसंबर, सुबह 8:39 बजे",
-        "key": "772b60bea7ce",
-        "source_hi": "दैनिक भास्कर",
-        "text": "अवमानना नोटिस जारी होने के बाद मोहित ने अपील दायर करने की संभावना जताई"
+        "at": "2026-12-06T07:29:00+00:00",
+        "date_label": "6 दिसंबर, दोपहर 12:59 बजे",
+        "key": "8c12d066e4ae",
+        "source_hi": "",
+        "text": "पुलिस ने अभी तक किसी आधिकारिक बयान या जांच रिपोर्ट जारी नहीं की"
       },
       {
-        "at": "2026-12-06T03:09:16+00:00",
-        "date_label": "6 दिसंबर, सुबह 8:39 बजे",
-        "key": "9ad05a55beec",
-        "source_hi": "दैनिक भास्कर",
-        "text": "दैनिक भास्कर ने रिपोर्ट किया कि केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग हुई और युवक को अवमानना नोटिस मिला"
-      },
-      {
-        "at": "2026-12-05T05:27:23+00:00",
-        "date_label": "5 दिसंबर, सुबह 10:57 बजे",
-        "key": "00fb65acc76b",
-        "source_hi": "अमर उजाला",
-        "text": "अमर उजाला ने बताया कि हाईकोर्ट की कार्यवाही को फेसबुक पर लाइव करना पड़ा भारी और वीडियो हटाने के आदेश जारी हुए"
-      },
-      {
-        "at": "2026-12-05T02:52:40+00:00",
-        "date_label": "5 दिसंबर, सुबह 8:22 बजे",
-        "key": "5d0a6a681046",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पहली रिपोर्ट 5 दिसंबर 2026 को राजस्थान पत्रिका ने दी, जिसमें कोर्ट की लाइव स्ट्रीमिंग को अनधिकृत बताया गया"
-      },
-      {
-        "at": "2026-12-05T02:52:08+00:00",
-        "date_label": "5 दिसंबर, सुबह 8:22 बजे",
-        "key": "56bb098ff5d1",
-        "source_hi": "पत्रिका",
-        "text": "पत्रिका ने हाईकोर्ट की कार्यवाही को फेसबुक‑इंस्टाग्राम पर लाइव किया"
-      },
-      {
-        "at": "2026-12-04T15:35:17+00:00",
-        "date_label": "4 दिसंबर, रात 9:05 बजे",
-        "key": "1903a690b764",
-        "source_hi": "दैनिक भास्कर",
-        "text": "कोर्ट ने युवक को अवमानना नोटिस भेजा और मेटा‑यूट्यूब को वीडियो हटाने का आदेश दिया"
-      },
-      {
-        "at": "2026-12-04T14:43:53+00:00",
-        "date_label": "4 दिसंबर, शाम 8:13 बजे",
-        "key": "a6a376cbf48a",
-        "source_hi": "हिन्दुस्थान समाचार",
-        "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा केवल सुनवाई के रिकॉर्डिंग तक सीमित है, सार्वजनिक प्रसारण नहीं"
-      },
-      {
-        "at": "2026-12-04T14:43:53+00:00",
-        "date_label": "4 दिसंबर, शाम 8:13 बजे",
-        "key": "9052e5e698ea",
-        "source_hi": "हिन्दुस्थान समाचार",
-        "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा का मतलब लाइव स्ट्रीमिंग की अनुमति नहीं है"
+        "at": "2026-12-05T07:04:09+00:00",
+        "date_label": "5 दिसंबर, दोपहर 12:34 बजे",
+        "key": "be0bf615aba7",
+        "source_hi": "",
+        "text": "जयपुर पुलिस ने तीन स्पा सेंटरों पर छापा मारते हुए 24 लोगों को हिरासत में लिया"
       }
     ],
     "general": false,
-    "headline": "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव करना पड़ा, युवक को अवमानना नोटिस जारी",
-    "id": "e7eb0a584b05",
+    "headline": "जयपुर पुलिस ने तीन स्पा सेंटरों में एक साथ छापा मारकर 24 लोगों को हिरासत में लिया",
+    "id": "cd03dfbfc14d",
     "key_facts": [
       {
         "evidence_ids": [
-          4
+          0,
+          1
         ],
-        "text": "कोर्ट ने सोशल मीडिया लाइव स्ट्रीमिंग को लेकर स्वतः संज्ञान लिया"
+        "text": "तीन स्पा सेंटरों पर एक साथ पुलिस छापा"
       },
       {
         "evidence_ids": [
-          5
+          0,
+          1
         ],
-        "text": "हाईकोर्ट ने मेटा‑यूट्यूब को वीडियो हटाने का आदेश दिया"
+        "text": "कुल 24 लोग, जिसमें 14 महिलाएँ, हिरासत में"
       },
       {
         "evidence_ids": [
-          6
+          1
         ],
-        "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी सुविधा लाइव स्ट्रीमिंग की अनुमति नहीं देती"
+        "text": "स्पा सेंटरों के मालिक सहित सभी को गिरफ्तार किया गया"
+      },
+      {
+        "evidence_ids": [
+          0
+        ],
+        "text": "पुलिस ने अवैध गतिविधियों के संदेह को कारण बताया"
       }
     ],
-    "newest_evidence_at": "2026-12-06T14:53:40+00:00",
-    "severity": 3,
+    "newest_evidence_at": "2026-12-06T07:29:00+00:00",
+    "severity": 7,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव किया: कोर्ट ने युवक को भेजा अवमानना नोटिस; मेटा-यूट्यूब को वीडियो हटान...",
-        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNW1hbjdYTG93Y3ZiLThfVUlzVVVac09RUTNOV25FUEd5OHRHem53STJlZDhLc1R0UWh0NUVrOG16NkExWU44bXkyMU5yRlBMZ3NqWDl3ZmdNajVKZlhzajNXRVJnWkVmUUpiWFk0ZGwweVBTQ2dwT3lPSDRUZDF4TzFrUEVqS2VtR1ozaExlOTN5VHZZZExrdTFPenlINWZxVTBRQlRqMlNjYmZSZGhBSzJjLWlvOW9qdm11aGdBbE1oR2xQUmQ5NNIBzgFBVV95cUxPZjhodzhMTzBmcUNjYXRGWDhnTGNZUmFnbW83UFFZTFJiYnlhQy1oTnVrbXk4czhGQXc5VkREYzF6QUN2VXNwR0M2T1hLaXItODhXdjBTRmZWZDI4bXBNRTBpOXludGhJelhERjF0Sk5yS2t6SWVSNGhzdWlwZkVyaHlyYXVqWEluY2VJSjZ3UXUtRkhwczRpekY0YUVpRUFfUURwbGVjaHdoaVlvTGF3V21yM1VNcy02Y3hjcmlJU3JmZ3hRNjBFa1NmU0s2dw?oc=5",
-        "when": "6 दिसंबर, शाम 8:23 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग की, युवक को अवमानना नोटिस",
-        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxONjdOVE5mZEZOZUl1Q092YVBmV0kwRF90TDdOeDZzWWpXOWpVRHUzekd1MzY3SDkyMnhQOFVTWVJBQWNNcldHTTBKMjdNWURuNGJLWEZkZHFEalNtRk1fMjduM3U0SGJCWFYydkZCWjE5cERzWkVUZXBQakRMbzNUcEM3Q2lZQ3hILWJRaVpSOXBnTlYxdng2Uk0zRDR3ODR1MGxTZGRUSU9UTlhXUFhaS2JxOVAtS1hOQmVGMC1mSFZxcjF0Q205LVBxMC15Nm1Sb1dQMGY2bDFJOXltTktFa1dfRENmeTgyY2prLTBnM3liRXBCQzYzZ2tpTFdhRnE0a1BF0gGIAkFVX3lxTE5taDhWZDBQRTJyOXFjRXhWa3NGMTJyRHFDNlpteERYQm5ETkhqcEppWTZyQXItZngtRDFBeXZvQV9GMDVhd253U3NmRHdKSExCWHJ4eDg1UTBkdmVnczdHeFd5bXY1UGZ6SF84X2d0bFM1eTM3SjU3cVF0djFFV0pUS1p4d2ViaEg1YVhaOHhkVEdyM1kwY1Fpdk96N25ISW9ESHJ2TXRyVDA2SVdrLUFfV053T0NLRTRWQXh0SE9JbzlWMVQ3TG5mV0NHbkFrTmo1VDRjeTREMDJIaGF5X00zWkpkd3hiSWRYYWZlZGhhOFFsX1lsX1F5RzQ1R010aHRibTExUjRFUQ?oc=5",
-        "when": "6 दिसंबर, सुबह 8:39 बजे"
+        "outlet": "",
+        "summary": "संजेवीनी टुडे ने 6 दिसंबर को बताया कि पुलिस ने तीन स्पा सेंटरों पर एक साथ छापा मारकर 24 लोगों को हिरासत में लिया।",
+        "title": "तीन स्पा सेंटरों में पुलिस की एक साथ दबिश, 14 महिलाएं समेत 24 लोग हिरासत में",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5UNkpRUFp4ZU9SNGJqRl9TdUNLSEJUc3E2NXRLSFMzZlRySlVMU1hYaEZqU1pVQXNzeU1vRXBCOGxiMmVZMnFqUA?oc=5",
+        "when": "6 दिसंबर, दोपहर 12:59 बजे"
       },
       {
         "outlet": "",
-        "summary": "",
-        "title": "फेसबुक-इंस्टाग्राम पर हाईकोर्ट की सुनवाई लाइव करना पड़ा भारी, कोर्ट ने लिया स्वतः संज्ञान; युवक को अवमानना नोटिस",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPdC1qTEpMQzZnZlhRY2VSYld6TVdiNG5VZ1R3ZDBWOTFiQ0NONnlGak9hc2s4TUc1c2JkTzdrLUFBaVZ2X0t5bXdyOFZCRXo5NHdZSE9RQ0daRlBXNDd6SXY3SWNoZlhBUVVNZWlxdjNDcmRsZEJQME4zLUJiSjg4czZuSkZLdUlSczdPbG9XTVcySmJlY3ZxZXhENTNVVVBReXNQZHJoYkxESFBhVmVxVHpfQVpZVzVobHJKYXJwYTlqM2NTREdSOUtld9IB0AFBVV95cUxNbkFnMS1vZE90YzBySjRPV3RUbmYwS3dMalo5TDY4Vl9mZWItb1B4TUdfUEJjaVU1bGdfaVhidldFa0wwQmtmMFZDWWxUaHgtOW9wczlkbE84eG44VDJrUFpJeDF4amdXYl9lTHV6bmNNblFpbWxxZnVRWF9ZeEZYOGItTkhQbjQ4eDJWR3ZIaFVBeUQtREdsN0tiMlNET1BtdWg0UzlhQXlnTmw4MXo4dVdsRFZqUXAyR3pPQ29WMHVLWmttUUl3bTBkbXFDQlht?oc=5",
-        "when": "4 दिसंबर, रात 10:13 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "कोर्ट ने युवक को भेजा अवमानना नोटिस; मेटा-यूट्यूब को वीडियो हटाने के आदेश",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNeTV1aHJSWWJzLUdsQzFCdFVYR2tSQU9oTVJnY0tBODkydUktZHMzVmY5SXV4UWxQMjhmMjRFdGJQdjlTU0dsVFVOLV9xeW4tb1FUOU9tTS15NF80RUI0ZjNaOU1zc3haUmljdE5xN1JYTmEyTVJGbUF1bWpTbFVabVJFc19sX1NFeEZOZ1ZWYTNPdVVyS2JrUTdaZnYzQkRkS21XT0luQUR1aXVjSDlOMnBIaGpmckc4MDEyc21oWUowcGtqdnJFcllqZE9Gc1RJazJzLVlaM20?oc=5",
-        "when": "4 दिसंबर, रात 9:05 बजे"
+        "summary": "उदयपुर किरन ने 5 दिसंबर को रिपोर्ट किया कि पुलिस ने अवैध गतिविधियों के संदेह में तीन स्पा सेंटरों के मालिक सहित 24 लोगों को गिरफ्तार किया।",
+        "title": "जयपुर पुलिस का तीन स्पा सेंटरों पर छापा; अवैध गतिविधियों के शक में मालिक समेत 24 लोग हिरासत में लिए गए",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNMm1xUmNSdl96aGpXbFE2RzVIWk5BeGZ6N1VNVFZXMnRneGoyRDRZb1Y5WVp0Wkd0LXRTWmw1d3F4WHBrUEY2cVpVOVFia1E3amowS1lNQ2Z2UUJSZ1hNME45SWZOMFliR1RtZGlXNmFteXdfOFMzeksyQTNMTl8xYUFQZHpWWDd0MHloSXFsTExvUkpwMXZMTGpsTG1MXzYwWVZuSEJ5TmdZTUtKZUtLcGdaNXYxMUZYZGNmcG1mRWdBVEd6V3dvSWlwTnNFWUU?oc=5",
+        "when": "5 दिसंबर, दोपहर 12:34 बजे"
       }
     ],
-    "started_at": "2026-12-06T18:14:06.942838+00:00",
-    "what_next": "हाईकोर्ट के अगले सुनवाई सत्र की तिथि और मेटा‑यूट्यूब के अनुपालन रिपोर्ट पर नज़र रखें।",
+    "started_at": "2026-12-06T23:20:06.936405+00:00",
+    "what_next": "आगे के न्यायिक सुनवाई या जांच रिपोर्ट की तिथि का इंतजार रहेगा, जिससे इस ऑपरेशन की वैधता स्पष्ट होगी।",
     "words": [
-      "अनुमति",
-      "अवमानना",
-      "आदेश",
-      "इंस्टाग्राम",
-      "करना",
-      "कार्यवाही",
-      "केस",
-      "कोर्ट",
-      "जारी",
-      "नोटिस",
-      "पड़ा",
-      "फेसबुक",
-      "भारी",
-      "भेजा",
-      "मतलब",
-      "मीडिया",
-      "मेटा",
-      "युवक",
-      "यूट्यूब",
-      "लाइव",
-      "वीडियो",
-      "वीसी",
-      "संज्ञान",
-      "सुनवाई",
-      "सुविधा",
-      "सोशल",
-      "स्ट्रीमिंग",
-      "स्वतः",
-      "हटान",
-      "हटाने",
-      "हाईकोर्ट"
+      "अवैध",
+      "गतिविधियों",
+      "छापा",
+      "तीन",
+      "दबिश",
+      "पुलिस",
+      "महिलाएं",
+      "मालिक",
+      "लोग",
+      "समेत",
+      "सेंटरों",
+      "स्पा",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-06T18:14:06.942838+00:00",
+    "fetched_at": "2026-12-06T23:20:06.936405+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -468,43 +402,68 @@
   },
   "other_stories": [
     {
+      "outlet": "दैनिक भास्कर",
+      "summary": "दैनिक भास्कर ने बताया कि इस महीने विधानसभा में परिसीमन और महिला आरक्षण बिल पर चर्चा होगी।",
+      "title": "अब विधानसभा में पारित होंगे परिसीमन और महिला आरक्षण बिल: इसी महीने बैठक बुलाने की तैयारी; कानून मंत्री बोल...",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOY3F4WlJENGlSWFFkUDZDbi1qTTllam5seEM2SkhZSTRIRHNoOHltSUJrNE9BSkktNk1BNWVITDd1SElpYk5LZkVYRlNsTnozR0ZEUDFGbEdRMktJendyakx4X3JseDBRTTVtaEM0Y1Q5d21YUXNBc1BxNlJxMGtBTHQwYVBIOWpQZEdqUkhRZDlMS0xMTFRDQ0xlNFcwT3VYWHZPaWxPZUhBSlF3cFdrTTlObkNtV0dlQXVaZk11UnRiRHBiOGlPSXNCLU9RNEg4X2JwOdIB2gFBVV95cUxQNVNZaUpNYVoxUkFPdThxV2FFWnZBR29jSkhFTmJSZVBwSGRsSXVQY0J1a3JhT1NsTFRqZXVoQnFScmtfazJMRWxfTVgzN0pjUk5FQVU0MFFlb2hqcWE1dndQV1RrZjVpeTZhU2pBYXducm5LdDVoZFB1aldWZWZTaDQ2dUpITnpQX0F2cXpyZUItWGpEX1owcF94NDNoZ09xbnliUlJybVpVN0txSmFlOEhJQW16aER4djlQNGtkem80MWNpWHhsRUtuVjdyUS1udHFGd0xseThEZw?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "",
       "summary": "",
-      "title": "एमपी विधानसभा का शीतकालीन सत्र कल से, अविश्वास प्रस्ताव पर घिरेगी सरकार, परिसीमन विधेयक पर भी नजर",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNNFhvY2ZLcmpreHBRWHVscVcwNFNvZHIxaTZTNGtyamlKOXdQZXEtZW5EekZEdjFFSHR5X1NIOUFkNUVnWlJHT21fMmdRSFIzQjhBNDBlZzREOXZkZWN2S3g1QnFsTWJ0YTBxdWxvX0VXQWxSNlVjWXB3Ni01LTczd3hSa0tsN1RJNUhUbFZFVjFLLW5EaXlTYmRRa3d6V0xNNERhb0NaRHVsbHNDUlpzSGFiaHhEdi1HY0tFOENSZTNoc3YxX0lhX0J0YmVnUWPSAc8BQVVfeXFMTTRYb2NmS3Jqa3hwUVh1bHFXMDRTb2RyMWk2UzRrcmppSjl3UGVxLWVuRHpGRHYxRUh0eV9TSDlBZDVFZ1pSR09tXzJnUUhSM0I4QTQwZWc0RDl2ZGVjdkt4NUJxbE1idGEwcXVsb19FV0FsUjZVY1lwdzYtNS03M3d4UmtLbDdUSTVIVGxWRVYxSy1uRGl5U2JkUWt3eldMTTREYW9DWkR1bGxzQ1Jac0hhYmh4RHYtR2NLRThDUmUzaHN2MV9JYV9CdGJlZ1Fj?oc=5",
+      "title": "मथुरा में श्रीकृष्ण जन्मभूमि की सुरक्षा सख्त, कारसेवा के लिए पहुंचे कई लोग हिरासत में; गंगाजल चढ़ाने की मांग पर अड़े युवक",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMGVyMmZQVGxnaHRicUgxU0M3azl1YndlZHNCa0o5MGZ1bWl0MWxtclRUR0xOOXZWcHZneGJieHc0R0F2ZlV6cUlLTEd6RHBISk16TnIwY1hJQURMVnpMdloyWmVwZENVekFqemlPR0FCbXhsWDNOOXdYZEJweFFoYW8zVm1qcnRYMDV5RGdn?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "पाली नगर निगम की पहली बोर्ड बैठक कल: सीवरेज और ठप विकास कार्यों पर घेर सकता है विपक्ष",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUExoQTBmb0x1UHdRMnREQlkxVDV3ZE04REFieTZjdmN3WTBXejZHQ3p1V01YMVJObHk0VFpjYVlnZGdWd0dQSzctYVhXSkFDVGNKTGRjZlNfeGhYdkNjWC1DekJ4NUdMaFk1N2xQaUVtd2l2aDl5RHRiR2FLUkRjU3NmN1cwQzVuSTZjMG9Pb2d0ejJSWUJSMjY3cUZqR1djbjBidjgwN3hmbTllSmhKOVJ1MTZjT2FnMFpfRjJFSTcyeHJ2bXdNMWxZZVl1VDBBWUVGcdIB2gFBVV95cUxOWHQ4QWNJdU9DVFdIeWttNHZETWl3MEdqRkFWWEstM3BDankyVXBYQWR2SFRrRXZyc09vcElQV0ZYdWZBYnZybTlyTXVVc1RvbHBnRlRROFJuaENxRkZCemFodmd0cVNRekpSLVFhUm14RDN6Sy1tM3ROdHd0a2xVa05SUUxjcTJwek9OVEU4bHZCRHVCcEZyVktlR0xPVERmR05obWNsRlFISHZ2Qnd4M3c0LUNMOXprMkpmNDN1MW1RTW5lR01fak5HRXd0V2hIWXloQkVhVFVsZw?oc=5",
+      "summary": "दैनिक भास्कर ने बताया कि 9 तारीख को जिला प्रमुख एवं उपजिला प्रमुख का पदभार ग्रहण समारोह होगा।",
+      "title": "जिला प्रमुख, उपजिला प्रमुख का पदभार ग्रहण समारोह 9 को: जयपुर में नेताओं को दिया न्योता, 21 साल बाद बना जिला...",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNGpJQy15Nm9aWnV0VWpTLVZHZ0VYSEhtVkJNdGthek96YWg4Yk1Bdlg1c1ZhZ0RfWXBDYktuUjNuTThscWZTZ29EWGZobkplSHc2bW9ldDVMOFJFd05GeERxY084MGVoc2UtZGhiRlVjQWp2NFU0b3lKaHJYaDdGcTVfX3VYN2ctOEdNbk40YUQwSlNnTUtwWHZJR3hvdDQyRzlRNDdqOVNwSG1oN0d0OWVFUFVZcTJKdmNXY1RSMVpWUWJaMjUtVHEtRUlVckV30gHWAUFVX3lxTE1HRE1tYXFSaVNDa2RYcDRfRUpnUE5mYUxlMkloa01zN01kQlgyVHJVRUZmSmxlR2VXTXVQY1BBd3l4OEhsaTg4dFdybXVBdkRUSklBeVA1UzBOVmk4c1FhVEZxbXZSeFJZR0VuQ1BUUEE0MGJkaXFrUkMzZl9xcEJUSTY0cFd0bU5rS3I0clJyMWhrNllheFdmZE5idWdZeVAybFVaYUk0TnhPeXVZRlVIYXhYYkFnU0dBM09CNHU5bXFwTlU5OVA0QWRPSFZWUVhVb3VmYkE?oc=5",
       "when": ""
     },
     {
-      "outlet": "एबीपी न्यूज़",
+      "outlet": "",
       "summary": "",
-      "title": "महाराष्ट्र विधानसभा का शीतकालीन सत्र कल से, विपक्ष ने टी पार्टी का किया बहिष्कार",
-      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxOb29uWm9iMkV4MDhDNjByOTFtNFNfMWxGcXBhSGpZcDNoNnd4UjB3MnhhR3g5X0xZMlk3eGU4aC1YaWhlMkdHN2p5Y1dYcXZCTDViVV83X181cmtta1ppajRRamMzQmUxODZIbTR6M1FyWTlnT2YyUUE2WTloVl8ySWIxNkJLc1RYNXdtVTljUjFuQlM2cEFKOC1Ld3hCYUc5dFU3aEZ0ZnhLNTQzQXgwV3RsdlR5TnVlV3hJLTk4dWhJRHV4aUFmVHF1TXEyOXRmdmdwSmJhUXNLcjNVbVJjTE1oZms0bkJhTGNtblRZcnY3NElHYlQ1b05YUy1rTl90akM2Zjl2Q2RQUXhHV2NVc3BB0gGXAkFVX3lxTE5UUjk4RE9VRzJrMENYc0xzbWZFbFFuV1ZaQTAyOWJCS0lBNWpIZVJ2RmxSNHNoaHBFdlZ3czNHdV9EMjlGQUg4QjJYSjlpVnU4WlRoYmplZTd5UDZpR3NNNmlrOTJpSU1ya25nQ2k1a0duaXc4QXZNWG9DS2VyNGJ5aWhCNk9hNzRoZ1piYjdzUG4wUDQ4RGI3cXYyZXk2eDJOczlaSWdsMlJ4ckFUV21PMDdHTVFaR1JTMGhJSWxsRUhONldZSXlCRi1yZzNsOGktN1ZDd3RITHdnMGQ4R2RtQWJQcmdzMjR0MWFNODJMd0Z3T1NYMENWdkFqQ0xUalhKN1psa3BFdGVHNlBteEUwRldmOUQ0OA?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "पत्रिका",
-      "summary": "",
-      "title": "वक्फ बोर्ड के कब्जे से सरकारी जमीन वापस लेगी महाराष्ट्र सरकार, पुणे पुलिस की जमीन पर बनी मस्जिद से खुला पूरा मामला",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPanloTm5rZkJjTjYyZW9uZWkzcHY0b1lNci1CMlVsM2VIV3pjdEV1OXRXWUp1amktRkVoNE5jWkdINU9FTFVUNWM5WDJMMEVvdkYwbFQyRDhnVWF4MS1VWUlueDRPb3NzZnhieHlyYUdhZkFHS3pWaEp0dFlhR2dxZE5MN2tUTXNwV2ZqSmMtQ1JZWUY3aVlXc2g3WENlbEZGSHpxbzB6YnpSZWlOTFE?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "ईटीवी भारत",
-      "summary": "",
-      "title": "नारी शक्ति वंदन पदयात्रा: भाजपा महिला मोर्चा की जयपुर में पैदल यात्रा, बिल का विरोध करने पर कांग्रेस पर निशाना",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQUnM1VEJJeS0zTWlOdnRnc0FIOWZVX0FsbEx6NHdsQ3JBUjBwZjIwSW93YzJ1TEtmdHRVdThCbmVQQ19uZVVEOE0tSlgxbTM0M1hrcG1aV3dxWGdDVnh5bTk1XzgyUjM5V01wZTB5RzQ1Vmw2U3FhMVV4akFIWWNKSzFBTVh6U1RqSHotSlYzYjVpLWV5eW5kWVU4SHEwVXlrbXFMMkFTOUNKREZZTmlOR0pwZ3pRSWJJNVd2SkdEdlg0dXJqNzJwYW5BcjFGNC1PaG9wSDFlaGZxd0RaWHhzOHd6eEFZWFlmOGpVX0ZTdGJQS0ZxRU5PSWZqV1NTd9IBgwJBVV95cUxQblBtU3BBRGx3Wk1MeGhWWXdRTWFVSXJkUVlOUkVuVW1Ic18yY2YxUFNQRGRpQlZtTkFRYTlJR1NHbUlqWGNCdWZlcmtkU01UcW5qdWdnU3BheF9qcDZZLXVuamM1a0Q2Z2Ytd05lU1gtbHZXNkhaUXhGUXRjcXNVRkF1VjNrYnM3b3huT1I5anJJYmxMa2ZzaVllTjRtVlNaa0N4bE5ZVEJqRUhJRnRJN2Myc1ltbURGbUJJcmE5YkpsMVZ2REZnNVhwWlBsa3JWbG9GYzFvYW9ldFh0dHJTU0tBTDNRM2VGdDFQNi1UY1RNTkxpUkpvX3NCeXlsNHhvZE9v?oc=5",
+      "title": "जयपुर में हुआ जेन –जी सम्मान और अखिल भारतीय कवि सम्मेलन का आयोजन",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOZS1tMVNXeEoyc0xvVUhLdDItSThpVVRPeDZRbVNaX1NJeEU2V01sU05wUzJROUl0eWtCNWFQMHhzR0FZN045TXltZmRkWFpnMTVUUU9mT3Ewb2Z2cDFhaExhSDN2bGVCczluVm43SlB4SVpFQnhGSi1vYVA0RnBHYjhCZUd1ekNSQmhKb1NkdUVsYURnVWc?oc=5",
       "when": ""
     }
   ],
   "render_version": "11",
   "run_log": [
+    {
+      "at": "2026-12-06T23:20:06.936405+00:00",
+      "calls": 5,
+      "lead": "जयपुर पुलिस ने तीन स्पा सेंटरों में एक साथ छापा मारकर 24 लोगों को हिरासत में लिया",
+      "lead_id": "cd03dfbfc14d",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "writer"
+        },
+        {
+          "reason": "only 2 sourced facts survived",
+          "sentence": "",
+          "stage": "fixer"
+        }
+      ],
+      "seconds": 229,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 5.1,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "सफाई कर्मचारी भर्ती में फर्जीवाड़े को लेकर प्रदर्शन, SOG-ACB से जांच का आश्वासन",
+        "तीन स्पा सेंटरों में पुलिस की एक साथ दबिश, 14 महिलाएं समेत 24 लोग हिरासत में"
+      ]
+    },
     {
       "at": "2026-12-06T18:14:06.942838+00:00",
       "calls": 4,
@@ -1678,42 +1637,10 @@
       "tried": [
         "मुहाना थाने का फरार कांस्टेबल सुरेश चन्द चौधरी चार महीने बाद एसीबी के हत्थे चढ़ा: 20 हजार…"
       ]
-    },
-    {
-      "at": "2026-11-27T19:38:31.021909+00:00",
-      "calls": 4,
-      "lead": "जौनपुर में ग्राम रोजगार सेवकों ने विधानसभा घेराव की चेतावनी दी, प्रशासन की प्रतिक्रिया पर…",
-      "lead_id": "c9f6ddedf231",
-      "outcome": "kept",
-      "reason": "write-up asserts an uncited number (09)",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (09)",
-          "sentence": "27 नवंबर 2026 को शाम 6:09 बजे, संभल में एक रोडवेज बस ने सरकारी अस्पताल से दवाई लेकर पैदल घर लौट रहे एक बुजुर्ग को कुचल दिया, जिससे उसकी मृत्यु हो गई।",
-          "stage": "writer"
-        },
-        {
-          "reason": "write-up asserts an uncited number (09)",
-          "sentence": "27 नवंबर 2026 को शाम 6:09 बजे, संभल में एक रोडवेज बस ने सरकारी अस्पताल से दवाई लेकर पैदल घर लौट रहे एक बुजुर्ग को कुचल दिया, जिससे उसकी मृत्यु हो गई।",
-          "stage": "fixer"
-        }
-      ],
-      "seconds": 145,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 9.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "संभल में रोडवेज बस ने बुजुर्ग को कुचला, मौत: सरकारी अस्पताल से दवाई लेकर पैदल घर लौट रहे…"
-      ]
     }
   ],
   "schema": 1,
   "seen": {
-    "001b9dbdcec8": "2026-11-29T18:15:51.769639+00:00",
     "004ab5e80cf3": "2026-12-01T10:48:26.723768+00:00",
     "0060e3612e8d": "2026-12-06T17:04:49.452906+00:00",
     "0074af6355ad": "2026-12-06T13:02:53.491124+00:00",
@@ -1757,6 +1684,7 @@
     "02b050f0eaf1": "2026-12-03T11:26:07.029415+00:00",
     "02b173853e4c": "2026-12-02T08:55:12.691600+00:00",
     "02be56f8d55b": "2026-12-05T09:46:03.893338+00:00",
+    "02ebd6b97aa0": "2026-12-06T23:20:06.936405+00:00",
     "02f610dd4959": "2026-12-04T09:10:28.336926+00:00",
     "02faf763a30b": "2026-11-30T10:33:54.201039+00:00",
     "0315fb366351": "2026-12-02T08:55:12.691600+00:00",
@@ -1783,6 +1711,7 @@
     "0492edbca732": "2026-12-02T08:55:12.691600+00:00",
     "04957e1eb74d": "2026-11-30T08:05:59.745116+00:00",
     "04979ed250d2": "2026-11-30T08:05:59.745116+00:00",
+    "04a181d13fd2": "2026-12-06T23:20:06.936405+00:00",
     "04a450f34c73": "2026-12-06T06:54:01.223083+00:00",
     "04b549dd8393": "2026-11-30T00:04:35.805780+00:00",
     "04bf72e67043": "2026-12-03T13:49:29.883449+00:00",
@@ -1810,6 +1739,7 @@
     "062bfe49ec90": "2026-12-01T10:48:26.723768+00:00",
     "0648b2e642e5": "2026-11-30T10:33:54.201039+00:00",
     "06652050ae70": "2026-12-01T12:13:15.821723+00:00",
+    "069fb0453ff5": "2026-12-06T23:20:06.936405+00:00",
     "06a640c8fbb2": "2026-12-05T00:55:35.766722+00:00",
     "06bf5f53eb04": "2026-11-30T21:21:15.038720+00:00",
     "06d4191ce81c": "2026-12-03T13:49:29.883449+00:00",
@@ -1824,6 +1754,7 @@
     "07ca9544c2d7": "2026-12-02T11:17:47.543518+00:00",
     "07ec53f00205": "2026-12-04T09:18:21.302046+00:00",
     "08116e59f588": "2026-12-04T09:18:21.302046+00:00",
+    "081814e54312": "2026-12-06T23:20:06.936405+00:00",
     "08231fa9249a": "2026-12-06T17:04:49.452906+00:00",
     "082f80507e4b": "2026-12-01T10:48:26.723768+00:00",
     "0839b468bcbd": "2026-11-30T08:05:59.745116+00:00",
@@ -1849,6 +1780,7 @@
     "09dd4e6b7714": "2026-12-02T08:55:12.691600+00:00",
     "09f19f3fc6c5": "2026-12-06T13:02:53.491124+00:00",
     "09fb02b9931e": "2026-12-03T11:26:07.029415+00:00",
+    "0a6969b41e81": "2026-12-06T23:20:06.936405+00:00",
     "0a6d9d4b1c4d": "2026-12-06T01:14:08.642666+00:00",
     "0a7ae8f4c4b7": "2026-12-02T08:55:12.691600+00:00",
     "0a846eee6854": "2026-12-06T09:27:56.283062+00:00",
@@ -2079,6 +2011,7 @@
     "1c2801401cff": "2026-12-05T09:46:03.893338+00:00",
     "1c4379657b79": "2026-12-04T18:00:51.726192+00:00",
     "1c67a9775668": "2026-12-05T09:46:03.893338+00:00",
+    "1c7e1d74aa28": "2026-12-06T23:20:06.936405+00:00",
     "1c85e7b1ed7d": "2026-11-30T21:21:15.038720+00:00",
     "1c8b58a3219f": "2026-12-06T06:54:01.223083+00:00",
     "1c8f9585d57f": "2026-12-05T17:56:39.805773+00:00",
@@ -2154,7 +2087,6 @@
     "20b858754416": "2026-12-01T12:13:15.821723+00:00",
     "20dd46880049": "2026-12-03T16:49:00.168939+00:00",
     "20efc5b76602": "2026-12-04T09:10:28.336926+00:00",
-    "20f57d1b8626": "2026-11-29T18:15:51.769639+00:00",
     "210b43834c51": "2026-12-05T09:00:05.299723+00:00",
     "211e554c267b": "2026-12-04T09:10:28.336926+00:00",
     "21211af32edb": "2026-11-30T00:44:50.155202+00:00",
@@ -2243,7 +2175,6 @@
     "265c55fefaeb": "2026-11-30T08:05:59.745116+00:00",
     "2660bd06c139": "2026-12-02T08:55:12.691600+00:00",
     "2675cebd256c": "2026-12-04T18:00:51.726192+00:00",
-    "2680639ccfec": "2026-11-29T18:15:51.769639+00:00",
     "268766f4ab9e": "2026-12-02T11:17:47.543518+00:00",
     "26c85f0155d3": "2026-11-30T21:21:15.038720+00:00",
     "26c94dce12ca": "2026-12-06T01:14:08.642666+00:00",
@@ -2403,7 +2334,6 @@
     "30ac1da8097f": "2026-11-30T21:21:15.038720+00:00",
     "30d1995dfae4": "2026-12-01T10:48:26.723768+00:00",
     "30d4e4f24e8d": "2026-12-06T01:14:08.642666+00:00",
-    "3108a740bfbd": "2026-11-29T18:15:51.769639+00:00",
     "3130cbb5ef98": "2026-12-05T09:00:05.299723+00:00",
     "316091864e28": "2026-11-30T21:21:15.038720+00:00",
     "3165160a2a00": "2026-12-01T10:48:26.723768+00:00",
@@ -2537,7 +2467,6 @@
     "3c3d5ffa5212": "2026-12-05T18:57:39.745236+00:00",
     "3c403f36b806": "2026-12-04T09:10:28.336926+00:00",
     "3c4dffa548d6": "2026-12-03T11:26:07.029415+00:00",
-    "3c5453e8a998": "2026-11-29T18:15:51.769639+00:00",
     "3c5e230b5779": "2026-11-30T21:21:15.038720+00:00",
     "3c78fe0a213b": "2026-12-04T18:00:51.726192+00:00",
     "3c7934ca6c24": "2026-12-04T18:21:34.047882+00:00",
@@ -2587,7 +2516,6 @@
     "3fa4c5d5418c": "2026-12-04T09:10:28.336926+00:00",
     "3fac9fef3b1d": "2026-11-30T08:05:59.745116+00:00",
     "3fd73d2ff2ca": "2026-12-04T18:21:34.047882+00:00",
-    "3ffbe17126ff": "2026-11-29T18:15:51.769639+00:00",
     "400706299b04": "2026-12-03T11:26:07.029415+00:00",
     "400dee7efbd3": "2026-12-02T08:55:12.691600+00:00",
     "401cbf4bab4a": "2026-11-30T21:21:15.038720+00:00",
@@ -2658,7 +2586,6 @@
     "45a2553419b3": "2026-12-04T09:18:21.302046+00:00",
     "45ad372bcd57": "2026-12-02T08:55:12.691600+00:00",
     "45b84b4d5107": "2026-12-05T00:55:35.766722+00:00",
-    "45db2c7d16b8": "2026-11-29T18:15:51.769639+00:00",
     "45e762f21e30": "2026-11-30T08:05:59.745116+00:00",
     "45efc928b784": "2026-12-06T09:27:56.283062+00:00",
     "45f1c53aced1": "2026-12-05T09:00:05.299723+00:00",
@@ -2701,10 +2628,12 @@
     "485ed18b5108": "2026-12-02T08:55:12.691600+00:00",
     "4865f40b00fd": "2026-12-03T11:26:07.029415+00:00",
     "4879d5aa9192": "2026-12-02T11:17:47.543518+00:00",
+    "4879ee518dc9": "2026-12-06T23:20:06.936405+00:00",
     "487b974317e7": "2026-12-05T09:00:05.299723+00:00",
     "488ad22e2891": "2026-11-30T21:21:15.038720+00:00",
     "48908a21beab": "2026-12-05T17:56:39.805773+00:00",
     "48973303fc2d": "2026-12-06T06:54:01.223083+00:00",
+    "48ae988805ee": "2026-12-06T23:20:06.936405+00:00",
     "48b4119b15da": "2026-12-05T18:57:39.745236+00:00",
     "48bccabbbaeb": "2026-11-30T08:05:59.745116+00:00",
     "48bfa2a5ea7b": "2026-12-05T09:46:03.893338+00:00",
@@ -2720,6 +2649,7 @@
     "4930a19958aa": "2026-12-01T10:48:26.723768+00:00",
     "4931d8eaf67b": "2026-12-06T09:27:56.283062+00:00",
     "4935dc40373e": "2026-12-05T17:56:39.805773+00:00",
+    "4960270b1f62": "2026-12-06T23:20:06.936405+00:00",
     "49ad973084ab": "2026-12-04T18:00:51.726192+00:00",
     "49ccd0a3f209": "2026-12-03T11:26:07.029415+00:00",
     "49e1c5a7d1fa": "2026-12-06T06:54:01.223083+00:00",
@@ -2861,6 +2791,7 @@
     "54d8f4ac3de5": "2026-12-03T11:26:07.029415+00:00",
     "54e3c5abca11": "2026-12-05T17:56:39.805773+00:00",
     "54ece99d150b": "2026-12-03T11:26:07.029415+00:00",
+    "551b58103fe8": "2026-12-06T23:20:06.936405+00:00",
     "5520b9d55863": "2026-12-01T10:48:26.723768+00:00",
     "5528b5296a98": "2026-12-04T18:00:51.726192+00:00",
     "5539de84a15a": "2026-12-01T10:48:26.723768+00:00",
@@ -3072,6 +3003,7 @@
     "6504fd3a4d88": "2026-11-30T21:21:15.038720+00:00",
     "6507a0797c5f": "2026-12-06T13:02:53.491124+00:00",
     "6533dfadeb6a": "2026-11-30T10:33:54.201039+00:00",
+    "6540259f8258": "2026-12-06T23:20:06.936405+00:00",
     "65407c18dff1": "2026-12-04T18:00:51.726192+00:00",
     "654213bee877": "2026-12-01T12:13:15.821723+00:00",
     "65423aeca07c": "2026-12-05T01:21:48.550165+00:00",
@@ -3130,6 +3062,7 @@
     "692daacb9444": "2026-12-01T12:13:15.821723+00:00",
     "6938a7bcb9db": "2026-12-03T16:49:00.168939+00:00",
     "6946adf3fa8c": "2026-12-01T12:13:15.821723+00:00",
+    "6950f22a4c9c": "2026-12-06T23:20:06.936405+00:00",
     "69564780639a": "2026-12-04T09:10:28.336926+00:00",
     "695d8e1a0ba7": "2026-11-30T00:04:35.805780+00:00",
     "6965cb55a85b": "2026-12-05T17:56:39.805773+00:00",
@@ -3193,6 +3126,7 @@
     "6d679942265e": "2026-12-04T09:10:28.336926+00:00",
     "6d67d3fa09bf": "2026-11-30T21:21:15.038720+00:00",
     "6d83c678e0c7": "2026-12-06T06:54:01.223083+00:00",
+    "6d84c894e93e": "2026-12-06T23:20:06.936405+00:00",
     "6d92b64196ea": "2026-12-04T18:21:34.047882+00:00",
     "6daadadd0a06": "2026-12-06T17:04:49.452906+00:00",
     "6dc1b7b19926": "2026-11-30T08:05:59.745116+00:00",
@@ -3235,7 +3169,6 @@
     "70cbdc9d1af7": "2026-12-03T11:26:07.029415+00:00",
     "70ccade052a5": "2026-12-01T10:48:26.723768+00:00",
     "70d27608baa8": "2026-12-02T08:55:12.691600+00:00",
-    "70da96ca4d6f": "2026-11-29T18:15:51.769639+00:00",
     "70e2ec3f9063": "2026-12-02T08:55:12.691600+00:00",
     "70e36ff7b5b1": "2026-12-03T11:26:07.029415+00:00",
     "7115e5d12884": "2026-11-30T21:21:15.038720+00:00",
@@ -3394,7 +3327,6 @@
     "7cffb6a42898": "2026-12-03T11:26:07.029415+00:00",
     "7d011300ecbd": "2026-12-04T09:10:28.336926+00:00",
     "7d0e774425bf": "2026-12-05T17:56:39.805773+00:00",
-    "7d0e9aa9b692": "2026-11-29T18:15:51.769639+00:00",
     "7d3e98fccc9c": "2026-12-05T00:55:35.766722+00:00",
     "7d45680ed997": "2026-12-03T11:26:07.029415+00:00",
     "7db6bcb41a25": "2026-12-02T08:55:12.691600+00:00",
@@ -3434,7 +3366,6 @@
     "7ff0c1740c91": "2026-11-30T21:21:15.038720+00:00",
     "7ffaa51e5323": "2026-11-30T10:33:54.201039+00:00",
     "8066627ff488": "2026-12-05T17:56:39.805773+00:00",
-    "807c3ca185fa": "2026-11-29T18:15:51.769639+00:00",
     "808967fbe5ee": "2026-12-02T08:55:12.691600+00:00",
     "80b5971bd63a": "2026-12-06T13:02:53.491124+00:00",
     "80bdb9fc8674": "2026-12-03T11:26:07.029415+00:00",
@@ -3503,7 +3434,6 @@
     "8496d3ae77ca": "2026-12-03T11:26:07.029415+00:00",
     "84998cc5728a": "2026-12-06T18:14:06.942838+00:00",
     "849b0406d05b": "2026-12-01T12:13:15.821723+00:00",
-    "849efd0f0123": "2026-11-29T18:15:51.769639+00:00",
     "84bd62970964": "2026-12-03T11:26:07.029415+00:00",
     "84c16fd72094": "2026-11-30T08:05:59.745116+00:00",
     "84dc4880bbe3": "2026-11-30T23:40:16.409123+00:00",
@@ -3516,7 +3446,6 @@
     "8516a0279c35": "2026-12-03T16:49:00.168939+00:00",
     "851a7885171a": "2026-12-06T09:27:56.283062+00:00",
     "851e6a81f703": "2026-11-30T10:33:54.201039+00:00",
-    "853032099ec5": "2026-11-29T18:15:51.769639+00:00",
     "8533c2ffa581": "2026-12-02T08:55:12.691600+00:00",
     "8558931cba50": "2026-12-04T18:00:51.726192+00:00",
     "855c4ab19587": "2026-12-05T17:56:39.805773+00:00",
@@ -3543,7 +3472,6 @@
     "87a945cfb290": "2026-12-04T09:10:28.336926+00:00",
     "87aad28a88cd": "2026-12-04T09:10:28.336926+00:00",
     "87c37f7c90e9": "2026-12-05T09:46:03.893338+00:00",
-    "87cf4c77f1ba": "2026-11-29T18:15:51.769639+00:00",
     "87cf8deae979": "2026-11-30T21:21:15.038720+00:00",
     "87df53257e34": "2026-12-03T13:49:29.883449+00:00",
     "87edbc0fe97e": "2026-12-06T17:04:49.452906+00:00",
@@ -3599,9 +3527,11 @@
     "8b2414026fe3": "2026-11-30T08:05:59.745116+00:00",
     "8b32cc2107c6": "2026-12-06T01:14:08.642666+00:00",
     "8b4d9ee668b4": "2026-11-30T08:05:59.745116+00:00",
+    "8b4faaeaa1a2": "2026-12-06T23:20:06.936405+00:00",
     "8b6888b9e316": "2026-12-06T07:07:24.799948+00:00",
     "8b6de75609b3": "2026-12-01T10:48:26.723768+00:00",
     "8b73124417c7": "2026-11-30T21:21:15.038720+00:00",
+    "8b99f1070ff4": "2026-12-06T23:20:06.936405+00:00",
     "8ba5fdfc7924": "2026-12-03T11:26:07.029415+00:00",
     "8be183fc4036": "2026-12-03T11:26:07.029415+00:00",
     "8bed12e3a3ca": "2026-11-30T21:21:15.038720+00:00",
@@ -3620,7 +3550,6 @@
     "8d749ede5858": "2026-12-04T09:10:28.336926+00:00",
     "8d7eebc39c1c": "2026-12-05T09:00:05.299723+00:00",
     "8d8a66d5d01c": "2026-11-30T21:21:15.038720+00:00",
-    "8d8d605b132f": "2026-11-29T18:15:51.769639+00:00",
     "8da6447b9ece": "2026-12-04T09:10:28.336926+00:00",
     "8dac04439138": "2026-12-04T09:10:28.336926+00:00",
     "8dae190c4b90": "2026-11-30T21:21:15.038720+00:00",
@@ -3685,7 +3614,6 @@
     "919f4b52f6b1": "2026-12-03T11:26:07.029415+00:00",
     "91c89366d3c2": "2026-12-02T08:55:12.691600+00:00",
     "91d218c4794a": "2026-12-03T16:49:00.168939+00:00",
-    "91d2653cfcb9": "2026-11-29T18:15:51.769639+00:00",
     "91e571dabdfe": "2026-12-06T13:02:53.491124+00:00",
     "922717871bee": "2026-12-06T13:02:53.491124+00:00",
     "9229bd0de6c4": "2026-12-03T11:26:07.029415+00:00",
@@ -3730,6 +3658,7 @@
     "960a5eaa7332": "2026-12-02T08:55:12.691600+00:00",
     "962456c825c4": "2026-11-30T21:21:15.038720+00:00",
     "962e63a97b5e": "2026-12-06T00:00:32.113778+00:00",
+    "9630a64efb23": "2026-12-06T23:20:06.936405+00:00",
     "9648348035e4": "2026-12-05T00:55:35.766722+00:00",
     "965e15be68ac": "2026-12-03T13:49:29.883449+00:00",
     "9670105e0d3b": "2026-12-06T01:14:08.642666+00:00",
@@ -3836,7 +3765,6 @@
     "9e7eca390152": "2026-12-04T18:00:51.726192+00:00",
     "9e945b7cf18b": "2026-12-04T09:10:28.336926+00:00",
     "9e99ffe9b4d7": "2026-12-04T09:10:28.336926+00:00",
-    "9eaa369ec142": "2026-11-29T18:15:51.769639+00:00",
     "9eb18284113d": "2026-12-04T18:21:34.047882+00:00",
     "9eb1da2f6110": "2026-12-06T06:54:01.223083+00:00",
     "9ec66973f86b": "2026-12-04T18:21:34.047882+00:00",
@@ -3920,7 +3848,6 @@
     "a525f1296022": "2026-12-03T11:26:07.029415+00:00",
     "a548ae18f157": "2026-12-02T08:55:12.691600+00:00",
     "a5613e9c15fe": "2026-12-02T11:17:47.543518+00:00",
-    "a57d27489f79": "2026-11-29T18:15:51.769639+00:00",
     "a58005c45ab0": "2026-12-05T17:56:39.805773+00:00",
     "a593c3372b6b": "2026-12-03T11:26:07.029415+00:00",
     "a5c8eeef7f8f": "2026-11-30T08:05:59.745116+00:00",
@@ -3933,7 +3860,6 @@
     "a68ec90ac592": "2026-12-02T08:55:12.691600+00:00",
     "a69a91f9ac07": "2026-12-05T17:56:39.805773+00:00",
     "a69f3d5d99ff": "2026-12-03T11:26:07.029415+00:00",
-    "a6b5546b86fe": "2026-11-29T18:15:51.769639+00:00",
     "a6cb8b122021": "2026-12-03T11:26:07.029415+00:00",
     "a6d710685897": "2026-12-05T17:56:39.805773+00:00",
     "a6ef5307eb69": "2026-12-05T09:00:05.299723+00:00",
@@ -4010,6 +3936,7 @@
     "ac71f3857569": "2026-12-03T16:49:00.168939+00:00",
     "ac7c9fd6cf40": "2026-12-05T00:55:35.766722+00:00",
     "ac929bc4cca2": "2026-12-04T09:10:28.336926+00:00",
+    "ac933b940837": "2026-12-06T23:20:06.936405+00:00",
     "acbd80b04110": "2026-12-02T11:17:47.543518+00:00",
     "ace090671532": "2026-12-05T09:00:05.299723+00:00",
     "ace461afe486": "2026-12-06T13:02:53.491124+00:00",
@@ -4098,7 +4025,6 @@
     "b37e12186c02": "2026-12-06T09:27:56.283062+00:00",
     "b37e520f72a0": "2026-12-06T13:02:53.491124+00:00",
     "b39b39566b92": "2026-12-05T09:00:05.299723+00:00",
-    "b3be041c8c4e": "2026-11-29T18:15:51.769639+00:00",
     "b3c1209c9042": "2026-11-30T21:21:15.038720+00:00",
     "b3c49b38dcf7": "2026-12-03T11:26:07.029415+00:00",
     "b3dac181c9bc": "2026-11-30T00:04:35.805780+00:00",
@@ -4295,6 +4221,7 @@
     "c24705e898aa": "2026-12-06T06:54:01.223083+00:00",
     "c29533d6ae97": "2026-12-04T18:00:51.726192+00:00",
     "c2cc53a062c1": "2026-12-03T11:26:07.029415+00:00",
+    "c2e6baa39b87": "2026-12-06T23:20:06.936405+00:00",
     "c2f1dca0a985": "2026-12-05T17:56:39.805773+00:00",
     "c2f37e35d01f": "2026-11-30T21:21:15.038720+00:00",
     "c2f61c829f50": "2026-11-30T10:33:54.201039+00:00",
@@ -4352,7 +4279,6 @@
     "c649efa60934": "2026-12-02T11:17:47.543518+00:00",
     "c64e40da2ef3": "2026-11-30T21:21:15.038720+00:00",
     "c65135feda7a": "2026-12-02T08:55:12.691600+00:00",
-    "c655272ffb8f": "2026-11-29T18:15:51.769639+00:00",
     "c65a27c490ec": "2026-12-03T11:26:07.029415+00:00",
     "c65f7bfd4903": "2026-12-02T08:55:12.691600+00:00",
     "c667295ceee1": "2026-12-04T09:10:28.336926+00:00",
@@ -4403,10 +4329,11 @@
     "c9854e5c4bae": "2026-12-02T11:17:47.543518+00:00",
     "c99983ad8c8c": "2026-11-30T10:33:54.201039+00:00",
     "c99b9bab08a3": "2026-12-03T11:26:07.029415+00:00",
+    "c9bb80cf9a77": "2026-12-06T23:20:06.936405+00:00",
+    "ca02b619cc08": "2026-12-06T23:20:06.936405+00:00",
     "ca0651249c2b": "2026-12-04T18:00:51.726192+00:00",
     "ca13bbb97364": "2026-12-06T06:54:01.223083+00:00",
     "ca1f07c59ce2": "2026-12-02T11:17:47.543518+00:00",
-    "ca26932d6634": "2026-11-29T18:15:51.769639+00:00",
     "ca3573cd93b6": "2026-12-05T09:00:05.299723+00:00",
     "ca45c7f50e46": "2026-12-03T11:26:07.029415+00:00",
     "ca6e74c4464f": "2026-12-05T09:00:05.299723+00:00",
@@ -4491,6 +4418,7 @@
     "cfa9478cfd3d": "2026-12-04T09:18:21.302046+00:00",
     "cfea35f42361": "2026-12-05T17:56:39.805773+00:00",
     "cffe7fc1d0ed": "2026-12-03T11:26:07.029415+00:00",
+    "d0042e848523": "2026-12-06T23:20:06.936405+00:00",
     "d006879728dd": "2026-12-04T18:00:51.726192+00:00",
     "d02e0e3de1b2": "2026-12-04T09:10:28.336926+00:00",
     "d030086948be": "2026-11-30T08:05:59.745116+00:00",
@@ -4794,6 +4722,7 @@
     "e55673bff54a": "2026-12-03T11:26:07.029415+00:00",
     "e56ca85a4754": "2026-11-30T10:33:54.201039+00:00",
     "e599f96ad60d": "2026-12-04T09:10:28.336926+00:00",
+    "e5b2edb9c86f": "2026-12-06T23:20:06.936405+00:00",
     "e5bd035a8dc1": "2026-12-04T09:10:28.336926+00:00",
     "e5c797f56b58": "2026-12-05T00:55:35.766722+00:00",
     "e5d8f190d72e": "2026-12-04T09:10:28.336926+00:00",
@@ -4816,6 +4745,7 @@
     "e71cb6fda6a7": "2026-11-30T23:40:16.409123+00:00",
     "e7426f2e75c1": "2026-12-01T12:13:15.821723+00:00",
     "e755417f15ee": "2026-12-04T18:00:51.726192+00:00",
+    "e78561290b54": "2026-12-06T23:20:06.936405+00:00",
     "e7886893f75b": "2026-12-04T09:10:28.336926+00:00",
     "e7aa5cf40a71": "2026-12-06T06:54:01.223083+00:00",
     "e7afec8b65da": "2026-12-04T09:10:28.336926+00:00",
@@ -4828,6 +4758,7 @@
     "e82fdb69a2fc": "2026-12-04T09:10:28.336926+00:00",
     "e8303801f90b": "2026-12-05T09:00:05.299723+00:00",
     "e84bc1bd9703": "2026-12-05T09:00:05.299723+00:00",
+    "e8791e3ae6f8": "2026-12-06T23:20:06.936405+00:00",
     "e87e39fd51c9": "2026-12-04T09:10:28.336926+00:00",
     "e89947ddc545": "2026-12-03T16:49:00.168939+00:00",
     "e8a56c8266e9": "2026-12-01T12:13:15.821723+00:00",
@@ -4858,8 +4789,8 @@
     "e9fea52b36b9": "2026-12-03T11:26:07.029415+00:00",
     "ea2ef23c169a": "2026-11-30T10:33:54.201039+00:00",
     "ea2f42733403": "2026-12-04T09:10:28.336926+00:00",
+    "ea34974d734a": "2026-12-06T23:20:06.936405+00:00",
     "ea4e87edc5b7": "2026-12-04T09:10:28.336926+00:00",
-    "ea5ae3bb94b7": "2026-11-29T18:15:51.769639+00:00",
     "ea6f4c574dcd": "2026-12-06T06:54:01.223083+00:00",
     "ea96ef9a790d": "2026-12-04T09:10:28.336926+00:00",
     "ea9bcf163c65": "2026-11-30T10:33:54.201039+00:00",
@@ -4872,7 +4803,6 @@
     "eafa04ca2343": "2026-12-01T10:48:26.723768+00:00",
     "eb0aa0437385": "2026-12-06T13:02:53.491124+00:00",
     "eb2dd10bb98c": "2026-11-30T21:21:15.038720+00:00",
-    "eb4d77af6451": "2026-11-29T18:15:51.769639+00:00",
     "eb4d8c9c1aa9": "2026-12-02T08:55:12.691600+00:00",
     "eb521ae5447c": "2026-12-01T10:48:26.723768+00:00",
     "eb52577653d7": "2026-12-01T10:48:26.723768+00:00",
@@ -5002,7 +4932,6 @@
     "f3500f184837": "2026-12-03T16:49:00.168939+00:00",
     "f376bd9845d1": "2026-12-01T10:48:26.723768+00:00",
     "f39494333147": "2026-12-04T09:10:28.336926+00:00",
-    "f39b5c2cbb3b": "2026-11-29T18:15:51.769639+00:00",
     "f3a84d6ae6e3": "2026-12-03T11:26:07.029415+00:00",
     "f3b944d75625": "2026-12-02T08:55:12.691600+00:00",
     "f3d3d55e8a0d": "2026-11-30T08:05:59.745116+00:00",
@@ -5105,6 +5034,7 @@
     "fb620f955f12": "2026-12-04T09:10:28.336926+00:00",
     "fb712cbe41f8": "2026-12-03T16:49:00.168939+00:00",
     "fb82e86c8f44": "2026-12-06T09:27:56.283062+00:00",
+    "fb896e06191a": "2026-12-06T23:20:06.936405+00:00",
     "fb92ef71660c": "2026-12-06T17:04:49.452906+00:00",
     "fb943e1bdc4d": "2026-12-05T19:10:48.892678+00:00",
     "fbb0584e232c": "2026-11-30T08:05:59.745116+00:00",
@@ -5153,10 +5083,118 @@
     "ff886d6aba51": "2026-12-03T11:26:07.029415+00:00",
     "ff9da88dc210": "2026-12-03T11:26:07.029415+00:00",
     "ffa4b922d67f": "2026-12-06T17:04:49.452906+00:00",
+    "ffa5364883ff": "2026-12-06T23:20:06.936405+00:00",
     "ffc7855a68cf": "2026-12-05T17:56:39.805773+00:00",
     "ffcdde978883": "2026-12-02T11:17:47.543518+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "oversight",
+      "developments": [
+        {
+          "at": "2026-12-06T14:53:40+00:00",
+          "date_label": "6 दिसंबर, शाम 8:23 बजे",
+          "key": "f249bb01df13",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने दोबारा बताया कि हाईकोर्ट की सुनवाई को फेसबुक पर लाइव किया गया और युवक को अवमानना नोटिस भेजा गया"
+        },
+        {
+          "at": "2026-12-06T03:09:16+00:00",
+          "date_label": "6 दिसंबर, सुबह 8:39 बजे",
+          "key": "772b60bea7ce",
+          "source_hi": "दैनिक भास्कर",
+          "text": "अवमानना नोटिस जारी होने के बाद मोहित ने अपील दायर करने की संभावना जताई"
+        },
+        {
+          "at": "2026-12-06T03:09:16+00:00",
+          "date_label": "6 दिसंबर, सुबह 8:39 बजे",
+          "key": "9ad05a55beec",
+          "source_hi": "दैनिक भास्कर",
+          "text": "दैनिक भास्कर ने रिपोर्ट किया कि केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग हुई और युवक को अवमानना नोटिस मिला"
+        },
+        {
+          "at": "2026-12-05T05:27:23+00:00",
+          "date_label": "5 दिसंबर, सुबह 10:57 बजे",
+          "key": "00fb65acc76b",
+          "source_hi": "अमर उजाला",
+          "text": "अमर उजाला ने बताया कि हाईकोर्ट की कार्यवाही को फेसबुक पर लाइव करना पड़ा भारी और वीडियो हटाने के आदेश जारी हुए"
+        },
+        {
+          "at": "2026-12-05T02:52:40+00:00",
+          "date_label": "5 दिसंबर, सुबह 8:22 बजे",
+          "key": "5d0a6a681046",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पहली रिपोर्ट 5 दिसंबर 2026 को राजस्थान पत्रिका ने दी, जिसमें कोर्ट की लाइव स्ट्रीमिंग को अनधिकृत बताया गया"
+        },
+        {
+          "at": "2026-12-05T02:52:08+00:00",
+          "date_label": "5 दिसंबर, सुबह 8:22 बजे",
+          "key": "56bb098ff5d1",
+          "source_hi": "पत्रिका",
+          "text": "पत्रिका ने हाईकोर्ट की कार्यवाही को फेसबुक‑इंस्टाग्राम पर लाइव किया"
+        },
+        {
+          "at": "2026-12-04T15:35:17+00:00",
+          "date_label": "4 दिसंबर, रात 9:05 बजे",
+          "key": "1903a690b764",
+          "source_hi": "दैनिक भास्कर",
+          "text": "कोर्ट ने युवक को अवमानना नोटिस भेजा और मेटा‑यूट्यूब को वीडियो हटाने का आदेश दिया"
+        },
+        {
+          "at": "2026-12-04T14:43:53+00:00",
+          "date_label": "4 दिसंबर, शाम 8:13 बजे",
+          "key": "a6a376cbf48a",
+          "source_hi": "हिन्दुस्थान समाचार",
+          "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा केवल सुनवाई के रिकॉर्डिंग तक सीमित है, सार्वजनिक प्रसारण नहीं"
+        },
+        {
+          "at": "2026-12-04T14:43:53+00:00",
+          "date_label": "4 दिसंबर, शाम 8:13 बजे",
+          "key": "9052e5e698ea",
+          "source_hi": "हिन्दुस्थान समाचार",
+          "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा का मतलब लाइव स्ट्रीमिंग की अनुमति नहीं है"
+        }
+      ],
+      "headline": "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव करना पड़ा, युवक को अवमानना नोटिस जारी",
+      "id": "e7eb0a584b05",
+      "led_from": "2026-12-06T18:14:06.942838+00:00",
+      "led_to": "2026-12-06T23:20:06.936405+00:00",
+      "severity": 3,
+      "words": [
+        "अनुमति",
+        "अवमानना",
+        "आदेश",
+        "इंस्टाग्राम",
+        "करना",
+        "कार्यवाही",
+        "केस",
+        "कोर्ट",
+        "जारी",
+        "नोटिस",
+        "पड़ा",
+        "फेसबुक",
+        "भारी",
+        "भेजा",
+        "मतलब",
+        "मीडिया",
+        "मेटा",
+        "युवक",
+        "यूट्यूब",
+        "लाइव",
+        "वीडियो",
+        "वीसी",
+        "संज्ञान",
+        "सुनवाई",
+        "सुविधा",
+        "सोशल",
+        "स्ट्रीमिंग",
+        "स्वतः",
+        "हटान",
+        "हटाने",
+        "हाईकोर्ट"
+      ]
+    },
     {
       "against_state": true,
       "beat": "bribery",
@@ -5378,29 +5416,6 @@
     {
       "against_state": true,
       "beat": "oversight",
-      "developments": [
-        {
-          "at": "2026-12-06T03:09:16+00:00",
-          "date_label": "6 दिसंबर, सुबह 8:39 बजे",
-          "key": "772b60bea7ce",
-          "source_hi": "दैनिक भास्कर",
-          "text": "अवमानना नोटिस जारी होने के बाद मोहित ने अपील दायर करने की संभावना जताई"
-        },
-        {
-          "at": "2026-12-05T02:52:40+00:00",
-          "date_label": "5 दिसंबर, सुबह 8:22 बजे",
-          "key": "5d0a6a681046",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पहली रिपोर्ट 5 दिसंबर 2026 को राजस्थान पत्रिका ने दी, जिसमें कोर्ट की लाइव स्ट्रीमिंग को अनधिकृत बताया गया"
-        },
-        {
-          "at": "2026-12-04T14:43:53+00:00",
-          "date_label": "4 दिसंबर, शाम 8:13 बजे",
-          "key": "a6a376cbf48a",
-          "source_hi": "हिन्दुस्थान समाचार",
-          "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा केवल सुनवाई के रिकॉर्डिंग तक सीमित है, सार्वजनिक प्रसारण नहीं"
-        }
-      ],
       "headline": "राजस्थान हाईकोर्ट ने अनधिकृत लाइव स्ट्रीमिंग पर युवक को अवमानना नोटिस जारी",
       "id": "e18ef00508b3",
       "led_from": "2026-12-06T07:25:57.565508+00:00",
@@ -6748,15 +6763,6 @@
       "led_from": "2026-11-06T23:04:18.539107+00:00",
       "led_to": "2026-11-06T23:29:56.773158+00:00",
       "severity": 4
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "भीलवाड़ा में एसीबी ने 50 हजार रुपये की रिश्वत लेते दलाल को गिरफ्तार किया, शिक्षा विभाग के अधिकारी भी जांच के दायरे में",
-      "id": "0c116861ce8e",
-      "led_from": "2026-11-06T09:18:50.785032+00:00",
-      "led_to": "2026-11-06T23:04:18.539107+00:00",
-      "severity": 9
     }
   ]
 }
