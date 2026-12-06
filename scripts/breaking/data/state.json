@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-06T07:07:24.799948+00:00",
-  "feed_hash": "d0fb4fc223a43ff7",
+  "checked_at": "2026-12-06T07:25:57.565508+00:00",
+  "feed_hash": "d55556ff9e36405f",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 849,
+      "ok": 850,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 849,
+      "ok": 850,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1099,
+      "ok": 1100,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 849,
+      "ok": 850,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1099,
+      "ok": 1100,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 791,
+      "ok": 792,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 795,
+      "ok": 796,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-06T07:07:24.800405+00:00",
+      "last_ok": "2026-12-06T07:25:57.565908+00:00",
       "note": "",
-      "ok": 1100,
+      "ok": 1101,
       "streak": 0
     },
     "zee-raj": {
@@ -283,242 +283,125 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-06T06:54:01.223083+00:00",
+  "generated_at": "2026-12-06T07:25:57.565508+00:00",
   "last_snapshot_date": "2026-12-05",
   "lead": {
     "accountability_questions": [
-      "क्या एसीबी की इस कार्रवाई में सभी संबंधित अधिकारियों को उचित प्रक्रिया के तहत जांच का अधिकार मिला है?",
-      "क्या पुलिस आयुक्तालय ने इस मामले में रिमांड की शर्तों और सुरक्षा उपायों की पारदर्शिता सुनिश्चित की है?",
-      "क्या राज्य सरकार ने भ्रष्टाचार निरोधक ब्यूरो की कार्यवाही की निगरानी के लिए कोई विशेष समिति बनायी है?"
+      "क्या हाईकोर्ट की सूचना‑प्रकाशन नीति में लाइव स्ट्रीमिंग की अनुमति स्पष्ट रूप से निर्धारित है?",
+      "क्या न्यायालय के वीसी उपयोग के नियमों की निगरानी कौन करेगा?",
+      "क्या इस प्रकार की अवमानना कार्रवाई के बाद न्यायिक प्रक्रिया में किसी प्रकार की देरी हुई है?"
     ],
     "against_state": true,
-    "analysis": "राजस्थान पत्रिका के अनुसार, राजस्थान के भीलवाड़ा में सुभाषनगर थाना प्रभारी कैलाश बिश्नोई (एसएचओ) और रीडर नरेश चौधरी पर 1.25 करोड़ रुपये की रिश्वत लेने का आरोप लगा है। भ्रष्टाचार निरोधक ब्यूरो (एसीबी) ने 5 दिसंबर को दोनों को कड़ी सुरक्षा के साथ कोर्ट में पेश किया, जैसा कि कई समाचार स्रोतों ने बताया। इस कार्रवाई में एसीबी की बड़ी कार्रवाई को उजागर किया गया, जिसमें 5 करोड़ की मांग की बात भी उल्लेखित है। अब मामला कोर्ट में है, जबकि पुलिस ने आरोपियों को रिमांड पर ले लिया है। आगे की सुनवाई और जांच के परिणामों पर नजर रखनी होगी।",
-    "beat": "corruption",
+    "analysis": "राजस्थान हाईकोर्ट के न्यायाधीश अनूप कुमार ढंढ ने सोशल मीडिया पर कोर्ट की सुनवाई की अनधिकृत लाइव स्ट्रीमिंग करने वाले युवक मोहित के खिलाफ स्वत: संज्ञान लेकर अवमानना याचिका दायर की। यह कार्रवाई हाईकोर्ट ने 4 दिसंबर से 6 दिसंबर 2026 तक विभिन्न स्रोतों में रिपोर्ट की, जहाँ विभिन्न प्लेटफ़ॉर्म पर स्ट्रीमिंग की अनुमति न मिलने पर न्यायिक प्रक्रिया की शुद्धता की रक्षा के लिए कदम उठाए गए। अब मामला न्यायालय में आगे बढ़ रहा है, जबकि स्ट्रीमिंग के कानूनी दायरे और न्यायालय की सूचना‑प्रकाशन नीति पर चर्चा जारी है।",
+    "beat": "oversight",
     "developments": [
       {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "19c6008d9d1d",
+        "at": "2026-12-06T03:09:16+00:00",
+        "date_label": "6 दिसंबर, सुबह 8:39 बजे",
+        "key": "772b60bea7ce",
+        "source_hi": "दैनिक भास्कर",
+        "text": "अवमानना नोटिस जारी होने के बाद मोहित ने अपील दायर करने की संभावना जताई"
+      },
+      {
+        "at": "2026-12-05T02:52:40+00:00",
+        "date_label": "5 दिसंबर, सुबह 8:22 बजे",
+        "key": "5d0a6a681046",
         "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने दोनों पुलिस अधिकारियों को कड़ी सुरक्षा में कोर्ट में पेश किया"
+        "text": "पहली रिपोर्ट 5 दिसंबर 2026 को राजस्थान पत्रिका ने दी, जिसमें कोर्ट की लाइव स्ट्रीमिंग को अनधिकृत बताया गया"
       },
       {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "7c9ab0b1484c",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "रिश्वत के दावे को सवा करोड़ रुपए बताया गया"
-      },
-      {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "66ad226af232",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने दोनों आरोपियों को कड़ी सुरक्षा में कोर्ट में पेश किया"
-      },
-      {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "d9922bc8d28f",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "रिश्वत का लेन‑देन सवा करोड़ रुपये के आसपास का बताया गया"
-      },
-      {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "4689359856a6",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने दोनों अधिकारियों को कड़ी सुरक्षा में कोर्ट में पेश किया और जेल भेजा"
-      },
-      {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "8a8acdab81fb",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने पहले भी कई ट्रैप कार्रवाई की हैं, पर यह सबसे बड़ी वित्तीय राशि वाली है"
-      },
-      {
-        "at": "2026-12-05T16:34:05+00:00",
-        "date_label": "5 दिसंबर, रात 10:04 बजे",
-        "key": "c85b7c837abe",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "राजस्थान पत्रिका ने बताया कि दोनों को कड़ी सुरक्षा के साथ कोर्ट में पेश किया गया"
-      },
-      {
-        "at": "2026-12-05T07:34:28+00:00",
-        "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
-        "key": "913039a54887",
-        "source_hi": "दैनिक भास्कर हिन्दी",
-        "text": "एसएचओ और कांस्टेबल को 1.25 करोड़ रुपए की रिश्वत लेने के आरोप में गिरफ्तार कर जेल भेजा गया"
-      },
-      {
-        "at": "2026-12-05T07:34:28+00:00",
-        "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
-        "key": "85920a7c21e0",
-        "source_hi": "दैनिक भास्कर हिन्दी",
-        "text": "एसएचओ और कांस्टेबल को गिरफ्तार कर जेल भेजा गया"
-      },
-      {
-        "at": "2026-12-05T07:34:28+00:00",
-        "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
-        "key": "26cf235c4cb6",
-        "source_hi": "दैनिक भास्कर हिन्दी",
-        "text": "दैनिक भास्कर हिन्दी ने बताया कि एसएचओ और कांस्टेबल को गिरफ्तार किया गया"
-      },
-      {
-        "at": "2026-12-04T17:06:07+00:00",
-        "date_label": "4 दिसंबर, रात 10:36 बजे",
-        "key": "e3ce1dc80b2a",
-        "source_hi": "",
-        "text": "एसीबी ने गिरफ्तार किए गए अधिकारियों को जेल में भेजा और जाँच जारी रखी"
-      },
-      {
-        "at": "2026-12-04T16:24:18+00:00",
-        "date_label": "4 दिसंबर, रात 9:54 बजे",
-        "key": "abb1dfdfdfb0",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "भिलवाड़ा में एसीबी ने पहले भी कई ट्रैप कार्रवाई की हैं, पर यह सबसे बड़ी वित्तीय राशि वाली है"
-      },
-      {
-        "at": "2026-12-04T16:24:18+00:00",
-        "date_label": "4 दिसंबर, रात 9:54 बजे",
-        "key": "b462419ba76a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "भिलवाड़ा में एसीबी ने अब तक की सबसे बड़ी वित्तीय राशि वाली ट्रैप कार्रवाई की"
-      },
-      {
-        "at": "2026-12-04T16:17:00+00:00",
-        "date_label": "4 दिसंबर, रात 9:47 बजे",
-        "key": "fced13da9167",
-        "source_hi": "",
-        "text": "जाँच में पता चला कि आरोपी ने 5 करोड़ रुपये की अतिरिक्त रिश्वत की मांग की थी"
+        "at": "2026-12-04T14:43:53+00:00",
+        "date_label": "4 दिसंबर, शाम 8:13 बजे",
+        "key": "a6a376cbf48a",
+        "source_hi": "हिन्दुस्थान समाचार",
+        "text": "हाईकोर्ट ने स्पष्ट किया कि वीसी की सुविधा केवल सुनवाई के रिकॉर्डिंग तक सीमित है, सार्वजनिक प्रसारण नहीं"
       }
     ],
     "general": false,
-    "headline": "भीलवाड़ा में एसीबी ने सुभाषनगर एसएचओ और रीडर को 1.25 करोड़ की रिश्वत लेने के आरोप में गिरफ्तार किया",
-    "id": "f55306bd3694",
+    "headline": "राजस्थान हाईकोर्ट ने अनधिकृत लाइव स्ट्रीमिंग पर युवक को अवमानना नोटिस जारी",
+    "id": "e18ef00508b3",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4
+          1
         ],
-        "text": "सुभाषनगर एसएचओ कैलाश बिश्नोई और रीडर नरेश चौधरी पर 1.25 करोड़ रुपये की रिश्वत लेने का आरोप"
+        "text": "न्यायाधीश अनूप कुमार ढंढ ने स्वत: संज्ञान लेकर अवमानना याचिका दायर की"
       },
       {
         "evidence_ids": [
           0,
-          3
+          1
         ],
-        "text": "भ्रष्टाचार निरोधक ब्यूरो (एसीबी) ने दोनों को कड़ी सुरक्षा के साथ कोर्ट में पेश किया"
+        "text": "युवक मोहित ने कोर्ट की सुनवाई को फेसबुक, इंस्टाग्राम सहित अन्य सोशल मीडिया पर लाइव स्ट्रीम किया"
       },
       {
         "evidence_ids": [
-          3
+          2
         ],
-        "text": "एसीबी ने 5 करोड़ रुपये की रिश्वत की मांग का भी उल्लेख किया"
+        "text": "हाईकोर्ट ने कहा कि वीसी की सुविधा का मतलब लाइव स्ट्रीमिंग की अनुमति नहीं है"
       },
       {
         "evidence_ids": [
-          0,
-          1,
-          2,
-          3,
-          4
+          0
         ],
-        "text": "गिरफ्तारी 5 दिसंबर 2026 को हुई, विभिन्न स्रोतों ने अलग‑अलग समय पर रिपोर्ट किया"
+        "text": "अवमानना नोटिस जारी करने की सूचना दैनिक भास्कर ने 6 दिसंबर 2026 को प्रकाशित की"
       }
     ],
-    "newest_evidence_at": "2026-12-05T16:34:05+00:00",
-    "severity": 10,
+    "newest_evidence_at": "2026-12-06T03:09:16+00:00",
+    "severity": 5,
     "sources": [
       {
-        "outlet": "राजस्थान पत्रिका",
+        "outlet": "दैनिक भास्कर",
         "summary": "",
-        "title": "भीलवाड़ा रिश्वत कांड : ‘चोर आया- चोर आया..’ कड़ी सुरक्षा में सीआई-रीडर कोर्ट में पेश, एसीबी ने रिमांड पर लिया",
-        "url": "https://www.patrika.com/bhilwara-news/bhilwara-bribery-case-ci-reader-one-day-acb-remand-21137179",
-        "when": "5 दिसंबर, रात 10:04 बजे"
+        "title": "केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग की, युवक को अवमानना नोटिस",
+        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxONjdOVE5mZEZOZUl1Q092YVBmV0kwRF90TDdOeDZzWWpXOWpVRHUzekd1MzY3SDkyMnhQOFVTWVJBQWNNcldHTTBKMjdNWURuNGJLWEZkZHFEalNtRk1fMjduM3U0SGJCWFYydkZCWjE5cERzWkVUZXBQakRMbzNUcEM3Q2lZQ3hILWJRaVpSOXBnTlYxdng2Uk0zRDR3ODR1MGxTZGRUSU9UTlhXUFhaS2JxOVAtS1hOQmVGMC1mSFZxcjF0Q205LVBxMC15Nm1Sb1dQMGY2bDFJOXltTktFa1dfRENmeTgyY2prLTBnM3liRXBCQzYzZ2tpTFdhRnE0a1BF0gGIAkFVX3lxTE5taDhWZDBQRTJyOXFjRXhWa3NGMTJyRHFDNlpteERYQm5ETkhqcEppWTZyQXItZngtRDFBeXZvQV9GMDVhd253U3NmRHdKSExCWHJ4eDg1UTBkdmVnczdHeFd5bXY1UGZ6SF84X2d0bFM1eTM3SjU3cVF0djFFV0pUS1p4d2ViaEg1YVhaOHhkVEdyM1kwY1Fpdk96N25ISW9ESHJ2TXRyVDA2SVdrLUFfV053T0NLRTRWQXh0SE9JbzlWMVQ3TG5mV0NHbkFrTmo1VDRjeTREMDJIaGF5X00zWkpkd3hiSWRYYWZlZGhhOFFsX1lsX1F5RzQ1R010aHRibTExUjRFUQ?oc=5",
+        "when": "6 दिसंबर, सुबह 8:39 बजे"
       },
       {
-        "outlet": "दैनिक भास्कर हिन्दी",
-        "summary": "दैनिक भास्कर हिन्दी ने बताया कि एसएचओ कैलाश बिश्नोई और रीडर नरेश चौधरी को गिरफ्तार किया गया।",
-        "title": "राजस्थान भीलवाड़ा में 1.25 करोड़ रुपए की रिश्वत लेने के आरोप में एसएचओ और कांस्टेबल गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQcGRBdDFKTTZWYS1DNEFoZHlVTVRQNWZGeF9XVm9LOFpGcXBoaVJQOC1iVFdLa1pkQkN6RUN1dmctR1M0ODVvc2JMTHlCZ0dkMnM1anM3Q09HMUxDYjBEbkZpYmNHaXJIWmYzSVpMN1YzbWdtT2tGVDdYb3Z1dlZQeExWTlBQVXlMNHV0dkpmTFp2SzZiODRoX3ZTeEpOUkoxdlhhZVAyOWZHRGJtam93ZnNuaVM4aG5sdGhvSkJET1d4VDhuQkE?oc=5",
-        "when": "5 दिसंबर, दोपहर 1:04 बजे"
-      },
-      {
-        "outlet": "",
+        "outlet": "हिन्दुस्थान समाचार",
         "summary": "",
-        "title": "5 करोड़ रिश्वत की मांग, सवा करोड़ लेते रंगें हाथ पकडे गए थाना प्रभारी और रीडर, राजस्थान में एसीबी की बड़ी कार्रवाई",
-        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQZFcyVk8xaFZoa2owSHVTN0tWSDI1aG1vdG9DdGdYc2NfSkxnaFFHVjBHUElLdTdNaHVOVnNhSmtXREpWSWhub2FNZUpxamFYWTkydEoyY19PN3lyTmc1Qk0yX3FrMXc5dTlSVjdNZDhxZXFZWUNaSDJPbU5KSHlhckVfSWh5WjBVZERzM0hTUk9sX2E0QVNiUC0xQVo3MUEtOFhZNWdfZTU4X3czSlhNVE1tbWhzSWYyX0pvOTM1ajBxVFZ0TTBpcFAyaVVwRGIxT0ozcXpHWVY3X0ExbWQw?oc=5",
-        "when": "5 दिसंबर, सुबह 9:18 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "",
-        "title": "राजस्थान में एसीबी की बड़ी कार्रवाई : भीलवाड़ा के सुभाषनगर एसएचओ कैलाश बिश्नोई और रीडर कांस्टेबल नरेश चौधरी 1.25 करोड़ रुपये की रिश्वत लेते गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNNl91WXd1UV80ekNvZEFTZ2VXNkRIUGhuaERvNWpwR0w0VXhqaTFSVmRLMmZuRkljVnpZUHhOUEloRGFVanBkTWNya1VIa0xKd3dHZmdBMk1xeWVFal9yWC1tMG5oelhEUEc1WndGZnNqMGc3REJTZlAtNV8zcVdvZnZuN09vTnRPakljaGhHVzBpbzN5NlFaalNaTXBUR0pIZXhFOU9jaTNyczhlMnJCV1pSaTdVaUhDS3g1UDJtbU5TNHlIOTM3T21UZXV4eWdyQkdXNVFsb1dNMF9yYnJjRDMxWjRGVU5ma2VDS0Y5RkFWaXdNXzV3alF0cWRseU9iNUh5alRLM29LVTJmNVdHNA?oc=5",
-        "when": "4 दिसंबर, रात 9:41 बजे"
+        "title": "वीसी की सुविधा का मतलब लाइव स्ट्रीमिंग की अनुमति नहीं, युवक को अवमानना नोटिस जारी",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQmlybVdYdXQ4aC15d2NBWnNLOWFoekpSeE9EUFdxQ1duQUlIVUs4cGt4R1dsWW9nRmdhZ0RnWUJYMXJvREd2VlNxQXhFU1VBSjlxQlhxTEZzU2h6VnNPVWNFSmdmcWxTeUdYbDZfM1N6eDJfQUFGTUV0WVU0UEdyYVRZUXpuNG5USlE?oc=5",
+        "when": "4 दिसंबर, शाम 8:13 बजे"
       }
     ],
-    "started_at": "2026-12-06T06:54:01.223083+00:00",
-    "what_next": "अगले हफ्ते कोर्ट में आगे की सुनवाई निर्धारित है; एसीबी की विस्तृत जांच रिपोर्ट की प्रतीक्षा है।",
+    "started_at": "2026-12-06T07:25:57.565508+00:00",
+    "what_next": "अगले सप्ताह हाईकोर्ट में मोहित की अपील की सुनवाई निर्धारित है; इस पर नज़र रखें।",
     "words": [
-      "acb",
-      "bhilwara",
-      "bribery",
-      "आया",
-      "आरोप",
-      "एक्शन",
-      "एसएचओ",
-      "एसीबी",
-      "कड़ी",
-      "करोड़",
-      "कांड",
-      "कांस्टेबल",
-      "कार्रवाई",
-      "कैलाश",
+      "अनधिकृत",
+      "अनुमति",
+      "अनूप",
+      "अन्य",
+      "अवमानना",
+      "इंस्टाग्राम",
+      "कुमार",
+      "केस",
       "कोर्ट",
-      "क्लर्क",
-      "गिरफ्तार",
-      "चोर",
-      "चौधरी",
-      "टीम",
-      "थाना",
-      "थानाधिकारी",
-      "नरेश",
-      "पकडे",
-      "पेश",
-      "प्रभारी",
-      "फिर",
-      "बड़ा",
-      "बड़ी",
-      "बिश्नोई",
-      "भीलवाड़ा",
-      "मांग",
+      "जारी",
+      "ढंढ",
+      "नोटिस",
+      "न्यायाधीश",
+      "प्लेटफॉर्म",
+      "फेसबुक",
+      "मतलब",
       "मामले",
-      "रंगें",
-      "रिमांड",
-      "रिश्वत",
-      "रीडर",
-      "रुपए",
-      "रुपये",
-      "लेते",
-      "लेने",
-      "सवा",
-      "सीआई",
-      "सुभाषनगर",
-      "सुरक्षा",
-      "हजार",
-      "हरियाणा",
-      "हाथ"
+      "मीडिया",
+      "युवक",
+      "लाइव",
+      "वाले",
+      "वीसी",
+      "संज्ञान",
+      "सहित",
+      "सुनवाई",
+      "सुविधा",
+      "सोशल",
+      "स्ट्रीमिंग",
+      "स्वत",
+      "हाईकोर्ट"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-06T06:54:01.223083+00:00",
+    "fetched_at": "2026-12-06T07:25:57.565508+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -535,50 +418,63 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि केस की सुनवाई को लाइव स्ट्रीम किया गया, जिससे एक युवक को अवमानना नोटिस मिला।",
-      "title": "केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग की, युवक को अवमानना नोटिस",
-      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxONjdOVE5mZEZOZUl1Q092YVBmV0kwRF90TDdOeDZzWWpXOWpVRHUzekd1MzY3SDkyMnhQOFVTWVJBQWNNcldHTTBKMjdNWURuNGJLWEZkZHFEalNtRk1fMjduM3U0SGJCWFYydkZCWjE5cERzWkVUZXBQakRMbzNUcEM3Q2lZQ3hILWJRaVpSOXBnTlYxdng2Uk0zRDR3ODR1MGxTZGRUSU9UTlhXUFhaS2JxOVAtS1hOQmVGMC1mSFZxcjF0Q205LVBxMC15Nm1Sb1dQMGY2bDFJOXltTktFa1dfRENmeTgyY2prLTBnM3liRXBCQzYzZ2tpTFdhRnE0a1BF0gGIAkFVX3lxTE5taDhWZDBQRTJyOXFjRXhWa3NGMTJyRHFDNlpteERYQm5ETkhqcEppWTZyQXItZngtRDFBeXZvQV9GMDVhd253U3NmRHdKSExCWHJ4eDg1UTBkdmVnczdHeFd5bXY1UGZ6SF84X2d0bFM1eTM3SjU3cVF0djFFV0pUS1p4d2ViaEg1YVhaOHhkVEdyM1kwY1Fpdk96N25ISW9ESHJ2TXRyVDA2SVdrLUFfV053T0NLRTRWQXh0SE9JbzlWMVQ3TG5mV0NHbkFrTmo1VDRjeTREMDJIaGF5X00zWkpkd3hiSWRYYWZlZGhhOFFsX1lsX1F5RzQ1R010aHRibTExUjRFUQ?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "outlet": "",
       "summary": "",
-      "title": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि रिश्वत के आरोपी को एक दिन की पुलिस रिमांड में भेजा गया।",
-      "url": "https://timesofindia.indiatimes.com/city/jaipur/bribery-accused-sent-to-1-day-police-remand/articleshow/136488875.cms",
+      "title": "श्रीकृष्ण जन्मस्थान-शाही ईदगाह मामला: मथुरा में गंगाजल चढ़ाने की कोशिश",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSEx2R09kSlhCdHpwWkJaSTQxcTVYM0Y2Zjg1OXVyZVoyTFd1QnpBTDFqT3pOVzJvUHBab0J2MWQ3ZE5UbWUzR1BjTGRCM0hzWUhGSDBkaUFReld0bFNsZ0M2SlpXWjhyd2JGTnNmU256Z1pUWGQ0UkZhbVJXY2Z6WS1CMm1TemlNZ1lVLU1wSVlmR2hhSEhmcUVJeV9lRkdqb2xnU3VkMFRVemJ5eHNkTkJ4em5USDlvYkZaYlRwd1RjUdIBzAFBVV95cUxPXzhTSmZxQXhFYkJ0ai1zbFd6bldTZlNSZTBwM3MwNkZiRmN2RGljYWpTaU9jOXJLNGxxZU1IX3V2ZGZmWnU5eUJObkpzaDVBbGNTNklfNUxLRktsSVpDTGppekxZSWNUVzVkV19yV1dJOXhFb1hzWHNrZ3BWbnllcl9BeDM2TDBHMzRQVml2a1hPTW5kMW01YU9oSVJMb0JNa2JGOXU4ZHNwb1F5RkhnWkR6cDNwbDhOQ01lXzFOd0JrdG5aWEREaVA2RUk?oc=5",
       "when": ""
     },
     {
       "outlet": "पत्रिका",
-      "summary": "पत्रिका ने बताया कि कांग्रेस ने चुनाव जीत के बाद शक्ति प्रदर्शन किया, जिसमें खरगे ने भाजपा पर तीखा हमला किया।",
+      "summary": "",
       "title": "शिवदासपुरा: पंचायत चुनाव जीत के बाद कांग्रेस का शक्ति प्रदर्शन",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeHNVcXlFcmp6NndOYnhlRGpsZFYyYlRMeFlnOVM1eldHeTBVTGNHbkE3bEc2d2hsaERQcE8zVXpQZS1EaWMwLTZXb01YZTJ4ei1BOHFkTE0zTm9vVG9CdWRINHFBS255Vkl5SHM4UmFNVEx1MG5iS25fNkZKZy1QbUdvUEFXMVRSMXpNOTI0QkczOFlWOW12TWRMa9IBoAFBVV95cUxNbDkzZGRXQmRVWG9LZnpDazc3NTFlMWc0b1JDcUl1NF9EX0JPVnhhLVRUcURMbXFmOVRramxseEpzbW1QU1U3cWxjNFJ3QlZRaW5uTTZBNUFENjB0QWphQ3dyVm96S0hLejhIbEFERDIwOWt5dmFYcHhBb0lnNFE4S0kyVVE0bGkzdnM2UTFCeDBCYXFfdWpLM0JfdEFYLUF2?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "भास्करहिंदी ने रिपोर्ट किया कि कारसेवा में भाग लेने वाले लोगों को पुलिस ने हिरासत में लिया।",
-      "title": "पोलिस ने कारसेवा को हिरासत में लिया",
+      "summary": "",
+      "title": "हमें भगवान श्रीकृष्ण के चरणों में गंगा जल चढ़ाने दिया जाए",
       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNM1ZaemxIc1ZJVjhwTzBLQ3ZCeG5DekNieWhwZF8yM1JpMTZqS2loYVpKYVRGWC0yV05jYldmWUM3aEd1YWdrZE5qUW1qNk05RW1HT3JndFVRSkZDbXpYdHJrM1hTUlctdG9BX3FqTVVwajVlc05wNjVwa0ZYajVkM3lpX1NobVNvb05Wdk92ek83SHZ4TThGNGp6LXBjR3JKLXk2d3NlX2ZPejhtRTFNSEhfd0c4MlN3RkQzVUMwc19sa3FJRmM1QVlTR1VURlF4SGEtNjNyMHVEeUwzMU9HZmxyLW9XcXpaMmF5WUFPS0hJTUlFOWhvemQ0ZU1kenQ3X1BVUnRB?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "मथुरा में कार सेवा को लेकर हाई अलर्ट",
+      "title": "मथुरा में कार सेवा को लेकर हाई अलर्ट, पुलिस तैनात",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZUttQ1NuYUhmTlYtcmZWNGRzcVFpYXRzZm5yRWt1TWE5Y3o1UUFVV1libGk0Z19SNEpqSkRtS1psWmdJeDU0VkxIRk9hTV9udGVQVmdseGJnVTQ3aFNhaGgwVzZoLVZ6N2pQaUtxYmp3TzZsdGNSVER0RVluZFk3SHRmNElrOV9TbWJkeVg0eE9uNWNZeF9BeDM0SEJuOXIzLXNQNnhoUl9qQ1lXcVhEOHFTTUhZcVFFQ2N3Y3YyVmwxTmlh0gHKAUFVX3lxTE10LURQUGZSTUpXM2tKWUo0U3B0N216Z0t3ZGNFMEkwd0I5X0ZPVlFKM1laQ1oxUUZtSk5kYUI5Q0F5RGQ2N0hOSkpZNTA2dlNkMnlDU01IVWFNRVBRVHVoVFM4cDZCTlNzN3VERmNheFZkNnBKdFFvZHFQWTJZWi1vdUViOHpiekNDYkNkRlhwUFlBSW4wV2FhTlhfdl8wbmp1cDZyZFFEakViM2VzRUQ4aTRadkZ3ekRCNkVWbk9NXzJWZGJSdUVRYXc?oc=5",
       "when": ""
     },
     {
-      "outlet": "अजीत कुमार",
-      "summary": "अजीत कुमार ने रिपोर्ट किया कि जैसलमेर में सीमेंट प्लांट में मजदूर की मौत के बाद हंगामा हुआ।",
-      "title": "जैसलमेर में सीमेंट प्लांट में मजदूर की मौत के बाद हंगामा",
-      "url": "https://www.abplive.com/states/rajasthan/jaisalmer-tense-situation-one-laborer-died-after-dispute-jk-cement-plant-located-in-parewar-3223666",
+      "outlet": "",
+      "summary": "",
+      "title": "जैसलमेर के सीमेंट प्लांट में मजदूर की मौ/त के बाद बढ़ा तनाव",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbjFTOXo3dEE1eWZpOXNHNVNubm9IRjh2N3M4YWJTcUJHdWVob3d5clRRaXE3SUFjUjRhUkdPd240cXBVWXU1bkxvNm1rd2VMcEh6ZTQ1aUxpZUJ0U3FuR0M0OUc2QlBTQl9vc3ozSWFBQ0pYYW5ZenlJODZIODlCOGFreHlTWE1idWlzYWdpY1FlbUpzVWs0ZkJHZm1YdllOYW01SlY1NGJfMVdNMUNxaG1Ib3M5S1RzQzJj0gG-AUFVX3lxTE13ZWdBX1U5NFd1OWs4VzVaU1ZOMDU3T1Fydno3TlFjbHd6ME5pZzFrajVERXh1ZjN0T0ZIV2dPUDRUOHFOMDc4bnB4NDB2eC1aSDRlWV9PX25xZTJDc0JwV0hBcVY2dGN4eDlHS1dZcDNyWnpUV1ZTMWx0OU8zYzNsS3FrdlYzQTd4eW53X1pvN2xXSWpFTzl5ZzZMYUtHZHBpY000c2VvUERxYzQtODFyQmRrQjd4Q0FTbkhIaXc?oc=5",
       "when": ""
     }
   ],
   "render_version": "10",
   "run_log": [
+    {
+      "at": "2026-12-06T07:25:57.565508+00:00",
+      "calls": 3,
+      "lead": "राजस्थान हाईकोर्ट ने अनधिकृत लाइव स्ट्रीमिंग पर युवक को अवमानना नोटिस जारी",
+      "lead_id": "e18ef00508b3",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 92,
+      "trend": {
+        "ai": null,
+        "code": true,
+        "final": true,
+        "hours_led": 0.5,
+        "why": "no AI verdict — code check: new development: जब्त"
+      },
+      "tried": [
+        "केस सुनवाई की सोशल मीडिया पर लाइव स्ट्रीमिंग की, युवक को अवमानना नोटिस"
+      ]
+    },
     {
       "at": "2026-12-06T07:07:24.799948+00:00",
       "calls": 4,
@@ -1768,26 +1664,6 @@
       "tried": [
         "झारखंड विधानसभा के 2 दिवसीय विशेष सत्र का समापन: विपक्ष के वॉकआउट के बीच एमएमडीआर संशोधन…"
       ]
-    },
-    {
-      "at": "2026-11-26T23:47:57.703424+00:00",
-      "calls": 3,
-      "lead": "जयपुर पुलिस ने पीसीआर वाहन में शराब पीते युवाओं की वीडियो पर जांच शुरू की",
-      "lead_id": "2de87ccff765",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 97,
-      "trend": {
-        "ai": true,
-        "code": false,
-        "final": true,
-        "hours_led": 8.0,
-        "why": "AI said trending; code disagrees (only English reports to compare; activity says not trending) but the story is young"
-      },
-      "tried": [
-        "Jaipur police probe viral video of youths drinking in PCR vehicle"
-      ]
     }
   ],
   "schema": 1,
@@ -2547,6 +2423,7 @@
     "35deddeee970": "2026-12-02T08:55:12.691600+00:00",
     "36109b4c6fd2": "2026-12-05T19:10:48.892678+00:00",
     "363dd83fea2f": "2026-12-01T12:13:15.821723+00:00",
+    "365c92680e6a": "2026-12-06T07:25:57.565508+00:00",
     "366390c6e1c1": "2026-12-04T09:10:28.336926+00:00",
     "3681e4b015e4": "2026-12-06T01:14:08.642666+00:00",
     "36841d3a7b3c": "2026-12-01T10:48:26.723768+00:00",
@@ -3523,6 +3400,7 @@
     "7f9644c21051": "2026-12-01T10:48:26.723768+00:00",
     "7fa226ff7c53": "2026-12-02T11:17:47.543518+00:00",
     "7fbb26f0350b": "2026-11-30T21:21:15.038720+00:00",
+    "7fcefb29fac7": "2026-12-06T07:25:57.565508+00:00",
     "7feb9923291d": "2026-12-05T00:55:35.766722+00:00",
     "7ff0c1740c91": "2026-11-30T21:21:15.038720+00:00",
     "7ffaa51e5323": "2026-11-30T10:33:54.201039+00:00",
@@ -3935,6 +3813,7 @@
     "9eb18284113d": "2026-12-04T18:21:34.047882+00:00",
     "9eb1da2f6110": "2026-12-06T06:54:01.223083+00:00",
     "9ec66973f86b": "2026-12-04T18:21:34.047882+00:00",
+    "9ed2a56f5c97": "2026-12-06T07:25:57.565508+00:00",
     "9ed322f97ec7": "2026-11-29T17:44:46.320740+00:00",
     "9edc0570e6d5": "2026-11-29T08:41:08.023023+00:00",
     "9edc88c8665a": "2026-12-03T13:49:29.883449+00:00",
@@ -3942,6 +3821,7 @@
     "9ef49a42ac42": "2026-12-05T09:00:05.299723+00:00",
     "9efaf9a8672c": "2026-12-04T18:00:51.726192+00:00",
     "9f000e305c6a": "2026-12-04T09:10:28.336926+00:00",
+    "9f0cb4da1610": "2026-12-06T07:25:57.565508+00:00",
     "9f17478f3774": "2026-12-06T06:54:01.223083+00:00",
     "9f23525e370b": "2026-12-05T00:55:35.766722+00:00",
     "9f6f57ee20b0": "2026-12-02T08:55:12.691600+00:00",
@@ -4247,6 +4127,7 @@
     "b7b7a785165c": "2026-12-03T11:26:07.029415+00:00",
     "b7b8593432a5": "2026-12-06T00:00:32.113778+00:00",
     "b7c8f3b99a57": "2026-12-04T18:00:51.726192+00:00",
+    "b7d45706fbf6": "2026-12-06T07:25:57.565508+00:00",
     "b7da1a0c271b": "2026-12-03T16:49:00.168939+00:00",
     "b7e97ce253b6": "2026-12-03T11:26:07.029415+00:00",
     "b7eaf216ddd5": "2026-12-05T17:56:39.805773+00:00",
@@ -4372,6 +4253,7 @@
     "c144080cd28a": "2026-12-05T18:57:39.745236+00:00",
     "c147cce8a80c": "2026-12-02T11:17:47.543518+00:00",
     "c155d664627c": "2026-12-05T09:00:05.299723+00:00",
+    "c15748e012fc": "2026-12-06T07:25:57.565508+00:00",
     "c16defe27e4f": "2026-12-04T18:00:51.726192+00:00",
     "c18a80870c41": "2026-11-30T21:21:15.038720+00:00",
     "c1c1b5077c5e": "2026-11-29T08:41:08.023023+00:00",
@@ -4703,6 +4585,7 @@
     "d9364177f642": "2026-12-01T10:48:26.723768+00:00",
     "d942050cafa6": "2026-11-30T21:21:15.038720+00:00",
     "d963963b286f": "2026-12-06T06:54:01.223083+00:00",
+    "d9758c71c9dc": "2026-12-06T07:25:57.565508+00:00",
     "d98bc5f00c6b": "2026-12-06T06:54:01.223083+00:00",
     "d9bfccc9d02d": "2026-12-04T18:00:51.726192+00:00",
     "d9f76236ee03": "2026-11-30T21:21:15.038720+00:00",
@@ -5219,6 +5102,7 @@
     "fc5d893903ce": "2026-12-01T10:48:26.723768+00:00",
     "fc644df17ef4": "2026-12-06T01:14:08.642666+00:00",
     "fc9a8ea45068": "2026-12-03T11:26:07.029415+00:00",
+    "fca5a31a8372": "2026-12-06T07:25:57.565508+00:00",
     "fcaa776fb39e": "2026-11-30T08:05:59.745116+00:00",
     "fcac07ef55a8": "2026-12-04T09:18:21.302046+00:00",
     "fcb100aba26e": "2026-12-05T17:56:39.805773+00:00",
@@ -5260,6 +5144,165 @@
     "ffcdde978883": "2026-12-02T11:17:47.543518+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "19c6008d9d1d",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने दोनों पुलिस अधिकारियों को कड़ी सुरक्षा में कोर्ट में पेश किया"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "7c9ab0b1484c",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "रिश्वत के दावे को सवा करोड़ रुपए बताया गया"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "66ad226af232",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने दोनों आरोपियों को कड़ी सुरक्षा में कोर्ट में पेश किया"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "d9922bc8d28f",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "रिश्वत का लेन‑देन सवा करोड़ रुपये के आसपास का बताया गया"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "4689359856a6",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने दोनों अधिकारियों को कड़ी सुरक्षा में कोर्ट में पेश किया और जेल भेजा"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "8a8acdab81fb",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "एसीबी ने पहले भी कई ट्रैप कार्रवाई की हैं, पर यह सबसे बड़ी वित्तीय राशि वाली है"
+        },
+        {
+          "at": "2026-12-05T16:34:05+00:00",
+          "date_label": "5 दिसंबर, रात 10:04 बजे",
+          "key": "c85b7c837abe",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "राजस्थान पत्रिका ने बताया कि दोनों को कड़ी सुरक्षा के साथ कोर्ट में पेश किया गया"
+        },
+        {
+          "at": "2026-12-05T07:34:28+00:00",
+          "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
+          "key": "913039a54887",
+          "source_hi": "दैनिक भास्कर हिन्दी",
+          "text": "एसएचओ और कांस्टेबल को 1.25 करोड़ रुपए की रिश्वत लेने के आरोप में गिरफ्तार कर जेल भेजा गया"
+        },
+        {
+          "at": "2026-12-05T07:34:28+00:00",
+          "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
+          "key": "85920a7c21e0",
+          "source_hi": "दैनिक भास्कर हिन्दी",
+          "text": "एसएचओ और कांस्टेबल को गिरफ्तार कर जेल भेजा गया"
+        },
+        {
+          "at": "2026-12-05T07:34:28+00:00",
+          "date_label": "5 दिसंबर, दोपहर 1:04 बजे",
+          "key": "26cf235c4cb6",
+          "source_hi": "दैनिक भास्कर हिन्दी",
+          "text": "दैनिक भास्कर हिन्दी ने बताया कि एसएचओ और कांस्टेबल को गिरफ्तार किया गया"
+        },
+        {
+          "at": "2026-12-04T17:06:07+00:00",
+          "date_label": "4 दिसंबर, रात 10:36 बजे",
+          "key": "e3ce1dc80b2a",
+          "source_hi": "",
+          "text": "एसीबी ने गिरफ्तार किए गए अधिकारियों को जेल में भेजा और जाँच जारी रखी"
+        },
+        {
+          "at": "2026-12-04T16:24:18+00:00",
+          "date_label": "4 दिसंबर, रात 9:54 बजे",
+          "key": "abb1dfdfdfb0",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "भिलवाड़ा में एसीबी ने पहले भी कई ट्रैप कार्रवाई की हैं, पर यह सबसे बड़ी वित्तीय राशि वाली है"
+        },
+        {
+          "at": "2026-12-04T16:24:18+00:00",
+          "date_label": "4 दिसंबर, रात 9:54 बजे",
+          "key": "b462419ba76a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "भिलवाड़ा में एसीबी ने अब तक की सबसे बड़ी वित्तीय राशि वाली ट्रैप कार्रवाई की"
+        },
+        {
+          "at": "2026-12-04T16:17:00+00:00",
+          "date_label": "4 दिसंबर, रात 9:47 बजे",
+          "key": "fced13da9167",
+          "source_hi": "",
+          "text": "जाँच में पता चला कि आरोपी ने 5 करोड़ रुपये की अतिरिक्त रिश्वत की मांग की थी"
+        }
+      ],
+      "headline": "भीलवाड़ा में एसीबी ने सुभाषनगर एसएचओ और रीडर को 1.25 करोड़ की रिश्वत लेने के आरोप में गिरफ्तार किया",
+      "id": "f55306bd3694",
+      "led_from": "2026-12-06T06:54:01.223083+00:00",
+      "led_to": "2026-12-06T07:25:57.565508+00:00",
+      "severity": 10,
+      "words": [
+        "acb",
+        "bhilwara",
+        "bribery",
+        "आया",
+        "आरोप",
+        "एक्शन",
+        "एसएचओ",
+        "एसीबी",
+        "कड़ी",
+        "करोड़",
+        "कांड",
+        "कांस्टेबल",
+        "कार्रवाई",
+        "कैलाश",
+        "कोर्ट",
+        "क्लर्क",
+        "गिरफ्तार",
+        "चोर",
+        "चौधरी",
+        "टीम",
+        "थाना",
+        "थानाधिकारी",
+        "नरेश",
+        "पकडे",
+        "पेश",
+        "प्रभारी",
+        "फिर",
+        "बड़ा",
+        "बड़ी",
+        "बिश्नोई",
+        "भीलवाड़ा",
+        "मांग",
+        "मामले",
+        "रंगें",
+        "रिमांड",
+        "रिश्वत",
+        "रीडर",
+        "रुपए",
+        "रुपये",
+        "लेते",
+        "लेने",
+        "सवा",
+        "सीआई",
+        "सुभाषनगर",
+        "सुरक्षा",
+        "हजार",
+        "हरियाणा",
+        "हाथ"
+      ]
+    },
     {
       "against_state": true,
       "beat": "penalty",
@@ -5437,29 +5480,6 @@
     {
       "against_state": true,
       "beat": "stubbornness",
-      "developments": [
-        {
-          "at": "2026-12-05T14:04:51+00:00",
-          "date_label": "5 दिसंबर, शाम 7:34 बजे",
-          "key": "3c53481506e2",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "हिमाचल प्रदेश से बीकानेर घूमने आ रहे स्कूली बच्चों की बस शनिवार तड़के हादसे का शिकार हुई"
-        },
-        {
-          "at": "2026-12-05T14:04:51+00:00",
-          "date_label": "5 दिसंबर, शाम 7:34 बजे",
-          "key": "e878a873964c",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "स्थानीय पुलिस ने दुर्घटना स्थल पर त्वरित जांच शुरू की"
-        },
-        {
-          "at": "2026-12-05T14:04:51+00:00",
-          "date_label": "5 दिसंबर, शाम 7:34 बजे",
-          "key": "9670db3125d2",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "ट्रक और बस दोनों के ड्राइवरों से पूछताछ जारी है, पर कारणों पर स्पष्ट रिपोर्ट नहीं आई"
-        }
-      ],
       "headline": "राजस्थान में स्कूल बस‑ट्रक टक्कर में कंडक्टर की मौत, 12 बच्चे घायल",
       "id": "a04af778b0d9",
       "led_from": "2026-12-05T19:31:19.406313+00:00",
