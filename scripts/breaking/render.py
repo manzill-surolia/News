@@ -432,12 +432,12 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     disk yet. `year` is the © year (default: the month's, or the current IST
     year).
 
-    Looks the same as the rest of the site's footer (siteLinksBlock in gen-daily.js): a faint rule above the
-    heading, then EVERYTHING in ONE paragraph, nothing stacked under it, groups
-    split by a thin "│" that /site-links.css (.sl-sep) turns into a line break,
-    so each group sits on its own line. The fixed groups
-    come first (pages · feed · disclaimer · ©) and the month's days, which grow
-    every day, last. Each " · " / "│" is glued to the item before it with
+    Looks the same as the rest of the site's footer (siteLinksBlock in gen-daily.js): a faint rule above,
+    then three blocks under small headings (साइट मैप: pages · feed │ पुरानी
+    ब्रेकिंग: the month's days │ अस्वीकरण व संपर्क: disclaimer · ©), nothing stacked
+    under them. In a block, groups are split by a thin "│" that /site-links.css
+    (.sl-sep) turns into a line break, so each group sits on its own line. Each
+    " · " / "│" is glued to the item before it with
     &nbsp; (a label to its first link), and multi-word links and the month
     label are nowrap, so a wrapped line never starts with a separator, strands
     a label or splits a link. The © line is plain text, free to wrap, so it
@@ -477,38 +477,47 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
 
     if year is None:
         year = month_of[:4] if month_of else to_ist(now_utc()).year
-    groups = [
-        # The same first line as News and /editor (siteLinksBlock in gen-daily.js):
-        # home · the three sections · this section's archive · the full sitemap.
-        f'<a href="/" style="{_SM_NOWRAP}">होम — ताज़ा खबरें</a>{_SM_DOT}'
-        f'<a href="/breaking" style="{_SM_NOWRAP}">ब्रेकिंग न्यूज़</a>{_SM_DOT}'
-        f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय</a>{_SM_DOT}'
-        f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरानी ब्रेकिंग — सभी दिन</a>{_SM_DOT}'
-        f'<a href="/sitemap/" style="{_SM_NOWRAP}">पूरा साइटमैप</a>',
-        f'<strong>फ़ीड:</strong>&nbsp;'
-        f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
-        _DISCLAIMER,
-        f'&copy; {esc(str(year))} जयपुर न्यूज़{_SM_DOT}'
-        'सुधार/आपत्ति: <a href="https://x.com/manzill">X.com/Manzill</a>',
+    # Three blocks under small headings, as on News and /editor (siteLinksBlock in
+    # gen-daily.js): the site's pages and feed, then the archive (the month's days),
+    # then disclaimer & contact.
+    blocks = [
+        ("साइट मैप", [
+            # The same first line as News and /editor: home · the three sections ·
+            # this section's archive · the full sitemap.
+            f'<a href="/" style="{_SM_NOWRAP}">होम — ताज़ा खबरें</a>{_SM_DOT}'
+            f'<a href="/breaking" style="{_SM_NOWRAP}">ब्रेकिंग न्यूज़</a>{_SM_DOT}'
+            f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय</a>{_SM_DOT}'
+            f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरानी ब्रेकिंग — सभी दिन</a>{_SM_DOT}'
+            f'<a href="/sitemap/" style="{_SM_NOWRAP}">पूरा साइटमैप</a>',
+            f'<strong>फ़ीड:</strong>&nbsp;'
+            f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
+        ]),
+        ("पुरानी ब्रेकिंग", [
+            f'<strong style="{_SM_NOWRAP}">{esc(month_label)}</strong>'
+            f"&nbsp;&mdash;&nbsp;" + _SM_DOT.join(links)
+        ] if links else []),
+        ("अस्वीकरण व संपर्क", [
+            _DISCLAIMER,
+            f'&copy; {esc(str(year))} जयपुर न्यूज़{_SM_DOT}'
+            '<a href="/editor/">संपादक</a>: <a href="https://x.com/manzill">X.com/Manzill</a>',
+        ]),
     ]
-    if links:
-        # The month's days grow every day, so they close the block.
-        groups.append(f'<strong style="{_SM_NOWRAP}">{esc(month_label)}</strong>'
-                      f"&nbsp;&mdash;&nbsp;" + _SM_DOT.join(links))
-    return "\n".join([
-        f'<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप" style="{_SM_NAV}">',
-        '        <div class="section-head"><h2>साइट मैप</h2></div>',
-        f'        <p style="{_SM_FLOW}">',
-        "          " + _SM_SEP.join(groups),
-        "        </p>",
-        "      </nav><!--/SITEMAP-->",
-    ])
+    lines = [f'<!--SITEMAP--><nav class="sitemap" aria-label="साइट मैप" style="{_SM_NAV}">']
+    for head, groups in blocks:
+        if not groups:
+            continue
+        lines += [f'        <div class="section-head"><h2>{head}</h2></div>',
+                  f'        <p style="{_SM_FLOW}">',
+                  "          " + _SM_SEP.join(groups),
+                  "        </p>"]
+    lines.append("      </nav><!--/SITEMAP-->")
+    return "\n".join(lines)
 
 
 # The footer sitemap's look, inline (see sitemap_html): the same rules as
 # site's /site-links.css, coloured by each page's own tokens.
 _SM_NAV = "border-top:1px solid var(--border);padding-top:24px"
-_SM_FLOW = "line-height:2;margin:0 0 12px"
+_SM_FLOW = "line-height:2;margin:0"
 _SM_NOWRAP = "white-space:nowrap"
 _SM_DOT = "&nbsp;&middot; "
 # class="sl-sep": /site-links.css turns each "│" into a line break (one line per group).

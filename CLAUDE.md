@@ -199,27 +199,28 @@ Key pieces:
   apply a template change **without overwriting today's noon snapshot** (running the
   whole script after noon would re-snapshot today with the current feed):
   `node -e "const g=require('./scripts/gen-daily.js'); g.rebuildSitePages(g.scanEditions(), g.editionForDate(new Date()))"`
-- **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text **साइट मैप**
-  block that mirrors /breaking's own footer (`render.sitemap_html`; same markup + CSS: a faint
-  `--border` rule above the heading; heading with red left bar; red inline links; small muted
-  text). **Everything** — © line included — sits in **one paragraph** (`<p class="sl-flow">`),
-  nothing stacked under it, with **one line per group** (owner, 6 Dec 2026): the markup splits
-  groups by a thin `│` (`<span class="sl-sep">`) and `/site-links.css` turns each one into a line
-  break (`.sitemap .sl-sep { display:block; height:0 }`, also used by /breaking's footer). Links
-  within a group are split by " · "; each separator is glued to the item before it with `&nbsp;`
-  and links/labels are `nowrap`, so a long group that wraps never starts a line with a separator
-  or splits a link. Groups, in order — **fixed groups
-  first, the growing date groups last** (so daily growth only lengthens the end): होम · ब्रेकिंग
-  न्यूज़ · पुराने अंक · पूरा साइटमैप │ `फ़ीड:` RSS feeds (`FEED_LINKS[].short`, incl.
-  `/breaking/rss.xml`) │ `सर्च इंजन:` XML sitemaps (`SITEMAP_FILES`, incl.
-  `/breaking/news-sitemap.xml`) │ `© <year> जयपुर न्यूज़ · सुधार/आपत्ति: X.com/Manzill` (`CORRECTIONS_URL`;
-  © year = newest edition's year; plain text, *not* nowrap) │ **`<month> — <day> · …`** — only the month's **7 newest days**
-  (`DAY_LINKS_MAX`, the same cap as /breaking's `SITEMAP_DAYS`), newest first, each day
-  link with an `aria-label` date and a `title` "date — headline" lifted from that edition's
-  `<title>`, as /breaking does) │ one group per year (`2026 — नवंबर · अक्टूबर · …`). **Contextual like
-  /breaking:** a daily page (and a month page) shows *its own* month's days; homepage, year
-  page, archive and sitemap show the latest month (`footerFor` in `rebuildSitePages` caches one
-  block per month). Wrapped in `<!-- site-links:start/end -->`; listing pages + `/sitemap/` emit
+- **Site-wide footer** — `siteLinksBlock(editions, focus, dayTitle)`: a plain-text footer,
+  the same on News, /breaking (`render.sitemap_html`) and /editor (`scripts/editor/render.py`
+  `footer`) — keep the three in step. Under a faint `--border` rule come **three blocks**
+  (owner, 6 Dec 2026), each a small heading (`.section-head h2`, drawn by `/site-links.css` at
+  the footer's own .82rem, bold, **no red bar**; its top margin is the gap between blocks) and
+  one `<p class="sl-flow">` with **one line per group**: the markup splits groups by a thin `│`
+  (`<span class="sl-sep">`) and `/site-links.css` turns each one into a line break. Links within
+  a group are split by " · ", glued to the item before with `&nbsp;`; links/labels are `nowrap`.
+  1. **साइट मैप** — होम — ताज़ा खबरें · ब्रेकिंग न्यूज़ · संपादकीय · <section archive> · पूरा साइटमैप
+     (the same first line on all three) │ `फ़ीड:` (`FEED_LINKS[].short`) │ `सर्च इंजन:`
+     (`SITEMAP_FILES`; News only).
+  2. **Archive** — named like the header dropdown: **पुराने अंक** (News) / **पुरानी ब्रेकिंग** /
+     **पुरानी संपादकीयें**. `<month> — <day> · …`: only the month's **7 newest days**
+     (`DAY_LINKS_MAX`, = /breaking's `SITEMAP_DAYS`), newest first, each with an `aria-label`
+     date and a `title` "date — headline" │ News also: one group per year (`2026 — नवंबर · …`).
+  3. **अस्वीकरण व संपर्क** — /breaking's and /editor's disclaimer line │ /editor's हमारे बारे में ·
+     संपर्क · गोपनीयता नीति · उपयोग की शर्तें │ `© <year> जयपुर न्यूज़ · संपादक: X.com/Manzill`
+     ("संपादक" → `/editor/`, X.com/Manzill → `CORRECTIONS_URL`; © year = newest edition's year).
+
+  **Contextual like /breaking:** a daily page (and a month page) shows *its own* month's days;
+  homepage, year page, archive and sitemap show the latest month (`footerFor` in
+  `rebuildSitePages` caches one block per month). Wrapped in `<!-- site-links:start/end -->`; listing pages + `/sitemap/` emit
   it directly, daily pages get it via `patchDailyPage`, `index.html` via `patchHomeFooter`.
   There is intentionally **no संबंधित पेज (related pages)** section anywhere. Churn: a past
   month's pages stop changing; the current month's pages (≤31) change daily as a day is added
@@ -354,9 +355,9 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
 - **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only four anchored blocks are ever rewritten
   (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
   (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
-  which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`, one line
-  per group: होम · ब्रेकिंग न्यूज़ · संपादकीय · पुरानी ब्रेकिंग · पूरा साइटमैप — the same first line
-  as News and /editor │ फ़ीड │ disclaimer │ © · X.com/Manzill │ the month's 7 newest days),
+  which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`, the same
+  three headed blocks as News — साइट मैप: pages │ फ़ीड · पुरानी ब्रेकिंग: the month's 7 newest
+  days · अस्वीकरण व संपर्क: disclaimer │ © · संपादक: X.com/Manzill),
   `<!--PAGESCALE-->` and `<!--SECNAV-->` (the header section nav, last in the red banner, plus
   the `/site-links.css` link; `render.ensure_header`, added to older pages automatically, and
   it drops the banner's old पुरालेख/संपादकीय pills). The oldest 13 (07/21–08/02) predate the generator and get a reduced

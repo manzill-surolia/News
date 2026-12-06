@@ -854,12 +854,9 @@ function dayChipLabel(e) {
 
 // The footer, wrapped in site-links markers — a plain-text "साइट मैप" block that
 // mirrors /breaking's own footer (render.sitemap_html: markup, red inline links, small muted
-// text; CSS in /site-links.css). Under a faint top rule, EVERYTHING sits in ONE paragraph,
-// groups split by a thin "│" (.sl-sep) that /site-links.css turns into a line break, so
-// each group gets its own line:
-// the fixed groups first (main pages · feeds · XML sitemaps · ©/corrections), then the
-// groups that grow — the month's days, then each year's months — last, so growth only
-// ever lengthens the end of the block.
+// text; CSS in /site-links.css). Under a faint top rule come three headed blocks (see
+// `blocks` below); in each, groups are split by a thin "│" (.sl-sep) that /site-links.css
+// turns into a line break, so each group gets its own line.
 // Each " · " / "│" is glued to the item before it with &nbsp; (a label to its first
 // link), so a wrapped line never starts with a separator or strands a label. Like /breaking it is
 // contextual: the day group lists the days of `focus` (a {year, month}) — a daily or
@@ -879,27 +876,35 @@ function siteLinksBlock(editions, focus, dayTitle = (e) => hindiDateLabel(e)) {
   const byYear = groupBy(editions, (e) => e.year);
   // © year follows the newest edition (not the clock) so the block stays stable.
   const copyYear = editions[0] ? editions[0].year : editionForDate(new Date()).year;
-  const groups = [
-    [link('/', 'होम — ताज़ा खबरें'), link('/breaking/', 'ब्रेकिंग न्यूज़'), link('/editor/', 'संपादकीय'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot),
-    `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
-    `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
-    // Plain text, free to wrap: kept whole (nowrap) it jumped to the next line and left a gap.
-    `&copy; ${copyYear} जयपुर न्यूज़${dot}सुधार/आपत्ति: ${link(CORRECTIONS_URL, 'X.com/Manzill')}`,
-    // The growing groups, last.
-    monthDays.length && group(escapeHtml(hindiMonthLabel(f.year, f.month)), monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
-      ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`))),
-    ...[...byYear.keys()].sort((a, b) => b - a).map((year) => {
-      const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
-      return group(link(`/${year}/`, String(year)), months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m))));
-    }),
-  ].filter(Boolean);
+  // Three blocks, each under a small heading (same size as the text, no red bar): the site's
+  // pages / feeds / sitemaps, then the archive (the month's days, each year's months), then
+  // disclaimer & contact (the © line). Groups in a block are split by .sl-sep, which
+  // /site-links.css turns into a line break.
+  const blocks = [
+    ['साइट मैप', [
+      [link('/', 'होम — ताज़ा खबरें'), link('/breaking/', 'ब्रेकिंग न्यूज़'), link('/editor/', 'संपादकीय'), link('/archive/', 'पुराने अंक — सभी दिन'), link('/sitemap/', 'पूरा साइटमैप')].join(dot),
+      `<strong>फ़ीड:</strong>&nbsp;${FEED_LINKS.map((fl) => link(fl.href, fl.short)).join(dot)}`,
+      `<strong>सर्च इंजन:</strong>&nbsp;${SITEMAP_FILES.map((fl) => link(fl.href, fl.label)).join(dot)}`,
+    ]],
+    ['पुराने अंक', [
+      monthDays.length && group(escapeHtml(hindiMonthLabel(f.year, f.month)), monthDays.map((e) => link(`/${editionPath(e)}/`, String(e.day),
+        ` aria-label="${escapeHtml(hindiDateLabel(e))}" title="${escapeHtml(dayTitle(e))}"`))),
+      ...[...byYear.keys()].sort((a, b) => b - a).map((year) => {
+        const months = [...groupBy(byYear.get(year), (e) => e.month).keys()].sort((a, b) => b - a);
+        return group(link(`/${year}/`, String(year)), months.map((m) => link(`/${year}/${pad2(m)}/`, hindiMonthName(m))));
+      }),
+    ]],
+    // Plain text, free to wrap.
+    ['अस्वीकरण व संपर्क', [`&copy; ${copyYear} जयपुर न्यूज़${dot}${link('/editor/', 'संपादक')}: ${link(CORRECTIONS_URL, 'X.com/Manzill')}`]],
+  ].map(([head, groups]) => [head, groups.filter(Boolean)]).filter(([, groups]) => groups.length);
+  const body = blocks.map(([head, groups]) => `    <div class="section-head"><h2>${head}</h2></div>
+    <p class="sl-flow">
+      ${groups.join(sep)}
+    </p>`).join('\n');
   return `<!-- site-links:start -->
 <footer class="site-links">
   <nav class="sitemap" aria-label="साइट मैप">
-    <div class="section-head"><h2>साइट मैप</h2></div>
-    <p class="sl-flow">
-      ${groups.join(sep)}
-    </p>
+${body}
   </nav>
 </footer>
 <!-- site-links:end -->`;

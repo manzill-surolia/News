@@ -388,30 +388,38 @@ def footer(eds: list[Editorial], focus: Editorial | None) -> str:
     sep = '&nbsp;<span class="sl-sep" aria-hidden="true">│</span>\n      '
     f = focus or (eds[0] if eds else None)
     copy_year = eds[0].date.year if eds else 2026
-    groups = [
-        dot.join([link("/", "होम — ताज़ा खबरें"), link("/breaking/", "ब्रेकिंग न्यूज़"),
-                  link(BASE, "संपादकीय"), link(f"{BASE}archive/", "सभी संपादकीयें"),
-                  link("/sitemap/", "पूरा साइटमैप")]),
-        "<strong>फ़ीड:</strong>&nbsp;" + dot.join([link(f"{BASE}rss.xml", "संपादकीय फ़ीड"),
-                                                  link(f"{BASE}feed.xml", "एटम फ़ीड")]),
-        dot.join(link(f"{BASE}{name}/", label) for name, label in PAGE_ORDER),
-        f"&copy; {copy_year} जयपुर न्यूज़{dot}सुधार/आपत्ति: {link(CORRECTIONS_URL, 'X.com/Manzill')}",
-    ]
+    # Three blocks under small headings, as on News and /breaking: the site's pages and
+    # feeds, then the archive (the month's days), then disclaimer & contact.
+    archive: list[str] = []
     if f:
         days = [e for e in eds if (e.date.year, e.date.month) == (f.date.year, f.date.month)][:DAY_LINKS_MAX]
         label = f"{HI_MONTHS[f.date.month - 1]} {f.date.year}"
-        groups.append(f"<strong>{esc(label)}</strong>&nbsp;&mdash;&nbsp;" + dot.join(
+        archive.append(f"<strong>{esc(label)}</strong>&nbsp;&mdash;&nbsp;" + dot.join(
             link(e.url, str(e.date.day),
                  f' aria-label="{esc(hi_date(e.date))}" title="{esc(hi_date(e.date) + " — " + e.title)}"')
             for e in days))
-    body = sep.join(groups)
-    return f"""<footer class="site-links">
-  <p class="disclaimer">{DISCLAIMER}</p>
-  <nav class="sitemap" aria-label="साइट मैप">
-    <div class="section-head"><h2>साइट मैप</h2></div>
+    blocks = [
+        ("साइट मैप", [
+            dot.join([link("/", "होम — ताज़ा खबरें"), link("/breaking/", "ब्रेकिंग न्यूज़"),
+                      link(BASE, "संपादकीय"), link(f"{BASE}archive/", "सभी संपादकीयें"),
+                      link("/sitemap/", "पूरा साइटमैप")]),
+            "<strong>फ़ीड:</strong>&nbsp;" + dot.join([link(f"{BASE}rss.xml", "संपादकीय फ़ीड"),
+                                                      link(f"{BASE}feed.xml", "एटम फ़ीड")]),
+        ]),
+        ("पुरानी संपादकीयें", archive),
+        ("अस्वीकरण व संपर्क", [
+            DISCLAIMER,
+            dot.join(link(f"{BASE}{name}/", label) for name, label in PAGE_ORDER),
+            f"&copy; {copy_year} जयपुर न्यूज़{dot}{link(BASE, 'संपादक')}: {link(CORRECTIONS_URL, 'X.com/Manzill')}",
+        ]),
+    ]
+    body = "\n".join(f"""    <div class="section-head"><h2>{head}</h2></div>
     <p class="sl-flow">
-      {body}
-    </p>
+      {sep.join(groups)}
+    </p>""" for head, groups in blocks if groups)
+    return f"""<footer class="site-links">
+  <nav class="sitemap" aria-label="साइट मैप">
+{body}
   </nav>
 </footer>"""
 
