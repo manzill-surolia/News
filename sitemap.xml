@@ -1807,13 +1807,13 @@
   </url>
   <url>
     <loc>https://news.manzill.com/editor/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/editor/archive/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1836,6 +1836,12 @@
     <loc>https://news.manzill.com/editor/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/editor/20261206/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/editor/20261205/</loc>
