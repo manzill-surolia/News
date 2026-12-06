@@ -17,6 +17,7 @@ from openai import (
     APIConnectionError,
     APITimeoutError,
     InternalServerError,
+    NotFoundError,
     OpenAI,
     RateLimitError,
 )
@@ -33,12 +34,16 @@ PROVIDERS = {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "api_key_env": "GEMINI_API_KEY",
         "model_env": "GEMINI_MODEL",
-        "default_model": "gemini-2.5-flash",
+        # Tried in order after GEMINI_MODEL (if set). gemini-2.5-flash was shut
+        # down on 1 Dec 2026 (404 from 6 Dec's run), so lead with Google's
+        # auto-updating alias, which survives the next retirement too; a 404
+        # on one model moves on to the next.
+        "models": ["gemini-flash-latest", "gemini-2.5-flash-lite"],
         # Gemini's OpenAI layer rejects frequency/presence_penalty.
         "supports_penalties": False,
-        # 2.5-flash spends tokens on hidden reasoning before the answer, so give
-        # the output budget extra headroom or the visible content can come back
-        # empty.
+        # Flash models spend tokens on hidden reasoning before the answer, so
+        # give the output budget extra headroom or the visible content can come
+        # back empty.
         "max_tokens": 8000,
     },
 }
@@ -239,6 +244,26 @@ def build_post(articles: list[Article], date_str: str, body: str) -> str:
     )
 
 
+def _models(cfg: dict) -> list[str]:
+    """GEMINI_MODEL first (when set), then the config's chain, without repeats."""
+    chain = [os.environ.get(cfg["model_env"]) or ""] + list(cfg["models"])
+    out: list[str] = []
+    for m in chain:
+        m = m.strip()
+        if m and m not in out:
+            out.append(m)
+    return out
+
+
+def _available_models(api_key: str, base_url: str) -> str:
+    """Best-effort list of the models a key can call, for the failure log."""
+    try:
+        names = sorted(m.id for m in OpenAI(api_key=api_key, base_url=base_url).models.list())
+        return ", ".join(n.removeprefix("models/") for n in names if "flash" in n) or "(none with 'flash')"
+    except Exception as exc:  # noqa: BLE001
+        return f"(could not list: {exc!r})"
+
+
 def _provider_candidates() -> list[tuple[str, dict, str]]:
     """Return (label, config, api_key) in priority order, skipping missing keys.
 
@@ -295,24 +320,40 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     body: str | None = None
     for pname, pcfg, pkey in candidates:
-        model = os.environ.get(pcfg["model_env"]) or pcfg["default_model"]
-        print(f"[info] Calling {pname} model {model}...", file=sys.stderr)
-        try:
-            body = generate(
-                articles,
-                model=model,
-                api_key=pkey,
-                base_url=pcfg["base_url"],
-                supports_penalties=pcfg["supports_penalties"],
-                max_tokens=pcfg["max_tokens"],
-            )
+        # A 404 means this model name is gone: try the next model with the same
+        # key. Any other error (quota, auth, outage) moves on to the next key.
+        for model in _models(pcfg):
+            print(f"[info] Calling {pname} model {model}...", file=sys.stderr)
+            try:
+                body = generate(
+                    articles,
+                    model=model,
+                    api_key=pkey,
+                    base_url=pcfg["base_url"],
+                    supports_penalties=pcfg["supports_penalties"],
+                    max_tokens=pcfg["max_tokens"],
+                )
+                break
+            except NotFoundError as exc:
+                print(f"[warn] {pname} model {model} not found: {exc!r}", file=sys.stderr)
+                errors.append(f"{pname}/{model}: {exc!r}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"[warn] {pname} model {model} failed: {exc!r}", file=sys.stderr)
+                errors.append(f"{pname}/{model}: {exc!r}")
+                break
+        if body is not None:
             break
-        except Exception as exc:  # noqa: BLE001
-            print(f"[warn] {pname} failed: {exc!r}", file=sys.stderr)
-            errors.append(f"{pname}: {exc!r}")
 
     if body is None:
         print("ERROR: all providers failed:\n" + "\n".join(errors), file=sys.stderr)
+        if any("NotFoundError" in e for e in errors):
+            pname, pcfg, pkey = candidates[0]
+            print(
+                "[hint] Flash models this key can call: "
+                + _available_models(pkey, pcfg["base_url"])
+                + " — set one as the repository variable GEMINI_MODEL.",
+                file=sys.stderr,
+            )
         return 4
 
     post = build_post(articles, date_str, body)
