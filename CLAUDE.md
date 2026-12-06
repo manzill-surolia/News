@@ -70,7 +70,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   breaking.yml             Cron :11 + :41 UTC: regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
-  editor.yml               Cron 01:30 UTC (= 07:00 IST): write + render the daily editorial (/editor)
+  editor.yml               Cron 01:30 UTC (= 07:00 IST) + 7 backup slots to 15:07 IST: daily editorial (/editor)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -407,7 +407,14 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   `/sec-nav.js` from `editor/editions.json`, then जयपुर न्यूज़ · ब्रेकिंग) and the page-scale script
   (both imported from `scripts/breaking/render.py`).
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
-  `render_only`; a push touching `scripts/editor/**` re-renders without an AI call). Runs
+  `render_only`; a push touching `scripts/editor/**` re-renders without an AI call).
+  - **Backup slots:** GitHub drops most scheduled runs in this repo (Dec 2026: fetch-news got 1–3
+    of 72 a day, /breaking 3–6 of 48; the old Editorial repo missed 2 Dec, and 6 Dec's 07:00 run
+    never started). So `editor.yml` has 7 more crons, 07:47 → 15:07 IST. A scheduled run whose
+    day's `.md` already exists stops at the "Already published today?" step and commits nothing.
+    Cutting the news or /breaking crons would not help: GitHub drops each slot on its own, with
+    no per-repo pool to free up.
+  - Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),
   then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
   **Secrets:** `GEMINI_API_KEY` and `GEMINI_API_KEY_2` (both set; either alone is enough). The job
