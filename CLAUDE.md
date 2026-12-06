@@ -70,7 +70,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   breaking.yml             Cron :11 + :41 UTC: regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
-  editor.yml               Cron 01:30 UTC (= 07:00 IST) + 7 backup slots to 15:07 IST: daily editorial (/editor)
+  editor.yml               Cron 01:30 UTC (= 07:00 IST) + 3 backup slots to 13:41 IST: daily editorial (/editor)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -410,12 +410,18 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call).
   - **Backup slots:** GitHub drops most scheduled runs in this repo (Dec 2026: fetch-news got 1–3
     of 72 a day, /breaking 3–6 of 48; the old Editorial repo missed 2 Dec, and 6 Dec's 07:00 run
-    never started). So `editor.yml` has 7 more crons, 07:47 → 15:07 IST. A scheduled run whose
-    day's `.md` already exists stops at the "Already published today?" step and commits nothing.
+    never started). So `editor.yml` has 3 more crons: 08:43, 10:53 and 13:41 IST. A scheduled run
+    whose day's `.md` already exists stops at the "Already published today?" step and commits
+    nothing, but still bills ~1 Actions minute (private repo), so the list is kept short.
     Cutting the news or /breaking crons would not help: GitHub drops each slot on its own, with
     no per-repo pool to free up.
   - Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),
+  each key trying the model chain `GEMINI_MODEL` (repo variable, if set) → `gemini-flash-latest`
+  (Google's auto-updating alias) → `gemini-2.5-flash-lite`; a 404 moves to the next model, any
+  other error to the next key. **Why:** `gemini-2.5-flash`, the old fixed model, was shut down on
+  1 Dec 2026 and 6 Dec's run failed with 404 on both keys. When every model 404s, the log prints
+  the flash models the key can call — set one as `GEMINI_MODEL`.
   then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
   **Secrets:** `GEMINI_API_KEY` and `GEMINI_API_KEY_2` (both set; either alone is enough). The job
   fails red when neither is set, or when both keys fail that day. Optional variable `GEMINI_MODEL`.
