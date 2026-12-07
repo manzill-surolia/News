@@ -161,11 +161,20 @@ def ensure_shared_blocks(html: str) -> str:
 # (which match the old slash-less links), and idempotent.
 _SLASHLESS_BREAKING_RE = re.compile(
     r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking"""
-    r"""(?:/archive|/\d{4}/\d{2}/\d{2}|/story/[0-9a-f]{6,40})?)(?=["'<])""")
+    r"""(?:/archive|/\d{4}/\d{2}/\d{2}|/[0-9a-f]{6,40})?)(?=["'<])""")
+
+
+# A story page's first URL, breaking/story/<id>/ (7 Dec 2026, for a day), is now
+# breaking/<id>/ (config.story_url). Any link still carrying the old form is
+# rewritten; the old folders hold only noindex stubs that send readers on.
+_OLD_STORY_URL_RE = re.compile(
+    r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking)/story/([0-9a-f]{6,40})/?(?=["'<])""")
 
 
 def normalize_breaking_urls(html: str) -> str:
-    """`html` with a trailing "/" added to every slash-less /breaking URL."""
+    """`html` with every /breaking URL in its canonical form: a story page's old
+    /breaking/story/<id>/ is /breaking/<id>/, and a slash-less URL gains its "/"."""
+    html = _OLD_STORY_URL_RE.sub(r"\1/\2/", html)
     return _SLASHLESS_BREAKING_RE.sub(r"\1/", html)
 
 
@@ -199,7 +208,8 @@ DESC_TAIL = ("जयपुर न्यूज़ / ब्रेकिंग — 
 # carry the hour's headline, but Google re-crawls a page every few days, so search
 # results showed a story the page had long replaced. The story itself is in the
 # <h1>, the og:image card and its own dated page.
-LIVE_TITLE = f"जयपुर ब्रेकिंग न्यूज़ आज | {SECTION_NAME}"
+# Exactly this, nothing appended (owner, 7 Dec 2026).
+LIVE_TITLE = "जयपुर ब्रेकिंग न्यूज़"
 LIVE_DESCRIPTION = ("जयपुर ब्रेकिंग न्यूज़ आज: जयपुर और राजस्थान में सरकार, पुलिस और "
                     "प्रशासन की जवाबदेही की सबसे बड़ी खबर — हर घंटे अपडेट, पूरे "
                     "घटनाक्रम और स्रोतों के साथ।")
@@ -292,7 +302,7 @@ def ensure_identity(html: str) -> str:
     tail = canon.group(1).removeprefix(config.SITE).rstrip("/")
     day = syndicate.snapshot_date(tail.removeprefix("/breaking/")) \
         if tail.startswith("/breaking/") else None
-    story = day is None and tail.startswith(f"/breaking/{config.STORY_DIR}/")
+    story = day is None and config.is_story_slug(tail.removeprefix("/breaking/"))
     if story:
         # A story's page — or a dated snapshot pointing its canonical at one,
         # which carries the same identity: dated from when the story began.
@@ -796,7 +806,7 @@ def date_strip(*, mode: str, generated: datetime) -> str:
 
 def livebar_actions(mode: str, story_path: str = "") -> str:
     """The live bar's buttons. `story_path` is the story's own page
-    (/breaking/story/<id>/): the live page links it as the story's permanent
+    (/breaking/<id>/): the live page links it as the story's permanent
     link, and a dated page that points its canonical there links it too."""
     latest = '<a class="refresh-btn" href="/breaking/">&#8635; ताज़ा ख़बर</a>'
     if mode == "story":
@@ -818,11 +828,11 @@ def livebar_actions(mode: str, story_path: str = "") -> str:
 # Pages
 # --------------------------------------------------------------------------- #
 def story_path(lead: dict | None) -> str:
-    """/breaking/story/<story_id>/ for a lead with a usable story id, else ""."""
+    """/breaking/<story_id>/ for a lead with a usable story id, else ""."""
     story_id, _started = store.story_identity(lead)
     if not config.STORY_ID_RE.match(story_id):
         return ""
-    return f"/breaking/{config.STORY_DIR}/{story_id}/"
+    return f"/breaking/{story_id}/"
 
 
 def render_page(state: dict, *, mode: str = "live", slug: str = "",
@@ -837,7 +847,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     Without them both still render, the first as an empty note and the second
     with just the live page and the archive.
 
-    mode="story" is the lead's own page, breaking/story/<story_id>/: an article
+    mode="story" is the lead's own page, breaking/<story_id>/: an article
     dated from when the story began to lead. `replaced_at` renders it as a story
     that has stopped leading (its last render, at the rollover). The live page
     links the story page (link_story is implied there when it has an id); a

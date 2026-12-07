@@ -52,7 +52,7 @@ editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, n
 robots.txt                 Points at all three sitemaps (incl. breaking/news-sitemap.xml)
 breaking/                  /breaking output (Python pipeline — see "/breaking"): index.html (live),
                            archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png),
-                           story/<story_id>/ (one page per story that led), rss.xml,
+                           <story_id>/ (one page per story that led; story/<id>/ = old-URL stubs), rss.xml,
                            news-sitemap.xml, og.png, icon-512.png
 scripts/breaking/          The /breaking generator package (stdlib-only Python), templates/,
                            tests/, data/ (state.json, feeds.json, topics.json)
@@ -117,7 +117,7 @@ Six sections, each up to 20 items, in this fixed order:
 - **Homepage picks** (top of `index.html`, between `<!-- home-picks:start/end -->`, written by
   `patchHomePicks` on **every** `gen-daily.js` run and by `rebuildSitePages`): two cards with
   **static links and real headlines** — the leading /breaking story → its story page
-  `/breaking/story/<story_id>/` (`/breaking/` until that page exists), and the newest editorial →
+  `/breaking/<story_id>/` (`/breaking/` until that page exists), and the newest editorial →
   `/editor/YYYYMMDD/`. Static on purpose (7 Dec 2026): search engines may not run the page's
   JavaScript, and the homepage is the page they crawl most, so this is how a new story or
   editorial is found from it. Don't hand-edit inside the markers; `#breaking-link`,
@@ -250,7 +250,7 @@ Key pieces:
   `breaking/YYYY/MM/DD` at their canonical URLs (**with the trailing slash**, like every URL on
   the site — see "/breaking"); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
   enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
-  has it at once). **Story pages** (`scanBreakingStories()`: `breaking/story/<id>/`, lastmod =
+  has it at once). **Story pages** (`scanBreakingStories()`: `breaking/<id>/`, lastmod =
   its `article:modified_time`) are listed too, and on `/sitemap/` under "ब्रेकिंग — खबरें"; a
   dated page whose canonical points at its story page (`breakingSelfCanonical`) is left out of
   `sitemap.xml` (it is still in `/sitemap/` and the dropdown).
@@ -364,7 +364,12 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     live" fallback off speech/guard/vision models and Arabic-only `allam` (alphabetically first).
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
-- **Story pages — `breaking/story/<story_id>/`** (7 Dec 2026; the pages Google can rank). Every
+- **Story pages — `breaking/<story_id>/`**, e.g. `/breaking/44bdde3064b7/` (7 Dec 2026; the pages
+  Google can rank). **No `story/` in the URL** (owner, 7 Dec 2026): the id (6–40 hex, `config.STORY_ID_RE`,
+  `config.is_story_slug`) sits right under `/breaking/` and can't clash with `archive/` or a year
+  folder. The first two pages lived at `/breaking/story/<id>/` for a day; those folders now hold
+  noindex meta-refresh stubs (scanners skip them: `story` isn't hex), and
+  `render.normalize_breaking_urls` rewrites any old `/breaking/story/<id>/` link it meets. Every
   story that leads gets its own permanent page **the hour it first leads**; before, a story got a
   lasting URL only at the noon snapshot (which GitHub often runs hours late), and ~2 of the ~3
   stories a day never got one. Facebook/YouTube win on fresh news because every post is a
@@ -380,7 +385,7 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     `breaking/og.png` is overwritten and a 300 KB copy per story would bloat the repo). Render
     `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
     title `<headline> | जयपुर ब्रेकिंग` (`STORY_TITLE_SUFFIX`, ≤ 60). The live page links it
-    ("स्थायी लिंक"); `RENDER_VERSION` 13.
+    ("स्थायी लिंक"); `RENDER_VERSION` 14.
   - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
     + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate
     content; `check_seo.py` counts duplicate titles only on self-canonical pages). The older
@@ -413,7 +418,8 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   "legacy" contract check. The archive index is built from the pages on disk
   (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
 - **Titles and descriptions** (`render.page_title` / `page_description`): the **live page's are
-  fixed** (7 Dec 2026): `LIVE_TITLE` = `जयपुर ब्रेकिंग न्यूज़ आज | जयपुर न्यूज़ / ब्रेकिंग` and
+  fixed** (7 Dec 2026): `LIVE_TITLE` = exactly **`जयपुर ब्रेकिंग न्यूज़`** (owner, 7 Dec 2026 —
+  nothing appended; a test pins the string, don't change it again) and
   `LIVE_DESCRIPTION` — Google re-crawls it far less often than hourly, so a headline title was
   always a stale story in search. Dated pages: `<headline> | ब्रेकिंग, 6 दिसंबर 2026` (the date
   keeps a story that led several days from giving those pages one title), ≤ `TITLE_MAX` = **60**

@@ -182,3 +182,23 @@ class RequestLimitTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(HAVE_DEPS, "needs scripts/editor/requirements.txt")
+class DescriptionTest(unittest.TestCase):
+    """The search snippet never starts with the prompt's "शीर्षक:" label (7 Dec 2026)."""
+
+    def test_the_event_line_leads_without_its_label(self):
+        body = ("# कंक्रीट के पिंजरे में\n\n## संपादक की राय\n\n"
+                "**शीर्षक:** सरिस्का के घायल बाघ की जयपुर में मौत\n\n"
+                "मरुधरा के जंगलों से उठकर जब कोई राजा बेसहारा हो जाता है।\n\nदूसरा पैरा।")
+        d = ge._description(body)
+        self.assertEqual(d, "सरिस्का के घायल बाघ की जयपुर में मौत — "
+                            "मरुधरा के जंगलों से उठकर जब कोई राजा बेसहारा हो जाता है।")
+        self.assertNotIn("शीर्षक", d)
+
+    def test_plain_prose_is_unchanged_and_clipped(self):
+        body = "# शीर्षक\n\n" + "शब्द " * 60
+        d = ge._description(body)
+        self.assertLessEqual(len(d), 161)
+        self.assertTrue(d.startswith("शब्द") and d.endswith("…"))

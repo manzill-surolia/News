@@ -24,10 +24,10 @@ from breaking import config, contract  # noqa: E402
 
 
 def mode_for(path: Path) -> str:
-    """A page under breaking/YYYY/MM/DD is a frozen snapshot, one under
-    breaking/story/<id> a story's own page; anything else is live."""
+    """A page under breaking/YYYY/MM/DD is a frozen snapshot, one in
+    breaking/<story_id> a story's own page; anything else is live."""
     parts = path.parent.parts
-    if len(parts) >= 2 and parts[-2] == config.STORY_DIR:
+    if parts and config.is_story_slug(parts[-1]):
         return "story"
     return "archive" if len(parts) >= 3 and parts[-3].isdigit() else "live"
 
@@ -58,7 +58,8 @@ def main(argv: list[str]) -> int:
         live = config.BREAKING_DIR / "index.html"
         targets = ([live] if live.exists() else []) + \
                   sorted(config.BREAKING_DIR.glob("*/*/*/index.html")) + \
-                  sorted(config.BREAKING_DIR.glob(f"{config.STORY_DIR}/*/index.html"))
+                  sorted(p for p in config.BREAKING_DIR.glob("*/index.html")
+                         if config.is_story_slug(p.parent.name))
     if not targets:
         print("nothing to check")
         return 0

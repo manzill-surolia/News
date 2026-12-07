@@ -304,7 +304,7 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
     story_id, story_started = story_identity(lead)
     state.setdefault("story_log", []).insert(0, {
         "id": lead.get("id"),
-        # The story's page (breaking/story/<story_id>/): a story that comes back
+        # The story's page (breaking/<story_id>/): a story that comes back
         # with its timeline recovered goes on with the same page.
         "story_id": story_id,
         "story_started_at": story_started,

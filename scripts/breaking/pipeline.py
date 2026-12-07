@@ -105,13 +105,13 @@ class Runner:
         return entries
 
     def story_relative(self, lead: dict | None) -> str:
-        """breaking/story/<story_id>/index.html for a lead, or "" without an id."""
+        """breaking/<story_id>/index.html for a lead, or "" without an id."""
         path = render.story_path(lead)
         return f"{path.strip('/')}/index.html" if path else ""
 
     def write_story_page(self, state: dict, wrote: list[str], *,
                          replaced_at=None) -> None:
-        """Render the lead of `state` on its own page, breaking/story/<id>/.
+        """Render the lead of `state` on its own page, breaking/<id>/.
 
         Written on every publish, so the page carries the growing timeline while
         the story leads; written once more at the rollover (`replaced_at`), as a
@@ -693,7 +693,7 @@ class Runner:
                 self.log(f"  timeline: recovered {len(stored)} step(s) from the "
                          "retired arc for this story")
             # A story that comes back with its timeline goes on on its own page
-            # (breaking/story/<story_id>/), not on a second copy of it.
+            # (breaking/<story_id>/), not on a second copy of it.
             story_id = ((arc.get("story_id") or arc.get("id")) if stored
                         else cluster_id)
             story_started = ((arc.get("story_started_at") or arc.get("led_from"))
@@ -771,7 +771,7 @@ class Runner:
         started_at = started or iso(self.now)
         return {
             "id": cluster_id,
-            # The story's permanent page: breaking/story/<story_id>/.
+            # The story's permanent page: breaking/<story_id>/.
             "story_id": story_id,
             "story_started_at": story_started or started_at,
             "beat": beat,
