@@ -2,7 +2,8 @@ name: Daily Jaipur Editorial
 
 # news.manzill.com/editor — every morning at 07:00 IST: fetch the day's Jaipur
 # news from public RSS, ask Gemini (key 1, then key 2 if it fails; each tries
-# gemini-flash-latest, then gemini-2.5-flash-lite, after GEMINI_MODEL if set) to write
+# gemini-flash-latest, gemini-flash-lite-latest, then the 3 newest flash models the key
+# lists, after GEMINI_MODEL if set) to write
 # the editorial, save it as scripts/editor/_editorials/YYYY/MM/YYYY-MM-DD.md and
 # render editor/ (python scripts/build_editor.py). Moved here from
 # editor.manzill.com (manzill-surolia/Editorial) in Dec 2026.

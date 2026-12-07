@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import os
 import random
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -34,11 +35,11 @@ PROVIDERS = {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
         "api_key_env": "GEMINI_API_KEY",
         "model_env": "GEMINI_MODEL",
-        # Tried in order after GEMINI_MODEL (if set). gemini-2.5-flash was shut
-        # down on 1 Dec 2026 (404 from 6 Dec's run), so lead with Google's
-        # auto-updating alias, which survives the next retirement too; a 404
-        # on one model moves on to the next.
-        "models": ["gemini-flash-latest", "gemini-2.5-flash-lite"],
+        # Tried in order after GEMINI_MODEL (if set): Google's two auto-updating
+        # aliases, which survive model retirements, then the newest text flash
+        # models the key lists (see _models). Fixed names go stale: the 2.5
+        # generation answered 404 by 7 Dec 2026 while still being listed.
+        "models": ["gemini-flash-latest", "gemini-flash-lite-latest"],
         # Gemini's OpenAI layer rejects frequency/presence_penalty.
         "supports_penalties": False,
         # Flash models spend tokens on hidden reasoning before the answer, so
@@ -50,7 +51,7 @@ PROVIDERS = {
 DEFAULT_PROVIDER = "gemini"
 
 _RETRYABLE = (InternalServerError, RateLimitError, APITimeoutError, APIConnectionError)
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 2   # per model: with several models to rotate through, move on fast
 # One request may take this long (seconds), then it counts as a transient error.
 # The openai client's own default is 600 s plus 2 silent retries: on 7 Dec 2026
 # Gemini answered 503 ("overloaded"), one request hung for 10 minutes and the
@@ -261,9 +262,42 @@ def build_post(articles: list[Article], date_str: str, body: str) -> str:
     )
 
 
-def _models(cfg: dict) -> list[str]:
-    """GEMINI_MODEL first (when set), then the config's chain, without repeats."""
-    chain = [os.environ.get(cfg["model_env"]) or ""] + list(cfg["models"])
+# A plain text flash model: gemini-<version>-flash[-lite] (no preview, image,
+# tts, audio or live variants).
+_FLASH_RE = re.compile(r"^gemini-(\d+(?:\.\d+)*)-flash(-lite)?$")
+# How many of the newest listed flash models join the chain after the aliases.
+DISCOVERED_MODELS = 3
+
+
+def _listed_models(api_key: str, base_url: str) -> list[str]:
+    """The model names a key lists (best effort; [] when the list fails)."""
+    try:
+        client = OpenAI(api_key=api_key, base_url=base_url, timeout=30, max_retries=0)
+        return [m.id.removeprefix("models/") for m in client.models.list()]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def _newest_flash(names) -> list[str]:
+    """The plain text flash models among `names`, newest version first (the full
+    model before its -lite at the same version)."""
+    found = []
+    for n in names:
+        m = _FLASH_RE.match(n)
+        if m:
+            found.append((tuple(int(x) for x in m.group(1).split(".")), m.group(2) is None, n))
+    return [n for *_, n in sorted(found, reverse=True)]
+
+
+def _models(cfg: dict, listed=()) -> list[str]:
+    """GEMINI_MODEL first (when set), then the config's chain (the aliases), then
+    the DISCOVERED_MODELS newest flash models in `listed`, without repeats.
+
+    Google's capacity is per model: on 7 Dec 2026 gemini-flash-latest answered
+    503/429 all day while its fixed backup had been retired (404). A chain that
+    reaches several current models keeps the editorial coming."""
+    chain = ([os.environ.get(cfg["model_env"]) or ""] + list(cfg["models"])
+             + _newest_flash(listed)[:DISCOVERED_MODELS])
     out: list[str] = []
     for m in chain:
         m = m.strip()
@@ -273,12 +307,9 @@ def _models(cfg: dict) -> list[str]:
 
 
 def _available_models(api_key: str, base_url: str) -> str:
-    """Best-effort list of the models a key can call, for the failure log."""
-    try:
-        names = sorted(m.id for m in OpenAI(api_key=api_key, base_url=base_url).models.list())
-        return ", ".join(n.removeprefix("models/") for n in names if "flash" in n) or "(none with 'flash')"
-    except Exception as exc:  # noqa: BLE001
-        return f"(could not list: {exc!r})"
+    """The flash models a key lists, for the failure log."""
+    names = sorted(n for n in _listed_models(api_key, base_url) if "flash" in n)
+    return ", ".join(names) or "(none listed, or the list failed)"
 
 
 def _provider_candidates() -> list[tuple[str, dict, str]]:
@@ -337,12 +368,15 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     body: str | None = None
     deadline = time.monotonic() + RUN_BUDGET
+    gone: set[str] = set()   # 404: retired for every key, so not tried again
     for pname, pcfg, pkey in candidates:
         # A model that is gone (404) or busy (503 overloaded, 429 quota, a
         # timeout — its retries spent) gives way to the next model with the same
         # key: Gemini's capacity and free-tier quotas are per model. Any other
         # error (a bad or blocked key) moves on to the next key.
-        for model in _models(pcfg):
+        for model in _models(pcfg, _listed_models(pkey, pcfg["base_url"])):
+            if model in gone:
+                continue
             print(f"[info] Calling {pname} model {model}...", file=sys.stderr)
             try:
                 body = generate(
@@ -358,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
             except NotFoundError as exc:
                 print(f"[warn] {pname} model {model} not found: {exc!r}", file=sys.stderr)
                 errors.append(f"{pname}/{model}: {exc!r}")
+                gone.add(model)
             except (*_RETRYABLE, RuntimeError) as exc:
                 if isinstance(exc, OutOfTime):
                     errors.append(f"{pname}/{model}: {exc}")

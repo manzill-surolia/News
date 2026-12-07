@@ -508,9 +508,13 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   - Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),
   each key trying the model chain `GEMINI_MODEL` (repo variable, if set) → `gemini-flash-latest`
-  (Google's auto-updating alias) → `gemini-2.5-flash-lite`. A model that is gone (404) or busy
-  (503 overloaded, 429 quota, timeout — after `MAX_ATTEMPTS` = 3 tries) gives way to the next model
-  with the same key; any other error (a bad key) moves to the next key. Each request is capped at
+  → `gemini-flash-lite-latest` (Google's two auto-updating aliases) → the `DISCOVERED_MODELS` = 3
+  newest plain text flash models the key lists (`_newest_flash`: `gemini-<ver>-flash[-lite]`, e.g.
+  3.8 / 3.7 / 3.6; no preview/image/tts). **No fixed model names:** by 7 Dec 2026 the whole 2.5
+  generation answered 404 while still listed, and the alias was overloaded all day. A model that
+  is gone (404, then skipped for the other key too) or busy (503 overloaded, 429 quota, timeout —
+  after `MAX_ATTEMPTS` = 2 tries) gives way to the next model with the same key; any other error
+  (a bad key) moves to the next key. Each request is capped at
   `REQUEST_TIMEOUT` = 120 s with the client's own retries off, and no request starts past
   `RUN_BUDGET` = 18 min (`editor.yml` `timeout-minutes: 25`). **Why:** `gemini-2.5-flash`, the old
   fixed model, was shut down on 1 Dec 2026 (6 Dec's run: 404 on both keys); on 7 Dec

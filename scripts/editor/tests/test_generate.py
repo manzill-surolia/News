@@ -38,6 +38,7 @@ class ModelFallbackTest(unittest.TestCase):
             mock.patch.object(ge, "output_path", return_value=self.out),
             mock.patch.object(ge, "REPO_ROOT", Path(self.tmp.name)),
             mock.patch.object(ge, "_available_models", return_value="gemini-x-flash"),
+            mock.patch.object(ge, "_listed_models", return_value=[]),
         ]
         for p in self.patches:
             p.start()
@@ -65,7 +66,7 @@ class ModelFallbackTest(unittest.TestCase):
             return "# शीर्षक\n\nपाठ।"
         rc, calls = self._run(se)
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-2.5-flash-lite")])
+        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-flash-lite-latest")])
         self.assertTrue(self.out.exists())
 
     def test_busy_model_gives_way_to_the_next_model_then_key(self):
@@ -77,7 +78,7 @@ class ModelFallbackTest(unittest.TestCase):
             return "# शीर्षक\n\nपाठ।"
         rc, calls = self._run(se)
         self.assertEqual(rc, 0)
-        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-2.5-flash-lite"),
+        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-flash-lite-latest"),
                                  ("k2", "gemini-flash-latest")])
 
     def test_bad_key_moves_to_next_key(self):
@@ -103,15 +104,38 @@ class ModelFallbackTest(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(calls, [("k1", "gemini-custom")])
         self.assertEqual(ge._models(ge.PROVIDERS["gemini"]),
-                         ["gemini-custom", "gemini-flash-latest", "gemini-2.5-flash-lite"])
+                         ["gemini-custom", "gemini-flash-latest", "gemini-flash-lite-latest"])
 
     def test_all_404_fails_with_exit_4(self):
         def se(key, model):
             raise _err(NotFoundError, 404)
         rc, calls = self._run(se)
         self.assertEqual(rc, 4)
-        self.assertEqual(len(calls), 4)  # 2 keys x 2 models
+        # A retired model is retired for every key: key 2 does not retry it.
+        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-flash-lite-latest")])
         self.assertFalse(self.out.exists())
+
+    def test_the_newest_listed_flash_models_join_the_chain(self):
+        """7 Dec 2026: the aliases were overloaded and gemini-2.5-flash-lite was
+        retired (404) though still listed; the key also listed newer models."""
+        listed = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-flash-lite",
+                  "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash",
+                  "gemini-3.8-flash", "gemini-3.8-flash-tts", "gemini-3-flash-preview",
+                  "gemini-3.1-flash-image", "gemini-flash-latest", "gemini-flash-lite-latest",
+                  "gemini-omni-1.2-flash"]
+        self.assertEqual(ge._newest_flash(listed)[:4],
+                         ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash",
+                          "gemini-3.5-flash-lite"])
+        with mock.patch.object(ge, "_listed_models", return_value=listed):
+            def se(key, model):
+                if model != "gemini-3.7-flash":
+                    raise _err(InternalServerError, 503)
+                return "# शीर्षक\n\nपाठ।"
+            rc, calls = self._run(se)
+        self.assertEqual(rc, 0)
+        self.assertEqual([m for _, m in calls],
+                         ["gemini-flash-latest", "gemini-flash-lite-latest",
+                          "gemini-3.8-flash", "gemini-3.7-flash"])
 
 
 @unittest.skipUnless(HAVE_DEPS, "needs scripts/editor/requirements.txt")
