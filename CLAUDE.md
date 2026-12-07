@@ -65,6 +65,8 @@ scripts/editor/            The /editor generator package: _editorials/YYYY/MM/YY
                            pages/*.md, render.py, generate_editorial.py, fetch_news.py, tests/,
                            requirements.txt (feedparser, openai, python-dateutil — generation only)
 scripts/build_editor.py    /editor CLI
+scripts/timer/             The on-time timer (Cloudflare Worker "news-timer", see "On-time timer"):
+                           plan.mjs (decisions), worker.mjs, plan.test.mjs, deploy.sh
 CNAME                      news.manzill.com
 20d26c6a62ff694f3f8c1104756928f2.txt   IndexNow key file (public by protocol; = indexnow.js KEY)
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
@@ -93,6 +95,9 @@ Six sections, each up to 20 items, in this fixed order:
 `news.json`.
 
 ## How it updates (data flow)
+
+**Who starts the jobs:** the **on-time timer** (see below) by `workflow_dispatch`, because GitHub
+runs only a fraction of this repo's crons. The crons stay as the fallback.
 
 - **`fetch-news.yml`** — cron `*/20 * * * *` (also on push to `main` that touches the
   script). Runs `fetch-news.js` → rewrites `news.json`, then runs `gen-daily.js` with
@@ -325,6 +330,40 @@ full run by `patchDailyPage` (news content is never touched):
 - the site-wide footer (between `<!-- site-links:start/end -->`), the `/site-links.css`
   `<link>`, the web-font `FONT_TAGS` and the page-scale script (`<!-- page-scale:start/end -->`)
   in `<head>` — all inserted automatically if missing, so no manual backfill.
+
+## On-time timer — Cloudflare Worker `news-timer` (`scripts/timer/`)
+
+Added 7 Dec 2026. **Why:** GitHub drops most scheduled runs in this (private) repo. On 7 Dec it ran
+5 of ~26 /breaking slots and 2 of 39 news slots; the 07:00 editorial came at 16:12 IST, and the noon
+snapshot hadn't run by evening. A Cloudflare Worker cron fires on time, so it starts the workflows
+itself (`workflow_dispatch`) through the GitHub REST API.
+
+- **What it starts** (`plan.mjs`, every 10 min, cron `*/10 * * * *`):
+  - **Gap-based:** `fetch-news.yml` when its newest run (any trigger) is ≥ 60 min old,
+    `breaking.yml` ≥ 180 min. GitHub's own scheduled runs count, so the two never double up.
+    Nothing starts while a run of that workflow is queued or running.
+  - **Daily, once:** `editor.yml` at 01:30 UTC (07:00 IST); `daily-snapshot.yml` and
+    `breaking-archive.yml` at 06:30 UTC (12:00 IST). Only if no non-push run has started since
+    then, and only within 6 h (`DAILY_WINDOW`). Editorial retries stay with `kick_if_missing.sh`.
+- **Budget (owner, 7 Dec 2026: keep the repo private).** Each run uses GitHub Pro's 3,000 free
+  Actions minutes a month. The estimate is this month's `breaking.yml` runs × 5 + `fetch-news.yml`
+  runs × 1 + 8 a day (`PER_DAY`). While it is above its pro-rata share of `BUDGET` = 2,600 (with
+  a day's headroom), the intervals double (6 h / 2 h). Pages builds are free per GitHub's billing
+  doc. Faster cadence = make the repo public (free minutes), then lower `EVERY[].minutes`.
+- **GitHub's crons stay as the fallback.** A late scheduled run must not redo the noon snapshot
+  with evening news. So `daily-snapshot.yml` and `breaking-archive.yml` start with a `gate` job: a
+  **scheduled** run steps aside once a run has succeeded since the last 06:20 UTC.
+  `workflow_dispatch` runs always go ahead.
+- **Secret `GH_TOKEN`** is a fine-grained token for this repo only, with **Actions: Read and
+  write**. The owner keeps it in the Worker's settings (Cloudflare dashboard → Workers & Pages →
+  news-timer → Settings → Variables and Secrets). Claude never sees it. **When it is missing or
+  expired**, the last step of `daily-snapshot.yml` opens the issue **"On-time timer is not
+  running"** with the steps (no timer-started `fetch-news.yml` run in 3 h). The issue closes itself
+  once the timer is back.
+- **Change it:** edit `plan.mjs` (tests: `node --test scripts/timer/plan.test.mjs`, also in
+  `seo-checks.yml`). Then deploy with `bash scripts/timer/deploy.sh` (Cloudflare API; keeps the
+  secret; in a Claude session the proxy supplies the Cloudflare token). The Worker has no fetch
+  handler and no workers.dev URL. Its logs are in Cloudflare → news-timer → Observability.
 
 ## /breaking — live breaking page (Python pipeline)
 

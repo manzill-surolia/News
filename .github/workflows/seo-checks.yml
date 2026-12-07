@@ -36,3 +36,9 @@ jobs:
 
       - name: Editorial safety-net script parses
         run: bash -n scripts/editor/kick_if_missing.sh
+
+      - name: On-time timer (Cloudflare Worker) tests
+        run: |
+          node --test scripts/timer/plan.test.mjs
+          node --check scripts/timer/worker.mjs
+          bash -n scripts/timer/deploy.sh
