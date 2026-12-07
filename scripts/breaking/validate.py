@@ -159,6 +159,51 @@ class Report:
                 + (f" — {'; '.join(self.reasons[:4])}" if self.reasons else ""))
 
 
+# The calendar values of an evidence item's publication date ("7 12 2026"), kept
+# apart from what the item reports: they may support a DATE a claim gives ("7
+# दिसंबर", "2026"), never an amount or a count. Until Dec 2026 they were plain
+# support text, so on 7 December any "7 अधिकारी" or "12 करोड़" passed as sourced
+# (every December day blessed "12 करोड़"); the attempt-ladder tests caught it.
+_CAL_OPEN, _CAL_CLOSE = "\u27e6", "\u27e7"
+_CAL_RE = re.compile(f"{_CAL_OPEN}([^{_CAL_CLOSE}]*){_CAL_CLOSE}")
+_MONTHS = ("जनवरी|फरवरी|फ़रवरी|मार्च|अप्रैल|अप्रेल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|"
+           "अक्टूबर|अक्तूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर|january|february|march|april|"
+           "may|june|july|august|september|october|november|december|jan|feb|mar|apr|"
+           "jun|jul|aug|sept|sep|oct|nov|dec")
+# A day number written as a date: "7 दिसंबर", "6-7 दिसंबर", "6 और 7 दिसंबर",
+# "दिसंबर 7", "7 तारीख".
+_DAY_AS_DATE = (r"(?<![\d.,]){n}(?:\s*(?:[-–,]|और|व|से|तक)\s*\d{{1,2}})*\s*"
+                r"(?:(?:{m})(?![\wऀ-ॿ])|तारीख|तिथि)"
+                r"|(?:{m})\s*,?\s*(?<![\d.,]){n}(?!\d)")
+_NUMERIC_DATE_RE = re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?!\d)")
+
+
+def _calendar(ist) -> str:
+    """An item's publication date as calendar support (see _CAL_RE)."""
+    return f"{_CAL_OPEN}{ist.day} {ist.month} {ist.year}{_CAL_CLOSE}"
+
+
+def _as_date(text: str, raw: str, calendar: set[str]) -> bool:
+    """True when `raw`, a number in `text`, is written as (part of) a date whose
+    values are all publication-date values in `calendar`."""
+    text = unicodedata.normalize("NFC", fold_digits(text))
+    # A numeric date ("07.12.2026", "7/12/26"): every part must be a calendar
+    # value. "07.12" also reads as one decimal number, so it is matched too.
+    for m in _NUMERIC_DATE_RE.finditer(text):
+        day, month, year = m.groups()
+        if raw not in (day, month, year, f"{day}.{month}", f"{month}.{year}"):
+            continue
+        year = year if len(year) == 4 else f"20{year}"
+        if {str(int(day)), str(int(month)), year} <= calendar:
+            return True
+    if raw not in calendar:
+        return False
+    if re.fullmatch(r"(?:19|20)\d\d", raw):
+        return True
+    pattern = _DAY_AS_DATE.format(n=re.escape(raw), m=_MONTHS)
+    return bool(re.search(pattern, text, re.IGNORECASE))
+
+
 def _evidence_text(ids, evidence) -> str:
     parts = []
     for index in ids:
@@ -173,7 +218,7 @@ def _evidence_text(ids, evidence) -> str:
                 # use. Deliberately NOT the full timestamp: pulling in
                 # HH:MM:SS would bless almost every two-digit number as
                 # "supported" and quietly gut the number guard.
-                parts.append(f"{ist.day} {ist.month} {ist.year}")
+                parts.append(_calendar(ist))
     return " ".join(parts)
 
 
@@ -195,8 +240,14 @@ def _numbers_supported(text: str, source: str, *, strict: bool = False) -> str |
     original digit-run rule unchanged. That second clause is what guarantees
     this is never stricter than the guard it replaced; the first only stops it
     rejecting an amount the source reported in a different notation. An amount
-    the source never gave ("50,000" against "5 हजार") still fails both.
+    the source never gave ("50,000" against "5 हजार") still fails both. A
+    publication date's calendar values (_calendar) support only a number the
+    claim writes as a date, never a scaled amount.
     """
+    calendar: set[str] = set()
+    for block in _CAL_RE.finditer(source):
+        calendar.update(block.group(1).split())
+    source = _CAL_RE.sub(" ", source)
     runs = set(digits(source))
     values: set[str] = set()
     for number in _numbers(source):
@@ -208,6 +259,8 @@ def _numbers_supported(text: str, source: str, *, strict: bool = False) -> str |
             continue
         if all(run in runs or (not strict and run in _TRIVIAL_NUMBERS)
                for run in number.runs):
+            continue
+        if not number.scaled and _as_date(text, number.raw, calendar):
             continue
         return number.raw
     return None
@@ -435,7 +488,7 @@ def _history_text(history) -> str:
         at = parse_iso(point.get("at"))
         if at:
             ist = to_ist(at)
-            parts.append(f"{ist.day} {ist.month} {ist.year}")
+            parts.append(_calendar(ist))
     return " ".join(parts)
 
 

@@ -235,7 +235,7 @@ class RenderRelatedTest(unittest.TestCase):
         html = render.render_page(self.state, mode="live", days=[SAME_STORY])
         section = self.section(html)
         self.assertIn("empty-note", section)
-        self.assertIn('href="/breaking/archive"', section)
+        self.assertIn('href="/breaking/archive/"', section)
 
     def test_the_page_stays_clean_with_a_latin_headline_in_the_archive(self):
         html = render.render_page(self.state, mode="live", days=ALL)
@@ -269,10 +269,10 @@ class SitemapTest(unittest.TestCase):
     def test_this_months_days_are_linked(self):
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         self.assertIn(">साइट मैप<", footer)
-        self.assertIn('href="/breaking"', footer)
-        self.assertIn('href="/breaking/archive"', footer)
+        self.assertIn('href="/breaking/"', footer)
+        self.assertIn('href="/breaking/archive/"', footer)
         # LATER (1 Nov) is the newest page, so November is "this month".
-        self.assertIn(f'href="/breaking/{LATER.slug}"', footer)
+        self.assertIn(f'href="/breaking/{LATER.slug}/"', footer)
 
     def test_only_the_newest_month_is_listed(self):
         # Every earlier day is reached through the archive link instead, so
@@ -282,7 +282,7 @@ class SitemapTest(unittest.TestCase):
                          ["नवंबर 2026"])
         for entry in ALL:
             if entry is not LATER:
-                self.assertNotIn(f'href="/breaking/{entry.slug}"', footer)
+                self.assertNotIn(f'href="/breaking/{entry.slug}/"', footer)
 
     def test_a_month_lists_its_days_newest_first(self):
         october = [d for d in ALL if d.slug.startswith("2026/10/")]
@@ -290,7 +290,7 @@ class SitemapTest(unittest.TestCase):
                                                 days=ALL[1:]))
         self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["अक्टूबर 2026"])
-        self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)"', footer),
+        self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)/"', footer),
                          sorted((d.slug[-2:] for d in october), reverse=True))
 
     def test_only_the_newest_seven_days_are_linked(self):
@@ -302,14 +302,14 @@ class SitemapTest(unittest.TestCase):
             with self.subTest(month_of=slug or "live"):
                 block = render.sitemap_html(september, month_of=slug, year=2026)
                 self.assertEqual(MONTH_LABEL_RE.findall(block), ["सितंबर 2026"])
-                self.assertEqual(re.findall(r'href="/breaking/2026/09/(\d\d)"', block),
+                self.assertEqual(re.findall(r'href="/breaking/2026/09/(\d\d)/"', block),
                                  ["30", "29", "28", "27", "26", "25", "24"])
         self.assertEqual(config.SITEMAP_DAYS, 7)
 
     def test_a_short_month_lists_all_its_days(self):
         november = [day(f"2026/11/{d:02d}", f"खबर {d}") for d in range(1, 4)]
         block = render.sitemap_html(november, year=2026)
-        self.assertEqual(re.findall(r'href="/breaking/2026/11/(\d\d)"', block),
+        self.assertEqual(re.findall(r'href="/breaking/2026/11/(\d\d)/"', block),
                          ["03", "02", "01"])
 
     def test_the_copyright_line_is_free_to_wrap(self):
@@ -326,7 +326,7 @@ class SitemapTest(unittest.TestCase):
         footer = self.footer(html)
         self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["अक्टूबर 2026"])
-        self.assertNotIn(f'href="/breaking/{LATER.slug}"', footer)
+        self.assertNotIn(f'href="/breaking/{LATER.slug}/"', footer)
 
     def test_the_count_of_all_pages_is_gone(self):
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
@@ -350,7 +350,7 @@ class SitemapTest(unittest.TestCase):
     def test_a_snapshot_lists_itself_before_it_is_on_disk(self):
         html = render.render_page(self.state, mode="archive", slug="2026/11/02",
                                   days=ALL)
-        self.assertIn('href="/breaking/2026/11/02"', self.footer(html))
+        self.assertIn('href="/breaking/2026/11/02/"', self.footer(html))
 
     def test_a_long_running_story_is_filed_under_the_snapshot_day(self):
         # generated_at is weeks earlier than the snapshot, as when one story
@@ -360,7 +360,7 @@ class SitemapTest(unittest.TestCase):
                                   days=[])
         november = re.search(r"<strong[^>]*>नवंबर 2026</strong>(.*?)</p>",
                              self.footer(html), re.S).group(1)
-        self.assertIn('href="/breaking/2026/11/02"', november)
+        self.assertIn('href="/breaking/2026/11/02/"', november)
 
     def test_three_headed_blocks_under_a_faint_rule(self):
         # Same look as the news.manzill.com footer: a rule above, then three
@@ -384,7 +384,7 @@ class SitemapTest(unittest.TestCase):
 
     def test_no_archive_still_links_the_live_page_and_the_archive(self):
         footer = self.footer(render.render_page(self.state, mode="live"))
-        self.assertIn('href="/breaking/archive"', footer)
+        self.assertIn('href="/breaking/archive/"', footer)
         self.assertIn('href="/breaking/rss.xml"', footer)
 
 
@@ -395,7 +395,7 @@ class RefreshSitemapTest(unittest.TestCase):
 
     def test_only_the_sitemap_block_changes(self):
         updated = render.refresh_sitemap(self.html, [BRIBERY, LATER])
-        self.assertIn('href="/breaking/2026/11/01"', updated)
+        self.assertIn('href="/breaking/2026/11/01/"', updated)
         strip = lambda h: re.sub(r"<!--SITEMAP-->.*?<!--/SITEMAP-->", "", h,
                                  flags=re.S)
         self.assertEqual(strip(updated), strip(self.html))
@@ -479,12 +479,14 @@ class DatedPageBlocksTest(unittest.TestCase):
         # The sitemap block is the whole footer now: nothing stacked under it.
         self.assertRegex(after.split("<footer>", 1)[1],
                          r"(?s)^\s*<!--SITEMAP-->.*<!--/SITEMAP-->\s*</footer>")
-        # Outside the two blocks, the footer and the page identity (banner
-        # breadcrumb, title, description — render.ensure_identity), nothing moved.
+        # Outside the two blocks, the footer, the page identity (banner
+        # breadcrumb, title, description — render.ensure_identity) and the
+        # slash added to /breaking URLs (render.normalize_breaking_urls),
+        # nothing moved.
         no_footer = lambda h: re.sub(r"<footer>.*?</footer>", "<footer></footer>",
                                      h, count=1, flags=re.S)
         stripped = no_footer(self.BLOCKS.sub("", after))
-        before = render.ensure_identity(before)
+        before = render.normalize_breaking_urls(render.ensure_identity(before))
         self.assertEqual(stripped, no_footer(self.BLOCKS.sub("", before)).replace(
             "\n\n    </main>", "\n    </main>"))
         self.assertEqual(len(re.findall(r'<a href="/breaking/rss\.xml"[\s>]', after)), 1)
@@ -559,7 +561,7 @@ class PipelineSitemapTest(unittest.TestCase):
 
             self.snapshot(root, LATER)
             runner.keep_last_page("test")
-            self.assertIn('href="/breaking/2026/11/01"',
+            self.assertIn('href="/breaking/2026/11/01/"',
                           live.read_text(encoding="utf-8"))
 
     def test_a_template_change_reaches_a_kept_page(self):
@@ -579,7 +581,7 @@ class PipelineSitemapTest(unittest.TestCase):
             runner.keep_last_page("test")
             html = live.read_text(encoding="utf-8")
             self.assertIn("<!--RELATED-->", html)
-            self.assertIn('href="/breaking/2026/10/01"', html)
+            self.assertIn('href="/breaking/2026/10/01/"', html)
             self.assertEqual(runner.state["render_version"], config.RENDER_VERSION)
 
     def test_a_kept_page_on_the_current_template_is_only_stamped(self):

@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-snapshot
@@ -23,6 +24,7 @@ jobs:
           node-version: '20'
       - run: node scripts/gen-daily.js
       - name: Commit daily snapshot
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -31,11 +33,53 @@ jobs:
             git commit -m "chore: daily news snapshot"
             # Rebase on top of any concurrent fetch-news commit before pushing.
             for i in 1 2 3 4; do
-              git pull --rebase origin main && git push && exit 0
+              git pull --rebase origin main && git push \
+                && echo "pushed=true" >> "$GITHUB_OUTPUT" && exit 0
               echo "push failed, retrying ($i)…"
               sleep $((2 ** i))
             done
             exit 1
           else
             echo "No snapshot changes"
+          fi
+
+      - name: Tell Bing about today's edition (IndexNow)
+        # Warn-only: scripts/indexnow.js always exits 0.
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        run: node scripts/indexnow.js --added-in HEAD / /archive/
+
+      - name: SEO check (whole site)
+        # scripts/check_seo.py audits every page, sitemap and feed on disk: title
+        # ≤ 60, description 110–160, trailing-slash canonicals that match the
+        # sitemaps, no redirecting / nofollow / dead internal links, JSON-LD that
+        # parses. It never blocks publishing: one issue "SEO check failing" is
+        # opened (and commented daily while it stays red), and closed once green.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="SEO check failing"
+          NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if python3 scripts/check_seo.py --examples 15 > /tmp/seo.txt; then
+            cat /tmp/seo.txt
+            if [ -n "$NUM" ]; then
+              gh issue close "$NUM" --comment "SEO check is green again. Run: $RUN_URL"
+            fi
+            exit 0
+          fi
+          cat /tmp/seo.txt
+          {
+            echo "The daily SEO audit found problems. Run: $RUN_URL"
+            echo
+            echo '```'
+            cat /tmp/seo.txt
+            echo '```'
+            echo
+            echo 'Reproduce locally: `python scripts/check_seo.py`. Fix the generator, then regenerate (CLAUDE.md, "SEO guard").'
+          } > /tmp/seo-issue.md
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file /tmp/seo-issue.md
+          else
+            gh issue create --title "$TITLE" --body-file /tmp/seo-issue.md
           fi

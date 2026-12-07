@@ -235,6 +235,12 @@ class OutOfStateBarTest(unittest.TestCase):
         "प्रदर्शन",
         "दिल्ली पुलिस ने तिरंगा मार्च से पहले सुरक्षा उपायों को कड़ा किया",
         "Gurugram civic body orders action against negligent officers",
+        # Led the page on 7 Dec 2026 (Mathura, UP) and 1 Dec (Hathras, UP).
+        "मथुरा में श्रीकृष्ण जन्मभूमि पर कारसेवा के दौरान तीन युवक हिरासत, "
+        "सुरक्षा व्यवस्था पर सवाल",
+        "हाथरस में 20 वर्षीय की गोली मारने पर दरोगा‑सिपाही निलंबित, लापरवाही पर केस",
+        "असम में बाढ़ राहत में घोटाला, अधिकारी निलंबित",
+        "मथुरा में राजस्थानी श्रद्धालुओं को पुलिस ने हिरासत में लिया",
     )
 
     # Rajasthan stories that must keep their place on the ballot.
@@ -248,6 +254,9 @@ class OutOfStateBarTest(unittest.TestCase):
         "सुप्रीम कोर्ट ने महेश जोशी को जमानत दी, रिपोर्ट देने की शर्त के साथ",
         "पंजाब नेशनल बैंक की शाखा में 2 करोड़ का घोटाला, मैनेजर गिरफ्तार",
         "दिल्ली रोड पर जेडीए का बुलडोजर, 40 दुकानें तोड़ीं",
+        "आगरा रोड पर अतिक्रमण हटाने में देरी, निगम अफसरों पर सवाल",
+        "असमंजस में नगर निगम, सफाई ठेके पर फैसला टला",
+        "राजस्थान पुलिस की टीम ने मुंबई से ठगी के आरोपी को पकड़ा",
     )
 
     def test_other_states_news_is_barred(self):
@@ -267,6 +276,22 @@ class OutOfStateBarTest(unittest.TestCase):
         self.assertFalse(score.is_out_of_state(_Clusters.of(
             "दिल्ली में ईडी की छापेमारी",
             "राजस्थान के पूर्व मंत्री के ठिकानों पर ईडी की छापेमारी")))
+
+    def test_rajasthan_as_where_people_came_from_does_not_make_it_local(self):
+        """The 7 Dec 2026 lead: three Mathura headlines, one of them naming
+        Rajasthan only as where the detained came from."""
+        cluster = _Clusters.of(
+            "मथुरा में श्रीकृष्ण जन्मभूमि की सुरक्षा सख्त, कारसेवा के लिए पहुंचे कई "
+            "लोग हिरासत में; गंगाजल चढ़ाने की मांग पर अड़े युवक",
+            "मथुरा में श्रीकृष्ण जन्मभूमि कारसेवा का ऐलान, तीन युवक हिरासत में, "
+            "सुरक्षा के कड़े इंतजाम",
+            "श्रीकृष्ण जन्मस्थान-शाही ईदगाह मामला: मथुरा में श्रीकृष्ण जन्मभूमि पर "
+            "गंगाजल चढ़ाने की कोशिश, राजस्थान और बंगाल से आए तीन लोग हिरासत में")
+        self.assertEqual(score.barred(cluster), "another state's news")
+        for title in ("दिल्ली में जयपुर के रहने वाले युवक से लूट",
+                      "हरियाणा में अलवर निवासी ट्रक चालक की पिटाई"):
+            with self.subTest(title=title):
+                self.assertTrue(score.is_out_of_state(_Clusters.of(title)))
 
     def test_government_pr_is_still_named_first(self):
         self.assertEqual(score.barred(_Clusters.of(GovernmentPRTest.BRICS)),

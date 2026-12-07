@@ -67,13 +67,17 @@ news. Read it the way an editor reads it and pick the one story that is against
 the government and / or system. You are not matching a checklist — use your
 judgement.
 
-Two rules:
+Three rules:
   1. The government and / or system must be the SUBJECT of the story, not its
      author. The state failing, abusing its power, being resisted, or being
      held to account LEADS. The state doing its job — raiding, arresting,
      announcing, inaugurating, meeting — does NOT, however prominent.
   2. Do not stretch a story to fit. If the indictment is not already in the
      reporting, it is not there.
+  3. The story must have HAPPENED in Rajasthan (or be about a Rajasthan office
+     or official). Another state's story does not lead because people from
+     Rajasthan are in it — "राजस्थान से आए तीन लोग मथुरा में हिरासत में" is a
+     Mathura (UP) story.
 
 Among the stories that qualify, lead with the one most actively happening now.
 

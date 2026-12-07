@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://news.manzill.com/breaking</loc>
+    <loc>https://news.manzill.com/breaking/</loc>
     <lastmod>2026-12-07T13:30:04.221701+05:30</lastmod>
     <news:news>
       <news:publication>
@@ -14,7 +14,7 @@
     </news:news>
   </url>
   <url>
-    <loc>https://news.manzill.com/breaking/2026/12/06</loc>
+    <loc>https://news.manzill.com/breaking/2026/12/06/</loc>
     <lastmod>2026-12-06T12:00:00+05:30</lastmod>
     <news:news>
       <news:publication>

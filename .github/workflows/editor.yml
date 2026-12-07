@@ -129,6 +129,7 @@ jobs:
           python scripts/build_editor.py $ARGS
 
       - name: Commit and push if anything changed
+        id: commit
         if: steps.done.outputs.skip != 'true'
         run: |
           git config user.name  "github-actions[bot]"
@@ -144,6 +145,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             if git push; then
               echo "Pushed on attempt $attempt."
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Push rejected — rebasing onto origin/main and retrying."
@@ -152,3 +154,9 @@ jobs:
           done
           echo "Still could not push after 5 attempts."
           exit 1
+
+      - name: Tell Bing about the new editorial (IndexNow)
+        # Only when this run added a post page (a re-render adds none).
+        # Warn-only: scripts/indexnow.js always exits 0.
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        run: node scripts/indexnow.js --require-new --added-in HEAD /editor/ /editor/archive/

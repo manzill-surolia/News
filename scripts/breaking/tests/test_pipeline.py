@@ -996,3 +996,32 @@ class ComposeHistoryTest(unittest.TestCase):
         runner.compose(self._cluster(), [], "corruption", "why",
                        history=runner.state["lead"]["developments"])
         self.assertIn("पहले से प्रकाशित घटनाक्रम", calls[0]["user"])
+
+
+class OutOfStateLeadTest(unittest.TestCase):
+    """7 Dec 2026: a Mathura (UP) story led /breaking. Once the out-of-state bar
+    knows the place, the running lead must stop being developed and yield to the
+    next qualifying story instead of riding the continuation path for days."""
+
+    def _runner(self, headline: str, source_titles: list[str]):
+        runner = pipeline.Runner(offline_dir=str(support.FEEDS), log=lambda *_: None)
+        runner.state = support.sample_state(hours_ago=2)
+        runner.state["lead"]["headline"] = headline
+        runner.state["lead"]["sources"] = [{"title": t, "url": f"https://ex/{n}"}
+                                           for n, t in enumerate(source_titles)]
+        return runner
+
+    def test_a_running_other_state_lead_is_demoted(self):
+        runner = self._runner(
+            "मथुरा में पुलिस हिरासत में मौत का आरोप, परिजनों का हंगामा",
+            ["मथुरा: राजस्थान और बंगाल से आए तीन लोगों को पुलिस ने पकड़ा"])
+        runner._retire_out_of_state_lead()
+        self.assertTrue(runner.state["lead"]["general"])
+        rolls, _why = store.should_rollover(runner.state["lead"], "jaipurstory1", 3)
+        self.assertTrue(rolls)
+
+    def test_a_jaipur_lead_is_left_alone(self):
+        runner = self._runner("नगर निगम के ठेके में गड़बड़ी का आरोप, जांच के आदेश",
+                              ["जयपुर नगर निगम ठेके में गड़बड़ी, जांच के आदेश"])
+        runner._retire_out_of_state_lead()
+        self.assertFalse(runner.state["lead"].get("general"))

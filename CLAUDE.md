@@ -37,6 +37,8 @@ scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
   gen-daily.js             Builds dated snapshot + listing pages + both sitemaps + both RSS feeds
   gen-assets.py            One-off brand assets (favicons, og-image, manifest) — manual
+  check_seo.py             SEO guard over every page/sitemap/feed on disk (see "SEO guard")
+  indexnow.js              Tells Bing/Yandex about new pages at once (warn-only; see "SEO guard")
 YYYY/MM/DD/index.html      Frozen daily snapshot pages (e.g. 2026/07/06/)
 YYYY/index.html            Year listing page  }  rebuilt from disk on every gen-daily run
 YYYY/MM/index.html         Month listing page }
@@ -63,6 +65,7 @@ scripts/editor/            The /editor generator package: _editorials/YYYY/MM/YY
                            requirements.txt (feedparser, openai, python-dateutil — generation only)
 scripts/build_editor.py    /editor CLI
 CNAME                      news.manzill.com
+20d26c6a62ff694f3f8c1104756928f2.txt   IndexNow key file (public by protocol; = indexnow.js KEY)
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
 .github/workflows/
   fetch-news.yml           Cron */20 min: refresh feed (+ self-heal today's snapshot)
@@ -71,6 +74,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
   editor.yml               Cron 01:30 UTC (= 07:00 IST) + 3 backup slots to 13:41 IST: daily editorial (/editor)
+  seo-checks.yml           Every PR: scripts/check_seo.py over the whole site (+ indexnow.js parses)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -102,9 +106,9 @@ Six sections, each up to 20 items, in this fixed order:
   refreshes with the every-20-min feed job. `editions.xml` (one item per daily snapshot,
   newest 50) is rebuilt with the sitemaps in the full run. Both are committed by the same
   `git add -A` step — no workflow changes needed. Advertised via `<link rel="alternate">`.
-- **Homepage `<title>` + meta description** are rewritten from `news.json` on **every**
-  `gen-daily.js` run too (`patchHomeMeta`, right after `feed.xml`, before the early-return), so
-  `index.html`'s head changes with the every-20-min feed job (see `homeMeta` below).
+- **Homepage `<title>` + meta description** are re-patched on **every** `gen-daily.js` run
+  (`patchHomeMeta`, right after `feed.xml`, before the early-return). Since 7 Dec 2026 they are
+  **fixed text** (see `homeMeta` below), so the patch is a no-op unless the constants change.
 - **Deploy:** every push to `main` triggers GitHub's built-in **"pages build and
   deployment"** workflow. No custom deploy config.
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
@@ -118,7 +122,11 @@ Six sections, each up to 20 items, in this fixed order:
 
 `fetch-news.js` is defensive: it dedups items by normalized title, **keeps the previous
 section's items if a source returns empty**, and **refuses to overwrite `news.json` if
-all sources return zero**.
+all sources return zero**. It also drops **marketplace listings** (`isListing`: sources such
+as Tractor Junction / CarDekho, and titles like "बिक्री के लिए पुराना … ( टीजेएन264958)" or
+"… कार जयपुर में ₹7.19 लाख में") that Google News' "जयपुर OR राजस्थान" search returns as news —
+on 7 Dec 2026 a used-tractor ad became that day's page `<title>`. Measured on every headline
+since September: 5 of 424 dropped, all listings.
 
 ## The generator — `scripts/gen-daily.js`
 
@@ -134,53 +142,34 @@ Key pieces:
   `buildArchivePage`, `buildMonthPage`, `buildYearPage`.
 - `dailyMeta(e, data)` — a daily page's `<title>`/description. Title is **`<top Jaipur
   headline> | <date>`**, capped at **`TITLE_MAX` = 60 code points** (the headline is
-  word-clipped by `clipTitle` to fit; Ahrefs Site Audit flags "Title too long" above 60).
+  word-clipped by `clipTitle` to fit, never ending on a dangling `के/की/में/और…` —
+  `DANGLING_WORDS`; Ahrefs Site Audit flags "Title too long" above 60).
   The brand is deliberately *not* in daily titles (it's in `og:site_name` + JSON-LD).
   Description: `<date> की मुख्य खबरें: <headline · headline · …>` clipped (ellipsis included)
   to **`DESC_MAX` = 160**, with a brand tail if it'd fall under **`DESC_MIN` = 110** — Ahrefs'
   "Meta description too long/too short" bounds. Listing pages' and `index.html`'s fixed
-  descriptions are written to sit inside the same 110–160 range (the homepage's is now live — see `homeMeta`).
+  descriptions are written to sit inside the same 110–160 range.
   Changing the format → edit `dailyMeta`, then run `node scripts/backfill-daily-meta.js`
   (re-derives every frozen page's `<head>` meta from its own `<h3>` cards; idempotent)
   followed by the `rebuildSitePages` one-off (refreshes `editions.xml` titles + footer tooltips).
-- `homeMeta(data)` — the **homepage's** `<title>`/description, patched into `index.html` between
-  `<!-- home-meta:start/end -->` by `patchHomeMeta` (don't hand-edit inside the markers). Title is
-  **`<live headline> | जयपुर न्यूज़ हिंदी में`**, capped at **`HOME_TITLE_MAX` = 75** code points.
-  It was added in Dec 2026 because the fixed homepage title gave searchers no reason to click.
-  Search Console baseline, 3–30 Nov: homepage CTR 0.30%, avg position 9.2; "jaipur news" CTR 0.21%,
-  position 9.
-  - **The keyword suffix is what the homepage ranks for — keep it.** The "hindi" queries bring most
-    of its clicks.
-  - **The cap of 75, not 60, is deliberate (owner's choice, 5 Dec 2026).**
-    - Google's desktop title line fits about 75 Devanagari code points. At 60, the headline only
-      got about 30 code points, which was too short to be worth clicking.
-    - The cost is **one** Ahrefs "Title too long" warning, on the homepage. Don't "fix" it.
-    - Daily pages keep `TITLE_MAX` = 60.
-  - **The headline is the most informative complete phrase that fits.**
-    - `headlineClauses` cleans each of the newest `HOME_TITLE_TRIES` (10) headlines:
-      - it drops `वीडियो:` / `BBC News हिन्दी` prefixes, English topic labels (`Jaipur News:`,
-        `Jaipur Crime News:`, even without a space after the colon) and the `जयपुर- ` dateline;
-      - it splits at `X: Y` colons, `;` / `|` and after `?` / `!` / `।`;
-      - for a source-truncated headline (`…निकला मास्टरमा...`), it drops the partial word and marks
-        the last clause as incomplete.
-    - `headlinePhrases` offers the whole headline, each clause and each clause's first comma clause,
-      never one that ends at the cut.
-    - Phrases of 3+ words that fit and are mostly Devanagari are scored:
-      length + 12 if it names जयपुर (+6 for राजस्थान) − the headline's position.
-    - The highest score wins, so a long Jaipur story beats a short teaser or an out-of-state item.
-      Otherwise `fitWords` cuts the newest lead clause at a word boundary (no dangling `के/की/में…`).
-  - Measured on 152 past daily feeds: the median headline is about 46 code points, and about 70%
-    name जयपुर.
-  - Description: `जयपुर की ताज़ा खबरें हिंदी में: <kicker · …>` in 110–160. `headlineKicker` gives
-    each headline's lead clause, or its first comma clause when the source truncated it.
-  - Empty feed → the old fixed title/description (`HOME_TITLE_FALLBACK`/`HOME_DESC_FALLBACK`).
-  - **Rollback if rankings slip:** swap to keyword-first (`जयपुर न्यूज़ हिंदी में | <headline>`) in
-    `homeMeta`. It is one line; the dynamic description carries no ranking risk.
-  - `og:`/`twitter:` titles stay fixed (brand).
+- `homeMeta()` — the **homepage's** `<title>`/description, patched into `index.html` between
+  `<!-- home-meta:start/end -->` by `patchHomeMeta` (don't hand-edit inside the markers). **Fixed
+  text (owner, 7 Dec 2026):** `HOME_TITLE` = **`जयपुर न्यूज़ हिंदी में | संपादक: मंज़िल सुरोलिया`**,
+  `HOME_DESC` = the old fixed 110–160 description.
+  - **Why fixed, not the live headline (5–7 Dec experiment, reverted):** Google re-crawls the
+    homepage only every few days, so the headline it showed under `site:news.manzill.com` was
+    days old — misleading to searchers — and the "जयपुर न्यूज़" keyword moved to the end. Fresh
+    stories should rank through their **own** pages (daily pages, `/breaking/…`, `/editor/…`),
+    not through a homepage title. Don't make it dynamic again.
+  - `og:`/`twitter:` titles stay fixed (brand). Homepage JSON-LD is one `@graph`: `WebSite`
+    (`#website`, name जयपुर न्यूज़ + alternateNames — Google's site name and sitelinks),
+    `NewsMediaOrganization` (`#organization`, `founder` →) and `Person` मंज़िल सुरोलिया
+    (`https://www.manzill.com/#person`, sameAs X / LinkedIn / GitHub). `og:site_name` is
+    `SITE_NAME` "जयपुर न्यूज़" everywhere (News, /breaking, /editor; `patchDailyPage` fixes old pages).
   - **Google re-crawls the homepage only every few days.** After a title change, ask the owner to
     use URL inspection → **Request indexing** in Search Console (only possible in its UI). That is
     why `sitemap.xml` gives home, `archive/` and `sitemap/` a `<lastmod>`: the newest edition's
-    date.
+    date (and `/breaking/` the date of `state.json`'s `generated_at`).
 - `buildSitemap` (all pages) and `buildNewsSitemap` (only editions ≤ 2 days old).
 - `buildRssFeed` (RSS 2.0 headlines from `news.json`, newest-first) and `buildEditionsFeed`
   (RSS 2.0, one item per snapshot). `rfc822` / `editionPubDate` format RFC-822 dates for them.
@@ -246,8 +235,8 @@ Key pieces:
 - `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज incl. /breaking + its archive,
   feeds + XML sitemaps, every year → month → day, newest first, then /breaking's month → day).
   `buildSitemap` (`sitemap.xml`) also lists `/breaking`, `/breaking/archive` and every
-  `breaking/YYYY/MM/DD` at their canonical URLs (**no trailing slash** — the /breaking pipeline's
-  URL shape); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
+  `breaking/YYYY/MM/DD` at their canonical URLs (**with the trailing slash**, like every URL on
+  the site — see "/breaking"); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
   enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
   has it at once).
 - **Header section nav** (owner's design, 6 Dec 2026: "consistency" across all three sections;
@@ -331,9 +320,16 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
 
 - **Layout is fixed by the package:** `scripts/breaking/config.py` derives `ROOT` (repo root),
   `BREAKING_DIR = ROOT/breaking`, `STATE_PATH = scripts/breaking/data/state.json`. `SITE` is
-  `https://news.manzill.com`; every absolute URL comes from it. Canonical URLs have **no
-  trailing slash** (`/breaking`, `/breaking/archive`, `/breaking/YYYY/MM/DD`; Pages 301s to the
-  slash form) — tests pin that shape.
+  `https://news.manzill.com`; every absolute URL comes from it. **Every URL ends in `/`**
+  (`/breaking/`, `/breaking/archive/`, `/breaking/YYYY/MM/DD/`) — tests pin that shape.
+  **Why (7 Dec 2026):** until then they had no slash; GitHub Pages 301s a folder URL without its
+  slash, so every canonical, sitemap `<loc>`, feed link and internal link was a redirect and
+  Google indexed **no** /breaking page (0 impressions; Ahrefs: 136 "3XX redirect" issues,
+  health 100 → 58; Search Console "Page with redirect"). `render.normalize_breaking_urls`,
+  called last in `ensure_shared_blocks`, rewrites any slash-less /breaking URL in an attribute
+  or element (not `rss.xml`/`og.png`), so frozen pages heal on `--refresh-pages`. The archive's
+  day cards are followed links (`rel=""`, they were `nofollow`). Old `www.manzill.com/breaking…`
+  stubs (Manzill repo) should point at the slash URLs.
 - **Hourly** — `scripts/build_breaking.py` ← `breaking.yml` (crons `11 * * * *` and
   `41 * * * *`: GitHub drops many scheduled runs, so two slots; also on a push to `main` that
   changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
@@ -374,19 +370,32 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   it drops the banner's old पुरालेख/संपादकीय pills). The oldest 13 (07/21–08/02) predate the generator and get a reduced
   "legacy" contract check. The archive index is built from the pages on disk
   (`syndicate.scan_archive`). Old `og.png` images still show the old `manzill.com/breaking` text.
-- **Titles and descriptions** (owner, 6 Dec 2026; `render.page_title` / `page_description`):
-  live `<headline> | जयपुर न्यूज़ / ब्रेकिंग`, dated `<headline> | ब्रेकिंग, 6 दिसंबर 2026` (the date
-  keeps a story that led several days from giving those pages one title), both ≤ `TITLE_MAX` = 75
-  code points (headline word-clipped with "…", like the News homepage); description 110–160
-  (headline-led when short, then a section tail). `render.ensure_identity`, run by
+- **Titles and descriptions** (`render.page_title` / `page_description`): the **live page's are
+  fixed** (7 Dec 2026): `LIVE_TITLE` = `जयपुर ब्रेकिंग न्यूज़ आज | जयपुर न्यूज़ / ब्रेकिंग` and
+  `LIVE_DESCRIPTION` — Google re-crawls it far less often than hourly, so a headline title was
+  always a stale story in search. Dated pages: `<headline> | ब्रेकिंग, 6 दिसंबर 2026` (the date
+  keeps a story that led several days from giving those pages one title), ≤ `TITLE_MAX` = **60**
+  code points (was 75: Ahrefs flagged 135 + 106 long titles), headline word-clipped with "…" by
+  `clip_words`, which never ends on a dangling `के/की/में/और…` (`DANGLING_WORDS`); description
+  110–160 (headline-led when short, then a section tail). `render.ensure_identity`, run by
   `ensure_shared_blocks`, re-derives the banner breadcrumb, `<title>`, description and their
   og:/twitter: copies on every published page (frozen dated pages included) from the page's own
   `<h1>`, canonical URL and description — so changing the format needs only the
   `--refresh-pages` run (it settles on the 2nd run, as related cards read the new descriptions).
 - **Editorial rules enforced in code — do not relax them:** `validate.py` drops any claim whose
   numbers are not in its cited sources and any uncited fact, and rejects the whole response if
-  an allegation lacks an attributing phrase. `score.barred` keeps promotional, entertainment
-  and out-of-state stories from leading. The fixer (`agents.Fixer`) repairs flagged sentences;
+  an allegation lacks an attributing phrase. The publication date's own numbers (day, month,
+  year) support a claim **only where the claim uses them as a date** (`validate._as_date`: a
+  numeric date whose parts are all in the calendar, a 4-digit year, a day beside a month name or
+  तारीख/तिथि) — otherwise on 7 Dec "7 अधिकारी … 12 करोड़" passed as "supported".
+  `score.barred` keeps promotional, entertainment and out-of-state stories from leading.
+  **Out-of-state (7 Dec 2026, a Mathura story led the page):** `_OTHER_STATES` lists every
+  state/UT and its major cities in Hindi + English (`_OTHER_STATES_EXACT` = whole-word असम /
+  गोवा / केरल; `_NOT_A_PLACE` = आगरा रोड, बंगाल की खाड़ी…); a Rajasthan word makes a cluster
+  local only where it names the place, not people's origin (`_ORIGIN_RE`: "राजस्थान (और X) से
+  आए", "के रहने वाले", "निवासी", "राजस्थानी…"). The editor prompt says the same (rule 3), and
+  `pipeline._retire_out_of_state_lead` demotes a *running* lead that the widened bar now catches
+  to `general`, so it yields at the next run instead of riding the continuation path. The fixer (`agents.Fixer`) repairs flagged sentences;
   the repaired draft is re-validated in full. Whether the running story keeps the page is the
   AI's trending yes/no (`trendingnewscheck.decide`), overridden only after `LEAD_HARD_HOURS`
   with nothing new; there is deliberately no fixed age cap and no "lead with general news" step.
@@ -422,7 +431,8 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
 - `render.py` has a tiny Markdown renderer (headings, paragraphs, `*` lists, bold/italic, links,
   kramdown-style smart quotes); its output matched the old Jekyll site's text for every post.
   Section name `TITLE` = **`जयपुर न्यूज़ / संपादकीय`** (owner, 6 Dec 2026; was "जयपुर संपादकीय").
-  Post titles `<headline> | जयपुर न्यूज़ / संपादकीय` (≤ 75 code points, headline word-clipped),
+  Post titles `<headline> | जयपुर न्यूज़ / संपादकीय` (≤ `TITLE_MAX` = 60 code points, headline
+  word-clipped by /breaking's `render.clip_words`, no dangling word),
   home `आज का संपादकीय | …`, archive/static pages `<page> | …`; every description goes through
   `seo_description` (110–160, section tail when short). og:site_name / JSON-LD publisher are
   `SITE_NAME` "जयपुर न्यूज़"; `news-sitemap.xml`'s `<news:name>` is `PUBLICATION`, the same as News.
@@ -470,9 +480,31 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
     index,follow`, two sitemaps (+ /breaking's own `breaking/news-sitemap.xml`), two RSS feeds
   (`feed.xml`, `editions.xml`; + `breaking/rss.xml`) advertised via
   `<link rel="alternate" type="application/rss+xml">` in both `index.html` and `pageHead`,
-  `NewsMediaOrganization` JSON-LD on the homepage + `NewsArticle` on daily pages. Google News
-  inclusion additionally requires claiming the site in **Google Publisher Center** (manual,
-  off-repo).
+  `WebSite` + `NewsMediaOrganization` + `Person` JSON-LD on the homepage + `NewsArticle` on daily
+  pages. Google News inclusion additionally requires claiming the site in **Google Publisher
+  Center** (manual, off-repo).
+
+## SEO guard — `scripts/check_seo.py` + IndexNow
+
+Added 7 Dec 2026 after the /breaking redirect bug went unnoticed for months. **Run it after any
+change to a generator, template or URL:** `python scripts/check_seo.py` (stdlib, ~1 s, reads
+files on disk). It fails on: a title over 60 code points or a duplicate title; a description
+outside 110–160; a canonical that is missing, off-site, slash-less, dead or a chain; `og:url` ≠
+canonical; JSON-LD that does not parse; an internal `<a href>` that redirects (folder without
+`/`), is dead, or is `nofollow`; a sitemap `<loc>` / feed link that redirects, is dead or is not
+the page's canonical; a robots.txt sitemap that is missing. `noindex` pages and `backup/` are
+skipped. Proof it works: on the pre-fix `main` it reports 2,990 problems (2,287 redirecting
+links, 260 long titles, 139 redirecting sitemap URLs, 137 redirecting canonicals, 135 nofollow).
+- **Where it runs:** `seo-checks.yml` on every PR (blocking), and the last step of
+  `daily-snapshot.yml` (never blocks publishing: opens one issue **"SEO check failing"**,
+  comments daily while red, closes it when green). **Fix the generator, then regenerate** —
+  never hand-edit generated pages.
+- **IndexNow** (`scripts/indexnow.js`, key file at the root): Bing, Yandex, Seznam and Naver get
+  new pages the moment they are pushed. Warn-only (always exits 0). Called after the push by
+  `breaking.yml` (`/breaking/`, only when `state.json`'s `generated_at` moved = a new story),
+  `breaking-archive.yml` (the new dated page + archive), `editor.yml` (the new post + /editor/ +
+  archive; nothing on a re-render) and `daily-snapshot.yml` (home, archive + pages the commit
+  added). Google does not use IndexNow — it reads the sitemaps; Search Console is manual.
 
 ## Common tasks
 
@@ -532,7 +564,8 @@ undo them.
 The repo owner has asked Claude to **merge its own PRs without waiting for approval** — in this
 repo and in every other repo of theirs (e.g. `manzill-surolia/Manzill`, whose `AGENTS.md` says
 the same). A change spanning repos gets one PR per repo, each merged after its own checks. After
-pushing a change: open the PR, run the checks described above (e.g. `node --check`, the
+pushing a change: open the PR, run the checks described above (e.g. `node --check`,
+`python scripts/check_seo.py`, the
 `rebuildSitePages` one-off with an idempotency re-run, link check, a Playwright look at the
 affected pages; for `/breaking` changes also its unit tests, `check_breaking_page.py --all` and an
 idempotent `build_breaking_archive.py --refresh-pages` re-run), confirm the PR is mergeable (no conflicts), mark it ready for review and

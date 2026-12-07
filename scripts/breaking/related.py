@@ -83,7 +83,7 @@ def pick(lead: dict | None, days, *, page_slug: str = "",
         # Read off a published page, so HTML entities are still escaped.
         title = unescape(day_field(day, "headline") or "").strip()
         date = day_field(day, "date")
-        url = day_field(day, "url") or f"{config.SITE}/breaking/{slug}"
+        url = day_field(day, "url") or f"{config.SITE}/breaking/{slug}/"
         if not title or slug == page_slug:
             continue
         # The same story frozen on another day under the same headline is the

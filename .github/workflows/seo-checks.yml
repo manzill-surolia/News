@@ -1,0 +1,30 @@
+name: SEO checks
+
+# Every pull request: the whole published site must pass scripts/check_seo.py
+# (titles ≤ 60, descriptions 110–160, trailing-slash canonicals that match the
+# sitemaps, no redirecting / nofollow / dead internal links, valid JSON-LD).
+# Stdlib Python reading files on disk — no secrets, about a second.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: SEO check (whole site)
+        run: python scripts/check_seo.py --examples 20
+
+      - name: IndexNow script parses
+        run: node --check scripts/indexnow.js
