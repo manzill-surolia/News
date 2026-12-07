@@ -26,6 +26,7 @@ permalink: /editor/about/
 ## संपादक
 
 **मंज़िल सुरोलिया**, संपादक
+प्रोफ़ाइल: [www.manzill.com/manzill-surolia](https://www.manzill.com/manzill-surolia)
 फेसबुक: [fb.com/manzill](https://fb.com/manzill)
 
 अधिक जानकारी के लिए हमारा [संपर्क पृष्ठ](/editor/contact/) देखें।

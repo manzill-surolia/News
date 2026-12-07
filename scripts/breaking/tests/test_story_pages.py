@@ -1,0 +1,223 @@
+"""Story pages: every story that leads gets its own permanent page,
+breaking/story/<story_id>/, the hour it first leads (7 Dec 2026).
+
+Before, a story got a lasting URL only at the noon snapshot, and a story that led
+between two noons never got one, so Google had nothing fresh to rank.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import tempfile
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+from breaking import config, contract, pipeline, render, store, syndicate
+from breaking.util import iso, now_utc
+
+from . import support
+from .test_pipeline import item, story
+
+SID = "a1b2c3d4e5f6"
+TITLE_RE = re.compile(r"<title>(.*?)</title>")
+CANON_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
+
+
+def story_state(**lead) -> dict:
+    state = support.sample_state(hours_ago=2)
+    state["lead"].update({"id": "0f0f0f0f0f0f", "story_id": SID,
+                          "story_started_at": iso(now_utc() - timedelta(hours=30))})
+    state["lead"].update(lead)
+    return state
+
+
+class StoryIdentityTest(unittest.TestCase):
+    def setUp(self):
+        self.runner = pipeline.Runner(offline_dir=str(support.FEEDS), log=lambda *_: None)
+        self.runner.state = store.empty_state()
+        self.evidence = [item("जेडीए अधिकारियों पर रिश्वत का आरोप", "राजस्थान पत्रिका", 2)]
+
+    def build(self, cluster_id: str, *, rolled: bool, words=("acb", "jda", "rishwat")):
+        return self.runner.build_lead(
+            story(developments=[{"text": "एसीबी ने दोनों को हिरासत में लिया",
+                                 "evidence_ids": [0]}]),
+            self.evidence, [], cluster_id=cluster_id, beat="corruption",
+            severity=6, rolled=rolled, words=set(words))
+
+    def test_a_new_story_is_its_own_story(self):
+        lead = self.build("aaaaaaaaaaaa", rolled=True)
+        self.assertEqual(lead["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(lead["story_started_at"], lead["started_at"])
+
+    def test_a_continuation_keeps_the_page_when_the_cluster_id_drifts(self):
+        first = self.build("aaaaaaaaaaaa", rolled=True)
+        self.runner.state["lead"] = first
+        later = self.build("bbbbbbbbbbbb", rolled=False)
+        self.assertEqual(later["id"], "bbbbbbbbbbbb")
+        self.assertEqual(later["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(later["story_started_at"], first["story_started_at"])
+
+    def test_a_story_that_comes_back_goes_on_on_its_own_page(self):
+        first = self.build("aaaaaaaaaaaa", rolled=True)
+        self.runner.state["lead"] = first
+        store.retire_lead(self.runner.state, now_utc())
+        self.assertEqual(self.runner.state["story_log"][0]["story_id"], "aaaaaaaaaaaa")
+        back = self.build("cccccccccccc", rolled=True)
+        self.assertEqual(back["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(back["story_started_at"], first["story_started_at"])
+
+    def test_a_lead_from_before_story_pages_is_its_own_story(self):
+        lead = {"id": "ad32f7ca8927", "headline": "x", "started_at": "2026-12-07T08:00:04+00:00"}
+        store.ensure_story_identity(lead)
+        self.assertEqual(lead["story_id"], "ad32f7ca8927")
+        self.assertEqual(lead["story_started_at"], "2026-12-07T08:00:04+00:00")
+
+
+class StoryPageRenderTest(unittest.TestCase):
+    def test_a_story_page_is_an_article_on_its_own_url(self):
+        html = render.render_page(story_state(), mode="story")
+        self.assertEqual(CANON_RE.search(html).group(1), config.story_url(SID))
+        self.assertEqual(contract.check(html, mode="story"), [])
+        self.assertNotIn('http-equiv="refresh"', html)
+        self.assertIn('"@type": "NewsArticle"', html)
+        title = TITLE_RE.search(html).group(1)
+        self.assertTrue(title.endswith(" | जयपुर ब्रेकिंग"), title)
+        self.assertLessEqual(len(title), render.TITLE_MAX)
+
+    def test_it_is_dated_from_when_the_story_began(self):
+        state = story_state()
+        html = render.render_page(state, mode="story")
+        began = state["lead"]["story_started_at"]
+        self.assertIn(f'"datePublished": "{began}"', html)
+        self.assertIn(f'"dateModified": "{state["generated_at"]}"', html)
+
+    def test_its_card_follows_the_live_card_only_while_it_leads(self):
+        live = render.render_page(story_state(), mode="story")
+        self.assertIn(f"/breaking/og.png?v={SID}", live)
+        done = render.render_page(story_state(), mode="story", replaced_at=now_utc())
+        self.assertIn(f'<meta property="og:image" content="{config.DEFAULT_OG_IMAGE}">', done)
+        self.assertNotIn("/breaking/og.png?v=", done)
+        self.assertIn("तक जयपुर ब्रेकिंग की मुख्य खबर रही", done)
+
+    def test_the_live_page_links_the_story_page(self):
+        html = render.render_page(story_state(), mode="live")
+        self.assertIn(f'href="/breaking/story/{SID}/">स्थायी लिंक</a>', html)
+
+    def test_a_noon_snapshot_points_its_canonical_at_the_story(self):
+        state = story_state()
+        dated = render.render_page(state, mode="archive", slug="2026/12/08",
+                                   link_story=True)
+        own = render.render_page(state, mode="story")
+        self.assertEqual(CANON_RE.search(dated).group(1), config.story_url(SID))
+        self.assertIn(f'<meta property="og:url" content="{config.story_url(SID)}">', dated)
+        self.assertIn(f'href="/breaking/story/{SID}/">पूरा घटनाक्रम</a>', dated)
+        self.assertEqual(TITLE_RE.search(dated).group(1), TITLE_RE.search(own).group(1))
+        self.assertEqual(contract.check(dated, mode="archive"), [])
+
+    def test_without_link_story_a_snapshot_stays_its_own_canonical(self):
+        html = render.render_page(story_state(), mode="archive", slug="2026/12/08")
+        self.assertEqual(CANON_RE.search(html).group(1),
+                         f"{config.SITE}/breaking/2026/12/08/")
+
+    def test_fresh_renders_are_fixed_points_of_the_refresh(self):
+        state = story_state()
+        for html in (render.render_page(state, mode="story"),
+                     render.render_page(state, mode="story", replaced_at=now_utc()),
+                     render.render_page(state, mode="archive", slug="2026/12/08",
+                                        link_story=True)):
+            self.assertEqual(render.ensure_shared_blocks(html), html)
+
+    def test_the_normaliser_adds_the_slash_to_a_story_url(self):
+        self.assertEqual(
+            render.normalize_breaking_urls(f'<a href="/breaking/story/{SID}">x</a>'),
+            f'<a href="/breaking/story/{SID}/">x</a>')
+
+    def test_a_lead_without_a_usable_id_has_no_story_page(self):
+        state = story_state(story_id="../../etc", id="../../etc")
+        self.assertEqual(render.story_path(state["lead"]), "")
+        with self.assertRaises(ValueError):
+            render.render_page(state, mode="story")
+
+
+class StoryDiscoveryTest(unittest.TestCase):
+    """The feeds, the news sitemap and the archive list story pages, and leave
+    out a dated page that points its canonical at one."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name) / "breaking"
+        state = story_state()
+        state["lead"]["story_started_at"] = iso(now_utc() - timedelta(hours=3))
+        self.state = state
+        self._write(f"story/{SID}", render.render_page(state, mode="story"))
+        self._write("2026/12/08", render.render_page(state, mode="archive",
+                                                     slug="2026/12/08", link_story=True))
+        self._write("2026/12/01", render.render_page(state, mode="archive",
+                                                     slug="2026/12/01"))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _write(self, slug: str, html: str) -> None:
+        path = self.root.joinpath(*slug.split("/"), "index.html")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html, encoding="utf-8")
+
+    def test_scan_entries_has_the_story_and_the_self_canonical_day(self):
+        slugs = [e.slug for e in syndicate.scan_entries(self.root)]
+        self.assertIn(f"story/{SID}", slugs)
+        self.assertIn("2026/12/01", slugs)
+        self.assertNotIn("2026/12/08", slugs)
+        # The footer and the dropdown still have every dated page.
+        self.assertEqual({d.slug for d in syndicate.scan_archive(self.root)},
+                         {"2026/12/08", "2026/12/01"})
+
+    def test_feeds_and_news_sitemap_list_the_story_page(self):
+        entries = syndicate.scan_entries(self.root)
+        rss = syndicate.render_rss(self.state, entries)
+        sitemap = syndicate.render_news_sitemap(self.state, entries)
+        for text in (rss, sitemap):
+            self.assertIn(config.story_url(SID), text)
+            self.assertNotIn("/breaking/2026/12/08/", text)
+        # The live item is the story's own page, not a second copy of it.
+        self.assertEqual(rss.count("<item>"), 2)
+
+    def test_the_archive_index_links_the_story_page(self):
+        entries = syndicate.scan_entries(self.root)
+        html = render.render_archive_index([e.as_dict() for e in entries],
+                                           footer_days=syndicate.scan_archive(self.root))
+        self.assertIn(f'href="{config.story_url(SID)}"', html)
+        self.assertNotIn('href="https://news.manzill.com/breaking/2026/12/08/"', html)
+
+
+class StoryPipelineTest(unittest.TestCase):
+    def test_a_publish_writes_the_story_page_and_a_rollover_freezes_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=Path(tmp) / "out",
+                                     offline_dir=str(support.FEEDS),
+                                     groq_fixtures=str(support.GROQ),
+                                     log=lambda *_: None)
+            runner.state = story_state()
+            runner.state["lead"]["headline"] = "बिल्कुल अलग पुरानी खबर का शीर्षक यहाँ"
+            outcome = runner.run_live()
+            self.assertTrue(outcome.published, outcome)
+            out = Path(tmp) / "out" / "breaking"
+            old = (out / "story" / SID / "index.html").read_text(encoding="utf-8")
+            self.assertIn("तक जयपुर ब्रेकिंग की मुख्य खबर रही", old)
+            self.assertIn(config.DEFAULT_OG_IMAGE, old)
+            new_id = runner.state["lead"]["story_id"]
+            self.assertNotEqual(new_id, SID)
+            new = (out / "story" / new_id / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(contract.check(new, mode="story"), [])
+            live = (out / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'href="/breaking/story/{new_id}/"', live)
+            self.assertIn(config.story_url(new_id),
+                          (out / "news-sitemap.xml").read_text(encoding="utf-8"))
+            saved = json.loads((Path(tmp) / "out" / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(saved["story_log"][0]["story_id"], SID)
+
+
+if __name__ == "__main__":
+    unittest.main()

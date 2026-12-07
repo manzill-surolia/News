@@ -15,7 +15,7 @@ permissions:
 jobs:
   seo:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
 
@@ -28,3 +28,11 @@ jobs:
 
       - name: IndexNow script parses
         run: node --check scripts/indexnow.js
+
+      - name: Editor unit tests (render + the AI fallback chain, no network)
+        run: |
+          pip install -q -r scripts/editor/requirements.txt
+          cd scripts && python -m unittest discover -s editor/tests -t . -v
+
+      - name: Editorial safety-net script parses
+        run: bash -n scripts/editor/kick_if_missing.sh

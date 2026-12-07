@@ -8,7 +8,8 @@ titles ran past 60 code points. Ahrefs' health score fell from 100 to 58. Each
 of those was invisible on the page itself. This script makes them a red check.
 
 It reads only files on disk (stdlib only, no network) and fails when:
-  * a page's <title> is over TITLE_MAX code points, or two pages share a title;
+  * a page's <title> is over TITLE_MAX code points, or two self-canonical
+    pages share a title;
   * a meta description is outside DESC_MIN..DESC_MAX;
   * a canonical is missing, off-site, not in the trailing-slash form, or does
     not resolve to a page on disk whose own canonical is itself (no chains);
@@ -141,7 +142,10 @@ def check(pages: list[Page]) -> dict[str, list[str]]:
         if not p.title:
             problems["missing <title>"].append(p.name)
         else:
-            titles[p.title].append(p.name)
+            # A page that points its canonical at another (a /breaking noon
+            # snapshot → its story's page) shares that page's title on purpose.
+            if not p.canonical or p.canonical == p.url:
+                titles[p.title].append(p.name)
             if len(p.title) > TITLE_MAX:
                 problems[f"title over {TITLE_MAX} code points"].append(
                     f"{p.name} ({len(p.title)}): {p.title}")

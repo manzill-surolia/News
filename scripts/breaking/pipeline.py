@@ -9,6 +9,7 @@ and never regresses.
 from __future__ import annotations
 
 import json
+import copy
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -94,6 +95,58 @@ class Runner:
             days = syndicate.scan_archive(config.BREAKING_DIR)
         return days
 
+    def archive_entries(self) -> list:
+        """Story pages and self-canonical dated pages (syndicate.scan_entries),
+        for संबंधित खबरें, the archive index and the feeds; read from the repo
+        when a redirected run has none, like archive_days."""
+        entries = syndicate.scan_entries(self.path("breaking"))
+        if not entries and self.out != config.ROOT:
+            entries = syndicate.scan_entries(config.BREAKING_DIR)
+        return entries
+
+    def story_relative(self, lead: dict | None) -> str:
+        """breaking/story/<story_id>/index.html for a lead, or "" without an id."""
+        path = render.story_path(lead)
+        return f"{path.strip('/')}/index.html" if path else ""
+
+    def write_story_page(self, state: dict, wrote: list[str], *,
+                         replaced_at=None) -> None:
+        """Render the lead of `state` on its own page, breaking/story/<id>/.
+
+        Written on every publish, so the page carries the growing timeline while
+        the story leads; written once more at the rollover (`replaced_at`), as a
+        story that has stopped leading. Held to the same contract as the live
+        page; a page that fails it is not written (and the publish stops)."""
+        lead = state.get("lead") or {}
+        relative = self.story_relative(lead)
+        if not relative or not lead.get("headline"):
+            return
+        html = render.render_page(state, mode="story", days=self.archive_days(),
+                                  entries=self.archive_entries(),
+                                  replaced_at=replaced_at)
+        if not contract.report(contract.check(html, mode="story"), log=self.log):
+            raise RuntimeError("the story page failed its contract check")
+        self.write(relative, html, wrote)
+
+    def refresh_story_pages(self, wrote: list[str]) -> None:
+        """The story pages' संबंधित खबरें and footer, as refresh_dated_pages does
+        for the dated pages: only those blocks change, only pages that changed
+        are written."""
+        days = syndicate.scan_archive(self.path("breaking"))
+        entries = syndicate.scan_entries(self.path("breaking"))
+        for story in syndicate.scan_stories(self.path("breaking")):
+            path = self.path("breaking", *story.slug.split("/"), "index.html")
+            html = path.read_text(encoding="utf-8", errors="replace")
+            topic, cards = related.pick({"headline": story.headline,
+                                         "analysis": story.description},
+                                        entries, page_slug=story.slug)
+            updated = render.refresh_page_blocks(
+                html, related_cards=cards, related_topic=topic, days=days,
+                month_of=story.date.astimezone(config.IST).strftime("%Y/%m/%d"))
+            if updated is not None and updated != html:
+                path.write_text(updated, encoding="utf-8")
+                wrote.append(f"breaking/{story.slug}/index.html")
+
     def refresh_live_sitemap(self, wrote: list[str]) -> None:
         """Bring the live page's footer sitemap up to date without re-rendering.
 
@@ -125,12 +178,13 @@ class Runner:
         description, the same text the live page compares with.
         """
         days = syndicate.scan_archive(self.path("breaking"))
+        entries = syndicate.scan_entries(self.path("breaking"))
         for day in days:
             path = self.path("breaking", *day.slug.split("/"), "index.html")
             html = path.read_text(encoding="utf-8", errors="replace")
             topic, cards = related.pick({"headline": day.headline,
                                          "analysis": day.description},
-                                        days, page_slug=day.slug)
+                                        entries, page_slug=day.slug)
             updated = render.refresh_page_blocks(html, related_cards=cards,
                                                  related_topic=topic,
                                                  days=days, month_of=day.slug)
@@ -632,13 +686,22 @@ class Runner:
             # comes back to a story it retired — which is what happens whenever a
             # continuation is missed — its timeline comes back with it instead of
             # the arc restarting at this hour's three developments.
-            stored = store.recover_developments(
-                self.state, new_id=cluster_id, new_words=words, now=self.now)
+            arc = store.recover_arc(self.state, new_id=cluster_id,
+                                    new_words=words, now=self.now)
+            stored = copy.deepcopy(arc["developments"]) if arc else []
             if stored:
                 self.log(f"  timeline: recovered {len(stored)} step(s) from the "
                          "retired arc for this story")
+            # A story that comes back with its timeline goes on on its own page
+            # (breaking/story/<story_id>/), not on a second copy of it.
+            story_id = ((arc.get("story_id") or arc.get("id")) if stored
+                        else cluster_id)
+            story_started = ((arc.get("story_started_at") or arc.get("led_from"))
+                             if stored else None)
         else:
             stored = previous.get("developments") or []
+            story_id, story_started = store.story_identity(previous)
+            story_id = story_id or cluster_id
 
         fresh = []
         for entry in story["developments"]:
@@ -705,15 +768,19 @@ class Runner:
 
         newest = max([i.published for i in evidence if i.published] or [self.now])
         started = previous.get("started_at") if not rolled else None
+        started_at = started or iso(self.now)
         return {
             "id": cluster_id,
+            # The story's permanent page: breaking/story/<story_id>/.
+            "story_id": story_id,
+            "story_started_at": story_started or started_at,
             "beat": beat,
             # Anything reaching build_lead has already passed the gate — the
             # editor said so, or the heuristic did. Stored so `continue_lead`
             # can tell a real lead from filler written before that path existed.
             "against_state": True,
             "severity": severity,
-            "started_at": started or iso(self.now),
+            "started_at": started_at,
             "newest_evidence_at": iso(newest),
             "headline": story["headline"],
             "analysis": story["analysis"],
@@ -735,8 +802,13 @@ class Runner:
     # ------------------------------------------------------------------- emit
     def publish(self, *, regenerate_og: bool) -> list[str]:
         wrote: list[str] = []
+        store.ensure_story_identity(self.state.get("lead"))
+        # The story's own page first: the live page links it, and the feeds and
+        # news sitemap written below list it.
+        self.write_story_page(self.state, wrote)
         html = render.render_page(self.state, mode="live",
-                                  days=self.archive_days())
+                                  days=self.archive_days(),
+                                  entries=self.archive_entries())
         findings = contract.check(html, mode="live")
         if not contract.report(findings, log=self.log):
             raise RuntimeError("the rendered page failed its contract check")
@@ -764,7 +836,7 @@ class Runner:
         return wrote
 
     def emit_feeds(self, wrote: list[str]) -> None:
-        days = syndicate.scan_archive(self.path("breaking"))
+        days = syndicate.scan_entries(self.path("breaking"))
         self.write("breaking/rss.xml",
                    syndicate.render_rss(self.state, days), wrote)
         self.write("breaking/news-sitemap.xml",
@@ -991,7 +1063,17 @@ class Runner:
         # the constables story sat in story_log five times over while it was
         # still the live page — and a later recover_developments could hand
         # that phantom arc back.
+        finished: list[str] = []
         if rolled:
+            # The outgoing story's page is rendered one last time, as a story
+            # that has stopped leading (its og:image no longer follows og.png).
+            outgoing = self.state.get("lead") or {}
+            if outgoing.get("headline") and not outgoing.get("general"):
+                store.ensure_story_identity(outgoing)
+                try:
+                    self.write_story_page(self.state, finished, replaced_at=self.now)
+                except RuntimeError as exc:
+                    self.log(f"  the outgoing story's page was left as it is ({exc})")
             store.retire_lead(self.state, self.now)
 
         previous_headline = (self.state.get("lead") or {}).get("headline")
@@ -1008,7 +1090,7 @@ class Runner:
 
         # The card only changes when the headline does, which is the difference
         # between a handful of PNGs a day and one every hour.
-        wrote = self.publish(
+        wrote = finished + self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
         self._ledger("published", "rolled over" if rolled else "updated the running story")
@@ -1034,9 +1116,17 @@ class Runner:
         next_slug = slugs[position - 1] if position not in (None, 0) else ""
 
         wrote: list[str] = []
+        # From 7 Dec 2026 the story's own page is the one indexed: make sure it
+        # exists, then point this noon copy's canonical at it.
+        store.ensure_story_identity(lead)
+        story = self.story_relative(lead)
+        if story and not self.path(*story.split("/")).exists():
+            self.write_story_page(self.state, wrote)
         html = render.render_page(self.state, mode="archive", slug=slug,
                                   prev_slug=prev_slug, next_slug=next_slug,
-                                  days=self.archive_days())
+                                  days=self.archive_days(),
+                                  entries=self.archive_entries(),
+                                  link_story=bool(story))
         if not contract.report(contract.check(html, mode="archive"), log=self.log):
             raise RuntimeError("the snapshot failed its contract check")
 
@@ -1058,18 +1148,23 @@ class Runner:
         # Today's page now exists: link it from the other dated pages it is
         # related to, from its month's sitemaps, and from the live page.
         self.refresh_dated_pages(wrote)
+        self.refresh_story_pages(wrote)
         self.refresh_live_sitemap(wrote)
         store.save(self.state, self.state_path)
         return Outcome(True, f"snapshot {slug}", wrote)
 
     def build_archive_index(self) -> list[str]:
         days = syndicate.scan_archive(self.path("breaking"))
+        entries = syndicate.scan_entries(self.path("breaking"))
         wrote: list[str] = []
         self.write("breaking/archive/index.html",
-                   render.render_archive_index([d.as_dict() for d in days]), wrote)
+                   render.render_archive_index([d.as_dict() for d in entries],
+                                               footer_days=days), wrote)
         # The banner's "पुरानी ब्रेकिंग" dropdown (render.section_nav) reads this.
         self.write("breaking/archive/editions.json", render.editions_json(days), wrote)
-        self.log(f"  archive index: {len(days)} day(s)")
+        self.log(f"  archive index: {len(entries)} page(s) "
+                 f"({len(entries) - len([d for d in entries if not d.is_story])} "
+                 f"story page(s))")
         return wrote
 
 

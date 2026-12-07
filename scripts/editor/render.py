@@ -44,6 +44,17 @@ DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
 DESC_TAIL = ("जयपुर न्यूज़ / संपादकीय — गुलाबी नगर की राजनीति, व्यवस्था और समाज पर "
              "हर सुबह 7 बजे एक बेबाक राय।")
 AUTHOR = "मंज़िल सुरोलिया"
+# The editor as one schema.org Person across all the owner's sites: the same @id
+# as the News homepage's JSON-LD (index.html) and every page of www.manzill.com,
+# whose AGENTS.md rule is "one author entity". Its url is the one profile page,
+# www.manzill.com/manzill-surolia (a ProfilePage there), so every editorial is
+# tied to the author on the long-established domain. No page here is a second
+# ProfilePage for him.
+PERSON_ID = "https://www.manzill.com/#person"
+PROFILE_URL = "https://www.manzill.com/manzill-surolia"
+AUTHOR_EN = "Manzill Surolia"
+AUTHOR_SAME_AS = ["https://in.linkedin.com/in/manzill", "https://github.com/manzill-surolia",
+                  "https://x.com/Manzill"]
 CORRECTIONS_URL = "https://x.com/manzill"
 DISCLAIMER = ("यह संपादकीय संपादक की राय है, सार्वजनिक समाचार स्रोतों पर आधारित। "
               "महत्वपूर्ण जानकारी की पुष्टि आधिकारिक स्रोतों से करें।")
@@ -310,6 +321,12 @@ def json_ld(obj: dict) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+def author_ld() -> dict:
+    """The editor as a schema.org Person (see PERSON_ID)."""
+    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR,
+            "alternateName": AUTHOR_EN, "url": PROFILE_URL, "sameAs": AUTHOR_SAME_AS}
+
+
 def head(*, title: str, description: str, path: str, ed: Editorial | None = None) -> str:
     url = abs_url(path)
     og_image = abs_url(f"{BASE}assets/icons/og-image.png")
@@ -330,7 +347,7 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
             "datePublished": iso,
             "dateModified": iso,
             "inLanguage": "hi",
-            "author": {"@type": "Person", "name": AUTHOR},
+            "author": author_ld(),
             "publisher": {"@type": "Organization", "name": SITE_NAME,
                           "logo": {"@type": "ImageObject", "url": og_image}},
             "image": [og_image],

@@ -301,8 +301,13 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
     if not lead:
         return
     now = now or now_utc()
+    story_id, story_started = story_identity(lead)
     state.setdefault("story_log", []).insert(0, {
         "id": lead.get("id"),
+        # The story's page (breaking/story/<story_id>/): a story that comes back
+        # with its timeline recovered goes on with the same page.
+        "story_id": story_id,
+        "story_started_at": story_started,
         "headline": lead.get("headline"),
         "beat": lead.get("beat"),
         "against_state": lead.get("against_state", True),
@@ -340,6 +345,35 @@ def find_logged(state: dict, *, new_id: str | None = None, new_words=None,
     return None
 
 
+def story_identity(lead: dict | None) -> tuple[str, str]:
+    """(story_id, story_started_at) of a lead. A lead stored before story pages
+    existed (7 Dec 2026) is its own story: its id and its started_at."""
+    lead = lead or {}
+    return (str(lead.get("story_id") or lead.get("id") or ""),
+            str(lead.get("story_started_at") or lead.get("started_at") or ""))
+
+
+def ensure_story_identity(lead: dict | None) -> None:
+    """Give a lead stored before story pages existed its story_id/started_at."""
+    if not lead or not lead.get("headline"):
+        return
+    story_id, started = story_identity(lead)
+    if story_id:
+        lead.setdefault("story_id", story_id)
+    if started:
+        lead.setdefault("story_started_at", started)
+
+
+def recover_arc(state: dict, *, new_id: str, new_words=None,
+                now: datetime | None = None) -> dict | None:
+    """The story_log entry of `new_id`'s story when it is one we just retired and
+    its timeline is still kept — see recover_developments."""
+    now = now or now_utc()
+    return find_logged(state, new_id=new_id, new_words=new_words,
+                       since=now - timedelta(days=config.ARC_SPAN_DAYS),
+                       with_developments=True)
+
+
 def recover_developments(state: dict, *, new_id: str, new_words=None,
                          now: datetime | None = None) -> list[dict]:
     """The retired timeline of `new_id`'s story, when it is one we just retired.
@@ -349,10 +383,7 @@ def recover_developments(state: dict, *, new_id: str, new_words=None,
     `_drop_outliers` discards anything that is not part of this arc, and the cap
     still applies — so a wrong guess costs a stale row, not a wrong page.
     """
-    now = now or now_utc()
-    entry = find_logged(state, new_id=new_id, new_words=new_words,
-                        since=now - timedelta(days=config.ARC_SPAN_DAYS),
-                        with_developments=True)
+    entry = recover_arc(state, new_id=new_id, new_words=new_words, now=now)
     return copy.deepcopy(entry["developments"]) if entry else []
 
 

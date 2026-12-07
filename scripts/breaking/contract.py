@@ -171,8 +171,9 @@ def check(html: str, *, mode: str = "live") -> list[Finding]:
         fail("no canonical link")
     if 'property="og:image"' not in html:
         warn("no og:image")
-    if mode == "archive" and "http-equiv=\"refresh\"" in html:
-        fail("an archive snapshot must not auto-refresh")
+    if mode != "live" and "http-equiv=\"refresh\"" in html:
+        fail(f"a{'n archive snapshot' if mode == 'archive' else ' story page'} "
+             "must not auto-refresh")
 
     # --- JSON-LD -----------------------------------------------------------
     ld = _LD_RE.search(html)
@@ -189,7 +190,7 @@ def check(html: str, *, mode: str = "live") -> list[Finding]:
             fail(f"JSON-LD does not parse: {exc}")
         else:
             types = {node.get("@type") for node in payload.get("@graph", [])}
-            wanted = "NewsArticle" if mode == "archive" else "LiveBlogPosting"
+            wanted = "LiveBlogPosting" if mode == "live" else "NewsArticle"
             if wanted not in types:
                 fail(f"JSON-LD is missing {wanted} (found {sorted(types)})")
 
