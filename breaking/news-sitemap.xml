@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking</loc>
-    <lastmod>2026-12-07T06:08:48.384888+05:30</lastmod>
+    <lastmod>2026-12-07T13:30:04.221701+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-07T00:38:48.384888+00:00</news:publication_date>
-      <news:title>मथुरा में श्रीकृष्ण जन्मभूमि पर कारसेवा के दौरान तीन युवक हिरासत, सुरक्षा व्यवस्था पर सवाल</news:title>
+      <news:publication_date>2026-12-07T08:00:04.221701+00:00</news:publication_date>
+      <news:title>जयपुर में स्पा सेंटरों पर पुलिस की एक साथ कार्रवाई, 25 लोगों को हिरासत में</news:title>
     </news:news>
   </url>
   <url>
@@ -23,18 +23,6 @@
       </news:publication>
       <news:publication_date>2026-12-06T06:30:00+00:00</news:publication_date>
       <news:title>भीलवाड़ा में थानाधिकारी और रीडर पर 1.25 करोड़ की रिश्वत लेने का मामला, दो पुलिसकर्मी गिरफ्तार</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/2026/12/05</loc>
-    <lastmod>2026-12-05T12:00:00+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T06:30:00+00:00</news:publication_date>
-      <news:title>राज्य सरकार ने चार अफसरों पर अभियोजन स्वीकृति दी, लेकिन 14 के खिलाफ जांच में देरी का सवाल</news:title>
     </news:news>
   </url>
 </urlset>
