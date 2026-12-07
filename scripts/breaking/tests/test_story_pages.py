@@ -1,5 +1,5 @@
 """Story pages: every story that leads gets its own permanent page,
-breaking/story/<story_id>/, the hour it first leads (7 Dec 2026).
+breaking/<story_id>/, the hour it first leads (7 Dec 2026; no "story/" in the URL).
 
 Before, a story got a lasting URL only at the noon snapshot, and a story that led
 between two noons never got one, so Google had nothing fresh to rank.
@@ -103,7 +103,7 @@ class StoryPageRenderTest(unittest.TestCase):
 
     def test_the_live_page_links_the_story_page(self):
         html = render.render_page(story_state(), mode="live")
-        self.assertIn(f'href="/breaking/story/{SID}/">स्थायी लिंक</a>', html)
+        self.assertIn(f'href="/breaking/{SID}/">स्थायी लिंक</a>', html)
 
     def test_a_noon_snapshot_points_its_canonical_at_the_story(self):
         state = story_state()
@@ -112,7 +112,7 @@ class StoryPageRenderTest(unittest.TestCase):
         own = render.render_page(state, mode="story")
         self.assertEqual(CANON_RE.search(dated).group(1), config.story_url(SID))
         self.assertIn(f'<meta property="og:url" content="{config.story_url(SID)}">', dated)
-        self.assertIn(f'href="/breaking/story/{SID}/">पूरा घटनाक्रम</a>', dated)
+        self.assertIn(f'href="/breaking/{SID}/">पूरा घटनाक्रम</a>', dated)
         self.assertEqual(TITLE_RE.search(dated).group(1), TITLE_RE.search(own).group(1))
         self.assertEqual(contract.check(dated, mode="archive"), [])
 
@@ -131,8 +131,28 @@ class StoryPageRenderTest(unittest.TestCase):
 
     def test_the_normaliser_adds_the_slash_to_a_story_url(self):
         self.assertEqual(
-            render.normalize_breaking_urls(f'<a href="/breaking/story/{SID}">x</a>'),
-            f'<a href="/breaking/story/{SID}/">x</a>')
+            render.normalize_breaking_urls(f'<a href="/breaking/{SID}">x</a>'),
+            f'<a href="/breaking/{SID}/">x</a>')
+
+    def test_the_normaliser_moves_an_old_story_url(self):
+        """The first story pages lived at /breaking/story/<id>/ for a day (7 Dec
+        2026); any link still carrying that form gets the current URL."""
+        for old in (f'/breaking/story/{SID}/', f'/breaking/story/{SID}',
+                    f'https://news.manzill.com/breaking/story/{SID}/'):
+            new = old.replace("/story/", "/").rstrip("/") + "/"
+            for html in (f'<a href="{old}">x</a>', f"<loc>{old}</loc>"):
+                self.assertEqual(render.normalize_breaking_urls(html),
+                                 html.replace(old, new))
+        # og:image keeps its query; a file below /breaking is never touched.
+        img = f'<meta property="og:image" content="/breaking/og.png?v={SID}">'
+        self.assertEqual(render.normalize_breaking_urls(img), img)
+
+    def test_story_urls_sit_right_under_breaking(self):
+        self.assertEqual(config.story_url(SID), f"https://news.manzill.com/breaking/{SID}/")
+        self.assertEqual(render.story_path(story_state()["lead"]), f"/breaking/{SID}/")
+        self.assertTrue(config.is_story_slug(SID))
+        for not_a_story in ("archive", "story", "2026", "2026/12/08", ""):
+            self.assertFalse(config.is_story_slug(not_a_story), not_a_story)
 
     def test_a_lead_without_a_usable_id_has_no_story_page(self):
         state = story_state(story_id="../../etc", id="../../etc")
@@ -151,7 +171,9 @@ class StoryDiscoveryTest(unittest.TestCase):
         state = story_state()
         state["lead"]["story_started_at"] = iso(now_utc() - timedelta(hours=3))
         self.state = state
-        self._write(f"story/{SID}", render.render_page(state, mode="story"))
+        self._write(SID, render.render_page(state, mode="story"))
+        # The old URL's stub (noindex) is not a story page.
+        self._write(f"story/{SID}", '<meta name="robots" content="noindex">')
         self._write("2026/12/08", render.render_page(state, mode="archive",
                                                      slug="2026/12/08", link_story=True))
         self._write("2026/12/01", render.render_page(state, mode="archive",
@@ -167,7 +189,8 @@ class StoryDiscoveryTest(unittest.TestCase):
 
     def test_scan_entries_has_the_story_and_the_self_canonical_day(self):
         slugs = [e.slug for e in syndicate.scan_entries(self.root)]
-        self.assertIn(f"story/{SID}", slugs)
+        self.assertIn(SID, slugs)
+        self.assertNotIn(f"story/{SID}", slugs)
         self.assertIn("2026/12/01", slugs)
         self.assertNotIn("2026/12/08", slugs)
         # The footer and the dropdown still have every dated page.
@@ -204,15 +227,15 @@ class StoryPipelineTest(unittest.TestCase):
             outcome = runner.run_live()
             self.assertTrue(outcome.published, outcome)
             out = Path(tmp) / "out" / "breaking"
-            old = (out / "story" / SID / "index.html").read_text(encoding="utf-8")
+            old = (out / SID / "index.html").read_text(encoding="utf-8")
             self.assertIn("तक जयपुर ब्रेकिंग की मुख्य खबर रही", old)
             self.assertIn(config.DEFAULT_OG_IMAGE, old)
             new_id = runner.state["lead"]["story_id"]
             self.assertNotEqual(new_id, SID)
-            new = (out / "story" / new_id / "index.html").read_text(encoding="utf-8")
+            new = (out / new_id / "index.html").read_text(encoding="utf-8")
             self.assertEqual(contract.check(new, mode="story"), [])
             live = (out / "index.html").read_text(encoding="utf-8")
-            self.assertIn(f'href="/breaking/story/{new_id}/"', live)
+            self.assertIn(f'href="/breaking/{new_id}/"', live)
             self.assertIn(config.story_url(new_id),
                           (out / "news-sitemap.xml").read_text(encoding="utf-8"))
             saved = json.loads((Path(tmp) / "out" / "state.json").read_text(encoding="utf-8"))
@@ -221,3 +244,13 @@ class StoryPipelineTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PageCheckerTest(unittest.TestCase):
+    def test_a_story_page_is_checked_as_a_story(self):
+        import check_breaking_page as checker
+        b = Path("breaking")
+        self.assertEqual(checker.mode_for(b / SID / "index.html"), "story")
+        self.assertEqual(checker.mode_for(b / "2026" / "12" / "08" / "index.html"), "archive")
+        self.assertEqual(checker.mode_for(b / "index.html"), "live")
+        self.assertEqual(checker.mode_for(b / "archive" / "index.html"), "live")

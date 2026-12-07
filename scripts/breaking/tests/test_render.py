@@ -428,6 +428,8 @@ class TitleTest(unittest.TestCase):
     def test_the_live_title_and_description_are_fixed(self):
         state = support.sample_state()
         html = render.render_page(state, mode="live")
+        # Exactly the owner's words, nothing appended (7 Dec 2026).
+        self.assertEqual(render.LIVE_TITLE, "जयपुर ब्रेकिंग न्यूज़")
         self.assertIn(f"<title>{esc(render.LIVE_TITLE)}</title>", html)
         self.assertIn(f'content="{esc(render.LIVE_DESCRIPTION)}"', html)
         self.assertNotIn(state["lead"]["headline"], render.LIVE_TITLE)

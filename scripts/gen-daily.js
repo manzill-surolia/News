@@ -865,8 +865,8 @@ function breakingLead() {
     const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'breaking', 'data', 'state.json'), 'utf8'));
     const lead = st.lead || {};
     const id = String(lead.story_id || '');
-    const storyPage = STORY_ID_RE.test(id) && fs.existsSync(path.join(BREAKING_DIR, 'story', id, 'index.html'));
-    return { headline: String(lead.headline || '').trim(), href: storyPage ? `/breaking/story/${id}/` : '/breaking/' };
+    const storyPage = STORY_ID_RE.test(id) && fs.existsSync(path.join(BREAKING_DIR, id, 'index.html'));
+    return { headline: String(lead.headline || '').trim(), href: storyPage ? `/breaking/${id}/` : '/breaking/' };
   } catch {
     return { headline: '', href: '/breaking/' };
   }
@@ -1267,15 +1267,16 @@ function scanBreakingDays() {
   return scanEditions(BREAKING_DIR);
 }
 
-// /breaking's story pages (breaking/story/<id>/index.html), newest story first. The
+// /breaking's story pages (breaking/<id>/index.html), newest story first. The
 // /breaking pipeline writes one for every story the hour it first leads, and keeps
 // it up to date while the story leads (scripts/breaking: pipeline.write_story_page).
-// Each: { id, path: '/breaking/story/<id>/', headline, published, modified } with
+// Each: { id, path: '/breaking/<id>/', headline, published, modified } with
 // the ISO times of its article:published_time (when the story began) and
-// article:modified_time (its last update).
+// article:modified_time (its last update). The id is 6-40 hex characters, so it
+// never matches archive/, a year folder or story/ (the old URLs' noindex stubs).
 const STORY_ID_RE = /^[0-9a-f]{6,40}$/;
 function scanBreakingStories() {
-  const dir = path.join(BREAKING_DIR, 'story');
+  const dir = BREAKING_DIR;
   if (!fs.existsSync(dir)) return [];
   const stories = [];
   for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -1287,7 +1288,7 @@ function scanBreakingStories() {
     const pick = (re) => { const m = html.match(re); return m ? decodeHtml(m[1].replace(/<[^>]+>/g, '').trim()) : ''; };
     const published = pick(/<meta property="article:published_time" content="([^"]*)">/);
     const modified = pick(/<meta property="article:modified_time" content="([^"]*)">/) || published;
-    stories.push({ id: d.name, path: `/breaking/story/${d.name}/`,
+    stories.push({ id: d.name, path: `/breaking/${d.name}/`,
       headline: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/), published, modified });
   }
   const t = (s) => Date.parse(String(s.published).replace(/(\.\d{3})\d+/, '$1')) || 0;

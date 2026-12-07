@@ -30,7 +30,7 @@ SNAPSHOT_HOUR = time(12, 0)
 
 @dataclass
 class ArchiveDay:
-    slug: str                      # "2026/08/02", or "story/<story_id>"
+    slug: str                      # "2026/08/02", or a story's "<story_id>"
     headline: str
     description: str
     date: datetime                 # 12:00 IST of that day (a story: when it began)
@@ -43,7 +43,7 @@ class ArchiveDay:
 
     @property
     def is_story(self) -> bool:
-        return self.slug.startswith(f"{config.STORY_DIR}/")
+        return config.is_story_slug(self.slug)
 
     @property
     def self_canonical(self) -> bool:
@@ -113,19 +113,18 @@ def scan_archive(root=None) -> list[ArchiveDay]:
 
 
 def scan_stories(root=None) -> list[ArchiveDay]:
-    """Every breaking/story/<story_id>/index.html on disk, newest first.
+    """Every breaking/<story_id>/index.html on disk, newest first.
 
     A story's date is when it began leading (article:published_time); its
     `modified` is its last render (article:modified_time)."""
     root = root or config.BREAKING_DIR
     stories: list[ArchiveDay] = []
-    base = root / config.STORY_DIR
-    if not base.exists():
+    if not root.exists():
         return stories
-    for path in sorted(base.glob("*/index.html")):
+    for path in sorted(root.glob("*/index.html")):
         story_id = path.parent.name
-        if not config.STORY_ID_RE.match(story_id):
-            continue
+        if not config.is_story_slug(story_id):
+            continue                       # archive/, and the old story/ stubs' folder
         html = path.read_text(encoding="utf-8", errors="replace")
         match = _H1_RE.search(html)
         published = _PUBLISHED_RE.search(html)
@@ -136,7 +135,7 @@ def scan_stories(root=None) -> list[ArchiveDay]:
         desc = _DESC_RE.search(html)
         canonical = _CANONICAL_RE.search(html)
         stories.append(ArchiveDay(
-            slug=f"{config.STORY_DIR}/{story_id}",
+            slug=story_id,
             headline=unescape(strip_tags(match.group(1))).strip(),
             description=unescape(strip_tags(desc.group(1))) if desc else "",
             date=date,
@@ -183,7 +182,7 @@ def render_rss(state: dict, days: list[ArchiveDay], *, limit: int = 30) -> str:
 
     story_id = str(lead.get("story_id") or "")
     listed = {day.slug for day in days[:limit]}
-    if lead.get("headline") and f"{config.STORY_DIR}/{story_id}" not in listed:
+    if lead.get("headline") and story_id not in listed:
         started = parse_iso(lead.get("started_at")) or generated
         lines += [
             "    <item>",
