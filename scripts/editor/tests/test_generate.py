@@ -1,4 +1,5 @@
 """Model / key fallback in generate_editorial.main (no network)."""
+import importlib
 import importlib.util
 import os
 import tempfile
@@ -6,11 +7,14 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-HAVE_DEPS = all(importlib.util.find_spec(m) for m in ("openai", "httpx", "feedparser", "dateutil"))
+# openai 3.x ships on httpx2 (its own fork of httpx); older releases on httpx.
+_HTTPX = next((m for m in ("httpx2", "httpx") if importlib.util.find_spec(m)), None)
+HAVE_DEPS = bool(_HTTPX) and all(importlib.util.find_spec(m)
+                                 for m in ("openai", "feedparser", "dateutil"))
 
 if HAVE_DEPS:
-    import httpx
-    from openai import NotFoundError, RateLimitError
+    httpx = importlib.import_module(_HTTPX)
+    from openai import AuthenticationError, InternalServerError, NotFoundError, RateLimitError
 
     from editor import generate_editorial as ge
     from editor.fetch_news import Article
@@ -64,14 +68,34 @@ class ModelFallbackTest(unittest.TestCase):
         self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-2.5-flash-lite")])
         self.assertTrue(self.out.exists())
 
-    def test_other_error_moves_to_next_key(self):
+    def test_busy_model_gives_way_to_the_next_model_then_key(self):
+        """7 Dec 2026: gemini-flash-latest answered 503 (overloaded) all morning."""
         def se(key, model):
             if key == "k1":
-                raise _err(RateLimitError, 429)
+                raise _err(InternalServerError if model == "gemini-flash-latest"
+                           else RateLimitError, 503 if model == "gemini-flash-latest" else 429)
+            return "# शीर्षक\n\nपाठ।"
+        rc, calls = self._run(se)
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k1", "gemini-2.5-flash-lite"),
+                                 ("k2", "gemini-flash-latest")])
+
+    def test_bad_key_moves_to_next_key(self):
+        def se(key, model):
+            if key == "k1":
+                raise _err(AuthenticationError, 401)
             return "# शीर्षक\n\nपाठ।"
         rc, calls = self._run(se)
         self.assertEqual(rc, 0)
         self.assertEqual(calls, [("k1", "gemini-flash-latest"), ("k2", "gemini-flash-latest")])
+
+    def test_a_spent_time_budget_stops_cleanly(self):
+        def se(key, model):
+            raise ge.OutOfTime("the run's time budget is spent")
+        rc, calls = self._run(se)
+        self.assertEqual(rc, 4)
+        self.assertEqual(len(calls), 1)
+        self.assertFalse(self.out.exists())
 
     def test_gemini_model_variable_goes_first(self):
         os.environ["GEMINI_MODEL"] = "gemini-custom"
@@ -88,6 +112,48 @@ class ModelFallbackTest(unittest.TestCase):
         self.assertEqual(rc, 4)
         self.assertEqual(len(calls), 4)  # 2 keys x 2 models
         self.assertFalse(self.out.exists())
+
+
+@unittest.skipUnless(HAVE_DEPS, "needs scripts/editor/requirements.txt")
+class RequestLimitTest(unittest.TestCase):
+    """Each request is capped (REQUEST_TIMEOUT) with no hidden client retries, and
+    no new request starts once the run's budget would be overrun."""
+
+    def _fake_openai(self, outcomes):
+        made = {}
+
+        class Completions:
+            def create(self_inner, **kw):
+                out = outcomes.pop(0)
+                if isinstance(out, Exception):
+                    raise out
+                msg = mock.Mock(content=out)
+                return mock.Mock(choices=[mock.Mock(message=msg, finish_reason="stop")])
+
+        def factory(**kw):
+            made.update(kw)
+            return mock.Mock(chat=mock.Mock(completions=Completions()))
+        return factory, made
+
+    def _generate(self, outcomes, deadline=None):
+        art = Article(title="जयपुर में खबर", link="https://example.invalid/a",
+                      summary="", source="Test", published="")
+        factory, made = self._fake_openai(outcomes)
+        with mock.patch.object(ge, "OpenAI", side_effect=factory), \
+                mock.patch.object(ge.time, "sleep"):
+            body = ge.generate([art], model="m", api_key="k", base_url="https://x.invalid/",
+                               supports_penalties=False, max_tokens=10, deadline=deadline)
+        return body, made
+
+    def test_a_request_is_capped_and_retried_by_us_only(self):
+        body, made = self._generate([_err(InternalServerError, 503), "# शीर्षक\n\nपाठ।"])
+        self.assertEqual(body, "# शीर्षक\n\nपाठ।")
+        self.assertEqual(made["timeout"], ge.REQUEST_TIMEOUT)
+        self.assertEqual(made["max_retries"], 0)
+
+    def test_no_request_starts_past_the_budget(self):
+        with self.assertRaises(ge.OutOfTime):
+            self._generate(["x"], deadline=ge.time.monotonic() + ge.REQUEST_TIMEOUT - 1)
 
 
 if __name__ == "__main__":

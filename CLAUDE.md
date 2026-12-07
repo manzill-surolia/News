@@ -75,7 +75,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
   editor.yml               Cron 01:30 UTC (= 07:00 IST) + 3 backup slots to 13:41 IST: daily editorial (/editor)
-  seo-checks.yml           Every PR: scripts/check_seo.py over the whole site (+ indexnow.js parses)
+  seo-checks.yml           Every PR: scripts/check_seo.py over the whole site (+ indexnow.js parses, editor tests)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
 
@@ -494,13 +494,23 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
     nothing, but still bills ~1 Actions minute (private repo), so the list is kept short.
     Cutting the news or /breaking crons would not help: GitHub drops each slot on its own, with
     no per-repo pool to free up.
+  - **Safety net (7 Dec 2026, after 2, 6 and 7 Dec had no editorial):** `breaking.yml` and
+    `fetch-news.yml` end with `scripts/editor/kick_if_missing.sh`, which starts `editor.yml` by
+    `workflow_dispatch` (allowed with `GITHUB_TOKEN`; both workflows have `actions: write`) when,
+    after 07:05 IST, the day's `.md` is still missing — unless an `editor.yml` run (not a push
+    re-render) started in the last 100 minutes, or 4 already ran today. Warn-only.
   - Runs
   `build_editor.py` → `generate_editorial.main` (fetch Jaipur RSS, Gemini key 1 → key 2; no Groq fallback, by the owner's choice),
   each key trying the model chain `GEMINI_MODEL` (repo variable, if set) → `gemini-flash-latest`
-  (Google's auto-updating alias) → `gemini-2.5-flash-lite`; a 404 moves to the next model, any
-  other error to the next key. **Why:** `gemini-2.5-flash`, the old fixed model, was shut down on
-  1 Dec 2026 and 6 Dec's run failed with 404 on both keys. When every model 404s, the log prints
-  the flash models the key can call — set one as `GEMINI_MODEL`.
+  (Google's auto-updating alias) → `gemini-2.5-flash-lite`. A model that is gone (404) or busy
+  (503 overloaded, 429 quota, timeout — after `MAX_ATTEMPTS` = 3 tries) gives way to the next model
+  with the same key; any other error (a bad key) moves to the next key. Each request is capped at
+  `REQUEST_TIMEOUT` = 120 s with the client's own retries off, and no request starts past
+  `RUN_BUDGET` = 18 min (`editor.yml` `timeout-minutes: 25`). **Why:** `gemini-2.5-flash`, the old
+  fixed model, was shut down on 1 Dec 2026 (6 Dec's run: 404 on both keys); on 7 Dec
+  `gemini-flash-latest` answered 503, one request hung 10 min on the client's 600 s default, and the
+  15-minute job was cancelled before the backup model was tried. When every model 404s, the log
+  prints the flash models the key can call — set one as `GEMINI_MODEL`.
   then renders; commits `editor/` + `scripts/editor/_editorials/` with a rebase-retry push.
   **Secrets:** `GEMINI_API_KEY` and `GEMINI_API_KEY_2` (both set; either alone is enough). The job
   fails red when neither is set, or when both keys fail that day. Optional variable `GEMINI_MODEL`.
@@ -508,7 +518,8 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   first group, `/editor/rss.xml` in `FEED_LINKS`, `/editor/news-sitemap.xml` in `SITEMAP_FILES` +
   `robots.txt`; `sitemap.xml` and `/sitemap/` list every editor page. A new editorial enters them at
   the next full run (the noon job).
-- **Local:** `cd scripts && python -m unittest discover -s editor/tests -t .` ·
+- **Local:** `cd scripts && python -m unittest discover -s editor/tests -t .` (the AI-chain tests
+  need `pip install -r scripts/editor/requirements.txt`; `seo-checks.yml` runs them on every PR) ·
   `python scripts/build_editor.py --render-only` · `python scripts/build_editor.py --dry-run`
   (needs a key + `pip install -r scripts/editor/requirements.txt`).
 

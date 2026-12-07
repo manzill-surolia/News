@@ -50,7 +50,19 @@ PROVIDERS = {
 DEFAULT_PROVIDER = "gemini"
 
 _RETRYABLE = (InternalServerError, RateLimitError, APITimeoutError, APIConnectionError)
-MAX_ATTEMPTS = 4
+MAX_ATTEMPTS = 3
+# One request may take this long (seconds), then it counts as a transient error.
+# The openai client's own default is 600 s plus 2 silent retries: on 7 Dec 2026
+# Gemini answered 503 ("overloaded"), one request hung for 10 minutes and the
+# 15-minute job was cancelled before the backup model or key was ever tried.
+REQUEST_TIMEOUT = 120
+# The whole run's time for AI calls (seconds), kept inside editor.yml's
+# timeout-minutes so a slow day ends as a clean failure, not a cancelled job.
+RUN_BUDGET = 18 * 60
+
+
+class OutOfTime(RuntimeError):
+    """The run's RUN_BUDGET is spent: no further AI call is started."""
 
 # Cap articles sent to the model. Gemini's free tier would take more,
 # but the trim also keeps the model focused on the day's strongest stories.
@@ -186,8 +198,11 @@ def _paragraph_target(article_count: int) -> tuple[int, int]:
 
 
 def generate(articles: list[Article], model: str, api_key: str,
-             base_url: str, supports_penalties: bool, max_tokens: int) -> str:
-    client = OpenAI(api_key=api_key, base_url=base_url)
+             base_url: str, supports_penalties: bool, max_tokens: int,
+             deadline: float | None = None) -> str:
+    # No hidden client retries: the loop below does them, and logs each one.
+    client = OpenAI(api_key=api_key, base_url=base_url,
+                    timeout=REQUEST_TIMEOUT, max_retries=0)
     # The feed is sorted newest-first, so the top dozen carries the day's signal.
     articles = articles[:MAX_PROMPT_ARTICLES]
     lo, hi = _paragraph_target(len(articles))
@@ -212,6 +227,8 @@ def generate(articles: list[Article], model: str, api_key: str,
         kwargs["frequency_penalty"] = 0.6
         kwargs["presence_penalty"] = 0.4
     for attempt in range(MAX_ATTEMPTS):
+        if deadline is not None and time.monotonic() + REQUEST_TIMEOUT > deadline:
+            raise OutOfTime("the run's time budget is spent")
         try:
             completion = client.chat.completions.create(**kwargs)
             break
@@ -319,9 +336,12 @@ def main(argv: list[str] | None = None) -> int:
 
     errors: list[str] = []
     body: str | None = None
+    deadline = time.monotonic() + RUN_BUDGET
     for pname, pcfg, pkey in candidates:
-        # A 404 means this model name is gone: try the next model with the same
-        # key. Any other error (quota, auth, outage) moves on to the next key.
+        # A model that is gone (404) or busy (503 overloaded, 429 quota, a
+        # timeout — its retries spent) gives way to the next model with the same
+        # key: Gemini's capacity and free-tier quotas are per model. Any other
+        # error (a bad or blocked key) moves on to the next key.
         for model in _models(pcfg):
             print(f"[info] Calling {pname} model {model}...", file=sys.stderr)
             try:
@@ -332,16 +352,23 @@ def main(argv: list[str] | None = None) -> int:
                     base_url=pcfg["base_url"],
                     supports_penalties=pcfg["supports_penalties"],
                     max_tokens=pcfg["max_tokens"],
+                    deadline=deadline,
                 )
                 break
             except NotFoundError as exc:
                 print(f"[warn] {pname} model {model} not found: {exc!r}", file=sys.stderr)
                 errors.append(f"{pname}/{model}: {exc!r}")
+            except (*_RETRYABLE, RuntimeError) as exc:
+                if isinstance(exc, OutOfTime):
+                    errors.append(f"{pname}/{model}: {exc}")
+                    break
+                print(f"[warn] {pname} model {model} busy or failing: {exc!r}", file=sys.stderr)
+                errors.append(f"{pname}/{model}: {exc!r}")
             except Exception as exc:  # noqa: BLE001
                 print(f"[warn] {pname} model {model} failed: {exc!r}", file=sys.stderr)
                 errors.append(f"{pname}/{model}: {exc!r}")
                 break
-        if body is not None:
+        if body is not None or (errors and errors[-1].endswith("time budget is spent")):
             break
 
     if body is None:

@@ -57,6 +57,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write   # scripts/editor/kick_if_missing.sh starts editor.yml
 
 concurrency:
   # Shared with breaking-archive.yml so the hourly run and the daily snapshot
@@ -247,6 +248,14 @@ jobs:
             } > /tmp/health-issue.md
             gh issue create --title "$TITLE" --body-file /tmp/health-issue.md
           fi
+
+      - name: Start today's editorial if it is missing
+        # GitHub drops most of editor.yml's scheduled runs; this job runs far
+        # more often. Warn-only (the script always exits 0).
+        if: ${{ always() && github.ref == 'refs/heads/main' && github.event.inputs.dry_run != 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/editor/kick_if_missing.sh
 
       - name: Report a frozen page
         # `always() && !success()` rather than `failure()`: a job killed by
