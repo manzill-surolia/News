@@ -174,7 +174,9 @@ Key pieces:
   - `og:`/`twitter:` titles stay fixed (brand). Homepage JSON-LD is one `@graph`: `WebSite`
     (`#website`, name जयपुर न्यूज़ + alternateNames — Google's site name and sitelinks),
     `NewsMediaOrganization` (`#organization`, `founder` →) and `Person` मंज़िल सुरोलिया
-    (`https://www.manzill.com/#person`, sameAs X / LinkedIn / GitHub). `og:site_name` is
+    (`https://www.manzill.com/#person`, `url` = its profile page
+    `https://www.manzill.com/manzill-surolia`, sameAs X / LinkedIn / GitHub — the same author entity
+    as www.manzill.com and /editor, see "/editor"). `og:site_name` is
     `SITE_NAME` "जयपुर न्यूज़" everywhere (News, /breaking, /editor; `patchDailyPage` fixes old pages).
   - **Google re-crawls the homepage only every few days.** After a title change, ask the owner to
     use URL inspection → **Request indexing** in Search Console (only possible in its UI). That is
@@ -476,11 +478,15 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   home `आज का संपादकीय | …`, archive/static pages `<page> | …`; every description goes through
   `seo_description` (110–160, section tail when short). og:site_name / JSON-LD publisher are
   `SITE_NAME` "जयपुर न्यूज़"; `news-sitemap.xml`'s `<news:name>` is `PUBLICATION`, the same as News.
-- **Author identity (E-E-A-T):** each post's NewsArticle `author` is the Person
-  `https://www.manzill.com/#person` (`PERSON_ID`, the same `@id` as the News homepage JSON-LD and
-  www.manzill.com) with `url` `/editor/about/`, and `/editor/about/` carries a `ProfilePage`
-  JSON-LD whose `mainEntity` is that Person (`author_ld()`: name, `alternateName`, jobTitle,
-  `sameAs` www.manzill.com / X / LinkedIn / GitHub). Keep the three copies of the Person in step.
+- **Author identity (E-E-A-T) — one author entity across the owner's sites:** each post's
+  NewsArticle `author` is `author_ld()`: the Person `https://www.manzill.com/#person` (`PERSON_ID`,
+  the same `@id` as the News homepage JSON-LD and every www.manzill.com page) whose `url` is
+  `PROFILE_URL` = `https://www.manzill.com/manzill-surolia`, the **one** ProfilePage (it lives in
+  the Manzill repo; its AGENTS.md rule is "one author entity"), `sameAs` LinkedIn / GitHub / X.
+  So every editorial is tied to the author on the long-established domain. Don't add a second
+  ProfilePage here. `/editor/about/` links the profile visibly (author bio, `pages/about.md`).
+  www.manzill.com's homepage and profile JSON-LD already list `https://news.manzill.com/` in the
+  Person's `sameAs` (no visible link there, by the owner's choice).
 - Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
   the header section nav (`section_nav("editor")`: the "पुरानी संपादकीयें" dropdown, filled by
   `/sec-nav.js` from `editor/editions.json`, then जयपुर न्यूज़ · ब्रेकिंग) and the page-scale script

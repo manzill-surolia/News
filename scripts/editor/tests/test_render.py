@@ -81,22 +81,20 @@ class SiteTest(unittest.TestCase):
         if old:
             self.assertNotIn(f"{old[0].url}<", xml)
 
-    def test_author_is_one_person_with_a_profile_page(self):
-        """Every post names the editor as the site-wide Person (the @id of the News
-        homepage and www.manzill.com); /editor/about/ is that Person's ProfilePage."""
+    def test_author_is_the_one_person_of_www_manzill_com(self):
+        """Every post names the editor as the Person of www.manzill.com (same @id,
+        url = its one profile page); no /editor page is a second ProfilePage."""
         import json
         import re
         ld = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
         post = json.loads(ld.search(render.editorial_page(self.eds[0], self.eds)).group(1))
-        self.assertEqual(post["author"]["@id"], render.PERSON_ID)
-        self.assertEqual(post["author"]["url"], "https://news.manzill.com/editor/about/")
-        about = next(p for p in render.load_pages() if p.url == render.ABOUT_PATH)
-        profile = json.loads(ld.search(render.static_page(about, self.eds)).group(1))
-        self.assertEqual(profile["@type"], "ProfilePage")
-        self.assertEqual(profile["mainEntity"]["@id"], render.PERSON_ID)
-        self.assertIn("https://www.manzill.com/", profile["mainEntity"]["sameAs"])
-        other = next(p for p in render.load_pages() if p.url != render.ABOUT_PATH)
-        self.assertNotIn("application/ld+json", render.static_page(other, self.eds))
+        self.assertEqual(post["author"]["@id"], "https://www.manzill.com/#person")
+        self.assertEqual(post["author"]["url"], "https://www.manzill.com/manzill-surolia")
+        pages = [render.static_page(p, self.eds) for p in render.load_pages()]
+        for html in pages + [render.home_page(self.eds)]:
+            self.assertNotIn("ProfilePage", html)
+        about = next(h for p, h in zip(render.load_pages(), pages) if p.name == "about")
+        self.assertIn('href="https://www.manzill.com/manzill-surolia"', about)
 
     def test_build_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:
