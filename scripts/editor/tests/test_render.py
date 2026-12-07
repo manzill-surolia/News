@@ -46,6 +46,11 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(len(self.eds), n)
         self.assertEqual(self.eds, sorted(self.eds, key=lambda e: e.date, reverse=True))
 
+    def test_no_description_starts_with_a_label(self):
+        """The prompt's "**शीर्षक:**" line once leaked into 13 descriptions."""
+        for e in self.eds:
+            self.assertFalse(e.description.startswith("शीर्षक"), e.url)
+
     def test_url_shape(self):
         e = self.eds[0]
         self.assertRegex(e.url, r"^/editor/\d{8}/$")

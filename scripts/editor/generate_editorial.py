@@ -160,22 +160,35 @@ def _extract_headline(body: str, pretty_date: str) -> tuple[str, str]:
     return generic, f"# {generic}\n\n{body}"
 
 
+# The prompt asks for a "**शीर्षक:** <event>" line under संपादक की राय. Its label is
+# not for a search snippet ("शीर्षक: सरिस्का के घायल बाघ…", 7 Dec 2026), so the
+# description is "<event> — <first prose paragraph>" instead.
+_LABEL_RE = re.compile(r"^शीर्षक\s*[:：]\s*")
+
+
 def _description(body: str) -> str:
     """Derive a ~160-char plain-text summary from the first prose paragraph.
 
     Feeds the page meta description and the NewsArticle JSON-LD. Skips Markdown
-    headings and strips simple emphasis so search snippets read cleanly.
+    headings and strips simple emphasis so search snippets read cleanly; the
+    "शीर्षक:" line leads the summary without its label.
     """
+    lead = ""
     for para in body.split("\n\n"):
         text = para.strip()
         if not text or text.startswith("#"):
             continue
         text = text.replace("**", "").replace("*", "").replace("`", "")
         text = " ".join(text.split())
+        if not lead and _LABEL_RE.match(text):
+            lead = _LABEL_RE.sub("", text).rstrip("।.")
+            continue
+        if lead:
+            text = f"{lead} — {text}"
         if len(text) > 160:
             text = text[:160].rsplit(" ", 1)[0].rstrip() + "…"
         return text
-    return ""
+    return lead
 
 
 def _dedup_paragraphs(text: str) -> str:
