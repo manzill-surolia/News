@@ -24,8 +24,11 @@ from breaking import config, contract  # noqa: E402
 
 
 def mode_for(path: Path) -> str:
-    """A page under breaking/YYYY/MM/DD is a frozen snapshot; anything else is live."""
+    """A page under breaking/YYYY/MM/DD is a frozen snapshot, one under
+    breaking/story/<id> a story's own page; anything else is live."""
     parts = path.parent.parts
+    if len(parts) >= 2 and parts[-2] == config.STORY_DIR:
+        return "story"
     return "archive" if len(parts) >= 3 and parts[-3].isdigit() else "live"
 
 
@@ -47,14 +50,15 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pages", nargs="*", help="page paths to check")
     parser.add_argument("--all", action="store_true",
-                        help="check the live page and every dated snapshot")
+                        help="check the live page, every dated snapshot and every story page")
     args = parser.parse_args(argv[1:])
 
     targets = [Path(p) for p in args.pages]
     if args.all or not targets:
         live = config.BREAKING_DIR / "index.html"
         targets = ([live] if live.exists() else []) + \
-                  sorted(config.BREAKING_DIR.glob("*/*/*/index.html"))
+                  sorted(config.BREAKING_DIR.glob("*/*/*/index.html")) + \
+                  sorted(config.BREAKING_DIR.glob(f"{config.STORY_DIR}/*/index.html"))
     if not targets:
         print("nothing to check")
         return 0

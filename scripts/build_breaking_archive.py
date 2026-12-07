@@ -37,8 +37,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--index-only", action="store_true",
                         help="rebuild the archive index and feeds, take no snapshot")
     parser.add_argument("--refresh-pages", action="store_true",
-                        help="update संबंधित खबरें and the sitemap on every dated page "
-                             "and the live page, take no snapshot")
+                        help="update संबंधित खबरें and the sitemap on every dated page, "
+                             "every story page and the live page, take no snapshot")
     args = parser.parse_args(argv[1:])
 
     slug = args.date.strip().strip("/")
@@ -51,6 +51,7 @@ def main(argv: list[str]) -> int:
     if args.refresh_pages:
         wrote: list[str] = []
         runner.refresh_dated_pages(wrote)
+        runner.refresh_story_pages(wrote)
         runner.refresh_live_sitemap(wrote)
         print(f"  {len(wrote)} page(s) updated")
         return 0

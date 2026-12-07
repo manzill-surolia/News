@@ -44,6 +44,14 @@ DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
 DESC_TAIL = ("जयपुर न्यूज़ / संपादकीय — गुलाबी नगर की राजनीति, व्यवस्था और समाज पर "
              "हर सुबह 7 बजे एक बेबाक राय।")
 AUTHOR = "मंज़िल सुरोलिया"
+# The editor as one schema.org Person across the whole site: the same @id as the
+# News homepage's JSON-LD (index.html) and www.manzill.com, so search engines tie
+# every editorial to one known author. Profile page: /editor/about/.
+PERSON_ID = "https://www.manzill.com/#person"
+AUTHOR_EN = "Manzill Surolia"
+AUTHOR_SAME_AS = ["https://www.manzill.com/", "https://x.com/Manzill",
+                  "https://in.linkedin.com/in/manzill", "https://github.com/manzill-surolia"]
+ABOUT_PATH = "/editor/about/"
 CORRECTIONS_URL = "https://x.com/manzill"
 DISCLAIMER = ("यह संपादकीय संपादक की राय है, सार्वजनिक समाचार स्रोतों पर आधारित। "
               "महत्वपूर्ण जानकारी की पुष्टि आधिकारिक स्रोतों से करें।")
@@ -310,7 +318,21 @@ def json_ld(obj: dict) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
-def head(*, title: str, description: str, path: str, ed: Editorial | None = None) -> str:
+def author_ld() -> dict:
+    """The editor as a schema.org Person (see PERSON_ID)."""
+    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR,
+            "alternateName": AUTHOR_EN, "url": abs_url(ABOUT_PATH),
+            "jobTitle": "संपादक, जयपुर न्यूज़", "sameAs": AUTHOR_SAME_AS}
+
+
+def profile_ld() -> dict:
+    """/editor/about/ as the editor's profile page."""
+    return {"@context": "https://schema.org", "@type": "ProfilePage",
+            "url": abs_url(ABOUT_PATH), "inLanguage": "hi", "mainEntity": author_ld()}
+
+
+def head(*, title: str, description: str, path: str, ed: Editorial | None = None,
+         jsonld: dict | None = None) -> str:
     url = abs_url(path)
     og_image = abs_url(f"{BASE}assets/icons/og-image.png")
     t, d = esc(title), esc(seo_description(description))
@@ -330,7 +352,8 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
             "datePublished": iso,
             "dateModified": iso,
             "inLanguage": "hi",
-            "author": {"@type": "Person", "name": AUTHOR},
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR,
+                       "url": abs_url(ABOUT_PATH)},
             "publisher": {"@type": "Organization", "name": SITE_NAME,
                           "logo": {"@type": "ImageObject", "url": og_image}},
             "image": [og_image],
@@ -338,7 +361,9 @@ def head(*, title: str, description: str, path: str, ed: Editorial | None = None
         })
         ld = f'\n<script type="application/ld+json">\n{ld}\n</script>'
     else:
-        og, ld = '<meta property="og:type" content="website">', ""
+        og = '<meta property="og:type" content="website">'
+        ld = (f'\n<script type="application/ld+json">\n{json_ld(jsonld)}\n</script>'
+              if jsonld else "")
     return f"""<!doctype html>
 <html lang="hi">
 <head>
@@ -493,7 +518,8 @@ def archive_page(eds: list[Editorial]) -> str:
 
 
 def static_page(p: StaticPage, eds: list[Editorial]) -> str:
-    return page(head(title=p.title, description=p.description, path=p.url),
+    return page(head(title=p.title, description=p.description, path=p.url,
+                     jsonld=profile_ld() if p.url == ABOUT_PATH else None),
                 f'<article class="editorial-card">\n{p.body_html}\n</article>', footer(eds, None))
 
 

@@ -748,11 +748,11 @@ function linkCard({ href, label, desc, badge }) {
 }
 
 // Home + archive + sitemap + one page per year, month and day edition, plus
-// /breaking (live page + its archive + one page per dated snapshot).
-function sitePageCount(editions, bdays = [], edays = []) {
+// /breaking (live page + its archive + one page per dated snapshot and per story).
+function sitePageCount(editions, bdays = [], edays = [], stories = []) {
   const years = groupBy(editions, (e) => e.year).size;
   const months = groupBy(editions, (e) => `${e.year}/${e.month}`).size;
-  const breaking = fs.existsSync(BREAKING_DIR) ? 2 + bdays.length : 0;
+  const breaking = fs.existsSync(BREAKING_DIR) ? 2 + bdays.length + stories.length : 0;
   const editor = fs.existsSync(EDITOR_DIR) ? 2 + EDITOR_STATIC.length + edays.length : 0;
   return 3 + years + months + editions.length + breaking + editor;
 }
@@ -851,11 +851,76 @@ function patchHomeMeta(data) {
   if (updated !== html) fs.writeFileSync(f, updated);
 }
 
+// The homepage's two "picks" (between <!-- home-picks:start/end --> in index.html):
+// the /breaking story that leads now, linked to its own story page, and the newest
+// editorial. Static links with the real headlines, so search engines (which may not
+// run the page's JavaScript) find the newest story and editorial from the homepage,
+// the page they crawl most. index.html's loadBreakingTitle() still swaps in the
+// current story in the browser. Ids/classes here are used by that script.
+const HOME_PICKS_RE = /<!-- home-picks:start -->[\s\S]*?<!-- home-picks:end -->/;
+const BREAKING_FALLBACK = 'ताज़ा ब्रेकिंग अपडेट';
+
+function breakingLead() {
+  try {
+    const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'breaking', 'data', 'state.json'), 'utf8'));
+    const lead = st.lead || {};
+    const id = String(lead.story_id || '');
+    const storyPage = STORY_ID_RE.test(id) && fs.existsSync(path.join(BREAKING_DIR, 'story', id, 'index.html'));
+    return { headline: String(lead.headline || '').trim(), href: storyPage ? `/breaking/story/${id}/` : '/breaking/' };
+  } catch {
+    return { headline: '', href: '/breaking/' };
+  }
+}
+
+function latestEditorial() {
+  const e = scanEditorDays()[0];
+  if (!e) return null;
+  try {
+    const html = fs.readFileSync(path.join(EDITOR_DIR, editorSlug(e), 'index.html'), 'utf8');
+    const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const headline = m ? decodeHtml(m[1].replace(/<[^>]+>/g, '').trim()) : '';
+    return headline ? { e, headline, href: `/editor/${editorSlug(e)}/` } : null;
+  } catch {
+    return null;
+  }
+}
+
+function homePicksBlock() {
+  const b = breakingLead();
+  const ed = latestEditorial();
+  const editor = ed ? `
+  <aside class="editorial-card home-pick editor-pick" aria-label="ताज़ा संपादकीय">
+    <div class="live-indic">ताज़ा संपादकीय<span class="live-meta"> · ${escapeHtml(hindiDateLabel(ed.e))}</span></div>
+    <a class="breaking-title" href="${ed.href}"><span class="bt-text">${escapeHtml(ed.headline)}</span> <span class="read-more">संपादकीय पढ़ें →</span></a>
+  </aside>` : '';
+  return `<!-- home-picks:start -->
+<div class="home-picks">
+  <aside class="editorial-card home-pick breaking-card" aria-label="लाइव ब्रेकिंग न्यूज़">
+    <div class="live-indic"><span class="ping" aria-hidden="true"></span>लाइव ब्रेकिंग न्यूज़<span class="live-meta"><span id="breaking-date"></span><span id="breaking-updated"></span></span></div>
+    <a class="breaking-title" id="breaking-link" href="${b.href}"><span class="bt-text" id="breaking-title-text">${escapeHtml(b.headline || BREAKING_FALLBACK)}</span> <span class="read-more">पूरी खबर पढ़ें →</span></a>
+  </aside>${editor}
+</div>
+<!-- home-picks:end -->`;
+}
+
+// Refresh the homepage picks (see homePicksBlock). Runs on every gen-daily run, like
+// patchHomeMeta. Writes only on change; warns and skips without markers.
+function patchHomePicks() {
+  const f = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(f, 'utf8');
+  if (!HOME_PICKS_RE.test(html)) {
+    console.warn('index.html has no <!-- home-picks:start/end --> markers — homepage picks not updated.');
+    return;
+  }
+  const updated = html.replace(HOME_PICKS_RE, () => homePicksBlock());
+  if (updated !== html) fs.writeFileSync(f, updated);
+}
+
 // HTML sitemap (/sitemap/): every page on the site — main pages, feeds + XML
 // sitemaps, then every year → month → day edition, newest first.
-function buildSitemapPage(editions, footer = '', bdays = [], edays = []) {
+function buildSitemapPage(editions, footer = '', bdays = [], edays = [], stories = []) {
   const canonical = `${SITE}/sitemap/`;
-  const total = sitePageCount(editions, bdays, edays);
+  const total = sitePageCount(editions, bdays, edays, stories);
   const title = 'साइटमैप — जयपुर न्यूज़ के सभी पेज';
   const description = `जयपुर न्यूज़ के सभी ${total} पेज एक जगह — होम, ब्रेकिंग न्यूज़, संपादकीय, पुराने अंक, हर साल, महीने और दिन के दैनिक अंक, RSS फ़ीड्स और साइटमैप।`;
   const latest = editions[0];
@@ -899,6 +964,12 @@ function buildSitemapPage(editions, footer = '', bdays = [], edays = []) {
       ${mEds.map((e) => `<li><a class="chip" href="/breaking/${editionPath(e)}/">${escapeHtml(dayChipLabel(e))}</a></li>`).join('\n      ')}
     </ul>`);
   const breakingSection = bMonths.length ? section('ब्रेकिंग — दैनिक अंक', bMonths.join('\n    '), `${bdays.length} अंक`) : '';
+  // /breaking's story pages (one per story that led), month → story cards, newest first.
+  const storyDay = (st) => editionForDate(new Date(Date.parse(String(st.published).replace(/(\.\d{3})\d+/, '$1')) || 0));
+  const sMonths = [...groupBy(stories.filter((st) => st.headline), (st) => { const e = storyDay(st); return `${e.year}/${pad2(e.month)}`; })]
+    .map(([, mSts]) => { const e0 = storyDay(mSts[0]); return `<h4 class="sm-month">${escapeHtml(hindiMonthLabel(e0.year, e0.month))} <span class="count">(${mSts.length})</span></h4>
+    ${grid(mSts.map((st) => ({ href: st.path, label: st.headline, desc: `${hindiDateLabel(storyDay(st))} से` })))}`; });
+  const storySection = sMonths.length ? section('ब्रेकिंग — खबरें', sMonths.join('\n    '), `${stories.length} खबरें`) : '';
   // /editor's dated pages, the same way (URL /editor/YYYYMMDD/).
   const eMonths = [...groupBy(edays, (e) => `${e.year}/${pad2(e.month)}`)].map(([, mEds]) => `<h4 class="sm-month">${escapeHtml(hindiMonthLabel(mEds[0].year, mEds[0].month))} <span class="count">(${mEds.length})</span></h4>
     <ul class="day-grid">
@@ -920,7 +991,7 @@ function buildSitemapPage(editions, footer = '', bdays = [], edays = []) {
   <div class="hero">
     <h1>साइटमैप</h1>
     <p class="sub">जयपुर न्यूज़ के सभी ${total} पेज · <a href="/archive/">सभी अंक</a></p>
-  </div>${section('मुख्य पेज', grid(mainPages))}${section('फ़ीड्स और साइटमैप फ़ाइलें', grid([...FEED_LINKS, ...SITEMAP_FILES]))}${section('दैनिक अंक', days, `${editions.length} अंक`)}${breakingSection}${editorSection}
+  </div>${section('मुख्य पेज', grid(mainPages))}${section('फ़ीड्स और साइटमैप फ़ाइलें', grid([...FEED_LINKS, ...SITEMAP_FILES]))}${section('दैनिक अंक', days, `${editions.length} अंक`)}${storySection}${breakingSection}${editorSection}
 </main>
 ${footer}
 </body>
@@ -928,7 +999,7 @@ ${footer}
   return pageHead({ title, description, canonical }) + body + '\n';
 }
 
-function buildSitemap(editions, bdays = [], edays = []) {
+function buildSitemap(editions, bdays = [], edays = [], stories = []) {
   // Home, archive and /sitemap/ change with every edition (the homepage all day), so
   // they carry the newest edition's date: Google ignores changefreq/priority and goes
   // by <lastmod> to decide when to re-crawl.
@@ -993,7 +1064,20 @@ function buildSitemap(editions, bdays = [], edays = []) {
     <priority>0.6</priority>
   </url>`);
     }
+    // One page per story (lastmod = its last update; it changes hourly while the
+    // story leads, then never again).
+    for (const st of stories) {
+      const mod = w3cTime(st.modified);
+      urls.push(`  <url>
+    <loc>${SITE}${st.path}</loc>${mod ? `
+    <lastmod>${mod}</lastmod>` : ''}
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>`);
+    }
+    // Noon snapshots, except those whose canonical is their story's page.
     for (const e of bdays) {
+      if (!breakingSelfCanonical(e)) continue;
       urls.push(`  <url>
     <loc>${SITE}/breaking/${editionPath(e)}/</loc>
     <lastmod>${lastmod(e)}</lastmod>
@@ -1183,6 +1267,54 @@ function scanBreakingDays() {
   return scanEditions(BREAKING_DIR);
 }
 
+// /breaking's story pages (breaking/story/<id>/index.html), newest story first. The
+// /breaking pipeline writes one for every story the hour it first leads, and keeps
+// it up to date while the story leads (scripts/breaking: pipeline.write_story_page).
+// Each: { id, path: '/breaking/story/<id>/', headline, published, modified } with
+// the ISO times of its article:published_time (when the story began) and
+// article:modified_time (its last update).
+const STORY_ID_RE = /^[0-9a-f]{6,40}$/;
+function scanBreakingStories() {
+  const dir = path.join(BREAKING_DIR, 'story');
+  if (!fs.existsSync(dir)) return [];
+  const stories = [];
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!d.isDirectory() || !STORY_ID_RE.test(d.name)) continue;
+    const f = path.join(dir, d.name, 'index.html');
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) continue;
+    const pick = (re) => { const m = html.match(re); return m ? decodeHtml(m[1].replace(/<[^>]+>/g, '').trim()) : ''; };
+    const published = pick(/<meta property="article:published_time" content="([^"]*)">/);
+    const modified = pick(/<meta property="article:modified_time" content="([^"]*)">/) || published;
+    stories.push({ id: d.name, path: `/breaking/story/${d.name}/`,
+      headline: pick(/<h1[^>]*>([\s\S]*?)<\/h1>/), published, modified });
+  }
+  const t = (s) => Date.parse(String(s.published).replace(/(\.\d{3})\d+/, '$1')) || 0;
+  return stories.sort((a, b) => t(b) - t(a));
+}
+
+// A /breaking noon snapshot written since story pages exist points its canonical at
+// its story's page (they carry the same story), so only the story page goes into the
+// XML sitemap. Older snapshots are their own canonical.
+function breakingSelfCanonical(e) {
+  const url = `${SITE}/breaking/${editionPath(e)}/`;
+  try {
+    const head = fs.readFileSync(path.join(BREAKING_DIR, editionPath(e), 'index.html'), 'utf8').slice(0, 30000);
+    const m = head.match(/<link rel="canonical" href="([^"]*)">/);
+    return !m || m[1] === url;
+  } catch {
+    return true;
+  }
+}
+
+// An ISO time from the /breaking pipeline as a sitemap <lastmod> (W3C datetime, to
+// the second); '' when it does not parse.
+function w3cTime(iso) {
+  const m = String(iso || '').match(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.\d+)?(Z|[+-]\d{2}:\d{2})$/);
+  return m ? `${m[1]}${m[2] === 'Z' ? '+00:00' : m[2]}` : '';
+}
+
 // /editor's dated pages (editor/YYYYMMDD/index.html), newest first, as {year, month, day}.
 function scanEditorDays() {
   if (!fs.existsSync(EDITOR_DIR)) return [];
@@ -1206,8 +1338,9 @@ function main() {
   // on EVERY run — before the self-heal early-return below, which otherwise skips
   // the rest once today's page exists.
   fs.writeFileSync(path.join(ROOT, 'feed.xml'), buildRssFeed(data));
-  // Same for the homepage's live-headline <title> + meta description.
+  // Same for the homepage's <title> + meta description and its story/editorial picks.
   patchHomeMeta(data);
+  patchHomePicks();
 
   // Self-heal mode (SNAPSHOT_ONLY_IF_MISSING): the every-20-min fetch-news job
   // calls this only to guarantee today's page exists. Once it does, bail out so
@@ -1247,6 +1380,7 @@ function rebuildSitePages(editions, today) {
   };
   const footer = footerFor(null);   // latest month: homepage, year, archive, sitemap
   const bdays = scanBreakingDays();
+  const stories = scanBreakingStories();
   const edays = scanEditorDays();
 
   // Rebuild browsable year (/YYYY/) and month (/YYYY/MM/) landing pages.
@@ -1266,8 +1400,8 @@ function rebuildSitePages(editions, today) {
   fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), buildArchivePage(editions, footer));
   fs.writeFileSync(path.join(ROOT, 'archive', 'editions.json'), buildEditionsJson(editions));
   fs.mkdirSync(path.join(ROOT, 'sitemap'), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, 'sitemap', 'index.html'), buildSitemapPage(editions, footer, bdays, edays));
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions, bdays, edays));
+  fs.writeFileSync(path.join(ROOT, 'sitemap', 'index.html'), buildSitemapPage(editions, footer, bdays, edays, stories));
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(editions, bdays, edays, stories));
   fs.writeFileSync(path.join(ROOT, 'news-sitemap.xml'), buildNewsSitemap(editions, today));
   fs.writeFileSync(path.join(ROOT, 'editions.xml'), buildEditionsFeed(editions));
 
@@ -1280,8 +1414,9 @@ function rebuildSitePages(editions, today) {
     patchDailyPage(editions[i], editions[i + 1], editions[i - 1], footerFor(editions[i]));
   }
 
-  // The latest-month footer inside the homepage (index.html).
+  // The latest-month footer inside the homepage (index.html), and its picks.
   patchHomeFooter(footer);
+  patchHomePicks();
 
   console.log(`Rebuilt ${byYear.size} year page(s) + month pages, archive/index.html, sitemap/index.html, sitemap.xml, news-sitemap.xml, editions.xml and the footer on every page (${editions.length} editions)`);
 }
@@ -1291,4 +1426,4 @@ if (require.main === module) main();
 // Exported so the one-off head backfill (scripts/backfill-daily-meta.js) can reuse
 // the exact daily metadata logic instead of duplicating it, and so the site-wide
 // pages can be rebuilt on their own (see rebuildSitePages).
-module.exports = { sectionNav, buildEditionsJson, dailyMeta, homeMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };
+module.exports = { patchHomePicks, homePicksBlock, scanBreakingStories, buildSitemap, sectionNav, buildEditionsJson, dailyMeta, homeMeta, newsArticleJsonLd, editionPath, scanEditions, escapeHtml, decodeHtml, SITE, rebuildSitePages, editionForDate };

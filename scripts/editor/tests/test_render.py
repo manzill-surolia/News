@@ -81,6 +81,23 @@ class SiteTest(unittest.TestCase):
         if old:
             self.assertNotIn(f"{old[0].url}<", xml)
 
+    def test_author_is_one_person_with_a_profile_page(self):
+        """Every post names the editor as the site-wide Person (the @id of the News
+        homepage and www.manzill.com); /editor/about/ is that Person's ProfilePage."""
+        import json
+        import re
+        ld = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
+        post = json.loads(ld.search(render.editorial_page(self.eds[0], self.eds)).group(1))
+        self.assertEqual(post["author"]["@id"], render.PERSON_ID)
+        self.assertEqual(post["author"]["url"], "https://news.manzill.com/editor/about/")
+        about = next(p for p in render.load_pages() if p.url == render.ABOUT_PATH)
+        profile = json.loads(ld.search(render.static_page(about, self.eds)).group(1))
+        self.assertEqual(profile["@type"], "ProfilePage")
+        self.assertEqual(profile["mainEntity"]["@id"], render.PERSON_ID)
+        self.assertIn("https://www.manzill.com/", profile["mainEntity"]["sameAs"])
+        other = next(p for p in render.load_pages() if p.url != render.ABOUT_PATH)
+        self.assertNotIn("application/ld+json", render.static_page(other, self.eds))
+
     def test_build_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)

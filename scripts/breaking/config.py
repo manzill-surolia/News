@@ -7,6 +7,7 @@ in `data/feeds.json`. No behaviour, no imports from the rest of the package.
 from __future__ import annotations
 
 import os
+import re
 from datetime import timezone, timedelta
 from pathlib import Path
 
@@ -36,6 +37,23 @@ SITE = "https://news.manzill.com"
 # any slash-less URL left in a published page.
 BREAKING_URL = f"{SITE}/breaking/"
 ARCHIVE_URL = f"{SITE}/breaking/archive/"
+
+# Every story that leads gets its own permanent page, breaking/story/<story_id>/,
+# written the hour it first leads and re-rendered while it leads (7 Dec 2026).
+# Before, a story got a lasting URL only at the noon snapshot — which GitHub runs
+# hours late — and a story that led between two noons never got one, so Google had
+# nothing fresh to rank. `story_id` is the cluster id the story first led under; it
+# is carried through continuations (the cluster id itself drifts).
+STORY_DIR = "story"
+STORY_ID_RE = re.compile(r"^[0-9a-f]{6,40}$")
+# The site's brand card: a replaced story's page cannot keep pointing at
+# breaking/og.png, which by then shows the next story (and a 300 KB card per story
+# would add ~330 MB a year to the repository).
+DEFAULT_OG_IMAGE = f"{SITE}/og-image.png"
+
+
+def story_url(story_id: str) -> str:
+    return f"{SITE}/breaking/{STORY_DIR}/{story_id}/"
 
 # The publisher identity used in JSON-LD and in the Google News sitemap. The
 # news:publication name MUST match the publication registered in Google
@@ -348,7 +366,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "12"
+RENDER_VERSION = "13"
 
 # संबंधित खबरें — other dated pages with the same topic as the page's lead (see
 # related.py and topics.py), at most RELATED_LIMIT. When no other day shares the

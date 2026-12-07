@@ -197,12 +197,16 @@ jobs:
 
       - name: Tell Bing about a new story (IndexNow)
         # Only when this run published (state.json's generated_at moved) — a run
-        # that just refreshes the checked stamp has nothing new to announce.
+        # that just refreshes the checked stamp has nothing new to announce. Sends
+        # the live page and the story's own page (breaking/story/<story_id>/).
         # Warn-only: scripts/indexnow.js always exits 0.
         if: ${{ steps.commit.outputs.pushed == 'true' }}
         run: |
           if git diff HEAD~1 HEAD -- scripts/breaking/data/state.json | grep -q '^+  "generated_at"'; then
-            node scripts/indexnow.js /breaking/
+            sid=$(node -e "const s=require('./scripts/breaking/data/state.json'); process.stdout.write(String((s.lead || {}).story_id || ''))" || true)
+            story=""
+            if [[ "$sid" =~ ^[0-9a-f]{6,40}$ ]]; then story="/breaking/story/$sid/"; fi
+            node scripts/indexnow.js /breaking/ $story
           else
             echo "No new story this run — nothing to submit."
           fi

@@ -51,7 +51,8 @@ feed.xml                   RSS 2.0 headlines feed (all news.json items; refreshe
 editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, newest 50)
 robots.txt                 Points at all three sitemaps (incl. breaking/news-sitemap.xml)
 breaking/                  /breaking output (Python pipeline — see "/breaking"): index.html (live),
-                           archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png), rss.xml,
+                           archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png),
+                           story/<story_id>/ (one page per story that led), rss.xml,
                            news-sitemap.xml, og.png, icon-512.png
 scripts/breaking/          The /breaking generator package (stdlib-only Python), templates/,
                            tests/, data/ (state.json, feeds.json, topics.json)
@@ -113,10 +114,19 @@ Six sections, each up to 20 items, in this fixed order:
   deployment"** workflow. No custom deploy config.
 - **Homepage** additionally re-fetches `news.json` client-side every 5 min while visible
   (`index.html` `load()` / `setInterval`), so the live page stays fresh between deploys.
-- **Breaking strip** (top of `index.html`) is not from `news.json`: `loadBreakingTitle()` reads
-  `lead.headline` from `/scripts/breaking/data/state.json` (same origin, written by the
-  `/breaking` pipeline in this repo, cache-busted), and its `अपडेट:` stamp + `?v=` link version
-  come from that state's `generated_at`. An open `/breaking` tab can lag the strip by up to
+- **Homepage picks** (top of `index.html`, between `<!-- home-picks:start/end -->`, written by
+  `patchHomePicks` on **every** `gen-daily.js` run and by `rebuildSitePages`): two cards with
+  **static links and real headlines** — the leading /breaking story → its story page
+  `/breaking/story/<story_id>/` (`/breaking/` until that page exists), and the newest editorial →
+  `/editor/YYYYMMDD/`. Static on purpose (7 Dec 2026): search engines may not run the page's
+  JavaScript, and the homepage is the page they crawl most, so this is how a new story or
+  editorial is found from it. Don't hand-edit inside the markers; `#breaking-link`,
+  `#breaking-title-text`, `#breaking-date`, `#breaking-updated` are used by the script below.
+- **Breaking strip** (the first pick) is then refreshed in the browser, not from `news.json`:
+  `loadBreakingTitle()` reads `lead.headline` + `lead.story_id` from
+  `/scripts/breaking/data/state.json` (same origin, written by the `/breaking` pipeline in this
+  repo, cache-busted) and links the story page (else `/breaking/?v=<generated_at>`); its
+  `अपडेट:` stamp comes from that state's `generated_at`. An open `/breaking` tab can lag the strip by up to
   ~15 min (its meta refresh + HTTP cache) — that's expected, not a sync bug. **Moving
   `state.json` breaks the strip** — add the new path to the front of `BREAKING_STATE_URLS`.
 
@@ -238,7 +248,10 @@ Key pieces:
   `breaking/YYYY/MM/DD` at their canonical URLs (**with the trailing slash**, like every URL on
   the site — see "/breaking"); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
   enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
-  has it at once).
+  has it at once). **Story pages** (`scanBreakingStories()`: `breaking/story/<id>/`, lastmod =
+  its `article:modified_time`) are listed too, and on `/sitemap/` under "ब्रेकिंग — खबरें"; a
+  dated page whose canonical points at its story page (`breakingSelfCanonical`) is left out of
+  `sitemap.xml` (it is still in `/sitemap/` and the dropdown).
 - **Header section nav** (owner's design, 6 Dec 2026: "consistency" across all three sections;
   minimum on mobile) — every red header ends with the same row: the section's own **"पुराने …"
   dropdown** of past editions, then links to the **other two** sections in the fixed site order
@@ -349,6 +362,33 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     live" fallback off speech/guard/vision models and Arabic-only `allam` (alphabetically first).
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
+- **Story pages — `breaking/story/<story_id>/`** (7 Dec 2026; the pages Google can rank). Every
+  story that leads gets its own permanent page **the hour it first leads**; before, a story got a
+  lasting URL only at the noon snapshot (which GitHub often runs hours late), and ~2 of the ~3
+  stories a day never got one. Facebook/YouTube win on fresh news because every post is a
+  permanent URL from minute one; this does the same.
+  - **Identity:** `lead.story_id` + `lead.story_started_at` (`pipeline.build_lead`): a new story
+    takes its cluster id; a continuation keeps the previous `story_id` (the cluster `id` drifts as
+    the cluster changes); a retired story that comes back (`store.recover_arc`, from
+    `story_log`, which logs both fields) goes on on its old page. A lead from before story pages
+    gets `story_id = id` (`store.ensure_story_identity`). `config.STORY_ID_RE` guards the path.
+  - **Writes:** `Runner.write_story_page` on every publish (the timeline grows while it leads;
+    og:image `/breaking/og.png?v=<id>`), and once more at the rollover with `replaced_at`
+    ("… तक जयपुर ब्रेकिंग की मुख्य खबर रही" note, og:image = `config.DEFAULT_OG_IMAGE`, because
+    `breaking/og.png` is overwritten and a 300 KB copy per story would bloat the repo). Render
+    `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
+    title `<headline> | जयपुर ब्रेकिंग` (`STORY_TITLE_SUFFIX`, ≤ 60). The live page links it
+    ("स्थायी लिंक"); `RENDER_VERSION` 13.
+  - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
+    + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate
+    content; `check_seo.py` counts duplicate titles only on self-canonical pages). The older
+    dated pages are unchanged and stay their own canonical.
+  - **Discovery:** `syndicate.scan_entries` = story pages + self-canonical dated pages, used by
+    `rss.xml`, `news-sitemap.xml`, the archive index and संबंधित खबरें; `scan_archive` (every
+    dated page) still feeds the footer and the dropdown. `breaking.yml`'s IndexNow step sends
+    `/breaking/` + the story page; `sitemap.xml` lists every story page (see the generator).
+  - `--refresh-pages` also refreshes story pages (`refresh_story_pages`); `check_breaking_page.py
+    --all` checks them in `story` mode. Tests: `scripts/breaking/tests/test_story_pages.py`.
 - **Daily** — `scripts/build_breaking_archive.py` ← `breaking-archive.yml` (`30 6 * * *` = noon
   IST). Freezes the live page as `breaking/YYYY/MM/DD/index.html` (rendered from `state.json`,
   with its own canonical/NewsArticle markup) + copies `og.png`, rebuilds `breaking/archive/`,
@@ -436,6 +476,11 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   home `आज का संपादकीय | …`, archive/static pages `<page> | …`; every description goes through
   `seo_description` (110–160, section tail when short). og:site_name / JSON-LD publisher are
   `SITE_NAME` "जयपुर न्यूज़"; `news-sitemap.xml`'s `<news:name>` is `PUBLICATION`, the same as News.
+- **Author identity (E-E-A-T):** each post's NewsArticle `author` is the Person
+  `https://www.manzill.com/#person` (`PERSON_ID`, the same `@id` as the News homepage JSON-LD and
+  www.manzill.com) with `url` `/editor/about/`, and `/editor/about/` carries a `ProfilePage`
+  JSON-LD whose `mainEntity` is that Person (`author_ld()`: name, `alternateName`, jobTitle,
+  `sameAs` www.manzill.com / X / LinkedIn / GitHub). Keep the three copies of the Person in step.
 - Shared with the News site: `/site-links.css` footer markup (साइट मैप, month's 7 newest days),
   the header section nav (`section_nav("editor")`: the "पुरानी संपादकीयें" dropdown, filled by
   `/sec-nav.js` from `editor/editions.json`, then जयपुर न्यूज़ · ब्रेकिंग) and the page-scale script
@@ -488,7 +533,8 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
 
 Added 7 Dec 2026 after the /breaking redirect bug went unnoticed for months. **Run it after any
 change to a generator, template or URL:** `python scripts/check_seo.py` (stdlib, ~1 s, reads
-files on disk). It fails on: a title over 60 code points or a duplicate title; a description
+files on disk). It fails on: a title over 60 code points or a duplicate title (among
+self-canonical pages: a noon snapshot that points at its story page shares its title); a description
 outside 110–160; a canonical that is missing, off-site, slash-less, dead or a chain; `og:url` ≠
 canonical; JSON-LD that does not parse; an internal `<a href>` that redirects (folder without
 `/`), is dead, or is `nofollow`; a sitemap `<loc>` / feed link that redirects, is dead or is not
