@@ -34,7 +34,7 @@ class ArchiveDay:
 
     @property
     def url(self) -> str:
-        return f"{config.SITE}/breaking/{self.slug}"
+        return f"{config.SITE}/breaking/{self.slug}/"
 
     def as_dict(self) -> dict:
         return {"slug": self.slug, "headline": self.headline,

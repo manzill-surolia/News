@@ -13,6 +13,7 @@ import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 from . import (agents, cluster as clustering, config, contract, feeds,
                groqclient, newsrepetitioncheck, ogcard, prompts, related, render,
@@ -770,6 +771,27 @@ class Runner:
                    syndicate.render_news_sitemap(self.state, days, now=self.now),
                    wrote)
 
+    def _retire_out_of_state_lead(self) -> None:
+        """A running lead that turns out to be another state's story (the bar was
+        widened on 7 Dec 2026, after a Mathura story led the page) is not this
+        page's beat. It is demoted to a placeholder (`general`): never developed
+        further (continue_lead holds it), never banked as a quiet hour
+        (store.is_quiet), and displaced by the next story that qualifies
+        (store.should_rollover) — instead of riding the continuation path for
+        days."""
+        lead = self.state.get("lead") or {}
+        if not lead.get("headline") or lead.get("general"):
+            return
+        titles = [lead["headline"]] + [str(s.get("title") or "")
+                                       for s in lead.get("sources") or []
+                                       if isinstance(s, dict)]
+        probe = SimpleNamespace(items=[SimpleNamespace(title=t, summary="")
+                                       for t in titles if t])
+        if score.is_out_of_state(probe):
+            lead["general"] = True
+            self.log(f"  the running lead is another state's news — it yields to "
+                     f"the next qualifying story: “{truncate(lead['headline'], 70)}”")
+
     def continue_lead(self, items: list[feeds.Item]) -> Outcome:
         """Nothing new is against the state — so develop the story already running.
 
@@ -893,6 +915,8 @@ class Runner:
                              ref=self.now)
         if not items:
             return self.keep_last_page("no usable items in any feed")
+
+        self._retire_out_of_state_lead()
 
         # Which items are new *this* run — computed before mark_seen records them,
         # so an undated Google News item still counts as current for lead-eligibility.

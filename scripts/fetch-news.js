@@ -119,6 +119,25 @@ async function fetchOne(url, fallbackLabel) {
     .filter(x => x.title && x.link);
 }
 
+// Marketplace listings that Google News' "जयपुर OR राजस्थान" search returns as if
+// they were news. On 7 Dec 2026 a used-tractor ad ("गंगानगर, राजस्थान में बिक्री के
+// लिए पुराना फार्मट्रैक चैंपियन 35 ट्रैक्टर, 2006 मॉडल ( टीजेएन264958)") topped the
+// Jaipur section and became that day's page <title> in Google; CarDekho's used cars
+// ("2021 Honda City 1498 cc कार जयपुर में ₹7.19 लाख में") came the same way. Dropped by
+// source (Google News' <source>) and by the listing patterns themselves.
+const LISTING_SOURCE_RE = /^(?:www\.)?(?:tractor ?junction|truck ?junction|car ?dekho|bike ?dekho|car ?wale|bike ?wale|cars ?24|spinny|droom|car ?trade|olx|quikr|99 ?acres|magic ?bricks|housing\.com|no ?broker|square ?yards)(?:\.com|\.in)?$/i;
+const LISTING_TITLE_RES = [
+  /बिक्री के लिए (?:पुरान|सेकंड|सेकेंड|यूज़्ड|यूज्ड)/, // "for sale: used …"
+  /\bfor sale\b/i,
+  /\(\s*[A-Z\u0900-\u097F]{2,12}\d{5,}\s*\)/,      // listing ids "(TJN264958)", "( टीजेएन264958)"
+  /कार \S+ में ₹/,                                     // "… कार जयपुर में ₹7.19 लाख में"
+];
+
+function isListing(item) {
+  if (LISTING_SOURCE_RE.test(String(item.source || '').trim())) return true;
+  return LISTING_TITLE_RES.some(re => re.test(item.title));
+}
+
 function normalizeTitle(t) {
   return String(t || '')
     .toLowerCase()
@@ -140,6 +159,10 @@ async function fetchUrls(urls, label) {
       continue;
     }
     for (const item of r.value) {
+      if (isListing(item)) {
+        console.log(`    – dropped a listing: ${item.title.slice(0, 80)} (${item.source})`);
+        continue;
+      }
       const key = normalizeTitle(item.title);
       if (!key || seen.has(key)) continue;
       seen.add(key);
@@ -202,4 +225,8 @@ async function main() {
   console.log(`Wrote news.json (${totalItems} items)`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
+
+module.exports = { isListing };

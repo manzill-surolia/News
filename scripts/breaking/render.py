@@ -143,8 +143,30 @@ def ensure_header(html: str) -> str:
 
 def ensure_shared_blocks(html: str) -> str:
     """The blocks every published page carries apart from its story: the page
-    scale and the header section nav (with its stylesheet)."""
-    return ensure_identity(ensure_header(ensure_page_scale(html)))
+    scale and the header section nav (with its stylesheet), the page's identity
+    (title, description, breadcrumb) and slash-terminated /breaking URLs."""
+    return normalize_breaking_urls(
+        ensure_identity(ensure_header(ensure_page_scale(html))))
+
+
+# Every /breaking URL ends in "/" (config.BREAKING_URL): GitHub Pages answers the
+# slash-less form with a 301, and Google does not index a page whose canonical,
+# sitemap entry or links redirect (Search Console "Page with redirect", Ahrefs
+# "Canonical points to redirect", 6-7 Dec 2026). Pages published before the fix
+# carry the slash-less form outside the anchored blocks too (canonical, og:url,
+# JSON-LD, rel=prev, the archive button), so every refresh adds the slash wherever
+# a quoted value or a text node ends in a bare /breaking, /breaking/archive or
+# /breaking/YYYY/MM/DD. A file below them (rss.xml, og.png) never matches: the URL
+# must end right at the quote or "<". Run last, after the old-markup cleanups
+# (which match the old slash-less links), and idempotent.
+_SLASHLESS_BREAKING_RE = re.compile(
+    r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking"""
+    r"""(?:/archive|/\d{4}/\d{2}/\d{2})?)(?=["'<])""")
+
+
+def normalize_breaking_urls(html: str) -> str:
+    """`html` with a trailing "/" added to every slash-less /breaking URL."""
+    return _SLASHLESS_BREAKING_RE.sub(r"\1/", html)
 
 
 def ensure_page_scale(html: str) -> str:
@@ -166,28 +188,50 @@ def ensure_page_scale(html: str) -> str:
 # included) from the page's own <h1>, canonical URL and description, so the two
 # always agree and a re-run changes nothing.
 SECTION_NAME = "जयपुर न्यूज़ / ब्रेकिंग"
-TITLE_MAX = 75                    # code points; the News homepage's cap
+# Code points, the whole site's title cap (News daily pages, /editor too): Ahrefs
+# flags longer titles as "too long" (135 /breaking pages at the old 75, 6 Dec
+# 2026), and Google cuts them on phones anyway.
+TITLE_MAX = 60
 DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
 DESC_TAIL = ("जयपुर न्यूज़ / ब्रेकिंग — जयपुर और राजस्थान में सरकार, पुलिस और प्रशासन "
              "की जवाबदेही की ताज़ा खबरें हिंदी में।")
+# The live page's title and description are FIXED (owner, 7 Dec 2026). They used to
+# carry the hour's headline, but Google re-crawls a page every few days, so search
+# results showed a story the page had long replaced. The story itself is in the
+# <h1>, the og:image card and its own dated page.
+LIVE_TITLE = f"जयपुर ब्रेकिंग न्यूज़ आज | {SECTION_NAME}"
+LIVE_DESCRIPTION = ("जयपुर ब्रेकिंग न्यूज़ आज: जयपुर और राजस्थान में सरकार, पुलिस और "
+                    "प्रशासन की जवाबदेही की सबसे बड़ी खबर — हर घंटे अपडेट, पूरे "
+                    "घटनाक्रम और स्रोतों के साथ।")
+# Words a clipped title or description must not end on: a dangling postposition
+# or conjunction ("… की", "… और") reads as a broken sentence.
+DANGLING_WORDS = frozenset({"के", "की", "का", "को", "से", "में", "ने", "पर", "और",
+                            "या", "एवं", "व", "तक", "लिए", "कि", "है", "हैं"})
+_CLIP_PUNCT = " ,;:।|-—–"
 
 
 def clip_words(text: str, limit: int) -> str:
-    """`text` cut at a word boundary to at most `limit` code points, "…" included."""
+    """`text` cut at a word boundary to at most `limit` code points, "…" included,
+    never ending on a dangling word (DANGLING_WORDS)."""
     text = " ".join((text or "").split())
     if len(text) <= limit:
         return text
     cut = text[:limit - 1]
     if " " in cut:
         cut = cut.rsplit(" ", 1)[0]
-    return cut.rstrip(" ,;:।|-—–") + "…"
+    words = cut.rstrip(_CLIP_PUNCT).split(" ")
+    while len(words) > 1 and words[-1].strip(_CLIP_PUNCT) in DANGLING_WORDS:
+        words.pop()
+    return " ".join(words).rstrip(_CLIP_PUNCT) + "…"
 
 
 def page_title(headline: str, day: datetime | None = None) -> str:
-    """Live: "<headline> | जयपुर न्यूज़ / ब्रेकिंग". A dated page carries its date
-    instead ("<headline> | ब्रेकिंग, 6 दिसंबर 2026"), so a story that led on
-    several days no longer gives those pages one shared title."""
-    suffix = f" | ब्रेकिंग, {hindi_date(day)}" if day else f" | {SECTION_NAME}"
+    """Live: the fixed LIVE_TITLE. A dated page: "<headline> | ब्रेकिंग, 6 दिसंबर
+    2026" (the date keeps a story that led on several days from giving those pages
+    one shared title), at most TITLE_MAX code points."""
+    if day is None:
+        return LIVE_TITLE
+    suffix = f" | ब्रेकिंग, {hindi_date(day)}"
     return clip_words(headline, TITLE_MAX - len(suffix)) + suffix
 
 
@@ -251,7 +295,7 @@ def ensure_identity(html: str) -> str:
     old = _DESC_META.search(html)
     old_desc = unescape(old.group(2)) if old else ""
     title = esc(page_title(headline, day))
-    desc = esc(page_description(old_desc, headline))
+    desc = esc(LIVE_DESCRIPTION if live else page_description(old_desc, headline))
     html = _TITLE_RE.sub(lambda _m: f"<title>{title}</title>", html, count=1)
     for pat in _TITLE_METAS:
         html = pat.sub(lambda m: f"{m.group(1)}{title}{m.group(3)}", html, count=1)
@@ -500,7 +544,7 @@ def related_html(cards: list[dict], topic: str | None = None) -> str:
     else:
         head = "<h2>संबंधित खबरें</h2>"
         rows = ['          <p class="empty-note">इस खबर से जुड़े दूसरे पन्ने अभी नहीं '
-                'मिले। सभी दिनों की खबरें <a href="/breaking/archive">पुरालेख</a> '
+                'मिले। सभी दिनों की खबरें <a href="/breaking/archive/">पुरालेख</a> '
                 'में देखें।</p>']
     return ('<!--RELATED--><section class="feed">\n'
             f'        <div class="section-head">{head}</div>\n'
@@ -571,7 +615,7 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
         month_label = label
         name = hindi_date(date)
         tip = f"{name} — {headline}" if headline else name
-        links.append(f'<a href="/breaking/{esc(slug)}" aria-label="{esc(name)}" '
+        links.append(f'<a href="/breaking/{esc(slug)}/" aria-label="{esc(name)}" '
                      f'title="{esc(tip)}">{ist.day}</a>')
         if len(links) >= config.SITEMAP_DAYS:
             break
@@ -586,9 +630,9 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
             # The same first line as News and /editor: home · the three sections ·
             # this section's archive · the full sitemap.
             f'<a href="/" style="{_SM_NOWRAP}">होम — ताज़ा खबरें</a>{_SM_DOT}'
-            f'<a href="/breaking" style="{_SM_NOWRAP}">ब्रेकिंग न्यूज़</a>{_SM_DOT}'
+            f'<a href="/breaking/" style="{_SM_NOWRAP}">ब्रेकिंग न्यूज़</a>{_SM_DOT}'
             f'<a href="/editor/" style="{_SM_NOWRAP}">संपादकीय</a>{_SM_DOT}'
-            f'<a href="/breaking/archive" style="{_SM_NOWRAP}">पुरानी ब्रेकिंग — सभी दिन</a>{_SM_DOT}'
+            f'<a href="/breaking/archive/" style="{_SM_NOWRAP}">पुरानी ब्रेकिंग — सभी दिन</a>{_SM_DOT}'
             f'<a href="/sitemap/" style="{_SM_NOWRAP}">पूरा साइटमैप</a>',
             f'<strong>फ़ीड:</strong>&nbsp;'
             f'<a href="/breaking/rss.xml" style="{_SM_NOWRAP}">आरएसएस फ़ीड</a>',
@@ -723,7 +767,7 @@ def date_strip(*, mode: str, generated: datetime) -> str:
 
 def livebar_actions(mode: str) -> str:
     if mode == "archive":
-        return ('<a class="refresh-btn" href="/breaking">&#8635; ताज़ा ख़बर</a>')
+        return ('<a class="refresh-btn" href="/breaking/">&#8635; ताज़ा ख़बर</a>')
     return ('<button class="refresh-btn" type="button" onclick="location.reload()" '
             'aria-label="रिफ्रेश">&#8635; रिफ्रेश</button>')
 
@@ -746,7 +790,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     timeline = lead.get("developments") or []
 
     if mode == "archive":
-        canonical = f"{config.SITE}/breaking/{slug}"
+        canonical = f"{config.SITE}/breaking/{slug}/"
         og_image = f"{config.SITE}/breaking/{slug}/og.png"
         banner = banner_label(live=False)
         title_day = syndicate.snapshot_date(slug) or generated
@@ -765,9 +809,10 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
 
     headline = lead.get("headline") or "ब्रेकिंग जयपुर न्यूज़"
     title = page_title(headline, title_day)
-    description = page_description(lead.get("analysis") or
-                                   "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।",
-                                   headline)
+    description = (LIVE_DESCRIPTION if mode == "live" else
+                   page_description(lead.get("analysis") or
+                                    "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।",
+                                    headline))
 
     # "अंतिम जाँच" appears only when the bot checked more recently than the story
     # changed, so a quiet hour reads as "checked, nothing new" instead of a
@@ -800,8 +845,8 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
             og_image=og_image, mode=mode,
             published=parse_iso(lead.get("started_at")) or generated,
             modified=generated,
-            prev_url=f"{config.SITE}/breaking/{prev_slug}" if prev_slug else "",
-            next_url=f"{config.SITE}/breaking/{next_slug}" if next_slug else ""),
+            prev_url=f"{config.SITE}/breaking/{prev_slug}/" if prev_slug else "",
+            next_url=f"{config.SITE}/breaking/{next_slug}/" if next_slug else ""),
         "LDJSON": build_jsonld(lead, mode=mode, canonical=canonical,
                                og_image=og_image, timeline=timeline,
                                generated=generated, day_label=day_label),
@@ -870,8 +915,10 @@ def render_archive_index(days: list[dict]) -> str:
         if label != current:
             flush()
             current, cards = label, []
+        # Internal links to this site's own dated pages: followed (no rel), as
+        # in the संबंधित खबरें cards. The archive is how Google reaches every day.
         cards.append(_card(day["url"], day["headline"], "",
-                           "", hindi_day_label(day["date"])))
+                           "", hindi_day_label(day["date"]), rel=""))
     flush()
 
     newest = days[0]["date"] if days else now_utc()

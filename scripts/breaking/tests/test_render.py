@@ -185,7 +185,7 @@ class RenderTest(unittest.TestCase):
 
     def test_archive_page_is_self_referential_and_static(self):
         html = render.render_page(self.state, mode="archive", slug="2026/08/04")
-        url = f"{config.SITE}/breaking/2026/08/04"
+        url = f"{config.SITE}/breaking/2026/08/04/"
         self.assertIn(f'<link rel="canonical" href="{url}">', html)
         self.assertIn(f'content="{url}"', html)
         # A frozen page that reloads forever is churn for the reader and a bad
@@ -408,6 +408,81 @@ class ArchiveIndexTest(unittest.TestCase):
         html = render.render_archive_index([])
         self.assertEqual(render.unfilled(html), [])
         self.assertIn("empty-note", html)
+
+    def test_day_links_are_followed(self):
+        """The archive is how Google reaches every dated page: its day links
+        must not be nofollow (Ahrefs: 135 pages with one followed link)."""
+        from breaking import syndicate
+        days = syndicate.scan_archive(config.BREAKING_DIR)
+        html = render.render_archive_index([d.as_dict() for d in days])
+        for day in days[:5]:
+            self.assertIn(f'<a href="{day.url}">', html)
+        self.assertNotIn("nofollow", html)
+
+
+class TitleTest(unittest.TestCase):
+    """One title rule for the site: at most 60 code points, no dangling last
+    word; the live page's title and description are fixed (Google shows a
+    page's title for days, so an hourly headline went stale in search)."""
+
+    def test_the_live_title_and_description_are_fixed(self):
+        state = support.sample_state()
+        html = render.render_page(state, mode="live")
+        self.assertIn(f"<title>{esc(render.LIVE_TITLE)}</title>", html)
+        self.assertIn(f'content="{esc(render.LIVE_DESCRIPTION)}"', html)
+        self.assertNotIn(state["lead"]["headline"], render.LIVE_TITLE)
+        self.assertLessEqual(len(render.LIVE_TITLE), render.TITLE_MAX)
+        self.assertTrue(render.DESC_MIN <= len(render.LIVE_DESCRIPTION) <= render.DESC_MAX)
+
+    def test_a_dated_title_fits_and_ends_on_a_whole_word(self):
+        long = ("राजस्थान हाईकोर्ट ने सनी देओल की फिल्म सूर्या पर रोक लगाने की याचिका "
+                "पर सुनवाई की और सरकार से जवाब मांगा")
+        day = parse_iso("2026-11-17T06:30:00+00:00")
+        title = render.page_title(long, day)
+        self.assertLessEqual(len(title), render.TITLE_MAX)
+        self.assertTrue(title.endswith(" | ब्रेकिंग, 17 नवंबर 2026"), title)
+        lead = title.split(" | ")[0].rstrip("…").split()
+        self.assertNotIn(lead[-1], render.DANGLING_WORDS)
+
+    def test_clip_words_drops_a_dangling_word(self):
+        self.assertEqual(render.clip_words("जयपुर में पुलिस की लापरवाही पर सवाल उठे", 22),
+                         "जयपुर में पुलिस…")
+        self.assertEqual(render.clip_words("छोटा शीर्षक", 60), "छोटा शीर्षक")
+
+
+class BreakingUrlTest(unittest.TestCase):
+    """Every /breaking URL ends in "/": the slash-less form is a 301 on GitHub
+    Pages, and Google does not index a page whose canonical redirects."""
+
+    SLASHLESS = re.compile(
+        r'(?:news\.manzill\.com)?/breaking(?:/archive|/\d{4}/\d{2}/\d{2})?["\'<]')
+
+    def test_rendered_pages_carry_no_slashless_url(self):
+        state = support.sample_state()
+        for mode, slug in (("live", ""), ("archive", "2026/08/04")):
+            with self.subTest(mode=mode):
+                html = render.render_page(state, mode=mode, slug=slug,
+                                          prev_slug="2026/08/03")
+                self.assertEqual(self.SLASHLESS.findall(html), [])
+
+    def test_the_normaliser_adds_the_slash_once(self):
+        old = ('<link rel="canonical" href="https://news.manzill.com/breaking/2026/08/04">'
+               '<a href="/breaking">x</a><a href="/breaking/archive">y</a>'
+               '"url": "https://news.manzill.com/breaking"')
+        new = render.normalize_breaking_urls(old)
+        self.assertEqual(self.SLASHLESS.findall(new), [])
+        self.assertIn('href="https://news.manzill.com/breaking/2026/08/04/"', new)
+        self.assertIn('href="/breaking/"', new)
+        self.assertIn('href="/breaking/archive/"', new)
+        self.assertEqual(render.normalize_breaking_urls(new), new)
+
+    def test_the_normaliser_leaves_files_and_other_sites_alone(self):
+        keep = ('<a href="/breaking/rss.xml">r</a>'
+                '<meta content="https://news.manzill.com/breaking/2026/08/04/og.png">'
+                '<link href="/breaking/icon-512.png">'
+                '<a href="https://example.com/news/breaking-story">e</a>'
+                '<p>ब्रेकिंग /breakingnews</p>')
+        self.assertEqual(render.normalize_breaking_urls(keep), keep)
 
 
 if __name__ == "__main__":

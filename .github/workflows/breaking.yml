@@ -168,6 +168,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit and push if anything changed
+        id: commit
         if: ${{ github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name  "github-actions[bot]"
@@ -184,6 +185,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             if git push; then
               echo "Pushed on attempt $attempt."
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Push rejected — rebasing onto origin/main and retrying."
@@ -192,6 +194,18 @@ jobs:
           done
           echo "Still could not push after 5 attempts."
           exit 1
+
+      - name: Tell Bing about a new story (IndexNow)
+        # Only when this run published (state.json's generated_at moved) — a run
+        # that just refreshes the checked stamp has nothing new to announce.
+        # Warn-only: scripts/indexnow.js always exits 0.
+        if: ${{ steps.commit.outputs.pushed == 'true' }}
+        run: |
+          if git diff HEAD~1 HEAD -- scripts/breaking/data/state.json | grep -q '^+  "generated_at"'; then
+            node scripts/indexnow.js /breaking/
+          else
+            echo "No new story this run — nothing to submit."
+          fi
 
       - name: Report a stuck story
         # A run that keeps the page exits 0, so a page that cannot get off one

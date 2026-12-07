@@ -98,7 +98,7 @@ class RealArchiveTest(unittest.TestCase):
                     # A day published after topics.json was written has no
                     # hand label; it is labelled the way related.pick labels
                     # it, by the classifier.
-                    other = card["url"].rsplit("/breaking/", 1)[1]
+                    other = card["url"].rsplit("/breaking/", 1)[1].strip("/")
                     d = self.by_slug[other]
                     self.assertEqual(topics.topic_for(other, d.headline,
                                                       d.description),

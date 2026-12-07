@@ -175,13 +175,57 @@ _OTHER_STATES = (
     "uttar pradesh", "noida", "lucknow", "madhya pradesh", "bhopal", "indore",
     "gujarat", "ahmedabad", "bihar", "patna", "maharashtra", "mumbai",
     "uttarakhand", "dehradun",
+    # Added 7 Dec 2026, after a Mathura (UP) detention story led the page for a
+    # day: every other state and UT, and the cities the wire datelines with.
+    # Names that are also ordinary Hindi words or Rajasthan places are left out
+    # on purpose: सूरत ("किसी भी सूरत में"), गया, गुना ("तीन गुना"), सागर, पुरी,
+    # चीन/चीनी, रायपुर (also a Rajasthan town), गांधीनगर (a Jaipur colony),
+    # मेवात (spans Alwar/Bharatpur). Short names that prefix common words are in
+    # _OTHER_STATES_EXACT instead (असम / असमंजस).
+    "मथुरा", "आगरा", "वाराणसी", "बनारस", "अयोध्या", "प्रयागराज", "इलाहाबाद",
+    "कानपुर", "गाजियाबाद", "गाज़ियाबाद", "मेरठ", "अलीगढ़", "बरेली", "गोरखपुर",
+    "झांसी", "मुरादाबाद", "सहारनपुर", "मुजफ्फरनगर", "फिरोजाबाद", "हाथरस",
+    "उन्नाव", "संभल", "बंगाल", "कोलकाता", "हावड़ा", "सिलीगुड़ी", "भागलपुर",
+    "मुजफ्फरपुर", "दरभंगा", "झारखंड", "रांची", "धनबाद", "जमशेदपुर", "ओडिशा",
+    "उड़ीसा", "कटक", "गुवाहाटी", "मणिपुर", "इंफाल", "मेघालय", "शिलांग",
+    "नगालैंड", "नागालैंड", "त्रिपुरा", "मिजोरम", "अरुणाचल", "सिक्किम",
+    "तमिलनाडु", "तमिल नाडु", "चेन्नई", "मदुरै", "कोयंबटूर", "कर्नाटक",
+    "बेंगलुरु", "बेंगलूरु", "बेंगलुरू", "बेंगलूरू", "बंगलूरू", "बेंगलौर",
+    "बैंगलोर", "मैसूर", "तेलंगाना", "हैदराबाद", "आंध्र", "विजयवाड़ा",
+    "विशाखापत्तनम", "कोच्चि", "तिरुवनंतपुरम", "छत्तीसगढ़", "बिलासपुर",
+    "जम्मू", "कश्मीर", "श्रीनगर", "लद्दाख", "पुडुचेरी", "अंडमान", "ग्वालियर",
+    "जबलपुर", "उज्जैन", "रतलाम", "मंदसौर", "नीमच", "मुरैना", "भिंड",
+    "शिवपुरी", "पुणे", "नागपुर", "ठाणे", "नासिक", "औरंगाबाद", "वडोदरा",
+    "राजकोट", "कच्छ", "अमृतसर", "जालंधर", "पटियाला", "मोहाली", "बठिंडा",
+    "रोहतक", "सोनीपत", "अंबाला", "रेवाड़ी", "सिरसा", "नूंह", "पलवल",
+    "हरिद्वार", "ऋषिकेश", "नैनीताल", "हल्द्वानी", "मनाली", "धर्मशाला",
+    "mathura", "agra", "varanasi", "banaras", "ayodhya", "prayagraj",
+    "allahabad", "kanpur", "ghaziabad", "meerut", "aligarh", "bareilly",
+    "gorakhpur", "jhansi", "moradabad", "saharanpur", "bengal", "kolkata",
+    "howrah", "jharkhand", "ranchi", "dhanbad", "jamshedpur", "odisha",
+    "orissa", "cuttack", "assam", "guwahati", "manipur", "imphal", "meghalaya",
+    "nagaland", "tripura", "mizoram", "arunachal", "sikkim", "tamil nadu",
+    "chennai", "madurai", "coimbatore", "karnataka", "bengaluru", "bangalore",
+    "mysuru", "mysore", "telangana", "hyderabad", "andhra", "vijayawada",
+    "visakhapatnam", "kerala", "kochi", "thiruvananthapuram", "chhattisgarh",
+    "jammu", "kashmir", "srinagar", "ladakh", "puducherry", "gwalior",
+    "jabalpur", "ujjain", "ratlam", "mandsaur", "neemuch", "pune", "nagpur",
+    "thane", "nashik", "vadodara", "rajkot", "amritsar", "jalandhar",
+    "patiala", "mohali", "rohtak", "sonipat", "ambala", "rewari", "haridwar",
+    "rishikesh", "nainital", "manali",
 )
+
+# Other states whose names begin ordinary words ("असम" / असमंजस, असमय): matched
+# only as a whole word.
+_OTHER_STATES_EXACT = ("असम", "गोवा", "केरल", "goa")
 
 # Names that contain another state without being about it. Removed before the
 # check, so a Punjab National Bank fraud in a Jaipur branch, or Delhi Road in
 # Jaipur, is not read as another state's story.
 _NOT_A_PLACE = (
     "पंजाब नेशनल बैंक", "दिल्ली रोड", "दिल्ली बाईपास", "दिल्ली पब्लिक स्कूल",
+    # Jaipur's roads and the Bay of Bengal (weather) name other places.
+    "आगरा रोड", "बंगाल की खाड़ी", "agra road", "bay of bengal",
     "मुंबई इंडियंस", "दिल्ली कैपिटल्स", "गुजरात टाइटंस", "पंजाब किंग्स",
     "punjab national bank", "delhi road", "delhi bypass", "delhi public school",
     "mumbai indians", "delhi capitals", "gujarat titans", "punjab kings",
@@ -373,8 +417,30 @@ def _names(text: str, terms) -> bool:
     return False
 
 
+# Rajasthan named only as where people CAME FROM is not where the story happened:
+# "मथुरा में … गंगाजल चढ़ाने की कोशिश, राजस्थान और बंगाल से आए तीन लोग हिरासत में"
+# is a Mathura (UP) story, and that one phrase let it lead the page (7 Dec 2026).
+# These phrases are dropped before a headline is read as local; a Rajasthan
+# office, official or institution ("राजस्थान के पूर्व मंत्री", "राजस्थान पुलिस")
+# still counts.
+def _origin_re() -> re.Pattern:
+    places = sorted({normalize(p) for p in (*_LOCAL, *_RAJASTHAN_PLACES)},
+                    key=len, reverse=True)
+    names = "|".join(re.escape(p) for p in places if p)
+    return re.compile(
+        rf"(?:{names})\S*(?:\s+(?:और|व|तथा)\s+\S+)*\s+"
+        r"(?:से\s+(?:आ[एयई]\S*|आकर|पहुं\S*|पहुँ\S*)|के\s+रहने\s+वाले\S*"
+        r"|की\s+रहने\s+वाली|के\s+निवासी|निवासी\S*|मूल\s+के)"
+        r"|राजस्थानी\S*")
+
+
+_ORIGIN_RE = _origin_re()
+_EXACT_OTHER = frozenset(normalize(p) for p in _OTHER_STATES_EXACT)
+
+
 def _rajasthan(text: str) -> bool:
-    blob = normalize(text)
+    """True when the headline places its story in Rajasthan (or Jaipur)."""
+    blob = _ORIGIN_RE.sub(" ", normalize(text))
     return bool(_hits(blob, _LOCAL) or _hits(blob, [normalize(p) for p in
                                                      _RAJASTHAN_PLACES]))
 
@@ -396,7 +462,7 @@ def is_out_of_state(cluster: Cluster) -> bool:
         blob = normalize(title)
         for phrase in _NOT_A_PLACE:
             blob = blob.replace(normalize(phrase), " ")
-        if _names(blob, _OTHER_STATES):
+        if _names(blob, _OTHER_STATES) or set(blob.split()) & _EXACT_OTHER:
             return True
     return False
 

@@ -39,7 +39,7 @@ PUBLICATION = "जयपुर न्यूज़ | Jaipur News"
 DESCRIPTION = "प्रतिदिन सुबह 7 बजे की जयपुर संपादकीय"
 HOME_DESCRIPTION = ("जयपुर संपादकीय — गुलाबी नगर की हर सुबह की बेबाक राय; शहर की राजनीति, "
                     "व्यवस्था, समाज और भ्रष्टाचार पर प्रतिदिन प्रकाशित एक तीखा संपादकीय।")
-TITLE_MAX = 75                    # code points, as the News homepage and /breaking
+TITLE_MAX = 60                    # code points, the whole site's title cap (Ahrefs "too long")
 DESC_MIN, DESC_MAX = 110, 160     # Ahrefs' "too short / too long" bounds
 DESC_TAIL = ("जयपुर न्यूज़ / संपादकीय — गुलाबी नगर की राजनीति, व्यवस्था और समाज पर "
              "हर सुबह 7 बजे एक बेबाक राय।")
@@ -292,14 +292,9 @@ def load_pages(src: Path | None = None) -> list[StaticPage]:
 # -------------------------------------------------------------------- Pages --
 
 def clip_words(text: str, limit: int) -> str:
-    """`text` cut at a word boundary to at most `limit` code points, "…" included."""
-    text = " ".join((text or "").split())
-    if len(text) <= limit:
-        return text
-    cut = text[:limit - 1]
-    if " " in cut:
-        cut = cut.rsplit(" ", 1)[0]
-    return cut.rstrip(" ,;:।|-—–") + "…"
+    """`text` cut at a word boundary to at most `limit` code points, "…" included,
+    never ending on a dangling word — the /breaking renderer's clip_words."""
+    return _breaking_render().clip_words(text, limit)
 
 
 def seo_description(text: str) -> str:

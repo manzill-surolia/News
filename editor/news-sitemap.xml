@@ -12,15 +12,4 @@
       <news:title>चिप्स के पैकेट में उतरा विदेशी ज़हर</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261205/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T07:00:00+05:30</news:publication_date>
-      <news:title>राष्ट्रभक्ति अब अदालत के फर्मान और कपड़े के टुकड़ों से तय होगी</news:title>
-    </news:news>
-  </url>
 </urlset>

@@ -30,8 +30,12 @@ FEEDS_PATH = DATA / "feeds.json"
 # /breaking lives on news.manzill.com (moved from www.manzill.com/breaking in Dec 2026;
 # the old URLs are redirect stubs in the Manzill repo).
 SITE = "https://news.manzill.com"
-BREAKING_URL = f"{SITE}/breaking"
-ARCHIVE_URL = f"{SITE}/breaking/archive"
+# Every /breaking URL ends in "/": GitHub Pages answers the slash-less form with
+# a 301, and a canonical, sitemap entry or link that redirects is not indexed
+# (Ahrefs + Search Console, 6-7 Dec 2026). render.normalize_breaking_urls heals
+# any slash-less URL left in a published page.
+BREAKING_URL = f"{SITE}/breaking/"
+ARCHIVE_URL = f"{SITE}/breaking/archive/"
 
 # The publisher identity used in JSON-LD and in the Google News sitemap. The
 # news:publication name MUST match the publication registered in Google
@@ -50,7 +54,7 @@ PUBLICATION_LANG = "hi"
 # the API client uses GROQ_UA instead.
 FEED_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
            "Chrome/125.0.0.0 Safari/537.36")
-GROQ_UA = "JaipurNews-Breaking/1.0 (+https://news.manzill.com/breaking)"
+GROQ_UA = "JaipurNews-Breaking/1.0 (+https://news.manzill.com/breaking/)"
 
 FEED_TIMEOUT = 12          # seconds per feed
 FEED_RETRIES = 3
@@ -189,8 +193,9 @@ LEAD_FRESH_HOURS = LEAD_STALE_HOURS
 #
 # The order now is: editor pass -> recheck pass -> continue the running story's
 # timeline -> keep the last page. A story that is not against the state does not
-# lead, on any path. `lead["general"]` survives only so stored state and the
-# frozen archive keep loading; it is never set true again.
+# lead, on any path. `lead["general"]` survives so stored state and the frozen
+# archive keep loading, and is set true again only to retire a running lead that
+# turns out to be another state's story (pipeline._retire_out_of_state_lead).
 
 # Continuation: the same news reported the next day must keep leading and keep
 # its accumulated timeline instead of resetting to a fresh one-day page. The
@@ -343,7 +348,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "11"
+RENDER_VERSION = "12"
 
 # संबंधित खबरें — other dated pages with the same topic as the page's lead (see
 # related.py and topics.py), at most RELATED_LIMIT. When no other day shares the
