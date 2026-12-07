@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: read   # the gate lists this workflow's runs
 
 concurrency:
   # Same group as the hourly generator — they queue, they never interleave.
@@ -30,7 +31,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # The noon run is the one that counts. scripts/timer (a Cloudflare Worker)
+    # starts this workflow at 12:00 IST; GitHub's own schedule, kept as a
+    # fallback, often fires hours late (21:20 IST on 6 Dec 2026), and a late run
+    # would re-snapshot the day with the evening's news. So a SCHEDULED run steps
+    # aside once a run has already succeeded since today's noon (06:20 UTC).
+    # Manual and timer (workflow_dispatch) runs always go ahead.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          WORKFLOW: breaking-archive.yml
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          now=$((10#$(date -u +%H%M)))
+          day=today; [ "$now" -lt 620 ] && day=yesterday
+          since=$(date -u -d "$day 06:20" +%Y-%m-%dT%H:%M:%SZ)
+          ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/runs?status=success&created=%3E%3D$since&per_page=10" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID)] | length") || ran=0
+          if [ "$ran" -gt 0 ]; then
+            echo "::notice::Today's noon run already happened (since $since) — this late scheduled run steps aside."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   snapshot:
+    needs: gate
+    if: ${{ needs.gate.outputs.go == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
