@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-08T07:50:57.751708+05:30</lastmod>
+    <lastmod>2026-12-08T10:50:56.448376+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-08T02:20:57.751708+00:00</news:publication_date>
-      <news:title>बिहार विधानसभा ने महिला आरक्षण‑परिसीमन बिल पारित कर पहला राज्य बना, विरोध में प्रदर्शन जारी</news:title>
+      <news:publication_date>2026-12-08T05:20:56.448376+00:00</news:publication_date>
+      <news:title>उदयपुर के पुराने शहर में व्यापारियों ने जाम के विरोध में दो घंटे बाजार बंद किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/0fab4feeed3c/</loc>
+    <lastmod>2026-12-08T10:50:56.448376+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-08T05:20:56.448376+00:00</news:publication_date>
+      <news:title>उदयपुर के पुराने शहर में व्यापारियों ने जाम के विरोध में दो घंटे बाजार बंद किया</news:title>
     </news:news>
   </url>
   <url>
