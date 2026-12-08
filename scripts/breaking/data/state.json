@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-08T17:31:02.527895+00:00",
-  "feed_hash": "a90f6a7eedb5f80b",
+  "checked_at": "2026-12-08T20:23:28.356127+00:00",
+  "feed_hash": "213db4fe229224fa",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 817,
+      "ok": 818,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 871,
+      "ok": 872,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 871,
+      "ok": 872,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1121,
+      "ok": 1122,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1121,
+      "ok": 1122,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 871,
+      "ok": 872,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1121,
+      "ok": 1122,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 817,
+      "ok": 818,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 813,
+      "ok": 814,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 817,
+      "ok": 818,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T17:31:02.528393+00:00",
+      "last_ok": "2026-12-08T20:23:28.356619+00:00",
       "note": "",
-      "ok": 1122,
+      "ok": 1123,
       "streak": 0
     },
     "zee-raj": {
@@ -283,183 +283,198 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-08T17:31:02.527895+00:00",
+  "generated_at": "2026-12-08T20:23:28.356127+00:00",
   "last_snapshot_date": "2026-12-08",
   "lead": {
     "accountability_questions": [
-      "क्या पुलिस ने प्रदर्शनकारियों की हिरासत के दौरान कानूनी प्रक्रिया का पालन किया?",
-      "राज्य पुलिस आयुक्तालय को इस घटना में हस्तक्षेप की वैधता का मूल्यांकन कैसे करना चाहिए?",
-      "क्या भाजपा मुख्यालय के पास स्थित सार्वजनिक स्थान पर प्रदर्शन को रोकने के लिए उचित अनुमति प्राप्त थी?"
+      "जोधपुर डिस्कॉम के कौन‑से विभाग में भ्रष्टाचार की संभावना अधिक है और उस विभाग की निगरानी कौन‑से प्राधिकरण को करनी चाहिए?",
+      "एसीबी की जांच में लिफाफे के गायब होने की घटना को कैसे दर्ज किया जाएगा और कौन‑सी कार्रवाई की जाएगी?",
+      "क्या डिस्कॉम के वरिष्ठ प्रबंधन को इस भ्रष्टाचार के मामलों की सूचना मिली थी और उनका उत्तर क्या था?"
     ],
     "against_state": true,
-    "analysis": "जयपुर में भाजपा कार्यालय के बाहर योग प्रशिक्षकों ने फुल‑टाइम काम और वेतन वृद्धि की मांग के साथ प्रदर्शन किया। पुलिस ने 7 और 8 दिसंबर को क्रमशः कई प्रदर्शनकारियों को हिरासत में ले लिया, जैसा कि विभिन्न समाचार स्रोतों ने बताया। प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी को अस्वीकार किया और उचित वेतन की माँग दोहराई। अब सवाल यह है कि पुलिस ने प्रदर्शन को रोकने में किस हद तक उचित प्रक्रिया अपनाई और क्या हिरासत में ले जाने के कारणों का दस्तावेजीकरण किया गया है।",
-    "beat": "state_excess",
+    "analysis": "जोधपुर विद्युत वितरण कंपनी (डिस्कॉम) के विभिन्न स्तरों पर भ्रष्टाचार के आरोप सामने आए हैं, रिपोर्ट के मुताबिक। एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने 8 दिसंबर 2026 को जैसलमेर, चूरू और जोधपुर में कुल चार अधिकारियों को 20 हज़ार से 75 हज़ार रुपये तक की रिश्वत लेने के आरोप में गिरफ्तार किया, रिपोर्ट के अनुसार। एक मामले में, गिरफ्तार किए गए ग्रामीण एईएन के पास रिश्वत का लिफाफा दराज में था, पर एसीबी के पहुंचने पर वह गायब मिला, रिपोर्ट के मुताबिक। इन घटनाओं से यह स्पष्ट है कि डिस्कॉम के भीतर रिश्वत लेन‑देनों की श्रृंखला है, रिपोर्ट के अनुसार। अब यह सवाल है कि एसीबी की आगे की जाँच में कौन‑से विभागीय प्रोटोकॉल की समीक्षा की जाएगी और क्या उच्च स्तर पर भी इस भ्रष्टाचार को रोकने के लिए ठोस कदम उठाए जाएंगे, रिपोर्ट के मुताबिक।",
+    "beat": "corruption",
     "developments": [
       {
-        "at": "2026-12-08T12:00:35+00:00",
-        "date_label": "8 दिसंबर, शाम 5:30 बजे",
-        "key": "60d98e030f2e",
+        "at": "2026-12-08T15:04:59+00:00",
+        "date_label": "8 दिसंबर, शाम 8:34 बजे",
+        "key": "27f95ee8e4fb",
+        "source_hi": "दैनिक भास्कर हिन्दी",
+        "text": "जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपये की रिश्वत मामले में गिरफ्तार किया गया।"
+      },
+      {
+        "at": "2026-12-08T05:38:41+00:00",
+        "date_label": "8 दिसंबर, सुबह 11:08 बजे",
+        "key": "c4b454441498",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "राजस्थान पत्रिका ने कोर्ट में बिश्नोई के गुस्से का उल्लेख किया और सुरक्षा के बीच बड़े बयान की रिपोर्ट दी"
+      },
+      {
+        "at": "2026-12-08T05:38:41+00:00",
+        "date_label": "8 दिसंबर, सुबह 11:08 बजे",
+        "key": "e4ba6d0f8567",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "राजस्थान पत्रिका ने बताया कि बिश्नोई ने एसीबी कोर्ट की सीढ़ियों से उतरते हुए मीडिया को बड़ा बयान दिया"
+      },
+      {
+        "at": "2026-12-08T02:46:44+00:00",
+        "date_label": "8 दिसंबर, सुबह 8:16 बजे",
+        "key": "11538e2dd25f",
+        "source_hi": "न्यूज डेस्क, अमर उजाला, जैसलमेर",
+        "text": "एसीबी ने जैसलमेर में ग्रामीण एईएन को गिरफ्तार किया, लिफाफा गायब मिलने की रिपोर्ट मिली।"
+      },
+      {
+        "at": "2026-12-07T13:26:39+00:00",
+        "date_label": "7 दिसंबर, शाम 6:56 बजे",
+        "key": "ee66b0c4b7dd",
+        "source_hi": "दैनिक भास्कर हिन्दी",
+        "text": "जोधपुर डिस्कॉम के एक अधिकारी को चूरू में रिश्वत मामले में गिरफ्तार किया गया।"
+      },
+      {
+        "at": "2026-12-07T10:18:37+00:00",
+        "date_label": "7 दिसंबर, दोपहर 3:48 बजे",
+        "key": "6937051b2bda",
         "source_hi": "",
-        "text": "पुलिस ने प्रदर्शन के बाद कई योग प्रशिक्षकों को हिरासत में ले लिया"
+        "text": "जोधपुर डिस्कॉम के तकनीकी सहायक को 20,000 रुपये की रिश्वत लेते गिरफ्तार किया गया।"
       },
       {
-        "at": "2026-12-08T07:29:08+00:00",
-        "date_label": "8 दिसंबर, दोपहर 12:59 बजे",
-        "key": "10c6623288da",
+        "at": "2026-12-07T09:38:40+00:00",
+        "date_label": "7 दिसंबर, दोपहर 3:08 बजे",
+        "key": "d435f319b5ca",
         "source_hi": "",
-        "text": "ज्यादा संख्या में प्रदर्शनकारियों को हिरासत में ले लिया गया, जैसा कि रिपोर्ट में बताया गया"
+        "text": "चूरू में प्रथम बिजली कनेक्शन के बदले रिश्वत लेने के आरोप में तकनीकी सहायक को गिरफ्तार किया गया।"
       },
       {
-        "at": "2026-12-08T07:29:08+00:00",
-        "date_label": "8 दिसंबर, दोपहर 12:59 बजे",
-        "key": "bad81d4e9a33",
+        "at": "2026-12-07T06:39:12+00:00",
+        "date_label": "7 दिसंबर, दोपहर 12:09 बजे",
+        "key": "1e0b383bab74",
         "source_hi": "",
-        "text": "ज्यादा संख्या में प्रदर्शनकारियों को हिरासत में ले लिया गया"
+        "text": "इंडिया टीवी हिंदी ने रिपोर्ट किया कि 1.50 करोड़ में से 1.23 करोड़ नकली नोट हैं और एसीबी की कार्रवाई पर सवाल उठे"
       },
       {
-        "at": "2026-12-07T12:56:53+00:00",
-        "date_label": "7 दिसंबर, शाम 6:26 बजे",
-        "key": "96f883b6aaf6",
-        "source_hi": "हिन्दुस्थान समाचार",
-        "text": "पहले दिन प्रदर्शन में फुल‑टाइम काम और वेतन बढ़ाने की मांग प्रमुख रही"
-      },
-      {
-        "at": "2026-12-07T10:14:11+00:00",
-        "date_label": "7 दिसंबर, दोपहर 3:44 बजे",
-        "key": "11bc1c3bb5bc",
-        "source_hi": "ईटीवी भारत",
-        "text": "प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी की और इसे अस्वीकार किया"
-      },
-      {
-        "at": "2026-12-07T10:14:11+00:00",
-        "date_label": "7 दिसंबर, दोपहर 3:44 बजे",
-        "key": "f56aba5dc650",
-        "source_hi": "ईटीवी भारत",
-        "text": "प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी को अस्वीकार किया"
-      },
-      {
-        "at": "2026-12-07T09:48:49+00:00",
-        "date_label": "7 दिसंबर, दोपहर 3:18 बजे",
-        "key": "f82d3e9f185c",
+        "at": "2026-12-07T04:24:04+00:00",
+        "date_label": "7 दिसंबर, सुबह 9:54 बजे",
+        "key": "2c6897fa602d",
         "source_hi": "अमर उजाला",
-        "text": "वेतन वृद्धि और फुल‑टाइम कार्यकाल की मांग को दोहराया गया"
+        "text": "अमर उजाला ने बताया कि सवा करोड़ में से केवल दो लाख असली नोट हैं और 1.23 करोड़ नकली निकले"
       },
       {
-        "at": "2026-12-07T09:07:58+00:00",
-        "date_label": "7 दिसंबर, दोपहर 2:37 बजे",
-        "key": "000ef7499813",
-        "source_hi": "दैनिक भास्कर",
-        "text": "पुलिस ने प्रदर्शन को रोकने के लिए हस्तक्षेप किया और कई को हिरासत में ले लिया"
+        "at": "2026-12-07T04:24:04+00:00",
+        "date_label": "7 दिसंबर, सुबह 9:54 बजे",
+        "key": "667ecdbcf528",
+        "source_hi": "अमर उजाला",
+        "text": "अमर उजाला ने रिपोर्ट किया कि सवा करोड़ में सिर्फ 2 लाख असली नोट और 1.23 करोड़ नकली नोट मिले"
       }
     ],
     "general": false,
-    "headline": "राज्य पुलिस ने योग प्रशिक्षकों के प्रदर्शन पर कई को हिरासत में ले कर जवाबदेही पर सवाल उठाए",
-    "id": "f252a06dc09a",
+    "headline": "जोधपुर डिस्कॉम के कई अधिकारी रिश्वत के आरोप में गिरफ्तार, एसीबी की जांच में कई लिफाफे गायब",
+    "id": "2dc362ea7727",
     "key_facts": [
+      {
+        "evidence_ids": [
+          0,
+          1
+        ],
+        "text": "जोधपुर डिस्कॉम के ग्रामीण एईएन किशोर कुमार जांगिड़ को 75,000 रुपये की रिश्वत के आरोप में गिरफ्तार किया गया।"
+      },
+      {
+        "evidence_ids": [
+          3,
+          4
+        ],
+        "text": "चूरू में जोधपुर डिस्कॉम के तकनीकी सहायक को प्रथम बिजली कनेक्शन जारी करने के बदले 20,000 रुपये की रिश्वत लेते पकड़ा गया।"
+      },
       {
         "evidence_ids": [
           2
         ],
-        "text": "योग प्रशिक्षकों ने फुल‑टाइम काम और वेतन वृद्धि की मांग की"
+        "text": "जोधपुर डिस्कॉम के एक अधिकारी को चूरू में रिश्वत मामले में गिरफ्तार किया गया।"
       },
       {
         "evidence_ids": [
-          3
+          1
         ],
-        "text": "प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी को अस्वीकार किया"
-      },
-      {
-        "evidence_ids": [
-          0
-        ],
-        "text": "पुलिस ने प्रदर्शन को रोकने के लिए रैली स्थल पर घेराबंदी की"
+        "text": "जैसलमेर में एसीबी के पहुंचने पर गिरफ्तार किए गए व्यक्ति के लिफाफे में रखी रिश्वत गायब पाई गई।"
       }
     ],
-    "newest_evidence_at": "2026-12-08T12:00:35+00:00",
+    "newest_evidence_at": "2026-12-08T15:04:59+00:00",
     "severity": 6,
     "sources": [
       {
-        "outlet": "",
+        "outlet": "दैनिक भास्कर हिन्दी",
+        "summary": "जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपये की रिश्वत के आरोप में गिरफ्तार किया गया।",
+        "title": "राजस्थान जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपए रिश्वत मामले में गिरफ्तार किया गया",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNcVVudjRfWVRlalFVcnNCa2dXSlFNZkstUHVJdXhWdnpiY3VPb01EdlpFd1BiQ2dBdTI2ZnVYdEJXaXpYa1RueXVjc3RwdzlRNEZWS2M4aGRqY0pEelNzWHRQV2xCQmw3bzBMVXBCay0xWWJwMmZyRkFaZ2V2ejBfNmZmRXE3ZjFaUW1fNC14NkNqR1ZJdlF4QktlbUxXcEsxdUNfVUFmMk1STTRjOU5qWkprcXhXcmJvSnVsZ3lJcEdhdHRGclZpU3RvUjctcWNmZEJpdzJsMC1lWlNhZ3FoOThJR1g3YTU3dW4tT0NIbw?oc=5",
+        "when": "8 दिसंबर, शाम 8:34 बजे"
+      },
+      {
+        "outlet": "न्यूज डेस्क, अमर उजाला, जैसलमेर",
         "summary": "",
-        "title": "जयपुर में भाजपा कार्यालय के बाहर योग प्रशिक्षकों का प्रदर्शन, वीडियो में देखें पुलिस ने हिरासत में क्यों लिया",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxORER2N0pEcE51VzNRWlVtM1dVWTRKOFRjT3BTczVJZ3VvZ3VuRzBlbFJTRl8xZEFaZUNHWDhLQjR3UG1xS0JoRGR6Smc4dWM5MUFmWllzcllqTTVkM0tqejhmSnVydUxVZU1ZSGdwd1p6V3NpYjRHZzhUQWZubmEyVEtWcXphOWltOHY3cDNKdmpIZ1REajRlSTJ3M1hfdTZubXlxZG1kVHdhaDdmQkFoag?oc=5",
-        "when": "8 दिसंबर, शाम 5:30 बजे"
+        "title": "जैसलमेर में एसीबी ने 75,000 रुपये की रिश्वत के लिफाफे को दराज में पाया, पर एसीबी पहुंचने पर वह गायब मिला।",
+        "url": "https://www.amarujala.com/rajasthan/jaisalmer/rs75000-bribe-envelope-goes-missing-rural-aen-arrested-jaisalmer-news-c-1-1-noi1592-5013541-2026-12-08",
+        "when": "8 दिसंबर, सुबह 8:16 बजे"
+      },
+      {
+        "outlet": "दैनिक भास्कर हिन्दी",
+        "summary": "चूरू में जोधपुर डिस्कॉम के एक अधिकारी को रिश्वत मामले में गिरफ्तार किया गया।",
+        "title": "राजस्थान चूरू रिश्वत मामले में जोधपुर का अधिकारी गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYWRJNnF4a0RGaXpTSXFRTC00YmszMEFvLXBQRzV2Z19vRHpPSEw1aGNLUUhCelZ4TV9iaXlNOFF2d0ZyRmJ1UHlyUnhTUldqRUU3Vzd2ZElPdXNuMjI0Z0xUbHQ2cWN0MlZlTTVQS2kxWnRoWjViSEFIVXhrLVVVcHF0T3ZWYmNvRWlzc05sUU13WmdGNmdYZDFPUEFGTS11cGZYMXZkeldjMmxUMnYyX25zYTFhMzJZcjBtS3BSMEphTS1vV2RnclZ1QkpPQ3RnMUlkeFNRZFMwV3pvZGcxVFhlVU9sb2s1clExdG42YjZsZ0F6Mnp4UjZ3?oc=5",
+        "when": "7 दिसंबर, शाम 6:56 बजे"
       },
       {
         "outlet": "",
-        "summary": "",
-        "title": "जयपुर में योग प्रशिक्षकों का भाजपा मुख्यालय के बाहर प्रदर्शन, कई हिरासत में",
-        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcGxkVElfSlpZbV9YX19zNms5WXJwQTQyOUJBYUhhV1NyWllJQTZwc1BTc2tWd0ZmVXB5OEJ0YmY4T21YeFpwS0ZMaVlIQkdHclVHaVVQSHZHc2xtZTd5dTNiWFNzd3pORTJKcnJYS0RGNUM4VldTbWpwUTJhdUE0eU5mdG1GMWp0azFDYkM1NGZPMWpmSUd2ZXczU2xGcGMxTXdIOGMzcDg4Sk01VzdwVS1vc0puVThLQWhIYTdNWDVFVndpcjJzZDhxRdIBywFBVV95cUxNcGxkVElfSlpZbV9YX19zNms5WXJwQTQyOUJBYUhhV1NyWllJQTZwc1BTc2tWd0ZmVXB5OEJ0YmY4T21YeFpwS0ZMaVlIQkdHclVHaVVQSHZHc2xtZTd5dTNiWFNzd3pORTJKcnJYS0RGNUM4VldTbWpwUTJhdUE0eU5mdG1GMWp0azFDYkM1NGZPMWpmSUd2ZXczU2xGcGMxTXdIOGMzcDg4Sk01VzdwVS1vc0puVThLQWhIYTdNWDVFVndpcjJzZDhxRQ?oc=5",
-        "when": "8 दिसंबर, दोपहर 12:59 बजे"
-      },
-      {
-        "outlet": "हिन्दुस्थान समाचार",
-        "summary": "",
-        "title": "छह घंटे काम और उचित वेतन की मांग को लेकर योग प्रशिक्षकों का भाजपा कार्यालय के बाहर प्रदर्शन",
-        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTG5hTkliN2xnVmlKWnMyeWZydkt1ZVNUa3R3c0F6eHNjYjViR2VMRjhBWnozb2pZU2pfTGRSXzZBY2J2LWRRX041LU4xV2pVSmc4SzlqSllCMmNSNVVDQy1NaWxoWTBzN3ZvTktQd01hWmxyR0FaakJjS0NGZGxOb3diRjlhUQ?oc=5",
-        "when": "7 दिसंबर, शाम 6:26 बजे"
-      },
-      {
-        "outlet": "ईटीवी भारत",
-        "summary": "",
-        "title": "भाजपा मुख्यालय पर योग प्रशिक्षकों का प्रदर्शन, बोले- एक घंटा काम, 250 रुपए दाम...अब नहीं चलेगा",
-        "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWUxMS2V5dHhZSVYyVXVjME1kZ3RMOGJwWXRHWEltZ2xYYkNVNlpZcTVQUmliRWZmdklRTjNFcUMxMHhNX2dJQi1GRWJFbFdmNjZFQjNRQ1lkYUVDTEdVMGZpNFB0c2E1OG5VWEcyZl8xcTlYMkNhaHNEaGg1N3FQOFIxWklqejQyZy05dzZKOVVKVlQ5T00yMFBVa2h0dkZ3SGFHWExSVGh2dWZYLXZhX1cwLWgzNFF2ak0tRmo0WGhIN18yT0hMbUNGNDh5RGNwY3dGa9IB2gFBVV95cUxNT1l0dkhZVWp2ZWFjb28wQ1dCRnBtWnowYlNPTURXQTF5MG1xcFcxYUg0dE54dzhsMjVsTUlibVFzNHRDcHgyYW02eWR0TkVSQ1RrQXRlRG1IY0twcVo4V1BCdzlUZDlvejV5bWFNYURzTFhURng0cnR1WmZjR2lIZzdfYXlwb2pvY3M3dXAxeF9PWGhRUmRNSkZzTHo0QU0wcDludDJKS0s1RnRwb3J2cG51V2JBTGlCcWdtRURlb0FvWllJNTlKQmZ3YkZzYlQ0ZDEwcks0R2VJdw?oc=5",
-        "when": "7 दिसंबर, दोपहर 3:44 बजे"
-      },
-      {
-        "outlet": "अमर उजाला",
-        "summary": "",
-        "title": "जयपुर: योग प्रशिक्षकों का भाजपा कार्यालय के बाहर प्रदर्शन, फुल टाइम काम और वेतन बढ़ाने की मांग",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPR1F4TUFJdXdKV3JfY3R4YUl5UW9zNXk1MFlWM1Uyc3Y1ZDlDQWZDSHRubG1KcTNVM1dyOGZnUDNTUHZRMlRlSTBtS3ZEUDFzOHVaQUVFX3lHbzBDd1J5YkpyZS1DY0RNTmFCVWlvb1plRnpjaEFLcGUxNHJrYTVyMU9mRVExMGlwckMwRThpeS1ReFlRbl9PcDdSeTdhNHY2TmxFa3EtazYxSy12NTdaWUFlNHdVdWVqTEdqd3g4dWk2WjNLVmNEbTJMbjhTUHQ3TWY4YW02aHfSAd4BQVVfeXFMUEtzMEphSmw4Rkp2QTVyeWpNT043dTBCakE5alNrVzdwZm0yMTJraVRjcXhZMXZWcHBIU043cUdrZ0hFaTJBd294Q0pMY3dDTXVpY3VHazlQYTN1Ti1QLVliNnBaSjgtS1VxS2t2cDFSS183Vnh0MzRvS0hnVVdCWEFNUFl6NW1XZG4zc0ZmYzdEdmduMmxtUHlVZVlaNlZQb0h3bGV0elh4T1NkMjRFbjM5bERUczhVMTBLaGRDYVBJeHZ4c0xMcVlaODF5X3FEZWRxc0xGVERvelkwcmRB?oc=5",
-        "when": "7 दिसंबर, दोपहर 3:18 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "",
-        "title": "बीजेपी ऑफिस के बाहर योग ट्रेनर्स का प्रदर्शन: फुल टाइम काम और वेतन बढ़ाने की मांग, पुलिस ने प्रदर्शनकारियों...",
-        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNkNzbG52NHJmZDk0bUlyamlIS3lQTXBrRVc5eUhwQlhpdnhvb09DbHRzalpBdnZoaWVmcTRqaFJsaFhqaDNPYlBMLXlUVUhoTUU2VnpRMWEwdnhjcnN6T1IzUDJZWWRYVEhPZDdOOWhGV241U280MGpITERPZ1hXZW5wNWRiRm0tSUN6eDNDWi1xWjlheS03T3pTWHg3OEdkRWkzbE82bzkxT2xuaTRrc1BXNUlOel81THBsZXhRYUlLWG1uNjA00gHMAUFVX3lxTE9fOHRpc3dYaDdmVDl3NW83amNaY2hvZWEzdnB5aXp3OElyZURpUGluRlRqVlp0elo5emRBVzllNm9tVW5KSE1FRWJGSE40RGRoaTllLVRWOE1SR1R6NkprVlk3amFYQ0JnMVBSSG8waW1wYnB1UUNNNFBObUd0dXNfX1pEVjhBa3lVMTNxdGxTYjRTdGVPbm82SXEyQlM2Y295X3pnbkZmOWhBZzBkSF9KZ1dNczFSaUVnVkhuNzZuTjYtclBXSVJ3V3NmTQ?oc=5",
-        "when": "7 दिसंबर, दोपहर 2:37 बजे"
+        "summary": "जोधपुर डिस्कॉम के तकनीकी सहायक को 20,000 रुपये की रिश्वत लेते गिरफ्तार किया गया।",
+        "title": "राजस्थान : जोधपुर डिस्कॉम का तकनीकी सहायक 20 हजार की रिश्वत लेते गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYzJFbllkVmdLeE1kTEFrSjlweWJKOWNjdzFTcjZnZmlxRkxBSGUwWlY3ZUpQRDVSS0syWG00aWRIX19HMDVITmIxTmlPVWgydEdGaHE2ZWZWck5XM0pTeWZ0NVBIOW90aDF4LWstMm96V2FvMDVWbmVwbkJPVWEwdGwwUEFBektXQTRlVHZkRVVHVXVpT3VIcWNJQVNFT3NmSXN2ZmpUZnpuNmNBb3FScFZtZHlIN2FTblNJWnlNckEyUdIBxAFBVV95cUxOUHJwajFmcmVOYTVPSVl0SWRrN3ZGcHdIbFdWSUZNeE8yamRjemd0RnJuYWJId0haV01Ubm93dWJ1RkZrWU91Z0g2Y2h3d2xzaGtoQ0pUZFh6U1BwcWdnSW9NWDMyYzNQUTZqa3Y4Rjd3VXg2LUxQWnhDc29XX3NmdTNsUDJkVldrdVhwQmhBbnNkNDZGc3dIWlRVSzY3dFk4N3RkVmtHVVRyNHpXYjUwUXM4SHRTQlZCVUFmM1FsUjJSd1N2?oc=5",
+        "when": "7 दिसंबर, दोपहर 3:48 बजे"
       }
     ],
-    "started_at": "2026-12-08T14:31:00.071360+00:00",
-    "story_id": "f252a06dc09a",
-    "story_started_at": "2026-12-08T14:31:00.071360+00:00",
-    "what_next": "आगामी सप्ताह में पुलिस आयुक्तालय की रिपोर्ट और न्यायालय में संभावित याचिकाओं पर नज़र रखें।",
+    "started_at": "2026-12-08T20:23:28.356127+00:00",
+    "story_id": "c9eaa41f0c67",
+    "story_started_at": "2026-12-08T07:40:55.356437+00:00",
+    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत रिपोर्ट और संभावित अनुशासनात्मक कार्रवाई की सुनवाई पर नज़र रखें।",
     "words": [
-      "उचित",
-      "ऑफिस",
-      "काम",
-      "कार्यालय",
-      "क्यों",
-      "घंटा",
-      "घंटे",
-      "चलेगा",
-      "टाइम",
-      "ट्रेनर्स",
-      "दाम",
-      "देखें",
-      "पुलिस",
-      "प्रदर्शन",
-      "प्रदर्शनकारियों",
-      "प्रशिक्षकों",
-      "फुल",
-      "बढ़ाने",
-      "बाहर",
-      "बीजेपी",
-      "बोले",
-      "भाजपा",
-      "मांग",
-      "मुख्यालय",
-      "योग",
+      "acb",
+      "aen",
+      "churu",
+      "अधिकारी",
+      "आरोप",
+      "कनेक्शन",
+      "किशोर",
+      "कुमार",
+      "गायब",
+      "गिरफ्तार",
+      "ग्रामीण",
+      "चूरू",
+      "जांगिड़",
+      "जारी",
+      "जैसलमेर",
+      "जोधपुर",
+      "डिस्कॉम",
+      "तकनीकी",
+      "दराज",
+      "धरे",
+      "परिवादी",
+      "पहुंची",
+      "प्रथम",
+      "बदले",
+      "बिजली",
+      "मांगने",
+      "मामले",
+      "मिला",
+      "रखा",
+      "रिश्वत",
       "रुपए",
-      "लेकर",
-      "वीडियो",
-      "वेतन",
-      "हिरासत"
+      "रुपये",
+      "लिफाफा",
+      "लेकिन",
+      "लेते",
+      "सहायक",
+      "हजार"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-08T17:31:02.527895+00:00",
+    "fetched_at": "2026-12-08T20:23:28.356127+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -477,28 +492,14 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "एक एंबुलेंस ट्रेलर में घुसने से तीन लोगों की मौत हो गई।",
-      "title": "नागौर से शव लेकर जा रही एंबुलेंस ट्रेलर में घुसी, 3 की मौत",
-      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPYk9tejRrdzBzMmhlUEhNRE5JYWFaQXhVNHZRdTFVWHJiajdsTVRKQjNlZmhEU19EbnkybUo1R2xrUVJVVXRRZXY1WkFlUzMwQkZKZDVNOG9KSDByVkN3YXFMYmNBUWF0YmNESGVFRTJiM0VRNDQ1R2dSS2U2QjBFOUdHbExFZVpHakpFc1NjUUUzOFAzeUJybEcwcmtlNlZBMXVJelZSSkNIRlREV0I1ZHFiSkxMcndGcDRENEk5LVhTWlhkVTZVQ1lwZEV0b1ZPOHpXNzlNSVVfemFwX0EwVmlnMmRaR0tlbDJRSk05Y0V0eWQ4dmNYRnRacEJxenlHVzF6Rk9aRGEtNm9wMFp4c1FxdDI0ZknSAZwCQVVfeXFMUEVoOGJNRWpYcDZ2dzc0VVlWRTdpTW05eG80SlY2VHFoUHFnaGdDV3ZWLXdoMU1GMmJoUzZfczJwN2NHVFVtV0t6NnNXTTZ6ZUZGaFFUSUdlZnNUUXN2RG12YTNfdzVEbVFEWDZTdU4tVW96clBiNmVLNWZvZGE5VDl3SEZCNHRnQk1NLTRhcDdRVHRiZ3daSmxDRFBxbVFURUNIV19WUmNjdGlUWGVkdFVwUGdqV19uQUVOTjZ2VTF0cVhoamlBakE2ZjRpaGdRTUZxeGo5V1g5VV8yMTRjcVlUMDdDZGhCeGFEWVJtM3g0d2dqV1FsMVVnLUQwWFpMU1lHbmkzb1hTZ0J3eHZ4QjY0WlVNRkU1RlBPN24?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
       "summary": "",
-      "title": "जैसलमेर डिस्कॉम के सहायक अभियंता पर 75,000 रुपये की घूस लेने का मामला दर्ज।",
+      "title": "जैसलमेर में डिस्कॉम के सहायक अभियंता को 75,000 रुपये की रिश्वत मामले में गिरफ्तार किया गया।",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT2dGU1lnMDRPQzM2d1JzVDZZUnN6OTNza1RiQk9YYi1MX1ZoeHNnYjNUNWEzazFmdFBiaEh5UW1XOG9CTXdPNVlnY1JpSEw3MUh0ZFd4ei1XMnptcGdGdFFKTFVRZ2p5UUlHMjA0RGI2V2tUbERNeW9wTVh4S2pJNkFnVG80bHdPTEctT0NZazJlaDdsVXAyMFVDYw?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "जोधपुर डिस्कॉम के सहायक अभियंता को घूस के आरोप में गिरफ्तार किया गया।",
-      "title": "राजस्थान: जैसलमेर में 75,000 रुपये की घूस लेते जोधपुर डिस्कॉम का सहायक अभियंता गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZTB6b3dZMDJiMEhZQ1BldXZSZTdZNHpLZUExRjJCUUJMY3hPRzZaOWxYWHF2bV9FZ0tlMFlxeFNKMVJqUlBGTXM3bUo1YXVmZHZFblpOTmYwcEVTMVNTX2JDUGtQQzI0OXpibGJHZTFiNzNyaExCZmJNSDhEeER6N1NSbmJrcFZwT1YxSE1ZbHNXT3ZRa09UTy1YcElWOVRoMmxSMDRhUnlnUDdoT3Z3Vk15aExUUdIBuwFBVV95cUxNUjNGUzNBWUl0NW1VdzFFRWxkM01ibUd1T1MxQWdBMVVZR285MkNtZEpvdWJETkotTmstSmxKVkRKbEJVdVY5NjdBYU5XaXpWSUladVl4YmZOOUhOdUN4ci1MNkZJMEdoUGV3WG1SRFVQaEtlZzc4dVZIZWJSZVBXRm1USmJkVUVwREpYZTVSWVk0SnRmcFZvNnhhWUxaZ05SelJoUktEYTQ2ODljUTBiaFhuZEo5MFJTWUtF?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "नसबंदी के बाद महिला की मृत्यु पर डॉक्टरों पर लापरवाही का आरोप।",
+      "summary": "बिहार में एक महिला की नसबंदी के बाद मृत्यु, परिवार ने डॉक्टरों पर लापरवाही का आरोप लगाया।",
       "title": "बिहार के सरकारी अस्पताल में नसबंदी के बाद महिला की मौत, परिजनों ने डॉक्टरों पर लगाया लापरवाही का आरोप",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdmRlNWVQclEwRFpaOTZDQ0w3WEI1eXJDbXlic1V4ZnhnV21HY0tZUmZHdDdWTDlGMXRxUmpBWUdldlc0TGcxUGpleHVJcUZBaV9Pb21kb1hwSDVKOF9YdktaV1FPTnp2MjF4Vlh3Z2U2ZUNkOFVQT29MX28zNHhaRGlwUHMwUXVUQUhuaW81TkhRZ0tPa3NWY2dUSW1PT3RET0VWRjA3RFozWVJFOWVyNlZ4OVNpTzAzaXd4LWZTbE9NYUHSAcgBQVVfeXFMT04wWXFSNzJEY1FEVkstRjhvOXdicG5URWtlaXZrTldyYk55bTZ0R1pCblNURm0tUUtLVTRpOWFCMWNXXzIxeC1ubGVxN3Q0eEFXUThZSU1lNFdsYTNTMnFrQ2JkTmNEWGVpLUJVQThlT3kwRkJNT0FYXzRHOW9Cb3liU2JOY3N2MkFnT3JTNGJoam4tZmtKZDBuZFp2ZmJrd0lGMnJ4czNCUU1BcVFqN2FuWXNVZ3Q2aURlQ2xtcHVDanc3TVlpc1I?oc=5",
       "when": ""
@@ -509,10 +510,57 @@
       "title": "हाईकोर्ट में लापरवाही पड़ी भारी, जयपुर नगर निगम के 2 अधिकारी सस्पेंड, मुख्य सचिव पर लग चुका जुर्माना",
       "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPMEFnZng0Si13VTlGOGZMUmpnVTBMY0dhRzVXOGszZE1VaHJGbTdkYXEtUnBYSXRraEJOQno5dUktRzlwbWsxanFxaFh1ZG5jYlFGSGFId3BfLUhVMEJKTlItZi1SZ081QllVODRMeEJpMUdXRHNsR1RGRjI0V0tPUzZRVW5GUlE4RUdEWkRUVkFfc01TekpqMUlzYWtJOEtuemxwX2hEb1JhYU1PenptZUJFNFBuRXFackViamdSbW1pWExET1d1OUNnc2xkc2QyQlE2Rm5QNE9TdDNHQmJtNHZfeFE2UDFJRHpYZDFBa0tvNl9MMmU0UllzWWxuVG9PczZWQ3hHUXJ2T3U40gGSAkFVX3lxTFBvejVXcXpCZktDd0pVdzF2QVUzLUJ5SGRXTEhad2lpSlhXTUtuUVFES192eUFJSk9JQnlrYm9YN0NRVWR3SWJEcncwRFJOUFNMbFpBdDhMaGlkOURoUVk3OTIxMFZvRW02MWRmbzRtdWpvRWdkNVpDN1hVeXhWZkt1ZzlZRXRmT2xWSTNYQlRlTEtaNVdSQzNJN1JZWmtkLUlOcEc5RVlNb3BHTFAwdWRQaWZuVkpuY0hHRXRwYXZMMk9hbHh3OUh4c2YyQmJ0akRZWWFCRC14R2xxZDdxbUJxWUpJNnd5NWpBZENZQXViZDFfam5PNEFNX2FFWDJnUzV3WThGZG9nZ21ESENVcWJaZGc?oc=5",
       "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर हिन्दी",
+      "summary": "बंगाल में एसीबी और सीबीआई की कार्रवाई में दो अधिकारियों को गिरफ्तार किया गया।",
+      "title": "बंगाल एसीबी और सीबीआई के भ्रष्टाचार-विरोधी अभियानों में दो अधिकारी गिरफ्तार",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOM05OYXpMUnNuNHJNNHdZOHNZa0hlUm5fcEtrb2xvUE0yWXl1ckZFS09zMDIyM0YzcjA3OGdfWGRmRWZzWDR2SmtISUJmNDNJVVVCS3lTcGtvU3NYREpaclVnN0hhMjB4LVJjU1FlTFFyNmt0d0VFYWFIWE9IanFXNDJYMURSaDJXOGt5cThFOThsTUhGV1BMaXJINm81Q0ZyOG9FT0s0U0haSExWSk0xUUpFZTVpNFVhN1RuNXVacERLUWdCWkpMU2JFWXRkNGRfMlMtWXQxYzd6RDk2MXhaYmZ1R21MVUJ6QW5Rc052cFNXQ0VCM2NqVVNFTEY5UFU?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "हरियाणा में एसीबी ने 20,000 रुपये की रिश्वत लेने वाले जेई को गिरफ्तार किया।",
+      "title": "हरियाणा में एसीबी की बड़ी कारवाई, 20 हजार की रिश्वत के साथ जेई रंगे हाथ गिरफ्तार",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQzhSS2lXSHE5YXk5UTFYazNpdFhGanZfcDkzNEtYUE9Za2sweWlaQ2pVQ2Jfb1BwMnZ5bmFWdWtET2F5WVl6R1FhMkFyZm12X0NlSmFBRW9QaXItczZFYkNLRnMzUXZsdlRxUk5EZHVYMjJ4TUI5dzhjTFlKcGhxWWs5YlJPTTV2eDZNYVVtUVhsSFpCNnFzTWR0TW5jWmZuMEJDZTljM0U5bFV1ejJ2Y0JoUjNoZVVDVjdvQUxR?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "बिजली कनेक्शन के लिए 75,000 रुपये की रिश्वत लेने के आरोप में सहायक अभियंता को गिरफ्तार किया गया।",
+      "title": "बिजली कनेक्शन के बदले मांगी 75 हजार की रिश्वत, एसीबी ने सहायक अभियंता को किया गिरफ्तार",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdnlCd3lNWHZFMDBjR3lzOEstVzlpdGhpUkx1XzQwUEcxeXVQUGFBVVA5VFQ3UllmNkJMWDJwRWFnQXh6dTlrNUZIcW9yd0ZoSGlNQUFtN0dERG5nblJlVld5SnVLNDFBSDlFdUFSYUhpN2tTUTJZM3JFazl3ZEtPTmJFT05CMllIa2t5RmFRODlyeXEwT04xaXpvNXhqdFFuUW9hZzFJLVVleGFreGZtQ2J6MjNxT1NVT2RXTTVOZjlZLVlHQllNY0tUNU90d9IB0wFBVV95cUxPVEpJekVQZi1vSE50eU9UdXJQajJZaEFBZXE5RXhJQ21HZUZoRndJby1hYXp5VVZhdnoySm1VNl91cGExdXJhR0pHdUNuX0haMFpZcWdNc05yNENoTERRQVlfQzJOVnRzc2VTT2dtc1hCMEJGOTUyYTljYXJpb2J3Tzl6Z3ZVRDFqc3F5M3JOYlVQY0tsU2ZqaGVXUTZSYjJ5cVp4Rm9CRm45NEhxZEsyMVZYd2YwUDBTcjAycGdHd1I4cTFQUzcwcVNDSDlxcVFPVlRr?oc=5",
+      "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-08T20:23:28.356127+00:00",
+      "calls": 4,
+      "lead": "जोधपुर डिस्कॉम के कई अधिकारी रिश्वत के आरोप में गिरफ्तार, एसीबी की जांच में कई लिफाफे गायब",
+      "lead_id": "2dc362ea7727",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (7)",
+          "sentence": "एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने 7‑8 दिसंबर 2026 को जैसलमेर, चूरू और जोधपुर में कुल चार अधिकारियों को 20 हज़ार से 75 हज़ार रुपये तक की रिश्वत लेने के आरोप में गिरफ्तार किया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 161,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 5.9,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "राजस्थान जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपए रिश्वत मामले में गिरफ्तार किया गया"
+      ]
+    },
     {
       "at": "2026-12-08T17:31:02.527895+00:00",
       "calls": 4,
@@ -1655,32 +1703,6 @@
       "tried": [
         "सीएम भजनलाल का सख्त एक्शन, बाड़मेर के तहसीलदार-पटवारी व हनुमानगढ़ के पटवारी निलंबित"
       ]
-    },
-    {
-      "at": "2026-11-30T21:21:15.038720+00:00",
-      "calls": 4,
-      "lead": "राज्य सरकार ने बाड़मेर‑हनुमानगढ़ में लापरवाही वाले तहसीलदार‑पटवारी को निलंबित कर सख्त…",
-      "lead_id": "cd52c06418c5",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “बाड़मेर के तहसीलदार‑पटवारी और हनुमानगढ़ के पटवारी पर लापरवाही के आरोप लगते ही मुख्यमंत्री भजनलाल शर्मा ने तत्काल निलंबन…”",
-          "sentence": "बाड़मेर के तहसीलदार‑पटवारी और हनुमानगढ़ के पटवारी पर लापरवाही के आरोप लगते ही मुख्यमंत्री भजनलाल शर्मा ने तत्काल निलंबन का आदेश दिया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 163,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 10.8,
-        "why": "no AI verdict — code check: new development: सस्पेंड"
-      },
-      "tried": [
-        "सीएम भजनलाल का सख्त एक्शन, बाड़मेर के तहसीलदार-पटवारी व हनुमानगढ़ के पटवारी निलंबित"
-      ]
     }
   ],
   "schema": 1,
@@ -1703,6 +1725,7 @@
     "0177ef6ed1ec": "2026-12-07T16:21:01.839662+00:00",
     "01883fb1dac7": "2026-12-06T00:00:32.113778+00:00",
     "01900bd5e1b9": "2026-12-07T10:35:35.429462+00:00",
+    "01adcffc946d": "2026-12-08T20:23:28.356127+00:00",
     "01c14459582d": "2026-12-04T18:21:34.047882+00:00",
     "01cd1257e096": "2026-12-05T00:55:35.766722+00:00",
     "01d06d5ff286": "2026-12-07T10:35:35.429462+00:00",
@@ -1813,6 +1836,7 @@
     "07ca9544c2d7": "2026-12-02T11:17:47.543518+00:00",
     "07ec53f00205": "2026-12-04T09:18:21.302046+00:00",
     "08116e59f588": "2026-12-04T09:18:21.302046+00:00",
+    "0811b3f168f3": "2026-12-08T20:23:28.356127+00:00",
     "081814e54312": "2026-12-06T23:20:06.936405+00:00",
     "08231fa9249a": "2026-12-06T17:04:49.452906+00:00",
     "0843286272c1": "2026-12-07T08:00:04.221701+00:00",
@@ -1911,12 +1935,14 @@
     "0eea2f902b90": "2026-12-07T16:21:01.839662+00:00",
     "0ef5639c9620": "2026-12-08T11:31:00.844036+00:00",
     "0f1fe5543c72": "2026-12-03T11:26:07.029415+00:00",
+    "0f267204eecb": "2026-12-08T20:23:28.356127+00:00",
     "0f2b0f70e91f": "2026-12-08T14:31:00.071360+00:00",
     "0f46ac7aed6e": "2026-12-04T09:10:28.336926+00:00",
     "0f53ed16c59b": "2026-12-07T16:21:01.839662+00:00",
     "0f7081cda2c3": "2026-12-03T11:26:07.029415+00:00",
     "0f8d7c5d2534": "2026-12-07T21:50:39.939715+00:00",
     "0fa09bb34bb2": "2026-12-03T13:49:29.883449+00:00",
+    "0fa149ddf3b4": "2026-12-08T20:23:28.356127+00:00",
     "0fa40f9c5581": "2026-12-03T13:49:29.883449+00:00",
     "0fa78566794b": "2026-12-08T14:31:00.071360+00:00",
     "0fc0aba31abf": "2026-12-07T13:25:31.684641+00:00",
@@ -1955,6 +1981,7 @@
     "124c8c053708": "2026-12-04T09:10:28.336926+00:00",
     "12827bf84fe6": "2026-12-06T06:54:01.223083+00:00",
     "12c0d6b204ff": "2026-12-06T13:02:53.491124+00:00",
+    "1307cfd03dfe": "2026-12-08T20:23:28.356127+00:00",
     "1313c9e000fa": "2026-12-03T11:26:07.029415+00:00",
     "131f2f915425": "2026-12-04T09:10:28.336926+00:00",
     "1338b3d6ddbf": "2026-12-03T11:26:07.029415+00:00",
@@ -1984,6 +2011,7 @@
     "14d5572aa0b7": "2026-12-05T17:56:39.805773+00:00",
     "14dadaa3ae25": "2026-12-05T17:56:39.805773+00:00",
     "14db92152607": "2026-12-03T11:26:07.029415+00:00",
+    "14dedcbe78ba": "2026-12-08T20:23:28.356127+00:00",
     "14e73e369506": "2026-12-05T00:55:35.766722+00:00",
     "14fe856e7230": "2026-12-04T09:10:28.336926+00:00",
     "1518e49a43c9": "2026-12-04T09:18:21.302046+00:00",
@@ -1997,6 +2025,7 @@
     "15640da17cca": "2026-12-07T21:50:39.939715+00:00",
     "156a3f8cc6f7": "2026-12-04T09:18:21.302046+00:00",
     "157bd8a2b6c4": "2026-12-05T09:00:05.299723+00:00",
+    "157c22540991": "2026-12-08T20:23:28.356127+00:00",
     "15a32b5b9cb1": "2026-12-08T11:31:00.844036+00:00",
     "15ae5f4abf96": "2026-12-03T11:26:07.029415+00:00",
     "15b2733f5130": "2026-12-03T11:26:07.029415+00:00",
@@ -2015,6 +2044,7 @@
     "16e46f26c85b": "2026-12-07T08:00:04.221701+00:00",
     "16f0ec8fe85c": "2026-12-03T16:49:00.168939+00:00",
     "16f55c602e7e": "2026-12-05T09:00:05.299723+00:00",
+    "16f7d97f141e": "2026-12-08T20:23:28.356127+00:00",
     "171803e82f09": "2026-12-06T06:54:01.223083+00:00",
     "171badbceba8": "2026-12-04T09:10:28.336926+00:00",
     "174219203e8d": "2026-12-08T17:31:02.527895+00:00",
@@ -2042,6 +2072,7 @@
     "18a5b95339b3": "2026-12-04T09:10:28.336926+00:00",
     "18aa11666075": "2026-12-06T13:02:53.491124+00:00",
     "18db2ae38880": "2026-12-04T09:18:21.302046+00:00",
+    "18e19812b11f": "2026-12-08T20:23:28.356127+00:00",
     "18f73a0ebef4": "2026-12-03T16:49:00.168939+00:00",
     "1909eb21c35b": "2026-12-04T09:10:28.336926+00:00",
     "191e8b22b9e4": "2026-12-06T01:14:08.642666+00:00",
@@ -2114,6 +2145,7 @@
     "1e02783cfc82": "2026-12-07T16:21:01.839662+00:00",
     "1e092b78a200": "2026-12-04T18:00:51.726192+00:00",
     "1e2ea45e510f": "2026-12-08T14:31:00.071360+00:00",
+    "1e35304c6628": "2026-12-08T20:23:28.356127+00:00",
     "1e3c9602add4": "2026-12-06T00:00:32.113778+00:00",
     "1e4240991dfa": "2026-12-07T16:21:01.839662+00:00",
     "1e571339e35a": "2026-12-06T17:04:49.452906+00:00",
@@ -2156,6 +2188,7 @@
     "2094d8ce0dc9": "2026-12-08T14:31:00.071360+00:00",
     "209e1b312491": "2026-12-07T13:25:31.684641+00:00",
     "209fcd572b1c": "2026-12-02T11:17:47.543518+00:00",
+    "20ab9cba9ec6": "2026-12-08T20:23:28.356127+00:00",
     "20aba916133b": "2026-12-07T21:50:39.939715+00:00",
     "20dd46880049": "2026-12-03T16:49:00.168939+00:00",
     "20ecb6af3aae": "2026-12-08T14:31:00.071360+00:00",
@@ -2182,6 +2215,7 @@
     "21bff52ae94a": "2026-12-05T01:21:48.550165+00:00",
     "21c01988fdd1": "2026-12-05T09:46:03.893338+00:00",
     "21c7123cd9da": "2026-12-06T18:14:06.942838+00:00",
+    "21cc95ccbbb6": "2026-12-08T20:23:28.356127+00:00",
     "21faf62dc986": "2026-12-08T14:31:00.071360+00:00",
     "2204a314420e": "2026-12-07T23:17:08.309162+00:00",
     "2220b39fe237": "2026-12-03T16:49:00.168939+00:00",
@@ -2427,6 +2461,7 @@
     "3107ed654441": "2026-12-08T17:31:02.527895+00:00",
     "3130cbb5ef98": "2026-12-05T09:00:05.299723+00:00",
     "313b0b697de7": "2026-12-07T00:38:48.384888+00:00",
+    "313f3db32514": "2026-12-08T20:23:28.356127+00:00",
     "317676f92a7d": "2026-12-06T13:02:53.491124+00:00",
     "31aa1d30559e": "2026-12-08T11:31:00.844036+00:00",
     "31adc670a329": "2026-12-08T11:31:00.844036+00:00",
@@ -2490,6 +2525,7 @@
     "366390c6e1c1": "2026-12-04T09:10:28.336926+00:00",
     "3674ae67668c": "2026-12-07T21:50:39.939715+00:00",
     "3681e4b015e4": "2026-12-06T01:14:08.642666+00:00",
+    "3686ed1eced4": "2026-12-08T20:23:28.356127+00:00",
     "37006a2f8455": "2026-12-07T08:00:04.221701+00:00",
     "3702329e39dc": "2026-12-07T16:21:01.839662+00:00",
     "371e719aa33a": "2026-12-07T10:35:35.429462+00:00",
@@ -2510,6 +2546,7 @@
     "37d6532f6e74": "2026-12-02T08:55:12.691600+00:00",
     "37f4c1e44403": "2026-12-08T07:40:55.356437+00:00",
     "38040894e902": "2026-12-05T09:46:03.893338+00:00",
+    "38118c2eb69a": "2026-12-08T20:23:28.356127+00:00",
     "3839b6e6e69a": "2026-12-06T06:54:01.223083+00:00",
     "3859ec352dfe": "2026-12-03T11:26:07.029415+00:00",
     "386eeba2d4f2": "2026-12-04T18:00:51.726192+00:00",
@@ -2574,6 +2611,7 @@
     "3c3d5ffa5212": "2026-12-05T18:57:39.745236+00:00",
     "3c403f36b806": "2026-12-04T09:10:28.336926+00:00",
     "3c4dffa548d6": "2026-12-03T11:26:07.029415+00:00",
+    "3c5c994f208c": "2026-12-08T20:23:28.356127+00:00",
     "3c78fe0a213b": "2026-12-04T18:00:51.726192+00:00",
     "3c7934ca6c24": "2026-12-04T18:21:34.047882+00:00",
     "3c8a3d07dccf": "2026-12-06T06:54:01.223083+00:00",
@@ -2604,6 +2642,7 @@
     "3dba38b5fa4d": "2026-12-03T11:26:07.029415+00:00",
     "3dc00d844965": "2026-12-08T17:31:02.527895+00:00",
     "3dceebe32fd2": "2026-12-03T11:26:07.029415+00:00",
+    "3de1f611f8c2": "2026-12-08T20:23:28.356127+00:00",
     "3def1431d623": "2026-12-07T21:50:39.939715+00:00",
     "3df4a26bdc72": "2026-12-08T07:40:55.356437+00:00",
     "3e0009e4a619": "2026-12-03T11:26:07.029415+00:00",
@@ -2690,6 +2729,7 @@
     "4344bdcdb383": "2026-12-07T08:00:04.221701+00:00",
     "434db885653b": "2026-12-02T08:55:12.691600+00:00",
     "43559043c666": "2026-12-02T08:55:12.691600+00:00",
+    "4360e2e6bb14": "2026-12-08T20:23:28.356127+00:00",
     "436b9c5a728f": "2026-12-07T08:00:04.221701+00:00",
     "4381e666470c": "2026-12-05T17:56:39.805773+00:00",
     "438d2bceed60": "2026-12-06T13:02:53.491124+00:00",
@@ -2792,9 +2832,11 @@
     "49d823cd8fe4": "2026-12-07T08:00:04.221701+00:00",
     "49e1c5a7d1fa": "2026-12-06T06:54:01.223083+00:00",
     "49e277b02cc2": "2026-12-06T06:54:01.223083+00:00",
+    "49e541e78827": "2026-12-08T20:23:28.356127+00:00",
     "49e5a79d9d02": "2026-12-07T16:21:01.839662+00:00",
     "49e811da5956": "2026-12-08T07:40:55.356437+00:00",
     "4a06e926d416": "2026-12-03T11:26:07.029415+00:00",
+    "4a1bf2989201": "2026-12-08T20:23:28.356127+00:00",
     "4a1cbf23b7e3": "2026-12-03T11:26:07.029415+00:00",
     "4a2764701b2f": "2026-12-08T08:34:53.851988+00:00",
     "4a4fb3fc8b74": "2026-12-08T14:31:00.071360+00:00",
@@ -2814,6 +2856,7 @@
     "4b47e64673b1": "2026-12-05T09:00:05.299723+00:00",
     "4b588884a7fc": "2026-12-07T08:00:04.221701+00:00",
     "4b6793e68371": "2026-12-08T14:31:00.071360+00:00",
+    "4b7fb4e289be": "2026-12-08T20:23:28.356127+00:00",
     "4b8a41c06e1c": "2026-12-04T09:18:21.302046+00:00",
     "4b8b4baed51d": "2026-12-03T13:49:29.883449+00:00",
     "4b91aa150404": "2026-12-04T09:18:21.302046+00:00",
@@ -3122,6 +3165,7 @@
     "61b77dc79c77": "2026-12-07T21:50:39.939715+00:00",
     "61d415adf289": "2026-12-05T09:00:05.299723+00:00",
     "61dd7f580cd0": "2026-12-02T08:55:12.691600+00:00",
+    "61df78d14496": "2026-12-08T20:23:28.356127+00:00",
     "61f59384af60": "2026-12-04T09:10:28.336926+00:00",
     "61fbdeda691d": "2026-12-06T06:54:01.223083+00:00",
     "620564839c95": "2026-12-08T17:31:02.527895+00:00",
@@ -3157,6 +3201,7 @@
     "6484cc9762d9": "2026-12-07T08:00:04.221701+00:00",
     "64ad9afa647e": "2026-12-02T08:55:12.691600+00:00",
     "64b65979e10f": "2026-12-07T10:35:35.429462+00:00",
+    "64c972fe9269": "2026-12-08T20:23:28.356127+00:00",
     "64cfb373a160": "2026-12-07T13:25:31.684641+00:00",
     "64ea4adad710": "2026-12-03T11:26:07.029415+00:00",
     "64f5e3f57ad5": "2026-12-04T18:00:51.726192+00:00",
@@ -3175,6 +3220,7 @@
     "65d1df304b59": "2026-12-02T08:55:12.691600+00:00",
     "65e596cb1d3b": "2026-12-07T16:21:01.839662+00:00",
     "65e704c55793": "2026-12-06T01:14:08.642666+00:00",
+    "65f8709bb8a2": "2026-12-08T20:23:28.356127+00:00",
     "65fc6ab50158": "2026-12-02T08:55:12.691600+00:00",
     "65fcf0f35aac": "2026-12-03T11:26:07.029415+00:00",
     "66066ce15aa8": "2026-12-03T11:26:07.029415+00:00",
@@ -3307,6 +3353,7 @@
     "6e455b40cb42": "2026-12-03T11:26:07.029415+00:00",
     "6e51af7848e6": "2026-12-04T18:00:51.726192+00:00",
     "6e5fd8951550": "2026-12-03T11:26:07.029415+00:00",
+    "6e6594b84ad8": "2026-12-08T20:23:28.356127+00:00",
     "6e77a073f78a": "2026-12-08T07:40:55.356437+00:00",
     "6e7e8c22136e": "2026-12-07T16:21:01.839662+00:00",
     "6ea4dbf36341": "2026-12-07T21:50:39.939715+00:00",
@@ -3542,6 +3589,7 @@
     "7e8f84be2b30": "2026-12-02T08:55:12.691600+00:00",
     "7e92b356eb8b": "2026-12-08T11:31:00.844036+00:00",
     "7e95a8add52c": "2026-12-04T18:00:51.726192+00:00",
+    "7ed54fe05773": "2026-12-08T20:23:28.356127+00:00",
     "7f009bf675ba": "2026-12-06T13:02:53.491124+00:00",
     "7f0988555299": "2026-12-07T10:35:35.429462+00:00",
     "7f0e3ac922f8": "2026-12-05T17:56:39.805773+00:00",
@@ -3901,6 +3949,7 @@
     "9709ef384b2e": "2026-12-03T11:26:07.029415+00:00",
     "97207cbe2238": "2026-12-02T08:55:12.691600+00:00",
     "9733b350788b": "2026-12-08T14:31:00.071360+00:00",
+    "973e0bc5c4f8": "2026-12-08T20:23:28.356127+00:00",
     "974babac7d48": "2026-12-08T05:20:56.448376+00:00",
     "975afcf47ab4": "2026-12-07T13:25:31.684641+00:00",
     "97649a41dfe7": "2026-12-07T08:00:04.221701+00:00",
@@ -4031,6 +4080,7 @@
     "9ff89752a8ba": "2026-12-06T17:04:49.452906+00:00",
     "a03117949a3b": "2026-12-04T18:21:34.047882+00:00",
     "a05aee49db30": "2026-12-07T21:50:39.939715+00:00",
+    "a05eb0eedacf": "2026-12-08T20:23:28.356127+00:00",
     "a07f372369ca": "2026-12-03T11:26:07.029415+00:00",
     "a0b92f930b57": "2026-12-03T11:26:07.029415+00:00",
     "a0c72ed32aa9": "2026-12-05T17:56:39.805773+00:00",
@@ -4192,6 +4242,7 @@
     "abd2866261ff": "2026-12-05T17:56:39.805773+00:00",
     "abe982da0f2f": "2026-12-05T17:56:39.805773+00:00",
     "abf51c0314a2": "2026-12-08T07:40:55.356437+00:00",
+    "ac1b57682b9d": "2026-12-08T20:23:28.356127+00:00",
     "ac2053b4ee10": "2026-12-03T11:26:07.029415+00:00",
     "ac2bab9b74ee": "2026-12-06T06:54:01.223083+00:00",
     "ac53b0f35056": "2026-12-04T09:10:28.336926+00:00",
@@ -4279,6 +4330,7 @@
     "b27536b7567d": "2026-12-06T01:14:08.642666+00:00",
     "b27941398404": "2026-12-05T09:00:05.299723+00:00",
     "b28988cba1ac": "2026-12-02T08:55:12.691600+00:00",
+    "b29bf856d7f7": "2026-12-08T20:23:28.356127+00:00",
     "b2bf2ed305f3": "2026-12-04T18:00:51.726192+00:00",
     "b2c1a4e597c3": "2026-12-07T08:57:23.577703+00:00",
     "b2d370ba77f4": "2026-12-08T05:20:56.448376+00:00",
@@ -4449,6 +4501,7 @@
     "beffd0a6796c": "2026-12-05T09:00:05.299723+00:00",
     "bf195cc16520": "2026-12-08T11:31:00.844036+00:00",
     "bf23643eb785": "2026-12-06T06:54:01.223083+00:00",
+    "bf2955c5b6e7": "2026-12-08T20:23:28.356127+00:00",
     "bf29af06c33c": "2026-12-03T11:26:07.029415+00:00",
     "bf490197c3cb": "2026-12-06T13:02:53.491124+00:00",
     "bf558b2505a4": "2026-12-08T17:31:02.527895+00:00",
@@ -4491,6 +4544,7 @@
     "c20c3dd6deb7": "2026-12-03T13:49:29.883449+00:00",
     "c214bd98381d": "2026-12-04T09:10:28.336926+00:00",
     "c221ac4c9bf7": "2026-12-06T17:04:49.452906+00:00",
+    "c2401a714b0a": "2026-12-08T20:23:28.356127+00:00",
     "c24705e898aa": "2026-12-06T06:54:01.223083+00:00",
     "c26faaed902e": "2026-12-08T11:31:00.844036+00:00",
     "c29533d6ae97": "2026-12-04T18:00:51.726192+00:00",
@@ -4498,6 +4552,7 @@
     "c2d33ee72849": "2026-12-08T11:31:00.844036+00:00",
     "c2e6baa39b87": "2026-12-06T23:20:06.936405+00:00",
     "c2f1dca0a985": "2026-12-05T17:56:39.805773+00:00",
+    "c30f2e585b7b": "2026-12-08T20:23:28.356127+00:00",
     "c336c166b8d8": "2026-12-06T09:27:56.283062+00:00",
     "c33edaf96984": "2026-12-08T14:31:00.071360+00:00",
     "c34348074ed2": "2026-12-08T17:31:02.527895+00:00",
@@ -4653,6 +4708,7 @@
     "cbd3e463e507": "2026-12-05T17:56:39.805773+00:00",
     "cbf637b28bf1": "2026-12-03T11:26:07.029415+00:00",
     "cbf7014bb1b7": "2026-12-04T18:00:51.726192+00:00",
+    "cc3591e505a8": "2026-12-08T20:23:28.356127+00:00",
     "cc37f778cf42": "2026-12-06T06:54:01.223083+00:00",
     "cc4443c6b4ae": "2026-12-07T13:25:31.684641+00:00",
     "cc591cbb20ee": "2026-12-07T16:21:01.839662+00:00",
@@ -5023,6 +5079,7 @@
     "e45dfd60db26": "2026-12-05T17:56:39.805773+00:00",
     "e498104aab6e": "2026-12-03T13:49:29.883449+00:00",
     "e4a77ac8960e": "2026-12-08T14:31:00.071360+00:00",
+    "e4b16bd7c23b": "2026-12-08T20:23:28.356127+00:00",
     "e4c54e7ead5b": "2026-12-07T16:21:01.839662+00:00",
     "e4c7ecccca13": "2026-12-08T14:31:00.071360+00:00",
     "e4c84d619b16": "2026-12-06T07:07:24.799948+00:00",
@@ -5095,6 +5152,7 @@
     "e9262143d420": "2026-12-06T09:27:56.283062+00:00",
     "e9301b918d9e": "2026-12-03T13:49:29.883449+00:00",
     "e94d2ddb54ec": "2026-12-05T17:56:39.805773+00:00",
+    "e951c3aff186": "2026-12-08T20:23:28.356127+00:00",
     "e959d0192544": "2026-12-03T13:49:29.883449+00:00",
     "e95ea5a2aec3": "2026-12-05T09:00:05.299723+00:00",
     "e9694d35ab63": "2026-12-04T09:10:28.336926+00:00",
@@ -5102,6 +5160,7 @@
     "e9968f9f5024": "2026-12-07T21:50:39.939715+00:00",
     "e9da01ce45d2": "2026-12-07T08:00:04.221701+00:00",
     "e9e52151c70b": "2026-12-04T09:10:28.336926+00:00",
+    "e9ec1fd66758": "2026-12-08T20:23:28.356127+00:00",
     "e9fba169bc61": "2026-12-02T08:55:12.691600+00:00",
     "e9fea52b36b9": "2026-12-03T11:26:07.029415+00:00",
     "ea12ee799770": "2026-12-07T16:21:01.839662+00:00",
@@ -5174,6 +5233,7 @@
     "ee2f7677c798": "2026-12-05T00:55:35.766722+00:00",
     "ee454cc8edfa": "2026-12-02T08:55:12.691600+00:00",
     "ee4b6b8a32bb": "2026-12-03T16:49:00.168939+00:00",
+    "ee509be1e162": "2026-12-08T20:23:28.356127+00:00",
     "ee50a56667a2": "2026-12-03T11:26:07.029415+00:00",
     "ee586ed6daa8": "2026-12-04T09:10:28.336926+00:00",
     "ee63dd0e9488": "2026-12-08T17:31:02.527895+00:00",
@@ -5182,6 +5242,7 @@
     "ee7da6f5f25f": "2026-12-05T09:46:03.893338+00:00",
     "ee896353c901": "2026-12-07T10:35:35.429462+00:00",
     "ee897f2bbbb7": "2026-12-05T09:46:03.893338+00:00",
+    "ee8bb2905b55": "2026-12-08T20:23:28.356127+00:00",
     "ee97b55b6586": "2026-12-02T11:17:47.543518+00:00",
     "eea27149302e": "2026-12-04T09:18:21.302046+00:00",
     "eebbd20c7247": "2026-12-08T17:31:02.527895+00:00",
@@ -5298,6 +5359,7 @@
     "f669d068ee28": "2026-12-03T11:26:07.029415+00:00",
     "f675842b5a3c": "2026-12-08T07:40:55.356437+00:00",
     "f6928eb24768": "2026-12-03T11:26:07.029415+00:00",
+    "f6abc1e79e47": "2026-12-08T20:23:28.356127+00:00",
     "f6c72723d73d": "2026-12-03T11:26:07.029415+00:00",
     "f6dec160d037": "2026-12-03T11:26:07.029415+00:00",
     "f6ea5d2c8791": "2026-12-03T11:26:07.029415+00:00",
@@ -5377,6 +5439,7 @@
     "fb92ef71660c": "2026-12-06T17:04:49.452906+00:00",
     "fb943e1bdc4d": "2026-12-05T19:10:48.892678+00:00",
     "fbca637f6765": "2026-12-03T11:26:07.029415+00:00",
+    "fbe5a28a918c": "2026-12-08T20:23:28.356127+00:00",
     "fbf3a043b549": "2026-12-04T18:00:51.726192+00:00",
     "fbf931ac3592": "2026-12-05T17:56:39.805773+00:00",
     "fc0bce4a66ef": "2026-12-08T14:31:00.071360+00:00",
@@ -5431,6 +5494,107 @@
     "fffd32c4137d": "2026-12-07T10:35:35.429462+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "state_excess",
+      "developments": [
+        {
+          "at": "2026-12-08T12:00:35+00:00",
+          "date_label": "8 दिसंबर, शाम 5:30 बजे",
+          "key": "60d98e030f2e",
+          "source_hi": "",
+          "text": "पुलिस ने प्रदर्शन के बाद कई योग प्रशिक्षकों को हिरासत में ले लिया"
+        },
+        {
+          "at": "2026-12-08T07:29:08+00:00",
+          "date_label": "8 दिसंबर, दोपहर 12:59 बजे",
+          "key": "10c6623288da",
+          "source_hi": "",
+          "text": "ज्यादा संख्या में प्रदर्शनकारियों को हिरासत में ले लिया गया, जैसा कि रिपोर्ट में बताया गया"
+        },
+        {
+          "at": "2026-12-08T07:29:08+00:00",
+          "date_label": "8 दिसंबर, दोपहर 12:59 बजे",
+          "key": "bad81d4e9a33",
+          "source_hi": "",
+          "text": "ज्यादा संख्या में प्रदर्शनकारियों को हिरासत में ले लिया गया"
+        },
+        {
+          "at": "2026-12-07T12:56:53+00:00",
+          "date_label": "7 दिसंबर, शाम 6:26 बजे",
+          "key": "96f883b6aaf6",
+          "source_hi": "हिन्दुस्थान समाचार",
+          "text": "पहले दिन प्रदर्शन में फुल‑टाइम काम और वेतन बढ़ाने की मांग प्रमुख रही"
+        },
+        {
+          "at": "2026-12-07T10:14:11+00:00",
+          "date_label": "7 दिसंबर, दोपहर 3:44 बजे",
+          "key": "11bc1c3bb5bc",
+          "source_hi": "ईटीवी भारत",
+          "text": "प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी की और इसे अस्वीकार किया"
+        },
+        {
+          "at": "2026-12-07T10:14:11+00:00",
+          "date_label": "7 दिसंबर, दोपहर 3:44 बजे",
+          "key": "f56aba5dc650",
+          "source_hi": "ईटीवी भारत",
+          "text": "प्रदर्शनकारियों ने एक घंटे का काम, 250 रुपये दाम की टिप्पणी को अस्वीकार किया"
+        },
+        {
+          "at": "2026-12-07T09:48:49+00:00",
+          "date_label": "7 दिसंबर, दोपहर 3:18 बजे",
+          "key": "f82d3e9f185c",
+          "source_hi": "अमर उजाला",
+          "text": "वेतन वृद्धि और फुल‑टाइम कार्यकाल की मांग को दोहराया गया"
+        },
+        {
+          "at": "2026-12-07T09:07:58+00:00",
+          "date_label": "7 दिसंबर, दोपहर 2:37 बजे",
+          "key": "000ef7499813",
+          "source_hi": "दैनिक भास्कर",
+          "text": "पुलिस ने प्रदर्शन को रोकने के लिए हस्तक्षेप किया और कई को हिरासत में ले लिया"
+        }
+      ],
+      "headline": "राज्य पुलिस ने योग प्रशिक्षकों के प्रदर्शन पर कई को हिरासत में ले कर जवाबदेही पर सवाल उठाए",
+      "id": "f252a06dc09a",
+      "led_from": "2026-12-08T14:31:00.071360+00:00",
+      "led_to": "2026-12-08T20:23:28.356127+00:00",
+      "severity": 6,
+      "story_id": "f252a06dc09a",
+      "story_started_at": "2026-12-08T14:31:00.071360+00:00",
+      "words": [
+        "उचित",
+        "ऑफिस",
+        "काम",
+        "कार्यालय",
+        "क्यों",
+        "घंटा",
+        "घंटे",
+        "चलेगा",
+        "टाइम",
+        "ट्रेनर्स",
+        "दाम",
+        "देखें",
+        "पुलिस",
+        "प्रदर्शन",
+        "प्रदर्शनकारियों",
+        "प्रशिक्षकों",
+        "फुल",
+        "बढ़ाने",
+        "बाहर",
+        "बीजेपी",
+        "बोले",
+        "भाजपा",
+        "मांग",
+        "मुख्यालय",
+        "योग",
+        "रुपए",
+        "लेकर",
+        "वीडियो",
+        "वेतन",
+        "हिरासत"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -5569,29 +5733,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-12-08T05:38:41+00:00",
-          "date_label": "8 दिसंबर, सुबह 11:08 बजे",
-          "key": "c4b454441498",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "राजस्थान पत्रिका ने कोर्ट में बिश्नोई के गुस्से का उल्लेख किया और सुरक्षा के बीच बड़े बयान की रिपोर्ट दी"
-        },
-        {
-          "at": "2026-12-07T06:39:12+00:00",
-          "date_label": "7 दिसंबर, दोपहर 12:09 बजे",
-          "key": "1e0b383bab74",
-          "source_hi": "",
-          "text": "इंडिया टीवी हिंदी ने रिपोर्ट किया कि 1.50 करोड़ में से 1.23 करोड़ नकली नोट हैं और एसीबी की कार्रवाई पर सवाल उठे"
-        },
-        {
-          "at": "2026-12-07T04:24:04+00:00",
-          "date_label": "7 दिसंबर, सुबह 9:54 बजे",
-          "key": "2c6897fa602d",
-          "source_hi": "अमर उजाला",
-          "text": "अमर उजाला ने बताया कि सवा करोड़ में से केवल दो लाख असली नोट हैं और 1.23 करोड़ नकली निकले"
-        }
-      ],
       "headline": "भीलवाड़ा रिश्वत कांड में सवा करोड़ में से केवल दो लाख असली, बाकी नकली नोटों का खुलासा",
       "id": "c9eaa41f0c67",
       "led_from": "2026-12-08T07:40:55.356437+00:00",
@@ -6236,33 +6377,7 @@
       "id": "a04af778b0d9",
       "led_from": "2026-12-05T19:31:19.406313+00:00",
       "led_to": "2026-12-05T19:49:00.796858+00:00",
-      "severity": 6,
-      "words": [
-        "कंडक्टर",
-        "कोहला",
-        "क्षेत्र",
-        "घायल",
-        "घूमने",
-        "टक्कर",
-        "टाउन",
-        "ट्रक",
-        "तड़के",
-        "थाना",
-        "पिकनिक",
-        "प्रदेश",
-        "बच्चे",
-        "बच्चों",
-        "बीकानेर",
-        "भीषण",
-        "मौत",
-        "शनिवार",
-        "शिकार",
-        "शिक्षिका",
-        "स्कूली",
-        "हनुमानगढ़",
-        "हादसे",
-        "हिमाचल"
-      ]
+      "severity": 6
     },
     {
       "against_state": true,
@@ -6271,20 +6386,7 @@
       "id": "8c7156e53edb",
       "led_from": "2026-12-05T19:10:48.892678+00:00",
       "led_to": "2026-12-05T19:31:19.406313+00:00",
-      "severity": 6,
-      "words": [
-        "छोड़",
-        "जारी",
-        "धरना",
-        "निजी",
-        "पूरी",
-        "मांग",
-        "मांगें",
-        "विद्यालय",
-        "संचालकों",
-        "सरकार",
-        "हठधर्मिता"
-      ]
+      "severity": 6
     },
     {
       "against_state": true,
@@ -6293,36 +6395,7 @@
       "id": "bbfd9e5ce1d7",
       "led_from": "2026-12-05T18:57:39.745236+00:00",
       "led_to": "2026-12-05T19:10:48.892678+00:00",
-      "severity": 9,
-      "words": [
-        "आया",
-        "आरोप",
-        "एसएचओ",
-        "एसीबी",
-        "कड़ी",
-        "करोड़",
-        "कांड",
-        "कांस्टेबल",
-        "कैलाश",
-        "कोर्ट",
-        "गिरफ्तार",
-        "चोर",
-        "थाना",
-        "पेश",
-        "प्रभारी",
-        "बिश्नोई",
-        "भीलवाड़ा",
-        "मामले",
-        "रिमांड",
-        "रिश्वत",
-        "रीडर",
-        "रुपए",
-        "लेने",
-        "सवा",
-        "सीआई",
-        "सुभाषनगर",
-        "सुरक्षा"
-      ]
+      "severity": 9
     },
     {
       "against_state": true,
@@ -6331,39 +6404,7 @@
       "id": "28d57acc6c20",
       "led_from": "2026-12-05T00:55:35.766722+00:00",
       "led_to": "2026-12-05T18:57:39.745236+00:00",
-      "severity": 8,
-      "words": [
-        "ias",
-        "अधिक",
-        "अधिकारियों",
-        "अफसरों",
-        "अभियोजन",
-        "आदेश",
-        "आयुक्त",
-        "एक्शन",
-        "कार्रवाई",
-        "खिलाफ",
-        "गाज",
-        "गिरी",
-        "चलाने",
-        "चलेगा",
-        "जांच",
-        "बड़ा",
-        "बड़े",
-        "बर्खास्त",
-        "भजनलाल",
-        "भ्रष्टाचार",
-        "मंजूरी",
-        "मामलों",
-        "मुकदमा",
-        "मुकदमे",
-        "सख्त",
-        "समेत",
-        "सरकार",
-        "सहायक",
-        "सीएम",
-        "स्वीकृति"
-      ]
+      "severity": 8
     },
     {
       "against_state": true,
@@ -7201,24 +7242,6 @@
       "led_from": "2026-11-08T19:38:39.563970+00:00",
       "led_to": "2026-11-08T23:40:59.308470+00:00",
       "severity": 5
-    },
-    {
-      "against_state": true,
-      "beat": "negligence",
-      "headline": "नगर निगम ने लापरवाही पर छह सरकारी कर्मचारियों को निलंबित किया",
-      "id": "602aca87fc97",
-      "led_from": "2026-11-08T19:06:14.972985+00:00",
-      "led_to": "2026-11-08T19:38:39.563970+00:00",
-      "severity": 6
-    },
-    {
-      "against_state": true,
-      "beat": "state_excess",
-      "headline": "लॉरेंस बिश्नोई गैंग के सदस्य हैरी बॉक्सर की अमेरिकी हिरासत पर भारत‑लाने की प्रक्रिया में देरी",
-      "id": "e810c9c71aeb",
-      "led_from": "2026-11-08T13:52:55.338498+00:00",
-      "led_to": "2026-11-08T19:06:14.972985+00:00",
-      "severity": 4
     }
   ]
 }
