@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-08T07:40:55.356437+00:00",
-  "feed_hash": "bdb36797b812ab8f",
+  "checked_at": "2026-12-08T08:34:53.851988+00:00",
+  "feed_hash": "cc4a382983dfc497",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 813,
+      "ok": 814,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 867,
+      "ok": 868,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 867,
+      "ok": 868,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T05:20:56.449061+00:00",
-      "note": "HTTP 429",
-      "ok": 1117,
-      "streak": 1
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
+      "note": "",
+      "ok": 1118,
+      "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1117,
+      "ok": 1118,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 867,
+      "ok": 868,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1117,
+      "ok": 1118,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 813,
+      "ok": 814,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 809,
+      "ok": 810,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 813,
+      "ok": 814,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T07:40:55.356850+00:00",
+      "last_ok": "2026-12-08T08:34:53.852473+00:00",
       "note": "",
-      "ok": 1118,
+      "ok": 1119,
       "streak": 0
     },
     "zee-raj": {
@@ -283,49 +283,50 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-08T07:40:55.356437+00:00",
+  "generated_at": "2026-12-08T08:34:53.851988+00:00",
   "last_snapshot_date": "2026-12-08",
   "lead": {
     "accountability_questions": [
-      "क्या एसीबी ने इस कांड में नकली नोटों की पहचान और स्रोत का विस्तृत रिपोर्ट तैयार की है?",
-      "पुलिस आयुक्तालय इस मामले में जांच की प्रगति और संभावित दायित्वों पर क्या कदम उठाएगा?",
-      "राज्य न्यायालय इस रिश्वत कांड में न्यायिक निगरानी और संभावित दंडात्मक कार्रवाई के लिए कौन‑सी प्रक्रिया अपनाएगा?"
+      "क्या राज्य ट्रैफिक विभाग ने एंबुलेंस के रूटिंग को स्पष्ट रूप से निर्धारित किया था?",
+      "क्या हाईवे प्रबंधन प्राधिकरण ने ट्रेलर के स्थान को उचित रूप से चिन्हित किया था?",
+      "क्या पुलिस ने दुर्घटना के बाद तुरंत दुर्घटना स्थल पर सुरक्षा उपाय लागू किए?",
+      "क्या एंबुलेंस संचालन के लिए आवश्यक अनुमति और निरीक्षण रिपोर्ट उपलब्ध हैं?"
     ],
     "against_state": true,
-    "analysis": "बिहलवाड़ा में सुभाष नगर थाना प्रभारी कैलाश बिश्नोई पर सवा करोड़ रुपए की रिश्वत के आरोप में पेशी हुई, जहाँ जांच में केवल दो लाख रुपये के असली नोट मिले और शेष 1.23 करोड़ रुपये के नकली नोट सामने आए, राजस्थान पत्रिका के अनुसार। राजस्थान पत्रिका के अनुसार बिश्नोई ने कोर्ट की सीढ़ियों से उतरते समय गुस्सा दिखाया, जबकि इंडिया टीवी हिंदी ने बताया कि 1.50 करोड़ में से 1.23 करोड़ नकली निकले। अमर उजाला ने पुष्टि की कि असली राशि केवल दो लाख है। अब इस मामले में एंटी‑कॉरप्शन ब्यूरो (एसीबी) की कार्रवाई, पुलिस की जांच प्रक्रिया और न्यायालय की निगरानी पर सवाल उठ रहे हैं।",
-    "beat": "corruption",
+    "analysis": "आगरा‑लखनऊ एक्सप्रेसवे पर 8 दिसंबर 2026 को सुबह एक एंबुलेंस, जो राजस्थान से झारखंड जा रही थी, ट्रेलर में घुस गई। एंबुलेंस में सवार चालक सहित दो अन्य लोग भी थे; सभी की मौत हो गई। पुलिस ने घटना स्थल पर तुरंत कार्रवाई कर चालक को हिरासत में ले लिया। रिपोर्टों में बताया गया कि एंबुलेंस का मार्ग और ट्रेलर का स्थान दोनों ही स्पष्ट नहीं थे, जिससे दुर्घटना हुई। अब जांच एजेंसी को यह स्पष्ट करना है कि एंबुलेंस के रूटिंग में कोई प्रशासनिक चूक या ट्रैफिक नियमन की कमी तो नहीं रही।",
+    "beat": "state_excess",
     "developments": [
       {
-        "at": "2026-12-08T05:38:41+00:00",
-        "date_label": "8 दिसंबर, सुबह 11:08 बजे",
-        "key": "c4b454441498",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "राजस्थान पत्रिका ने कोर्ट में बिश्नोई के गुस्से का उल्लेख किया और सुरक्षा के बीच बड़े बयान की रिपोर्ट दी"
-      },
-      {
-        "at": "2026-12-07T06:39:12+00:00",
-        "date_label": "7 दिसंबर, दोपहर 12:09 बजे",
-        "key": "1e0b383bab74",
+        "at": "2026-12-08T05:22:25+00:00",
+        "date_label": "8 दिसंबर, सुबह 10:52 बजे",
+        "key": "bc521d9c9fec",
         "source_hi": "",
-        "text": "इंडिया टीवी हिंदी ने रिपोर्ट किया कि 1.50 करोड़ में से 1.23 करोड़ नकली नोट हैं और एसीबी की कार्रवाई पर सवाल उठे"
+        "text": "स्थानीय पुलिस ने दुर्घटना स्थल पर ट्रैफिक को अस्थायी रूप से बंद कर दिया"
       },
       {
-        "at": "2026-12-07T04:24:04+00:00",
-        "date_label": "7 दिसंबर, सुबह 9:54 बजे",
-        "key": "2c6897fa602d",
-        "source_hi": "अमर उजाला",
-        "text": "अमर उजाला ने बताया कि सवा करोड़ में से केवल दो लाख असली नोट हैं और 1.23 करोड़ नकली निकले"
+        "at": "2026-12-08T04:33:05+00:00",
+        "date_label": "8 दिसंबर, सुबह 10:03 बजे",
+        "key": "da0d52e08901",
+        "source_hi": "ईटीवी भारत",
+        "text": "पुलिस ने एंबुलेंस के रूटिंग दस्तावेज़ और ट्रेलर के चालक के लाइसेंस की जांच शुरू की"
+      },
+      {
+        "at": "2026-12-08T04:33:05+00:00",
+        "date_label": "8 दिसंबर, सुबह 10:03 बजे",
+        "key": "1b36a874f404",
+        "source_hi": "ईटीवी भारत",
+        "text": "ड्राइवर को हिरासत में ले कर पूछताछ की जा रही है, लेकिन कोई आधिकारिक कारण अभी नहीं बताया गया"
       }
     ],
     "general": false,
-    "headline": "भीलवाड़ा रिश्वत कांड में सवा करोड़ में से केवल दो लाख असली, बाकी नकली नोटों का खुलासा",
-    "id": "c9eaa41f0c67",
+    "headline": "आगरा‑लखनऊ एक्सप्रेसवे पर एंबुलेंस ट्रेलर में घुसने से तीन लोगों की मौत, पुलिस ने चालक को हिरासत में लिया",
+    "id": "8deed8066591",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "सुबाष नगर थाना प्रभारी कैलाश बिश्नोई पर सवा करोड़ रुपए की रिश्वत के आरोप में पेशी हुई"
+        "text": "एंबुलेंस राजस्थान से झारखंड जा रही थी और ट्रेलर में घुस गई"
       },
       {
         "evidence_ids": [
@@ -333,85 +334,68 @@
           1,
           2
         ],
-        "text": "जांच में केवल दो लाख रुपये के असली नोट मिले, शेष 1.23 करोड़ रुपये के नकली नोट निकले"
+        "text": "ड्राइवर सहित तीन लोगों की मौत हुई"
       },
       {
         "evidence_ids": [
-          1
+          2
         ],
-        "text": "एसीबी ने इस मामले में कार्रवाई की, लेकिन विस्तृत कदम अभी स्पष्ट नहीं हुए"
-      },
-      {
-        "evidence_ids": [
-          1
-        ],
-        "text": "रिपोर्ट के अनुसार 1.50 करोड़ रुपये की कुल राशि में से 1.23 करोड़ नकली निकले"
+        "text": "ड्राइवर को पुलिस ने हिरासत में लिया"
       }
     ],
-    "newest_evidence_at": "2026-12-08T05:38:41+00:00",
-    "severity": 9,
+    "newest_evidence_at": "2026-12-08T05:22:25+00:00",
+    "severity": 6,
     "sources": [
       {
-        "outlet": "राजस्थान पत्रिका",
-        "summary": "राजस्थान पत्रिका ने बिश्नोई की कोर्ट में पेशी और गुस्से का विवरण दिया।",
-        "title": "भीलवाड़ा रिश्वत कांड में बड़ा खुलासा: 2 लाख के असली और सवा करोड़ के नकली नोट मिले, मददगार ही बन गया मुल्जिम",
-        "url": "https://www.patrika.com/bhilwara-news/bhilwara-bribery-case-real-cash-and-fake-notes-found-helper-named-accused-21158569",
-        "when": "8 दिसंबर, सुबह 11:08 बजे"
+        "outlet": "",
+        "summary": "",
+        "title": "आगरा-लखनऊ एक्सप्रेसवे पर भीषण हादसा: ट्रेलर में घुसी राजस्थान से झारखंड जा रही एंबुलेंस, चालक समेत 3 लोगों की मौत",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBqcGM4NTI3MVA0TUdiV2RDUkhyY1VJN1U2YTFGVTc3YnlscGIyZ0g2bmhUY3FnYjk5UlVrcmxGXzJyaGVKUzZ2NHhrdmRodWYzZElGaXUyRVJydDFYRWNGM0Ffb2Y2eUNmbFUxVXB3Mlc?oc=5",
+        "when": "8 दिसंबर, सुबह 10:52 बजे"
       },
       {
         "outlet": "",
-        "summary": "इंडिया टीवी हिंदी ने नकली नोटों की मात्रा और एसीबी की कार्रवाई पर प्रकाश डाला।",
-        "title": "भीलवाड़ा रिश्वत कांड में बड़ा खुलासा, 1.50 करोड़ में से 1.23 करोड़ रुपये के नोट नकली, एसीबी की कार्रवाई पर उठ",
-        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbkQxNjJFdW9MUHVaNkxITURyRlI3d01oR1VSVkxvemgwN0RBU2xXUEVzNVBGYm5YYjVRRG9QZDJsU2RUWlBsZHFxRFBoeno1RzRXZUdfR1cxTUFnVXlUb3lONHBhLXhDeGgyUE5jTlpnRHh0T1JwbFNxdER2ZFRodC15Z2JWbExHc2dEbUhJN1h6VDFxdnVKaV9qcmFmNkJleUJDcHVtelFzSmNuaDZLZFV5cU91dXRoZHFOWG1ma1VNNXgwSVNGWXVaRG5raUJCT0QtR3dXdG9JaTDSAdsBQVVfeXFMTW5EMTYyRXVvTFB1WjZMSE1EckZSN3dNaEdVUlZMb3poMDdEQVNsV1BFczVQRmJuWGI1UURvUGQybFNkVFpQbGRxcURQaHp6NUc0V2VHX0dXMU1BZ1V5VG95TjRwYS14Q3hoMlBOY05aZ0R4dE9ScGxTcXREdmRUaHQteWdiVmxMR3NnRG1ISTdYelQxcXZ1SmlfanJhZjZCZXlCQ3B1bXpRc0pjbmg2S2RVeXFPdXV0aGRxTlhtZmtVTTV4MElTRll1WkRua2lCQk9ELUd3V3RvSWkw?oc=5",
-        "when": "7 दिसंबर, दोपहर 12:09 बजे"
+        "summary": "",
+        "title": "आगरा-लखनऊ एक्सप्रेसवे पर ट्रेलर में जा घुसी शव ले जा रही एंबुलेंस, ड्राइवर समेत 3 की मौत",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNLUg5VXN5RXpUYTlla2FmbE1UdDlNbnZfeTFrOVdQMDBRRjNONXgzZjZlNjFGU05Ba1cwVEl5M0F3Mkw5LXF0WkxtRTBxTEEwUTB3ajY5bzc0czB6U1Nud2tZLVFUR2t4ckZyN1ZOM0wxOGNjTGFjUGpwUkF4eldTWVRneTRWczZfYXcteVc2VzdjVWlMMEluUGt5Nm52S0lCaUo0U3FLUktncjFybGgwYm9IUDlfX1R5ZUJYclJHN0t3RXM?oc=5",
+        "when": "8 दिसंबर, सुबह 10:26 बजे"
       },
       {
-        "outlet": "अमर उजाला",
-        "summary": "अमर उजाला ने असली और नकली नोटों के अनुपात की पुष्टि की।",
-        "title": "राजस्थान: भीलवाड़ा रिश्वत कांड में बड़ा खुलासा, सवा करोड़ में सिर्फ 2 लाख असली नोट; 1.23 करोड़ निकले डमी",
-        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOS21tNmRoYl8yc1NaOTJmQ3JvUzYtOTJoQS00RVBfMU9IM0l2dXJsUnNPNjdNUkstSk10LUEyV19NclUzTXdYMTFKXzJ6R1VDakhUMUFmQ1RmVjJmRjFJbEsxdnJRQjFPRlVmQ1oyZFlaOVQyVG1IUjFuaGFHc0prdG1fZkJaTGdtempPb0UwRmU3M2ZtWDRPSzVfMTM5NXlTclloLXBiNm1PUjZHU1NnTEhQY1ljTUFVWWtpc2NvOVFfTFNsaEp4LWZlODQyRWVRMVk4bTNyWndRcXROUmQ1c9IB5gFBVV95cUxQT1hTLVVaOFp6TG5LcUx4aWg1NmVnX3haWDl6U09MYlFtbEJKNDNrUTZBLURPNHVCWGgyY1ZhSGhCWDQydzI0Q2VCdmNKZl9oNlVuMF9MdjhIUDhhQVJHaGJZbG9GNEY3NTFOTWN6WUIyRmtZNEZvZFFWUkZXSExpTGdzWUU3ajJUSVByRUtIbFJqVFJnYU1xZ3lnZHVfS05VNjJFdUNqSnJQOEpjYm5ITl82OGJZZTkwZGNza011bnJ6LTNaZ0RXSmVOQXVLWmVPSjRqbUhNU2tiVDVUcV9LUjdMbm5Sdw?oc=5",
-        "when": "7 दिसंबर, सुबह 9:54 बजे"
+        "outlet": "ईटीवी भारत",
+        "summary": "",
+        "title": "लखनऊ-आगरा एक्सप्रेसवे पर सड़क हादसा; एम्बुलेंस में सवार तीन लोगों की मौत, चालक हिरासत में",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdFM4QURsU0o3bkR5T2trbnZrbkMyMlhFS0J1VUNMdFhpeld0MjFlVEloNU1YZFY4T3RONDB5d0c1blVWYm9kcGUwUnFEcGh1Yk1jcGxkZGNnSzdDNXVXT21Sa3J5UHprbVpPcHEtbHI3YWh1Ul95ZHlITVlBNmdJVk9lMGtfR0xqNXlCb3ZUbjZHQkRKYTlySkxnZnF5ZGVja1Z1LWctTl9uWEVxcmhYVkxwMktHcEZlR2FJNUpXcjlVQdIBxwFBVV95cUxQVGRxcnM0RFJtUFIxNWZXSElZNGxlTVkyUEY3bXMxTVBzUXVjTlFZbDlfNEx0M2dqTE1rRWcxSXdsM2lUSmROSDlfWFhYTDBCMm9mVTh4Ul9yY2N3akk1RHd1R2dwTDA3MmstMEJCWnpiZUI3UTNlSEdNSmRTM1lmVVMwRWFHR3g4X0EwVHBoNFdnWGFmYklTRXg0RlRVamgtalNKMERmNlhReXlwOU9hUWhDRUpBa19hSG1sVHBSeDVHUU9BWHpN?oc=5",
+        "when": "8 दिसंबर, सुबह 10:03 बजे"
       }
     ],
-    "started_at": "2026-12-08T07:40:55.356437+00:00",
-    "story_id": "c9eaa41f0c67",
-    "story_started_at": "2026-12-08T07:40:55.356437+00:00",
-    "what_next": "आगे की सुनवाई के लिए अगले सत्र में अदालत की तिथि का इंतजार रहेगा, जहाँ एसीबी की विस्तृत रिपोर्ट और पुलिस की जांच परिणाम प्रस्तुत किए जाएंगे।",
+    "started_at": "2026-12-08T08:34:53.851988+00:00",
+    "story_id": "8deed8066591",
+    "story_started_at": "2026-12-08T08:34:53.851988+00:00",
+    "what_next": "जांच रिपोर्ट के आधार पर अगले दो हफ्तों में हाईवे प्रबंधन प्राधिकरण को जवाबदेही के उपाय प्रस्तुत करने की अपेक्षा है।",
     "words": [
-      "acb",
-      "bhilwara",
-      "bribery",
-      "case",
-      "असली",
-      "आरोप",
-      "करोड़",
-      "कांड",
-      "कार्रवाई",
-      "खुलासा",
-      "डमी",
-      "थाना",
-      "नकली",
-      "नगर",
-      "निकले",
-      "नोट",
-      "प्रभारी",
-      "फंसे",
-      "बड़ा",
-      "भीलवाड़ा",
-      "मददगार",
-      "मिले",
-      "मुल्जिम",
-      "रिश्वत",
-      "रुपए",
-      "रुपये",
-      "लाख",
-      "सवा",
-      "सिर्फ",
-      "सुभाष"
+      "आगरा",
+      "एंबुलेंस",
+      "एक्सप्रेसवे",
+      "एम्बुलेंस",
+      "घुसी",
+      "चालक",
+      "झारखंड",
+      "ट्रेलर",
+      "ड्राइवर",
+      "तीन",
+      "भीषण",
+      "मौत",
+      "लखनऊ",
+      "लोगों",
+      "सड़क",
+      "समेत",
+      "सवार",
+      "हादसा",
+      "हिरासत"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-08T07:40:55.356437+00:00",
+    "fetched_at": "2026-12-08T08:34:53.851988+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -428,50 +412,70 @@
   },
   "other_stories": [
     {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "उदयपुर के पुराने शहर में व्यापारियों ने जाम के विरोध में दो घंटे का बाजार बंद किया।",
+      "url": "https://www.patrika.com/udaipur-news/udaipur-traders-protest-traffic-jam-old-city-prt-21156628",
+      "when": ""
+    },
+    {
       "outlet": "",
-      "summary": "एक एंबुलेंस ट्रेलर में घुसने से तीन लोगों की मौत, घटना आगरा-लखनऊ एक्सप्रेसवे पर हुई।",
-      "title": "आगरा-लखनऊ एक्सप्रेसवे पर भीषण हादसा: ट्रेलर में घुसी राजस्थान से झारखंड जा रही एंबुलेंस, चालक समेत 3 लोगों की मौत",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBqcGM4NTI3MVA0TUdiV2RDUkhyY1VJN1U2YTFGVTc3YnlscGIyZ0g2bmhUY3FnYjk5UlVrcmxGXzJyaGVKUzZ2NHhrdmRodWYzZElGaXUyRVJydDFYRWNGM0Ffb2Y2eUNmbFUxVXB3Mlc?oc=5",
+      "summary": "",
+      "title": "केरल विधानसभा में स्कूल कला महोत्सव में रिश्वत के आरोपों से बहस छिड़ी।",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZEw2UHhaWEhJaUdsblhUczZxLW9RQ2dySUFkVUxjN1RoY2lBaXhxd0dzUkxwTXFKWk5KSFI1YlNwcUgzQ1I2RTFUcjFkNjlWVGw1ZldWLWd0S3FBWExHSjRNTUI1Z0gzd0VsemtuZDJwbF9ycDlMajBENUxvQ3pzWjBDajlkLXo2SVRzdHBtQkV1T3p1Zi1EWUZfVnBYNTFNUUxTVWZSVHRkZkt0TGdQQmhDSFpYQWVT?oc=5",
       "when": ""
     },
     {
       "outlet": "न्यूज डेस्क, अमर उजाला,जयपुर",
-      "summary": "हाईकोर्ट ने बिना अनुमति डीजे और लाउडस्पीकर बजाने वाले एवं गाड़ी मॉडिफिकेशन करने वालों के खिलाफ सख्त कार्रवाई के निर्देश दिए।",
+      "summary": "राजस्थान हाईकोर्ट ने बिना अनुमति डीजे और लाउडस्पीकर बजाने पर सख्त कार्रवाई का आदेश दिया।",
       "title": "राजस्थान: बिना अनुमति डीजे बजाने पर हाईकोर्ट सख्त, लापरवाही पर थानाधिकारी होंगे जिम्मेदार",
       "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-high-court-strict-action-against-dj-loudspeakers-without-permission-2026-12-08",
       "when": ""
     },
     {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "उदयपुर में अनशन के 14 दिन बाद भी सरकार की ओर से कोई पहल नहीं, जनप्रतिनिधियों के माध्यम से आवाज़ उठाने की कोशिश।",
+      "title": "अनशन के 14 दिन बाद भी जिम्मेदार मौन, जनप्रतिनिधियों तक पहुंचा आंदोलन",
+      "url": "https://www.patrika.com/udaipur-news/udaipur-protest-continues-leaders-silent-prt-21156625",
+      "when": ""
+    },
+    {
       "outlet": "",
-      "summary": "विपक्ष ने ओबीसी आरक्षण विरोध में जलेबी का प्रयोग करके सरकार की नीति को चुनौती दी।",
+      "summary": "ओबीसी आरक्षण विरोध में विपक्ष ने जलेबी का उपयोग कर सरकार पर निशाना साधा।",
       "title": "ओबीसी आरक्षण पर विपक्ष का अनोखा विरोध, जलेबी के जरिए सरकार पर साधा निशाना",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBaWEZGNGpDR2hZS3Q2cWRibEpaTlI0a3NJaUtTY0paRmFHMGpxLXZycTJjVXNDaklRR3R4eVhsQUlDbzJvX0Fscjg0Q3VTdVUtbGJnaFgyS0l1SFd0Qno0bkJjZzV5SDVaVmVhU0dn?oc=5",
       "when": ""
     },
     {
-      "outlet": "ईटीवी भारत",
-      "summary": "मध्य प्रदेश विधानसभा ने महिला आरक्षण को मंजूरी दी, जिससे महिलाओं की सीटें 114 हो गईं।",
-      "title": "मध्य प्रदेश में परिसीमन-महिला आरक्षण को हरी झंडी, विधानसभा में अब महिलाओं की सीटें 114",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQR3NVb1c1bHNiVFVvZkZrd3B1UjhidjBXWTBucGhGTnF0YlpUeFNxRDNPQnBmRTNpRHkzejFaTHV5bVR0eGc0eWxjd01oTW9aakhMcGtWWDlsSmtfTy1NUjFQb0Fhd1BqSDNsQ2lFU1NEUUR4UGdIZnNvNXJOSm1iUG5KU2RiZ3hxQjdUVnlRWVhpNlRpX1ExMHlaZEg1cXI0WUgzYmE4ZkQ4SzN3RTVubTZxN21BamU2WGlOcXVrbzhsM3gtRlJ5V1g1TEtqbm1DbGxHQWJEcHVNdHpENlQ0eVh30gHiAUFVX3lxTFBHc1VvVzVsc2JUVW9mRmt3cHVSOGJ2MFdZMG5waEZOcXRiWlR4U3FEM09CcGZFM2lEeTN6MVpMdXltVHR4ZzR5bGN3TWhNb1pqSExwa1ZYOWxKa19PLU1SMVBvQWF3UGpIM2xDaUVTU0RRRHhQZ0hmc281ck5KbWJQbkpTZGJneHFCN1RWeVFZWGk2VGlfUTEweVpkSDVxcjRZSDNiYThmRDhLM3dFNW5tNnE3bUFqZTZYaU5xdWtvOGwzeC1GUnlXWDVMS2pubUNsbEdBYkRwdU10ekQ2VDR5WHc?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
+      "outlet": "पत्रिका",
       "summary": "",
-      "title": "अलवर जिला परिषद की लिपिक भर्ती प्रक्रिया में हाईकोर्ट के आदेश की अनदेखी के कारण अवमानना केस दर्ज किया गया।",
-      "url": "https://www.patrika.com/alwar-news/alwar-zila-parishad-ldc-recruitment-2022-high-court-contempt-case-21158814",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "सरकारी अस्पताल में चिकित्सकों की देर से पहुंचने की लापरवाही पर सवाल उठे।",
-      "title": "स्वास्थ्य विभाग की लापरवाही उजागर: सरकारी अस्पताल में मनमानी! 10:05 बजे के बाद पहुंचे चिकित्साधिकारी, एलटी...",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQT0tWeFRHd2ZPOXE3QktSbjFLdVJUMHdMZkl0N2pYSUNiUVR6cHhaS2xDcXNhUTdYWVJNWURSMWQ2NEcyQU5sUUpMSjFJZUk0WkpaZjlNdEJMZlZnZm5URUNKTnd5SzBSRDZRdGtTeVRfdG1XTlJQQUJ6Sms0bFY0TTdNd0c0U1VKcFJySEFqdnJ3RjRtWVNqWTBNRHhtTTlPODFDZERuWTRyWFdmMk9IekRpOUZ5NWpGSHRRUm1VcUhXQ0ZGX3lZaDdwVVVEX2RoV1HSAdcBQVVfeXFMT21sck9pRHJiYTZDUjg1Z2prdlFNZ3lsYm9Id1ZFdHNIMm1JTDA3aGtwaEhaVjRndkFvb240S3diSl9lSVIyWElFLUpFTmtfUC1VcEw4UkVPRHdoM0tUYTJWLUd3YVROajFiYkVJc3JIQ2xVeE1QYlN4WlRQbzgxVEpXT2RYSm4zaG1yRnZ6VUVOcGd2bFJQMUhzWG0walBVY1psR01OX0pkdkRJOFJLRTYxMjdfSWJNd2xmZ19vNy1ucDViaVRzQlRJWVk2RWhEX2tOOU1yNjQ?oc=5",
+      "title": "अलवर जिला परिषद ने हाईकोर्ट के आदेश की अनदेखी करने पर केस दायर किया गया।",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdTZRY1RWZ2NPa01wX3VxR0EzYVFqTzRZOWpBQlVrMjJnaVV4anNWSS1SRG9PNHJzNWExeXBrUGdLVy1fbVFVQlBXb3E5Z3pVd2Vyc0N4QUdpVURFdFpYVHRmbThwUC1BS2sxaGpPbWpQeEhLTEptOERWa3hqT004c2FZbVptR0NYQWJscURUMTlobkFTQVIwRjRiY0VsNGY0bUZKU0VUaERuWGt5V0HSAbMBQVVfeXFMUFN5emVMR1I4S1dRQjNiYktORXlTcHctV3U1TGZJSWRCQUFlc0RTcjg3NGxzUE1jbjBUMk5xQVR2OUNwdEZIVHB2MlBaeHhsUzl1SGhnSFhvS3kzdTRVdEpfS19KSmp2NGdaOWNLVmh4TzB6MTBiWmJpeGx0ZDU3SExDOEtYeWExa3ZPWVhBU2JKdTBsX2VVRmhyd2NpTWNKbDNhX1BjVzkyZzRQUEZ6Z0Z5OGM?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-08T08:34:53.851988+00:00",
+      "calls": 3,
+      "lead": "आगरा‑लखनऊ एक्सप्रेसवे पर एंबुलेंस ट्रेलर में घुसने से तीन लोगों की मौत, पुलिस ने चालक को…",
+      "lead_id": "8deed8066591",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 109,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 0.9,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "आगरा-लखनऊ एक्सप्रेसवे पर भीषण हादसा: ट्रेलर में घुसी राजस्थान से झारखंड जा रही एंबुलेंस…"
+      ]
+    },
     {
       "at": "2026-12-08T07:40:55.356437+00:00",
       "calls": 4,
@@ -1608,43 +1612,6 @@
       "tried": [
         "ग्रीन फील्ड एक्सप्रेस-वे के विरोध में किसानों का जयपुर कूच कल"
       ]
-    },
-    {
-      "at": "2026-11-30T00:04:35.805780+00:00",
-      "calls": 6,
-      "lead": "एसएमएस अस्पताल की लापरवाही से जिंदा युवक को मृत घोषित, अब रिकॉर्ड सुधार की मांग",
-      "lead_id": "eed3b0cb29af",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (58)",
-          "sentence": "डिशंक पुरोहित द्वारा लिखित लेख (29 नवंबर 2026, रात 11:58) में वायरल वीडियो ने जयपुर पुलिस के कार्यकलापों को सार्वजनिक जांच के दायरे में ला दिया है।",
-          "stage": "writer"
-        },
-        {
-          "reason": "write-up asserts an uncited number (58)",
-          "sentence": "डिशंक पुरोहित द्वारा लिखित लेख (29 नवंबर 2026, रात 11:58) में वायरल वीडियो ने जयपुर पुलिस के कार्यकलापों को सार्वजनिक जांच के दायरे में ला दिया है।",
-          "stage": "fixer"
-        },
-        {
-          "reason": "unattributed allegation — “कई मीडिया रिपोर्टों ने इस लापरवाही को उजागर किया, लेकिन अब तक अस्पताल या स्वास्थ्य विभाग से औपचारिक जवाब नहीं मिला।”",
-          "sentence": "कई मीडिया रिपोर्टों ने इस लापरवाही को उजागर किया, लेकिन अब तक अस्पताल या स्वास्थ्य विभाग से औपचारिक जवाब नहीं मिला।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 295,
-      "trend": {
-        "ai": false,
-        "code": false,
-        "final": false,
-        "hours_led": 6.3,
-        "why": "AI and code agree (no new reports since the page last published)"
-      },
-      "tried": [
-        "Viral videos put Jaipur police conduct under scanner",
-        "राजस्थान: अंगुली की चोट का इलाज कराने गए युवक को अस्पताल ने थमाया डेथ सर्टिफिकेट, अब खुद…"
-      ]
     }
   ],
   "schema": 1,
@@ -1843,6 +1810,7 @@
     "0bfda3b7d351": "2026-12-07T08:00:04.221701+00:00",
     "0c007de5cd29": "2026-12-06T00:00:32.113778+00:00",
     "0c0096a1b82b": "2026-12-02T11:17:47.543518+00:00",
+    "0c3bda134e11": "2026-12-08T08:34:53.851988+00:00",
     "0c656868852f": "2026-12-04T18:00:51.726192+00:00",
     "0c69b849259c": "2026-12-02T08:55:12.691600+00:00",
     "0c6ddd304f55": "2026-12-07T08:00:04.221701+00:00",
@@ -1946,6 +1914,7 @@
     "144c2721d68d": "2026-12-05T09:00:05.299723+00:00",
     "145452e1eac7": "2026-12-08T05:20:56.448376+00:00",
     "14564fa7ef22": "2026-12-04T09:10:28.336926+00:00",
+    "146beb144a38": "2026-12-08T08:34:53.851988+00:00",
     "147067a5410e": "2026-12-06T17:04:49.452906+00:00",
     "1482afdcead7": "2026-12-04T18:00:51.726192+00:00",
     "148c4ec6ae0a": "2026-12-01T10:48:26.723768+00:00",
@@ -2031,6 +2000,7 @@
     "19e9d56a5451": "2026-12-02T11:17:47.543518+00:00",
     "19f2494df16a": "2026-12-02T11:17:47.543518+00:00",
     "1a010a4f87cc": "2026-12-02T08:55:12.691600+00:00",
+    "1a0cf9ebed5c": "2026-12-08T08:34:53.851988+00:00",
     "1a0da97f107f": "2026-12-06T06:54:01.223083+00:00",
     "1a0f12601b72": "2026-12-06T17:04:49.452906+00:00",
     "1a16425f30d9": "2026-12-06T18:14:06.942838+00:00",
@@ -2597,6 +2567,7 @@
     "3e64b0c78ba7": "2026-12-07T08:57:23.577703+00:00",
     "3e7638093c48": "2026-12-02T11:17:47.543518+00:00",
     "3e7abcdb460c": "2026-12-07T21:50:39.939715+00:00",
+    "3ea4c252e2b1": "2026-12-08T08:34:53.851988+00:00",
     "3ea723d24cdc": "2026-12-02T08:55:12.691600+00:00",
     "3eb7ea635c55": "2026-12-06T13:02:53.491124+00:00",
     "3eb940707a6a": "2026-12-06T06:54:01.223083+00:00",
@@ -2772,6 +2743,7 @@
     "49e811da5956": "2026-12-08T07:40:55.356437+00:00",
     "4a06e926d416": "2026-12-03T11:26:07.029415+00:00",
     "4a1cbf23b7e3": "2026-12-03T11:26:07.029415+00:00",
+    "4a2764701b2f": "2026-12-08T08:34:53.851988+00:00",
     "4a56369648c6": "2026-12-01T10:48:26.723768+00:00",
     "4a6362d0940f": "2026-12-02T08:55:12.691600+00:00",
     "4a7d8e5ef144": "2026-12-08T05:20:56.448376+00:00",
@@ -2781,6 +2753,7 @@
     "4ad22e594281": "2026-12-01T10:48:26.723768+00:00",
     "4ae04c7e1bd7": "2026-12-03T13:49:29.883449+00:00",
     "4b157dbd8a86": "2026-12-03T11:26:07.029415+00:00",
+    "4b40a8b20ba2": "2026-12-08T08:34:53.851988+00:00",
     "4b447934d947": "2026-12-02T08:55:12.691600+00:00",
     "4b47e64673b1": "2026-12-05T09:00:05.299723+00:00",
     "4b588884a7fc": "2026-12-07T08:00:04.221701+00:00",
@@ -2839,6 +2812,7 @@
     "505d2d6769da": "2026-12-07T16:21:01.839662+00:00",
     "5062d503fde8": "2026-12-03T13:49:29.883449+00:00",
     "507cca9761cf": "2026-12-07T08:00:04.221701+00:00",
+    "507ce93402c0": "2026-12-08T08:34:53.851988+00:00",
     "50a700dbd3ac": "2026-12-04T09:10:28.336926+00:00",
     "50c595e7ca26": "2026-12-04T09:10:28.336926+00:00",
     "50c7bc84cbff": "2026-12-04T18:21:34.047882+00:00",
@@ -3189,6 +3163,7 @@
     "688b1ffcbeec": "2026-12-05T17:56:39.805773+00:00",
     "68969afbf8f4": "2026-12-03T11:26:07.029415+00:00",
     "68a5b613b994": "2026-12-05T09:00:05.299723+00:00",
+    "68d65991a0c1": "2026-12-08T08:34:53.851988+00:00",
     "68de82de3f1e": "2026-12-06T06:54:01.223083+00:00",
     "691f08da5ccf": "2026-12-07T08:00:04.221701+00:00",
     "69284224c2ec": "2026-12-06T17:04:49.452906+00:00",
@@ -3804,6 +3779,7 @@
     "913cc8a16cc8": "2026-12-04T09:18:21.302046+00:00",
     "9143b4c38b90": "2026-12-07T16:21:01.839662+00:00",
     "9146b19ebcfc": "2026-12-05T01:21:48.550165+00:00",
+    "9154ecf0cad7": "2026-12-08T08:34:53.851988+00:00",
     "915a8f1f7707": "2026-12-05T09:00:05.299723+00:00",
     "9174f062ede7": "2026-12-06T01:14:08.642666+00:00",
     "91830b15c5f4": "2026-12-03T11:26:07.029415+00:00",
@@ -3891,6 +3867,7 @@
     "9809242de4bd": "2026-12-03T11:26:07.029415+00:00",
     "980efcfbaf68": "2026-12-05T17:56:39.805773+00:00",
     "9813e352910a": "2026-12-01T12:13:15.821723+00:00",
+    "981d6e12595a": "2026-12-08T08:34:53.851988+00:00",
     "98280d6c4105": "2026-12-06T13:02:53.491124+00:00",
     "9856b70175a6": "2026-12-01T10:48:26.723768+00:00",
     "988c140f8f7d": "2026-12-03T11:26:07.029415+00:00",
@@ -4149,6 +4126,7 @@
     "a99c783d3b17": "2026-12-04T18:00:51.726192+00:00",
     "a9baa18137e1": "2026-12-04T09:10:28.336926+00:00",
     "a9c5a1cc5757": "2026-12-04T09:10:28.336926+00:00",
+    "a9f2e628ff81": "2026-12-08T08:34:53.851988+00:00",
     "aa18d045c6a2": "2026-12-01T12:13:15.821723+00:00",
     "aa23e80dc586": "2026-12-07T08:00:04.221701+00:00",
     "aa29587d5271": "2026-12-02T08:55:12.691600+00:00",
@@ -4203,6 +4181,7 @@
     "add334c68997": "2026-12-05T17:56:39.805773+00:00",
     "ade3616bb3c2": "2026-12-07T16:21:01.839662+00:00",
     "ade508e865db": "2026-12-05T00:55:35.766722+00:00",
+    "adef9cd989be": "2026-12-08T08:34:53.851988+00:00",
     "adf43372fb0b": "2026-12-03T16:49:00.168939+00:00",
     "ae0529d427c4": "2026-12-04T09:18:21.302046+00:00",
     "ae0e31a8648d": "2026-12-05T09:00:05.299723+00:00",
@@ -4514,6 +4493,7 @@
     "c4fdafe9b835": "2026-12-06T13:02:53.491124+00:00",
     "c50058fb3d12": "2026-12-05T18:57:39.745236+00:00",
     "c52905730d54": "2026-12-02T08:55:12.691600+00:00",
+    "c534b31a84be": "2026-12-08T08:34:53.851988+00:00",
     "c545c92253a9": "2026-12-05T17:56:39.805773+00:00",
     "c549ab83456c": "2026-12-05T17:56:39.805773+00:00",
     "c54c3ca51815": "2026-12-01T10:48:26.723768+00:00",
@@ -4608,6 +4588,7 @@
     "cac19ce21762": "2026-12-03T13:49:29.883449+00:00",
     "cad6efdaf00b": "2026-12-07T10:35:35.429462+00:00",
     "cade7d74bc22": "2026-12-02T11:17:47.543518+00:00",
+    "cae05ff61104": "2026-12-08T08:34:53.851988+00:00",
     "caee5a498bd4": "2026-12-03T11:26:07.029415+00:00",
     "caf5869d8bc9": "2026-12-03T11:26:07.029415+00:00",
     "caf5d60751fe": "2026-12-07T21:50:39.939715+00:00",
@@ -4930,6 +4911,7 @@
     "dfe00e19ff2e": "2026-12-05T09:46:03.893338+00:00",
     "e01eb986f48f": "2026-12-05T00:55:35.766722+00:00",
     "e0221219f3ec": "2026-12-02T08:55:12.691600+00:00",
+    "e02ae1a829b8": "2026-12-08T08:34:53.851988+00:00",
     "e02af9f7d95d": "2026-12-07T08:00:04.221701+00:00",
     "e0407a23bf74": "2026-12-04T09:10:28.336926+00:00",
     "e042b9dddc00": "2026-12-05T19:31:19.406313+00:00",
@@ -5277,6 +5259,7 @@
     "f792ae6685b7": "2026-12-07T16:21:01.839662+00:00",
     "f793f96a0a07": "2026-12-03T11:26:07.029415+00:00",
     "f79af76e56eb": "2026-12-01T10:48:26.723768+00:00",
+    "f7a600a75ad3": "2026-12-08T08:34:53.851988+00:00",
     "f7a915e48b0e": "2026-12-07T16:21:01.839662+00:00",
     "f7bce87c414f": "2026-12-04T09:18:21.302046+00:00",
     "f7c53125f753": "2026-12-01T10:48:26.723768+00:00",
@@ -5313,6 +5296,7 @@
     "f9a100368869": "2026-12-01T10:48:26.723768+00:00",
     "f9bc9472392c": "2026-12-02T08:55:12.691600+00:00",
     "f9f26fa9228f": "2026-12-01T10:48:26.723768+00:00",
+    "f9f69374f997": "2026-12-08T08:34:53.851988+00:00",
     "f9ff33103bdb": "2026-12-06T13:02:53.491124+00:00",
     "fa0f2e0d20c6": "2026-12-05T17:56:39.805773+00:00",
     "fa1709a28b45": "2026-12-02T08:55:12.691600+00:00",
@@ -5396,6 +5380,72 @@
     "fffd32c4137d": "2026-12-07T10:35:35.429462+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "corruption",
+      "developments": [
+        {
+          "at": "2026-12-08T05:38:41+00:00",
+          "date_label": "8 दिसंबर, सुबह 11:08 बजे",
+          "key": "c4b454441498",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "राजस्थान पत्रिका ने कोर्ट में बिश्नोई के गुस्से का उल्लेख किया और सुरक्षा के बीच बड़े बयान की रिपोर्ट दी"
+        },
+        {
+          "at": "2026-12-07T06:39:12+00:00",
+          "date_label": "7 दिसंबर, दोपहर 12:09 बजे",
+          "key": "1e0b383bab74",
+          "source_hi": "",
+          "text": "इंडिया टीवी हिंदी ने रिपोर्ट किया कि 1.50 करोड़ में से 1.23 करोड़ नकली नोट हैं और एसीबी की कार्रवाई पर सवाल उठे"
+        },
+        {
+          "at": "2026-12-07T04:24:04+00:00",
+          "date_label": "7 दिसंबर, सुबह 9:54 बजे",
+          "key": "2c6897fa602d",
+          "source_hi": "अमर उजाला",
+          "text": "अमर उजाला ने बताया कि सवा करोड़ में से केवल दो लाख असली नोट हैं और 1.23 करोड़ नकली निकले"
+        }
+      ],
+      "headline": "भीलवाड़ा रिश्वत कांड में सवा करोड़ में से केवल दो लाख असली, बाकी नकली नोटों का खुलासा",
+      "id": "c9eaa41f0c67",
+      "led_from": "2026-12-08T07:40:55.356437+00:00",
+      "led_to": "2026-12-08T08:34:53.851988+00:00",
+      "severity": 9,
+      "story_id": "c9eaa41f0c67",
+      "story_started_at": "2026-12-08T07:40:55.356437+00:00",
+      "words": [
+        "acb",
+        "bhilwara",
+        "bribery",
+        "case",
+        "असली",
+        "आरोप",
+        "करोड़",
+        "कांड",
+        "कार्रवाई",
+        "खुलासा",
+        "डमी",
+        "थाना",
+        "नकली",
+        "नगर",
+        "निकले",
+        "नोट",
+        "प्रभारी",
+        "फंसे",
+        "बड़ा",
+        "भीलवाड़ा",
+        "मददगार",
+        "मिले",
+        "मुल्जिम",
+        "रिश्वत",
+        "रुपए",
+        "रुपये",
+        "लाख",
+        "सवा",
+        "सिर्फ",
+        "सुभाष"
+      ]
+    },
     {
       "against_state": true,
       "beat": "citizen_demand",
@@ -5558,36 +5608,6 @@
     {
       "against_state": true,
       "beat": "corruption",
-      "developments": [
-        {
-          "at": "2026-12-07T09:38:40+00:00",
-          "date_label": "7 दिसंबर, दोपहर 3:08 बजे",
-          "key": "bd032526c4f4",
-          "source_hi": "",
-          "text": "डिस्कॉम के तकनीकी सहायक को पुलिस ने हिरासत में ले लिया और एसीबी ने मामला दर्ज किया"
-        },
-        {
-          "at": "2026-12-07T09:38:40+00:00",
-          "date_label": "7 दिसंबर, दोपहर 3:08 बजे",
-          "key": "27a677bbfe37",
-          "source_hi": "",
-          "text": "पुलिस ने तकनीकी सहायक को हिरासत में ले लिया और एसीबी ने मामला दर्ज किया"
-        },
-        {
-          "at": "2026-12-07T09:22:50+00:00",
-          "date_label": "7 दिसंबर, दोपहर 2:52 बजे",
-          "key": "51c063307ef7",
-          "source_hi": "",
-          "text": "डिस्कॉम ने इस घटना पर आंतरिक जांच का आदेश दिया"
-        },
-        {
-          "at": "2026-12-07T09:00:00+00:00",
-          "date_label": "7 दिसंबर, दोपहर 2:30 बजे",
-          "key": "86fb6ce1644a",
-          "source_hi": "",
-          "text": "एसीबी ने चूरा में बड़ी कार्रवाई के हिस्से के रूप में इस मामले को उजागर किया"
-        }
-      ],
       "headline": "जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये की रिश्वत लेने का मामला एसीबी ने दर्ज किया",
       "id": "85ccf0b7ccb3",
       "led_from": "2026-12-07T10:35:35.429462+00:00",
