@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-07T23:17:08.309162+00:00",
-  "feed_hash": "92c52a9baf785967",
+  "checked_at": "2026-12-08T02:20:57.751708+00:00",
+  "feed_hash": "ac9998e9c6a56721",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 810,
+      "ok": 811,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 864,
+      "ok": 865,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "etv-raj": {
@@ -109,137 +109,137 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 864,
+      "ok": 865,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1114,
+      "ok": 1115,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 864,
+      "ok": 865,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1114,
+      "ok": 1115,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "ie-jaipur": {
-      "disabled_until": "2026-12-07T23:20:06.936901+00:00",
-      "fail": 104,
+      "disabled_until": "2026-12-09T02:20:57.752548+00:00",
+      "fail": 105,
       "last_ok": "2026-11-19T13:52:48.978117+00:00",
       "note": "HTTP 403",
       "ok": 2,
-      "streak": 19
+      "streak": 20
     },
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 810,
+      "ok": 811,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 806,
+      "ok": 807,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 810,
+      "ok": 811,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-07T23:17:08.309568+00:00",
+      "last_ok": "2026-12-08T02:20:57.752548+00:00",
       "note": "",
-      "ok": 1115,
+      "ok": 1116,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-07T21:50:39.939715+00:00",
+  "generated_at": "2026-12-08T02:20:57.751708+00:00",
   "last_snapshot_date": "2026-12-08",
   "lead": {
     "accountability_questions": [
-      "क्या राज्य सरकार महिला आरक्षण के कार्यान्वयन की समयसीमा स्पष्ट कर रही है?",
-      "क्या विधानसभा सचिवालय ने पारित विधेयकों के नियमावली तैयार करने की प्रक्रिया शुरू की है?",
-      "क्या महिला आरक्षण के लाभार्थियों की सूची तैयार करने में कोई पक्षपात नहीं रहेगा?"
+      "राज्य सरकार ने महिला आरक्षण‑परिसीमन बिल के कार्यान्वयन के लिए कौन‑से नियामक आदेश जारी करने हैं?",
+      "विरोधी दलों द्वारा उठाए गए चिंताओं को संबोधित करने के लिए विधानसभा समिति को क्या समयसीमा दी गई है?",
+      "क्या राज्य के सामाजिक‑सुरक्षा विभाग को इस बिल के तहत आरक्षण के लाभार्थियों की सूची तैयार करने का निर्देश दिया गया है?"
     ],
     "against_state": true,
-    "analysis": "मध्य प्रदेश विधानसभा ने 7 दिसंबर 2026 को महिला आरक्षण और परिसीमन से जुड़े दो विधेयकों को पारित किया, जिससे महिलाओं की सीटें 114 तक बढ़ेंगी। कांग्रेस ने दोनों प्रस्तावों के विरोध में दो बार वॉकआउट किया, जबकि अन्य दलों ने समर्थन जताया। इस कदम के बाद विधेयकों के कार्यान्वयन की प्रक्रिया और आरक्षण के वास्तविक प्रभाव पर सवाल उठे हैं, विशेषकर यह देखना बाकी है कि क्या यह कदम महिलाओं की प्रतिनिधित्व में वास्तविक सुधार लाएगा या केवल प्रतीकात्मक रहेगा।",
+    "analysis": "7 दिसंबर को बिहार विधानसभा ने महिला आरक्षण और परिसीमन से जुड़े विधेयक को ध्वनि मत से पारित किया, जिससे वह भारत का पहला ऐसा राज्य बन गया. विधेयक के समर्थन में कई दलों ने सकारात्मक टिप्पणी की, जबकि राजद ने विरोध में प्रदर्शन किया. इस पारित होने के बाद कई अन्य राज्यों में समान विधेयक की मंजूरी की आवश्यकता पर चर्चा तेज़ हो गई. अब सवाल यह है कि राज्य सरकार इस विधेयक को लागू करने के लिए कौन‑से कदम उठाएगी और विरोधी दलों की मांगें कैसे सुलझेंगी।",
     "beat": "citizen_demand",
     "developments": [
       {
@@ -317,6 +317,27 @@
         "text": "बिहार विधानसभा में समान तीन विधेयक ध्वनिमत से पारित हुए"
       },
       {
+        "at": "2026-12-07T10:13:29+00:00",
+        "date_label": "7 दिसंबर, दोपहर 3:43 बजे",
+        "key": "55c5db4238b3",
+        "source_hi": "",
+        "text": "बिहार के बाद राजस्थान ने भी महिला आरक्षण‑परिसीमन बिल पास करने की घोषणा की"
+      },
+      {
+        "at": "2026-12-07T07:55:53+00:00",
+        "date_label": "7 दिसंबर, दोपहर 1:25 बजे",
+        "key": "f812c0cfae26",
+        "source_hi": "अमर उजाला",
+        "text": "बिहार में समान तीन विधेयक ध्वनि मत से पारित हुए, जिसमें महिला आरक्षण और दो बार परिसीमन शामिल थे"
+      },
+      {
+        "at": "2026-12-07T05:58:55+00:00",
+        "date_label": "7 दिसंबर, सुबह 11:28 बजे",
+        "key": "68a5f0c7f081",
+        "source_hi": "",
+        "text": "बिहार में विधेयक पारित होने के बाद राजद ने विधानसभा के बाहर प्रदर्शन किया"
+      },
+      {
         "at": "2026-12-06T10:30:05+00:00",
         "date_label": "6 दिसंबर, दोपहर 4:00 बजे",
         "key": "847820c7917a",
@@ -325,103 +346,127 @@
       }
     ],
     "general": false,
-    "headline": "मध्य प्रदेश विधानसभा में महिला आरक्षण एवं परिसीमन पर प्रस्ताव पास, कांग्रेस ने विरोध किया",
-    "id": "514d99a20745",
+    "headline": "बिहार विधानसभा ने महिला आरक्षण‑परिसीमन बिल पारित कर पहला राज्य बना, विरोध में प्रदर्शन जारी",
+    "id": "e7c5ee647073",
     "key_facts": [
       {
         "evidence_ids": [
-          0
-        ],
-        "text": "परिसीमन‑महिला आरक्षण को हरी झंडी मिली, महिलाओं की सीटें 114 हो गईं"
-      },
-      {
-        "evidence_ids": [
-          1,
           2,
+          3,
           4
         ],
-        "text": "विधेयक पारित होने पर कांग्रेस ने विरोध किया और दो बार वॉकआउट किया"
+        "text": "बिहार विधानसभा ने महिला आरक्षण‑परिसीमन बिल को ध्वनि मत से पारित किया"
       },
       {
         "evidence_ids": [
+          2,
           3
         ],
-        "text": "बिहार विधानसभा में समान तीन विधेयक ध्वनिमत से पारित हुए"
+        "text": "बिहार पहला राज्य बना जो इस प्रकार के दोनो‑बिल को मंजूरी देता है"
+      },
+      {
+        "evidence_ids": [
+          5
+        ],
+        "text": "विरोध में राजद का प्रदर्शन हुआ, कई सांसदों ने बिल की आलोचना की"
+      },
+      {
+        "evidence_ids": [
+          6
+        ],
+        "text": "इसी दिन 14 राज्यों में समान बिल की मंजूरी आवश्यक बताई गई"
+      },
+      {
+        "evidence_ids": [
+          0,
+          1
+        ],
+        "text": "बिहार के अलावा राजस्थान, मध्य प्रदेश आदि में भी समान प्रस्ताव चल रहे हैं"
       }
     ],
-    "newest_evidence_at": "2026-12-07T11:55:35+00:00",
-    "severity": 3,
+    "newest_evidence_at": "2026-12-07T10:13:29+00:00",
+    "severity": 4,
     "sources": [
       {
-        "outlet": "ईटीवी भारत",
+        "outlet": "",
         "summary": "",
-        "title": "मध्य प्रदेश में परिसीमन‑महिला आरक्षण को हरी झंडी, विधानसभा में अब महिलाओं की सीटें 114",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQR3NVb1c1bHNiVFVvZkZrd3B1UjhidjBXWTBucGhGTnF0YlpUeFNxRDNPQnBmRTNpRHkzejFaTHV5bVR0eGc0eWxjd01oTW9aakhMcGtWWDlsSmtfTy1NUjFQb0Fhd1BqSDNsQ2lFU1NEUUR4UGdIZnNvNXJOSm1iUG5KU2RiZ3hxQjdUVnlRWVhpNlRpX1ExMHlaZEg1cXI0WUgzYmE4ZkQ4SzN3RTVubTZxN21BamU2WGlOcXVrbzhsM3gtRlJ5V1g1TEtqbm1DbGxHQWJEcHVNdHpENlQ0eVh30gHiAUFVX3lxTFBHc1VvVzVsc2JUVW9mRmt3cHVSOGJ2MFdZMG5waEZOcXRiWlR4U3FEM09CcGZFM2lEeTN6MVpMdXltVHR4ZzR5bGN3TWhNb1pqSExwa1ZYOWxKa19PLU1SMVBvQWF3UGpIM2xDaUVTU0RRRHhQZ0hmc281ck5KbWJQbkpTZGJneHFCN1RWeVFZWGk2VGlfUTEweVpkSDVxcjRZSDNiYThmRDhLM3dFNW5tNnE3bUFqZTZYaU5xdWtvOGwzeC1GUnlXWDVMS2pubUNsbEdBYkRwdU10ekQ2VDR5WHc?oc=5",
-        "when": "7 दिसंबर, शाम 5:25 बजे"
+        "title": "विधानसभा सत्र : परिसीमन‑महिला आरक्षण बिल पास करने वाला राजस्थान बन सकता है तीसरा राज्य",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPS0RiQllzNlc0RWE1R19HNFhka1o2U0ZvRDFuSnl4eVRjMU9WWUt4NXppUzJPQS01M2l1cDgyZVJhSG1uZUtRY0xuVHdoeE9wV212RHJDRjd2c1ZuVnk2NXZJNWlqaXZjdXYxSnVYQ3VuUU5zVFRtY1JyeUQ2NFZ0emV0VkU5UVVGeUdVTFJ6OVp4UVFsOGdKSEZKNTlTUW9jR2Z0SlhhQlZDVGY0Zld5RW14UFZBRF9NNzlzUWtR?oc=5",
+        "when": "7 दिसंबर, दोपहर 3:43 बजे"
       },
       {
         "outlet": "",
         "summary": "",
-        "title": "मध्य प्रदेश विधानसभा में महिला आरक्षण और परिसीमन पर प्रस्ताव पास, कांग्रेस ने किया विरोध",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNLURzMG4xd1N6SzVEbWxtWUp4Q3FmQ1I3N0EtMmk5SV9TS25UdmZ0VDFELTgxN1RuSHpXREFxVFktNXVTRkFWam0wS1BBc2trM2p2dkdBcUZHTEZQTVJmT2R4eE5UOTBRbXRGMlFkaHZPdDAzV3loUHVRVUViaUxMdFRZY0lZYlp5YlJvODQxd014UGRPcjRBcWl2dUN1a3VYZnlUSXMyZUtpaHVub01XeThoSGw3Q2ktdUd0R01NYnhZZG100gHKAUFVX3lxTFBUaDUxZXRfYmxQVU9wdFVDRVp4TVZ4RGJzc00wNWVWU3NhT1I4alljUlY5S3pBb2doRnRFbEZuM0JrQldQa3M4QV9RdVhrWkdKOHZFNEwwbGJCYVZGY29Ea1VtMkJ1UXY0V1JOR0h3RGV2djRjRXlqeDNaWWRMcXZDU3NrOExiNk9zcVduUkFNZkxmWkw1dGx0d1NWcmpGc1k3UlVHSmIwX1d1enFfSTk1VE5pVjZBbWE5S3o2LTk4YTFhZ183ZUdreEE?oc=5",
-        "when": "7 दिसंबर, शाम 5:16 बजे"
+        "title": "बिहार विधानसभा से परिसीमन‑महिला आरक्षण विधेयक प्रस्ताव पारित",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQclc3VTVoOE9rN3VjY1N3UXhiaVRGS296NTlJZThBTjdTSnVSbzBjbkFHSjN4eXdyaUZBYXA0cDVIcTZsTUJRb3pfeFdJREZFY0Zub0ZhSEpPRndabnF6YVA2WHJjSUp6ZmgwRVJLY0JzQ28tc2hva1NORDNGd3o2QmgxaENLZ1RGR3lkaklTcnZUUktFS3VjMWx3czg2eTlXd2l3bHhxdWdIYzhEMW0zdjJkVDFtQi1tdi1GVDdlaHBVcHJn0gHSAUFVX3lxTE94TXZxbDdScGpoQU83cUEzQzczTHhpR3NJaVJobWt4ZE9qenFBdURLVUxOano0TUM1bjg1YU5KNExwNVdXM2JDQnd6dDlQajR1ekFiRFg5UUtWVFpfanYtN3RLLWY4VW81OUM5aUhjNmpqNDlrYnoyeklseHRvd25UT3Z0M1dSbUxFdXo0ZHdkeVRqNlV6YmF0cUN6OHRXaVZMZEVVT2Z0UC1HZzYxdmY4UjV2X1BiRHozNDNOTzFYRUFqMkk5bDVfN01qYmZUeFJ3QQ?oc=5",
+        "when": "7 दिसंबर, दोपहर 2:47 बजे"
       },
       {
-        "outlet": "",
+        "outlet": "अमर उजाला",
         "summary": "",
-        "title": "मप्र विधानसभा में परिसीमन और महिला आरक्षण संकल्प पारित, कांग्रेस का दो बार वॉकआउट",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVThQYVNKN2l0T2dOR05xWmtlWHdEZzhtTFY3SXJfZld2WVlMRXVTdkhaQXFzcTVtczJqUlpCTGsyQWxUbVNvVFVDX0RqUWVmZmRaTk1Pc3dndHZlbXNEM1ZPemh1NG9GOHVQLW9TUzZGeDJGR25FOEhkeUJuVXlWakpmVDUwek5BZnVjWkZIQW9XLXhrNzlTQ0loNTBPQQ?oc=5",
-        "when": "7 दिसंबर, दोपहर 4:31 बजे"
+        "title": "बिहार: परिसीमन और महिला आरक्षण से जुड़े विधेयक को मंजूरी, सीएम सम्राट का दावा‑अनुसमर्थन करने वाला पहला राज्य",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPaVY5THJaeE9nTWR6S0VHYkoxR2kyd1Z6WjQybEVXNnZtM3pDaXNPM2ZYMFpVMjd4blhrY093RHZSZUNMZjk2ZUtWUEc4dnhEbFJncjduR2lER19JUGR2VW9GSEpHV1NTRmhSTWRzMGVSUWxleGNjZG5WN1UyZW5JOEM2NjRGLXlsSHV2LXo0anRkUnBVTkhSUDNSV25vdGdYQTltQnB1WUJxX3F2WXN2TXBUdkd0eGgxVzM4R2pXQk1CMWF3dGpvakI1NHFqZWFo0gHWAUFVX3lxTFBmLVQ2Rk9lMUdidjBKLXI2NHc1RlFINVZqQ1RVYi1hSGRSWnRUZjNWQlFuU3hXeEpWQUIwZTNONnBfdTJXdXptSWZ1TlhaUFhhdTVMc0FvWFpJd29LZWNURXF2dy1Wb0k3QTlaRHlkZFNCSkVlVWVFMDZCT3Q2MHRvS0p5ZDk5MEdzMGNSTHFmVEJrU0JUeVZ6OGhuSVhlT01qV1pTU1lFd21MYnp4MXgwdWgwUnF2MVowTloyQWxZaHQzaVIwMU5CR2F3N1RoVTZZTExLVnc?oc=5",
+        "when": "7 दिसंबर, दोपहर 1:25 बजे"
       },
       {
-        "outlet": "युगवार्ता",
-        "summary": "युगवार्ता ने बताया कि बिहार में भी समान विधेयक ध्वनिमत से पास हुए।",
-        "title": "परिसीमन और महिला आरक्षण से जुड़े तीनों विधेयक बिहार विधानसभा में ध्वनिमत से पारित",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQdHVUb3FUSjdCdWZGMzhrbklXU0hhcC1fZzBMUTZ0bFBxSWlTTkJuYUpQdWdCc1JnaGFhS1R0NXVkNVkzTmdkZGpHWUpxQ3dCOUlUR2hHYzZoUUJpSlhMVmRDUXBkbEk4TGFIamNteFVUdlhxQ2ZIOU9aU3BVbmd0eDVCY25YMGwzMlpZejFRVGltVmZlZzBhZ0J6cVk?oc=5",
-        "when": "7 दिसंबर, दोपहर 3:44 बजे"
-      },
-      {
-        "outlet": "",
+        "outlet": "नवभारत टाइम्स",
         "summary": "",
-        "title": "मध्य प्रदेश विधानसभा में महिला आरक्षण और परिसीमन के समर्थन में संकल्प पारित, कांग्रेस का वॉकआउट",
-        "url": "https://news.google.com/rss/articles/CBMisAhBVV95cUxPbW11MXFuQ0lBWmFNbzFoeWJzTDdOM0xsNEhnVjdwem5UcXU2V1I5LWhqdGZqMmhqWG8xTkUzZ056S2xub0tSU2xWdG1WQkRJUTZidk5tMXV0RlBONkZFYjVWdGFJSEFnZFdwUVJ4U2ZrN3FzVzVMd1RTWlRSM3NoQkc5b2YzU19uX0oxdllFYTBHOGJ1V1dUNGlmeVB4aWw4Y3FtRWJOb3pRdkNxWDlxT3JOM0dpcDQyZk1fNkZocGFqOUxzZUJQS0NpbTVMNU9mM0ViaGw4bm9vdV9BSDJhNHdxZDg3a1dMV0lFNWtxdjFrblRQRkhrQjltTGJfR1ppMzgySHBPRXRHLVVfTVZxdEw5aW5mcmRqRFBSdHp2SE5ZVjRRWUUtbWRpdDFYY1pUUnJucU45ZkVjdzllQS1nWXNfMElJRXFRR2dMOWF4V3JfWlJJMlFRc19TR3VuXy1QeXd2RVM4VnlLOWNwckluSGRkVFBoYmc5dGFQQ0JxTVd2VG1PYzNPS20wZVR6WmIwUE1fSlF4VDZjTFBVMGFkZFZETjVENzBTR00tUExZa1RQcEl5dVJ5OHYwQURfNUhVQW9uRUxOQzZkU2lUbzN1WG1CUHB3MWJLSVFRMzZsc1MyZ2VaTGdpdHY0bFgxa21Xdl8yYS1jZHhoZ1Y5d3pib2draVFWaTRWSVdVWlFXaU9QQktQT3Zfd0VBZlhOaklsOFgwcjJXcENRX0pieDFpRXZTQi0xbHhaVnFFTGFOeTlLR0h0WDM5SjN3UHFqTVZHb3RiaTcwUmx2bkxtQTlQakdSdW9EdXJ4T0h5MnYxNGxqSGVuTk9GTnRXWXVkR21kbzZDZ2RBWWdwVkN2UnpOU3BhS0Jma3VKUHlGZzdGbmZKYTBKUlNIbXFVcmhCUEtaUlBaWlVIbVQxWk92ZFNDdmpGWmpzY2tNUTNEcVZWMzVLU3lDcmtsS1JRZkZiMHQ2THF3U29VUFBIbUtiTXNhMzRtQjRHbXNKWllKMVpqRmk0SXFKeV9RRHd6c1lYNmVFSUpSX3lMT3VEdWlGVzdNRUFGa2RTUU0zc1V4alpzaWtlNXFYcWdjeU9NY3Z2OW5jbFlrUURkdnJTdGhkX0RSeF9ub1lOVnowdlM5bVktNnNJaWdNUGxIRWhadmhMMTBSX0F3R0FuMkRwQmhzdF8wVzVXWmJtcDdpbGxOZXlOQVRYT0xXbGVqby1FbW9HRmY2emljZzI1QVJpTW53MWg4SHVJQnZnYU85Y1Vub29ZSm1hRjlMVjE5dHp5TU43Q3RGaE9MZHVPckczbUdFZGFEZ0RfRDcxS3ZuRVBZbUhIdms0ZUFLclZudWlDTlhhQ1NKYnloSldZVFlnWVpwcmNZNTRWSkVCTXpFYjhodnNxZDJkLVpyWDRLRWVMMTVNNnlr?oc=5",
-        "when": "6 दिसंबर, दोपहर 4:00 बजे"
+        "title": "परिसीमन और महिला आरक्षण बिल पास करने वाला पहला राज्य बना बिहार",
+        "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNSkREak5wTlFZUFN0bjM2em83TWVuYmFwcm1rWmo1NTRNMHNLcm5XRkMwYkRPVk9qN2VCQ091LW8yUGl4eFZmUlRZU1NDTjliRU10amtoRkUzQkpwRkVLZUVLR0lhME04em14eTIxOU11ejd0RC1QNUFKYjN0T2ozdnAwd2xnUkxHQlpVdVc3UEpsX0d4MmZVeFlPU001Q1B3ZzJyaDQ1dFVBNnhUTXJ0SHgzOFBSQUtMUGI1bDlrbG5LQm55VzhYMDBMUmVPLUxIa3dMTkFSdVhYVElyREhEQkYtdHAzMFktUFZEbFRLWkNXNnZpOGx1MTFJZGsyZTDSAYQCQVVfeXFMTjY4NTcwb0JIcUNwczhGSTJWWmtTWktZOEFkcXlnUU9rUDFPSkxwbjZ0N2hEWmUwa3M3VkV1enFPaEpTY0ZEcVlKSWJYMTVUOFExcENKWElRSWFJaVlnWGVoazI2Q3Yzc3ZBOGoyODBVNmx4andlZVpTVnlwdE5yMmVUU3dTZ2RGQXN0aENPNUN4VVhzRzJoTUZSeWZJRlRpa3RNcGZUaUtwSVlfaFRCWEZ4WWJGWUFMRFNYTng5NkRBLTFnYmJzMnMxOFdnUEl4cGd4RFI2aklVZkNvOWFjOWZIb09fbTRFSUVWMEZNSE5FUUtDOXVfVE9MaDR6bDNwN3dwRHQ?oc=5",
+        "when": "7 दिसंबर, दोपहर 12:57 बजे"
       }
     ],
     "started_at": "2026-12-07T21:50:39.939715+00:00",
     "story_id": "514d99a20745",
     "story_started_at": "2026-12-07T21:50:39.939715+00:00",
-    "what_next": "अगले सप्ताह विधानसभा में आरक्षण के कार्यान्वयन पर विस्तृत नियमावली पर चर्चा होगी, जिसकी रिपोर्ट पर नज़र रखनी होगी।",
+    "what_next": "बिहार सरकार के अगले सत्र में इस बिल के कार्यान्वयन पर विस्तृत नियमावली पेश करने की उम्मीद है; साथ ही केंद्र सरकार की 14 राज्यों में समान विधेयकों की मंजूरी पर रिपोर्ट पर नज़र रखनी चाहिए।",
     "words": [
+      "bihar",
+      "rjd",
+      "sabha",
+      "vidhan",
+      "अनुसमर्थन",
       "आरक्षण",
-      "कांग्रेस",
+      "किसने",
+      "क्या",
+      "जरूरी",
       "जुड़े",
-      "झंडी",
-      "तीनों",
-      "ध्वनिमत",
+      "तीसरा",
+      "दावा",
+      "दिन",
+      "देने",
       "परिसीमन",
+      "पहला",
       "पारित",
       "पास",
-      "प्रदेश",
+      "प्रदर्शन",
       "प्रस्ताव",
-      "बार",
+      "बड़ा",
+      "बना",
+      "बिल",
       "बिहार",
-      "मध्य",
-      "मप्र",
+      "मंजूरी",
       "महिला",
-      "महिलाओं",
+      "राज्",
+      "राज्य",
+      "राज्यों",
+      "वाला",
       "विधानसभा",
       "विधेयक",
       "विरोध",
-      "वॉकआउट",
-      "संकल्प",
-      "समर्थन",
-      "सीटें",
-      "हरी"
+      "सकता",
+      "सत्र",
+      "समेत",
+      "सम्राट",
+      "सीएम",
+      "हलचल",
+      "िला",
+      "िसीमन",
+      "िहार"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-07T21:50:39.939715+00:00",
+    "fetched_at": "2026-12-08T02:20:57.751708+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -439,28 +484,69 @@
   "other_stories": [
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि सीबीआई ने 1.80 लाख की घूस के मामले में अरेस्ट किया।",
-      "title": "जयपुर में सीबीआई ने रिश्वतखोर को किया अरेस्ट: 1.80 लाख की घूस लेते पकड़ा, 20 लाख का लोन दिलाने के बदले मांगी थी",
+      "summary": "कोर्ट ने युवक को अवमानना नोटिस भेजा, मेटा‑यूट्यूब को वीडियो हटाने का आदेश।",
+      "title": "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव किया",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNW1hbjdYTG93Y3ZiLThfVUlzVVVac09RUTNOV25FUEd5OHRHem53STJlZDhLc1R0UWh0NUVrOG16NkExWU44bXkyMU5yRlBMZ3NqWDl3ZmdNajVKZlhzajNXRVJnWkVmUUpiWFk0ZGwweVBTQ2dwT3lPSDRUZDF4TzFrUEVqS2VtR1ozaExlOTN5VHZZZExrdTFPenlINWZxVTBRQlRqMlNjYmZSZGhBSzJjLWlvOW9qdm11aGdBbE1oR2xQUmQ5NNIBzgFBVV95cUxPZjhodzhMTzBmcUNjYXRGWDhnTGNZUmFnbW83UFFZTFJiYnlhQy1oTnVrbXk4czhGQXc5VkREYzF6QUN2VXNwR0M2T1hLaXItODhXdjBTRmZWZDI4bXBNRTBpOXludGhJelhERjF0Sk5yS2t6SWVSNGhzdWlwZkVyaHlyYXVqWEluY2VJSjZ3UXUtRkhwczRpekY0YUVpRUFfUURwbGVjaHdoaVlvTGF3V21yM1VNcy02Y3hjcmlJU3JmZ3hRNjBFa1NmU0s2dw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "हिन्दुस्थान समाचार",
+      "summary": "छह घंटे काम और उचित वेतन की मांग के साथ प्रदर्शन।",
+      "title": "योग प्रशिक्षकों ने भाजपा कार्यालय के बाहर प्रदर्शन किया",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTG5hTkliN2xnVmlKWnMyeWZydkt1ZVNUa3R3c0F6eHNjYjViR2VMRjhBWnozb2pZU2pfTGRSXzZBY2J2LWRRX041LU4xV2pVSmc4SzlqSllCMmNSNVVDQy1NaWxoWTBzN3ZvTktQd01hWmxyR0FaakJjS0NGZGxOb3diRjlhUQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "10 दिन से पोर्टल बंद, विकास कार्यों पर असर।",
+      "title": "ई‑प्रोक पोर्टल ठप, नगर निगम‑जेडीए‑पीडब्ल्यूडी के टेंडर अटके",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNT1R2TE8wZkVwUV94aUFVNUs3VVN6M1p0NEVHVmEtY1ZtX3ZUbmVIaWowblRMVjMyeHp1bG5QVG0wRHFPUDgtSkFUUERiNS10SHVfS0E5TlZLQjYxQVJjZHhNbHFGcDJFU3pEUkt1YWNYNnZTZW1wMk9jclRzYXQwX1VWeHRlMWFnemFnWVpmZWlxZFNXbVFzZ0VBYkhyOFhYeWU5Y3NZZU9wSGZkbWNWdUZidlphUDNPSm9lMGpUSm5BQVpuYm9odGpPSTRuRHJNcTFjdFotVmJoRmhPV0NyTFppMzFuVGhpTUtaN1V1ZXprdkRUR3I2b0t5dzQ0cEdyWGdaLVRjY9IBjAJBVV95cUxPVDJ5SHdXRmphN3Y1UElFMVpPajVyRmdDRnBiMTE2WERzQzlVbVk5MkFjakN0UGpoNnk2NWJYNE1ocHNsbDdhX2NYUkZNVjNiTzJmSE1pTnk4Qi1CeFA2b0RNbEVxbjZuOTJpQURVa0ZCWlcwb2tWS2RWV2paY1ZzNk5URHlsN3FKM2xrMTlvOE9DdWFTeHNPaDU2THVPOHdRM1d2QjVXNUxZVFY0RWowRzFGNXdKVjdpZktIOGZ6aTNJc016ZVlDSGd4UzU0NTg5ZGhkMFFpb2R1aU42OXYtd0JodVpWY1JIUHlMNTBSSVZUaWNUZ0NTVXREbjdRbm5ZUUZMZ3hEamdJZVhk?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "20 लाख लोन के बदले घूस लेने का मामला।",
+      "title": "सीबीआई ने 1.80 लाख की घूस लेते हुए रिश्वतखोर को अरेस्ट किया",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR0h0bWE4Z0E0UXBDLUlTYW1zdWs5MFpKSUxSeWRNdzJmbDhoUVM0N0g0dmJNeEJOMmJBY1FiMjM2STE3QlVfUXJKc2JMOFA1ZDNxc0RYRExuWGdWd1hpVGNFbjlKeHVwbnJubTc0azBlZnVmME9DenQwNHdqTTJsQ3lYcGlVT3hQWUFpdi1DbTBGTl9uMi1TOVNoQ3RVSm0yWkU0RDRSLXpNVXQ5TzEyel9oYVhsTmY1RktKVGdtONIBxAFBVV95cUxNc3VRT0oyN1U1LURfNXNjYy1HdWhxUUVaS2RHcUtXYWxYQW1IMTUxN2FkU1lzYTIyVVBMUnZIMUNpWFlaelpZUi1sRkkzRFdCMzRVYkRsUGZlRGRkTXZaaFc5UWZqdzFIcWhBTlFFUjhYTk5QZ0tKZFhKSUVvVjhKcE8wMWFKeU52NWRrd1IzdXM3dVIxaGtkNHo2WEFZS3BiblcxeDRmZzRhQXpSM0xJcWloRGhsU0d1czVPTWdYTG1qV2dO?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
       "summary": "",
-      "title": "दैनिक भास्कर ने बताया कि ठेका मजदूरों ने बोर्ड बनाने की मांग की।",
+      "title": "राजस्थान में ठेका बोर्ड बनाने की मांग",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTGZGVVpnVXkyTE9oNlZGcnV5dVZVcndHek1GNjczdlZNTzhFaXBDbl9QTDFsdFRFSHlwb2xYa2ozWjl2LXlpd3BkZ2toeXRSSEc3ZFlKZ25kUzN6bzV5TE41bHE0NWtiVGxDZ3EzUTh2SDRRYkM1MnFoa0dTQi1ya2VsQkQ1d21WaWM2eF9VRkJSRjlZd3F3QUduc3Y5SVV3TXhWejhpSlZZNmtUc05TcFI5eVl5a1JQWDNPclBvWXNQTjgwVzA4SGV3ckR1NVNtcGRJ0gHYAUFVX3lxTE5vankwcmlxM0V5UWY0aWFKaURJQUo2bTBXRnlEVVR5MnRVRlQ3Q2NKY09VLUd1bzlfUWVJNnZZZUlET2djOThQRm1DV2JLeU0wN0IyNVg0Ump2OXh0b3BrRmxDVVNpeGVwTl9Ud0hkRmlHbzJ1bU9CVVJyMWUtY0t0T1ZITUl5WmM4Z3FBM1hfRmhSLUw3eWUteHcySEdrNXBqLXZNbEsyYlRLclRHQWp2TGRLbkpzQnY1cTM4al9uZjNHQ0Z2TEVlZjEzeDluV1BXYTVmVTJyYQ?oc=5",
       "when": ""
     },
     {
-      "outlet": "युगवार्ता",
-      "summary": "युगवार्ता ने रिपोर्ट किया कि ईडी ने सांसद को गिरफ्तार किया।",
-      "title": "आर्थिक अनियमितता मामला: पूछताछ में बयानों में विसंगति के बाद सांसद नदीमुल हक को ईडी ने किया गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZmRmY2tBWWtvZTg4ckVpQUZDVlBFeHZMdXBGeWt6RWRubWs4MldDWC1oUGRSa0tpaWFycGNJVlg4WFZqU2RjTVlHcHJWS2RvVXFGUENscXh0eEV6T1J4WWtSUjFSVW4xdnpmQVAyYmstQW4xUmt6MDdJRXlNRzJxU2VR?oc=5",
+      "outlet": "दैनिक भास्कर",
+      "summary": "पानी की कमी के विरोध में नहाने का प्रदर्शन।",
+      "title": "पेयजल सप्लाई ठप होने पर हाईवे पर नहाकर प्रदर्शन",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNdV9TNkNwVXhRbmI2dEtzLXBGaXZiZ256N2FRRklfbjg2ME1YOVdXelBtTnhJbEJWclgtc2lxUGtLeG1hYTQ2UWtUcXJGTTJsMHJfbXExWlY0TXJGZGNXb1F2aW9ra1BPQVFON19wNkllakNwWEQ1WUpSZXFnbzlMZ3FUSjZHUWhhMVdTaWNYZTlkancwR1dwbzJBeEVaTG0wZFk4UGh4MmdJbnotdXRNeFVpM2czN2lpWWxyR2Y3VUxvUTVOeEp0MDlQdzVGX0NIaldLMWNDbmhBSWVuRU1oem5UM0NOWVZ0OTdlRDlfMllVTFU2VjFDaG9MckR2c0HSAYQCQVVfeXFMTnlqbHFEYlloNnpHLUQzRWpPTlUzRzVwNEhoQlE4aVVudzhEQUFmY2xFX1Faa1hvWjBZMURhU0JhejM5MzZhZzkxVjVneVR1REhSTDhUb291NDRZNFpsdFFUVjk0ck9EZHVyZlVaUkk4cUR4Vk80aG41bWFnbm1qeUZLbjZYTGFHVUdkcjVpdDBCWUVLVWxCc3BqbFEwWkRSNUZYak90V0VoNXlkMHdrSVdLaEE1Y3F4cmlsVkg2enlsZ3htTVV0WWRwcGIyZGVwU0h4TExMX0ZCdmg4RHZJMmRfVTcxSWRIRHRYS3RNYk9MWUI3azZDMUtGa1BUWFZKWHllVWw?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-08T02:20:57.751708+00:00",
+      "calls": 3,
+      "lead": "बिहार विधानसभा ने महिला आरक्षण‑परिसीमन बिल पारित कर पहला राज्य बना, विरोध में प्रदर्शन…",
+      "lead_id": "e7c5ee647073",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [],
+      "seconds": 95,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 4.5,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "विधानसभा सत्र : परिसीमन-महिला आरक्षण बिल पास करने वाला राजस्थान बन सकता है तीसरा राज्य"
+      ]
+    },
     {
       "at": "2026-12-07T23:17:08.309162+00:00",
       "calls": 4,
@@ -1619,32 +1705,6 @@
       "tried": [
         "बालोतरा में खूनी वारदात: धारदार हथियार से हमला कर बुजुर्ग को उतारा मौत के घाट, एक संदिग्ध…"
       ]
-    },
-    {
-      "at": "2026-11-29T09:24:17.318575+00:00",
-      "calls": 4,
-      "lead": "खोह नागोरियान थाने में अर्धनग्न बंदी पर कांग्रेस विधायक ने पुलिस को जवाबदेही की मांग की",
-      "lead_id": "70c12a6993d1",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “खोह नागोरियान थाने में आरोपियों को अर्धनग्न अवस्था में लॉकअप में रखने के बाद कांग्रेस विधायक ने थाने के बाहर प्रदर्शन…”",
-          "sentence": "खोह नागोरियान थाने में आरोपियों को अर्धनग्न अवस्था में लॉकअप में रखने के बाद कांग्रेस विधायक ने थाने के बाहर प्रदर्शन किया, परिजनों ने घेराव किया और पूर्व मंत्री राजेंद्र गुढ़ा धरने पर बैठे।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 164,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 14.5,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "जयपुर: कड़ाके की सर्दी में पुलिस द्वारा आरोपियों के कपड़े उतरवाने का आरोप, कांग्रेस…"
-      ]
     }
   ],
   "schema": 1,
@@ -1654,6 +1714,7 @@
     "0060e3612e8d": "2026-12-06T17:04:49.452906+00:00",
     "0074af6355ad": "2026-12-06T13:02:53.491124+00:00",
     "0082b82ddc46": "2026-12-05T09:00:05.299723+00:00",
+    "008da19850af": "2026-12-08T02:20:57.751708+00:00",
     "00abf9dc9879": "2026-12-03T11:26:07.029415+00:00",
     "00e04fbbd85b": "2026-12-04T18:00:51.726192+00:00",
     "00eabdb46da6": "2026-12-04T09:10:28.336926+00:00",
@@ -1767,7 +1828,6 @@
     "07197d2d7b5e": "2026-12-03T11:26:07.029415+00:00",
     "07392ade6988": "2026-12-04T09:10:28.336926+00:00",
     "075e45bf4637": "2026-12-04T18:00:51.726192+00:00",
-    "0788d9d25d5f": "2026-11-30T23:40:16.409123+00:00",
     "07b6090b291b": "2026-12-05T09:00:05.299723+00:00",
     "07ca9544c2d7": "2026-12-02T11:17:47.543518+00:00",
     "07ec53f00205": "2026-12-04T09:18:21.302046+00:00",
@@ -1776,6 +1836,7 @@
     "08231fa9249a": "2026-12-06T17:04:49.452906+00:00",
     "082f80507e4b": "2026-12-01T10:48:26.723768+00:00",
     "0843286272c1": "2026-12-07T08:00:04.221701+00:00",
+    "084a51a137d1": "2026-12-08T02:20:57.751708+00:00",
     "08508716c5ba": "2026-12-05T17:56:39.805773+00:00",
     "087d83ab5e17": "2026-12-02T11:17:47.543518+00:00",
     "0882e17eba03": "2026-12-07T08:00:04.221701+00:00",
@@ -1824,6 +1885,7 @@
     "0b766b9a283e": "2026-12-03T11:26:07.029415+00:00",
     "0b7dcc40692c": "2026-12-01T10:48:26.723768+00:00",
     "0b8c76dfe77c": "2026-12-07T16:21:01.839662+00:00",
+    "0b9085a2396c": "2026-12-08T02:20:57.751708+00:00",
     "0bd49d949674": "2026-12-02T08:55:12.691600+00:00",
     "0bec27e21896": "2026-12-05T09:00:05.299723+00:00",
     "0bfd5774ebf6": "2026-12-06T09:27:56.283062+00:00",
@@ -1893,7 +1955,6 @@
     "10ecdb814889": "2026-12-07T16:21:01.839662+00:00",
     "10f925f7c2f8": "2026-12-03T11:26:07.029415+00:00",
     "10fe870c3b61": "2026-12-02T11:17:47.543518+00:00",
-    "1121987f4d24": "2026-11-30T23:40:16.409123+00:00",
     "114624f42a60": "2026-12-07T16:21:01.839662+00:00",
     "114a3ef2dfdb": "2026-12-01T12:13:15.821723+00:00",
     "114bb55aec37": "2026-12-06T09:27:56.283062+00:00",
@@ -1947,7 +2008,6 @@
     "154870fc66cd": "2026-12-01T10:48:26.723768+00:00",
     "154b84e61444": "2026-12-05T09:46:03.893338+00:00",
     "1553627206eb": "2026-12-03T11:26:07.029415+00:00",
-    "1557c47232dd": "2026-11-30T23:40:16.409123+00:00",
     "15620f1c8142": "2026-12-06T06:54:01.223083+00:00",
     "15640da17cca": "2026-12-07T21:50:39.939715+00:00",
     "156a3f8cc6f7": "2026-12-04T09:18:21.302046+00:00",
@@ -1957,7 +2017,6 @@
     "15ba5eb52041": "2026-12-01T10:48:26.723768+00:00",
     "15c947f12d68": "2026-12-05T17:56:39.805773+00:00",
     "15e2b0c62059": "2026-12-05T09:00:05.299723+00:00",
-    "160f4446de71": "2026-11-30T23:40:16.409123+00:00",
     "1625d53198e5": "2026-12-02T08:55:12.691600+00:00",
     "163196f3b4cb": "2026-12-06T17:04:49.452906+00:00",
     "1634af716a71": "2026-12-01T10:48:26.723768+00:00",
@@ -2083,7 +2142,6 @@
     "1f11b1f7b4d9": "2026-12-07T08:00:04.221701+00:00",
     "1f68c7a44197": "2026-12-07T16:21:01.839662+00:00",
     "1f72156a7ede": "2026-12-03T11:26:07.029415+00:00",
-    "1f80ef765d91": "2026-11-30T23:40:16.409123+00:00",
     "1fa73304d451": "2026-12-04T09:10:28.336926+00:00",
     "1fafada8fdbf": "2026-12-05T17:56:39.805773+00:00",
     "1fb43d45ed4a": "2026-12-01T10:48:26.723768+00:00",
@@ -2093,7 +2151,6 @@
     "1fedfade49aa": "2026-12-04T18:00:51.726192+00:00",
     "200eaca99e38": "2026-12-01T12:13:15.821723+00:00",
     "200fe9d1d98d": "2026-12-07T13:25:31.684641+00:00",
-    "201c44cf04ac": "2026-11-30T23:40:16.409123+00:00",
     "20251b7dc150": "2026-12-01T12:13:15.821723+00:00",
     "20325dd25556": "2026-12-02T08:55:12.691600+00:00",
     "2034ec215933": "2026-12-06T09:27:56.283062+00:00",
@@ -2202,6 +2259,7 @@
     "260993aecea8": "2026-12-03T13:49:29.883449+00:00",
     "2620927cf3c5": "2026-12-01T12:13:15.821723+00:00",
     "2660bd06c139": "2026-12-02T08:55:12.691600+00:00",
+    "2671ea97b610": "2026-12-08T02:20:57.751708+00:00",
     "2675cebd256c": "2026-12-04T18:00:51.726192+00:00",
     "268766f4ab9e": "2026-12-02T11:17:47.543518+00:00",
     "26c94dce12ca": "2026-12-06T01:14:08.642666+00:00",
@@ -2231,6 +2289,7 @@
     "281740bbc1d0": "2026-12-03T11:26:07.029415+00:00",
     "28472958c615": "2026-12-02T08:55:12.691600+00:00",
     "2857db0c7d43": "2026-12-05T09:00:05.299723+00:00",
+    "28a836241f64": "2026-12-08T02:20:57.751708+00:00",
     "28b6b8d4c7f4": "2026-12-02T11:17:47.543518+00:00",
     "28bfafe4ab29": "2026-12-02T08:55:12.691600+00:00",
     "28c4db87a949": "2026-12-01T12:13:15.821723+00:00",
@@ -2250,6 +2309,7 @@
     "2979526b9696": "2026-12-06T09:27:56.283062+00:00",
     "297d6612939a": "2026-12-04T18:00:51.726192+00:00",
     "29a28d27555f": "2026-12-03T11:26:07.029415+00:00",
+    "29ae41195b6e": "2026-12-08T02:20:57.751708+00:00",
     "29b5c74ee105": "2026-12-02T08:55:12.691600+00:00",
     "29bc0fde2ed1": "2026-12-03T11:26:07.029415+00:00",
     "29be8e35f2ec": "2026-12-06T17:04:49.452906+00:00",
@@ -2278,12 +2338,12 @@
     "2ad32b2a5fe9": "2026-12-05T17:56:39.805773+00:00",
     "2ad73b6edb88": "2026-12-04T18:00:51.726192+00:00",
     "2adac6bd1795": "2026-12-04T09:18:21.302046+00:00",
-    "2ae767a0919c": "2026-11-30T23:40:16.409123+00:00",
     "2af2b68aba8f": "2026-12-02T08:55:12.691600+00:00",
     "2afefb043395": "2026-12-04T09:18:21.302046+00:00",
     "2b2f55f76f03": "2026-12-06T06:54:01.223083+00:00",
     "2b46f70927d3": "2026-12-06T06:54:01.223083+00:00",
     "2b7007edb6f0": "2026-12-06T17:04:49.452906+00:00",
+    "2b9ccd1a5930": "2026-12-08T02:20:57.751708+00:00",
     "2ba3594de660": "2026-12-03T11:26:07.029415+00:00",
     "2ba705701202": "2026-12-06T01:14:08.642666+00:00",
     "2bad54452078": "2026-12-05T17:56:39.805773+00:00",
@@ -2409,7 +2469,6 @@
     "34945a80ac25": "2026-12-07T10:35:35.429462+00:00",
     "34a3a24a00be": "2026-12-05T17:56:39.805773+00:00",
     "34a9933c0aca": "2026-12-07T13:25:31.684641+00:00",
-    "34b02db0a48b": "2026-11-30T23:40:16.409123+00:00",
     "34e09b411266": "2026-12-03T11:26:07.029415+00:00",
     "34e37ac39e24": "2026-12-04T09:10:28.336926+00:00",
     "34ee311e0655": "2026-12-03T13:49:29.883449+00:00",
@@ -2462,6 +2521,7 @@
     "390c4f9c19d2": "2026-12-07T23:17:08.309162+00:00",
     "39152347787e": "2026-12-04T09:10:28.336926+00:00",
     "391ef93bc7e1": "2026-12-05T19:49:00.796858+00:00",
+    "3929b871fe66": "2026-12-08T02:20:57.751708+00:00",
     "395b2c9d878d": "2026-12-02T08:55:12.691600+00:00",
     "396e59a87ce0": "2026-12-01T10:48:26.723768+00:00",
     "397a7cf1225b": "2026-12-06T06:54:01.223083+00:00",
@@ -2678,6 +2738,7 @@
     "47ecd70583bf": "2026-12-02T08:55:12.691600+00:00",
     "47effb8026a4": "2026-12-02T08:55:12.691600+00:00",
     "4815d4bdf851": "2026-12-04T09:18:21.302046+00:00",
+    "481cdb85eae8": "2026-12-08T02:20:57.751708+00:00",
     "483ddd1c7e08": "2026-12-07T08:00:04.221701+00:00",
     "485ed18b5108": "2026-12-02T08:55:12.691600+00:00",
     "4865f40b00fd": "2026-12-03T11:26:07.029415+00:00",
@@ -2716,6 +2777,7 @@
     "4a1cbf23b7e3": "2026-12-03T11:26:07.029415+00:00",
     "4a56369648c6": "2026-12-01T10:48:26.723768+00:00",
     "4a6362d0940f": "2026-12-02T08:55:12.691600+00:00",
+    "4a83164443fa": "2026-12-08T02:20:57.751708+00:00",
     "4a9d83fe851a": "2026-12-06T09:27:56.283062+00:00",
     "4aade84b8358": "2026-12-04T18:21:34.047882+00:00",
     "4ad22e594281": "2026-12-01T10:48:26.723768+00:00",
@@ -2787,6 +2849,7 @@
     "50e55c4d3536": "2026-12-04T09:10:28.336926+00:00",
     "50e59e7dddc7": "2026-12-06T13:02:53.491124+00:00",
     "50ea0da9564c": "2026-12-03T11:26:07.029415+00:00",
+    "51045bae842b": "2026-12-08T02:20:57.751708+00:00",
     "5117d804fe66": "2026-12-05T18:57:39.745236+00:00",
     "511da501a061": "2026-12-03T11:26:07.029415+00:00",
     "512dec7f9240": "2026-12-07T08:00:04.221701+00:00",
@@ -2794,6 +2857,7 @@
     "513632806225": "2026-12-03T11:26:07.029415+00:00",
     "513691571f6d": "2026-12-06T17:04:49.452906+00:00",
     "517ae922e3b3": "2026-12-03T16:49:00.168939+00:00",
+    "51831b464e0d": "2026-12-08T02:20:57.751708+00:00",
     "51bc9a2ca2d8": "2026-12-06T09:27:56.283062+00:00",
     "51cdf039842e": "2026-12-04T09:10:28.336926+00:00",
     "51e2b12bb5e0": "2026-12-07T23:17:08.309162+00:00",
@@ -2806,6 +2870,7 @@
     "524977e33783": "2026-12-07T10:35:35.429462+00:00",
     "524e93f1f737": "2026-12-04T18:00:51.726192+00:00",
     "5256a023f493": "2026-12-05T17:56:39.805773+00:00",
+    "528cc3de03cd": "2026-12-08T02:20:57.751708+00:00",
     "529d85208b1e": "2026-12-03T13:49:29.883449+00:00",
     "52a2bf54bb5f": "2026-12-03T11:26:07.029415+00:00",
     "52ac64c46448": "2026-12-05T17:56:39.805773+00:00",
@@ -2916,7 +2981,6 @@
     "5a1ddd2c5da3": "2026-12-07T13:25:31.684641+00:00",
     "5a241054b1a3": "2026-12-06T13:02:53.491124+00:00",
     "5a30c2d6cc36": "2026-12-06T13:02:53.491124+00:00",
-    "5a42f7d8439f": "2026-11-30T23:40:16.409123+00:00",
     "5a455e8af570": "2026-12-03T11:26:07.029415+00:00",
     "5a5c153a04db": "2026-12-07T08:57:23.577703+00:00",
     "5a66a93b0dc1": "2026-12-02T08:55:12.691600+00:00",
@@ -2976,7 +3040,6 @@
     "5d101ca4a349": "2026-12-06T17:04:49.452906+00:00",
     "5d2ed3538333": "2026-12-07T13:25:31.684641+00:00",
     "5d4b60e51ab6": "2026-12-01T10:48:26.723768+00:00",
-    "5d9020b3e6cd": "2026-11-30T23:40:16.409123+00:00",
     "5d9143e35fa2": "2026-12-04T09:18:21.302046+00:00",
     "5dad4a019069": "2026-12-05T00:55:35.766722+00:00",
     "5daecccc5049": "2026-12-07T16:21:01.839662+00:00",
@@ -3068,6 +3131,7 @@
     "65407c18dff1": "2026-12-04T18:00:51.726192+00:00",
     "654213bee877": "2026-12-01T12:13:15.821723+00:00",
     "65423aeca07c": "2026-12-05T01:21:48.550165+00:00",
+    "6566a324ef20": "2026-12-08T02:20:57.751708+00:00",
     "65884c69455c": "2026-12-02T08:55:12.691600+00:00",
     "6589a936723b": "2026-12-02T08:55:12.691600+00:00",
     "658c5c6bc678": "2026-12-05T09:00:05.299723+00:00",
@@ -3145,6 +3209,7 @@
     "6a3849f5bd89": "2026-12-06T06:54:01.223083+00:00",
     "6a3e938f819b": "2026-12-04T18:00:51.726192+00:00",
     "6a6f2a761f95": "2026-12-05T17:56:39.805773+00:00",
+    "6a8683a38c36": "2026-12-08T02:20:57.751708+00:00",
     "6a9520070ae7": "2026-12-01T10:48:26.723768+00:00",
     "6aa76f3444b3": "2026-12-07T21:50:39.939715+00:00",
     "6aca29bf342b": "2026-12-02T08:55:12.691600+00:00",
@@ -3194,7 +3259,6 @@
     "6d84c894e93e": "2026-12-06T23:20:06.936405+00:00",
     "6d92b64196ea": "2026-12-04T18:21:34.047882+00:00",
     "6daadadd0a06": "2026-12-06T17:04:49.452906+00:00",
-    "6dd1925a2c54": "2026-11-30T23:40:16.409123+00:00",
     "6df12e20ba1a": "2026-12-02T11:17:47.543518+00:00",
     "6e006e2830e9": "2026-12-07T13:25:31.684641+00:00",
     "6e040bb7c1b3": "2026-12-05T09:00:05.299723+00:00",
@@ -3229,6 +3293,7 @@
     "70a3c23f9777": "2026-12-03T16:49:00.168939+00:00",
     "70a6c3f21d03": "2026-12-01T10:48:26.723768+00:00",
     "70acf7a7e69f": "2026-12-06T06:54:01.223083+00:00",
+    "70cb6ad21e50": "2026-12-08T02:20:57.751708+00:00",
     "70cbdc9d1af7": "2026-12-03T11:26:07.029415+00:00",
     "70ccade052a5": "2026-12-01T10:48:26.723768+00:00",
     "70d27608baa8": "2026-12-02T08:55:12.691600+00:00",
@@ -3267,6 +3332,7 @@
     "737889ccc8d7": "2026-12-03T11:26:07.029415+00:00",
     "7387ac6cad28": "2026-12-07T21:50:39.939715+00:00",
     "73a84d0bd9f4": "2026-12-06T06:54:01.223083+00:00",
+    "73abe15f15d7": "2026-12-08T02:20:57.751708+00:00",
     "73b19c02ae72": "2026-12-04T09:10:28.336926+00:00",
     "73c76b5e6bc8": "2026-12-07T16:21:01.839662+00:00",
     "73d0a16327e2": "2026-12-06T09:27:56.283062+00:00",
@@ -3299,6 +3365,7 @@
     "75b646a170ba": "2026-12-07T08:00:04.221701+00:00",
     "75bc73c28ee2": "2026-12-02T08:55:12.691600+00:00",
     "75ca3736931d": "2026-12-03T11:26:07.029415+00:00",
+    "7601eb2c955f": "2026-12-08T02:20:57.751708+00:00",
     "761c2a676710": "2026-12-05T09:00:05.299723+00:00",
     "761fe7121544": "2026-12-03T13:49:29.883449+00:00",
     "7635541ac0f7": "2026-12-07T16:21:01.839662+00:00",
@@ -3309,6 +3376,7 @@
     "76748ac5dce2": "2026-12-06T13:02:53.491124+00:00",
     "7694e7a98dcc": "2026-12-05T17:56:39.805773+00:00",
     "769c0c346ac2": "2026-12-01T10:48:26.723768+00:00",
+    "76a3eecfc845": "2026-12-08T02:20:57.751708+00:00",
     "76da304b8998": "2026-12-07T13:25:31.684641+00:00",
     "76e2f03327b5": "2026-12-05T17:56:39.805773+00:00",
     "76e94f88cf94": "2026-12-07T08:00:04.221701+00:00",
@@ -3327,6 +3395,7 @@
     "77dbfac4e42b": "2026-12-07T08:00:04.221701+00:00",
     "77ddad28873c": "2026-12-06T06:54:01.223083+00:00",
     "77e1d0102d2d": "2026-12-07T08:00:04.221701+00:00",
+    "77e3bd0d0a2c": "2026-12-08T02:20:57.751708+00:00",
     "77ffcc66708d": "2026-12-05T17:56:39.805773+00:00",
     "780627942669": "2026-12-03T11:26:07.029415+00:00",
     "78067e683daa": "2026-12-05T00:55:35.766722+00:00",
@@ -3387,6 +3456,7 @@
     "7c65b133eea5": "2026-12-02T08:55:12.691600+00:00",
     "7c668da453ae": "2026-12-07T08:00:04.221701+00:00",
     "7c6bff3b08cb": "2026-12-06T13:02:53.491124+00:00",
+    "7c7e1a2b8df1": "2026-12-08T02:20:57.751708+00:00",
     "7c89b0bdf5bf": "2026-12-03T11:26:07.029415+00:00",
     "7ca8b9b80075": "2026-12-01T12:13:15.821723+00:00",
     "7caeaaaa26e6": "2026-12-02T11:17:47.543518+00:00",
@@ -3502,6 +3572,7 @@
     "83d3b12eceea": "2026-12-03T11:26:07.029415+00:00",
     "83e6dada4419": "2026-12-04T18:00:51.726192+00:00",
     "83e7bf87fd3a": "2026-12-01T10:48:26.723768+00:00",
+    "8418ee474f38": "2026-12-08T02:20:57.751708+00:00",
     "842a4d641a2d": "2026-12-07T10:35:35.429462+00:00",
     "842acafb6340": "2026-12-07T13:25:31.684641+00:00",
     "843b29f36d2b": "2026-12-07T08:00:04.221701+00:00",
@@ -3514,7 +3585,6 @@
     "849b0406d05b": "2026-12-01T12:13:15.821723+00:00",
     "84bd62970964": "2026-12-03T11:26:07.029415+00:00",
     "84c0839af90d": "2026-12-07T13:25:31.684641+00:00",
-    "84dc4880bbe3": "2026-11-30T23:40:16.409123+00:00",
     "84ec421e6697": "2026-12-03T11:26:07.029415+00:00",
     "85013dfdaa25": "2026-12-06T06:54:01.223083+00:00",
     "85042e61de12": "2026-12-06T00:00:32.113778+00:00",
@@ -3536,6 +3606,7 @@
     "85f0b3a424a8": "2026-12-07T10:35:35.429462+00:00",
     "860865a4811f": "2026-12-01T10:48:26.723768+00:00",
     "86114476ff50": "2026-12-07T21:50:39.939715+00:00",
+    "861d82fbc278": "2026-12-08T02:20:57.751708+00:00",
     "863395f32210": "2026-12-07T10:35:35.429462+00:00",
     "8634d499d2fc": "2026-12-03T11:26:07.029415+00:00",
     "8644eba5f9d1": "2026-12-05T17:56:39.805773+00:00",
@@ -3599,6 +3670,7 @@
     "8a3b811972d5": "2026-12-03T11:26:07.029415+00:00",
     "8a599fbfa7fb": "2026-12-02T11:17:47.543518+00:00",
     "8a631606ad2e": "2026-12-04T18:00:51.726192+00:00",
+    "8a83cadaab91": "2026-12-08T02:20:57.751708+00:00",
     "8aade54f5f97": "2026-12-04T18:00:51.726192+00:00",
     "8aae8ac0b397": "2026-12-01T10:48:26.723768+00:00",
     "8ab033105825": "2026-12-05T09:00:05.299723+00:00",
@@ -3674,6 +3746,7 @@
     "901d349503c6": "2026-12-07T08:00:04.221701+00:00",
     "9030320791be": "2026-12-07T08:00:04.221701+00:00",
     "905919c8ca2c": "2026-12-05T19:10:48.892678+00:00",
+    "905c3e145571": "2026-12-08T02:20:57.751708+00:00",
     "9066cb464522": "2026-12-07T08:00:04.221701+00:00",
     "906b955488bd": "2026-12-03T11:26:07.029415+00:00",
     "907a3d4d2739": "2026-12-07T16:21:01.839662+00:00",
@@ -3710,6 +3783,7 @@
     "9271decb9bb1": "2026-12-07T13:25:31.684641+00:00",
     "9286f5bbc48a": "2026-12-03T11:26:07.029415+00:00",
     "9296881ca8bb": "2026-12-07T13:25:31.684641+00:00",
+    "92a11c8a8685": "2026-12-08T02:20:57.751708+00:00",
     "92ebcb66cdb6": "2026-12-03T11:26:07.029415+00:00",
     "92f03ae3e53a": "2026-12-07T10:35:35.429462+00:00",
     "92f7cbae7b5a": "2026-12-07T21:50:39.939715+00:00",
@@ -3745,6 +3819,7 @@
     "955e5a3c9668": "2026-12-07T10:35:35.429462+00:00",
     "95aa9df05625": "2026-12-06T06:54:01.223083+00:00",
     "95b9b71cf8d2": "2026-12-03T16:49:00.168939+00:00",
+    "95cd05d47491": "2026-12-08T02:20:57.751708+00:00",
     "95dfecd692b6": "2026-12-04T09:18:21.302046+00:00",
     "95e2abe762c3": "2026-12-07T21:50:39.939715+00:00",
     "95f869d3949e": "2026-12-07T16:21:01.839662+00:00",
@@ -3881,6 +3956,7 @@
     "9f0cb4da1610": "2026-12-06T07:25:57.565508+00:00",
     "9f17478f3774": "2026-12-06T06:54:01.223083+00:00",
     "9f23525e370b": "2026-12-05T00:55:35.766722+00:00",
+    "9f24b8d29d65": "2026-12-08T02:20:57.751708+00:00",
     "9f47ba2682be": "2026-12-07T08:00:04.221701+00:00",
     "9f5354531c63": "2026-12-07T16:21:01.839662+00:00",
     "9f6f57ee20b0": "2026-12-02T08:55:12.691600+00:00",
@@ -4030,6 +4106,7 @@
     "aa8318add758": "2026-12-07T21:50:39.939715+00:00",
     "aa8b185cb91d": "2026-12-03T11:26:07.029415+00:00",
     "aa9669b88705": "2026-12-03T11:26:07.029415+00:00",
+    "aa9db5d5e3bc": "2026-12-08T02:20:57.751708+00:00",
     "aacdce650195": "2026-12-04T09:10:28.336926+00:00",
     "aaf7f269b904": "2026-12-07T08:00:04.221701+00:00",
     "ab20c3aee86c": "2026-12-07T21:50:39.939715+00:00",
@@ -4075,6 +4152,7 @@
     "ae0e31a8648d": "2026-12-05T09:00:05.299723+00:00",
     "ae2260cf0e7a": "2026-12-02T08:55:12.691600+00:00",
     "ae2442d966a7": "2026-12-03T13:49:29.883449+00:00",
+    "ae44c2cfd051": "2026-12-08T02:20:57.751708+00:00",
     "ae54bdefbfb9": "2026-12-05T09:00:05.299723+00:00",
     "ae71c056def9": "2026-12-04T09:10:28.336926+00:00",
     "ae71c6b76553": "2026-12-03T11:26:07.029415+00:00",
@@ -4150,6 +4228,7 @@
     "b4705168953c": "2026-12-06T17:04:49.452906+00:00",
     "b49d458bf114": "2026-12-04T18:00:51.726192+00:00",
     "b4eb132bf5a9": "2026-12-01T10:48:26.723768+00:00",
+    "b503c5ee1258": "2026-12-08T02:20:57.751708+00:00",
     "b5164e0997e7": "2026-12-04T09:10:28.336926+00:00",
     "b554dc4055cc": "2026-12-06T09:27:56.283062+00:00",
     "b5638ce1e90d": "2026-12-04T09:10:28.336926+00:00",
@@ -4163,6 +4242,7 @@
     "b5ee57b84184": "2026-12-05T17:56:39.805773+00:00",
     "b5f18f88c855": "2026-12-03T16:49:00.168939+00:00",
     "b5fb670a996c": "2026-12-05T09:00:05.299723+00:00",
+    "b60416fa0c16": "2026-12-08T02:20:57.751708+00:00",
     "b60fe4b3b0a4": "2026-12-02T08:55:12.691600+00:00",
     "b612271732ba": "2026-12-04T09:10:28.336926+00:00",
     "b61932a2e703": "2026-12-02T08:55:12.691600+00:00",
@@ -4178,6 +4258,7 @@
     "b6acb5107962": "2026-12-06T09:27:56.283062+00:00",
     "b6bd3c2dc00c": "2026-12-03T13:49:29.883449+00:00",
     "b6c18e05d840": "2026-12-02T08:55:12.691600+00:00",
+    "b6db0e4d1661": "2026-12-08T02:20:57.751708+00:00",
     "b6e1726e726f": "2026-12-05T00:55:35.766722+00:00",
     "b73b44d71a40": "2026-12-05T09:00:05.299723+00:00",
     "b73f30f4e8f5": "2026-12-07T13:25:31.684641+00:00",
@@ -4265,6 +4346,7 @@
     "bd730a9b20ab": "2026-12-03T11:26:07.029415+00:00",
     "bd782c09941f": "2026-12-05T00:55:35.766722+00:00",
     "bdb4c2596c7c": "2026-12-04T18:00:51.726192+00:00",
+    "bdbbd89d699c": "2026-12-08T02:20:57.751708+00:00",
     "bdd4d82e7d6b": "2026-12-04T09:10:28.336926+00:00",
     "bde5366745d5": "2026-12-07T21:50:39.939715+00:00",
     "bdea3198a683": "2026-12-01T10:48:26.723768+00:00",
@@ -4419,6 +4501,7 @@
     "c85ac35332b2": "2026-12-04T18:00:51.726192+00:00",
     "c85e52e44226": "2026-12-07T13:25:31.684641+00:00",
     "c86a3b642e85": "2026-12-04T18:00:51.726192+00:00",
+    "c870ba607765": "2026-12-08T02:20:57.751708+00:00",
     "c89e86763af1": "2026-12-03T11:26:07.029415+00:00",
     "c8a601b2ce2f": "2026-12-01T10:48:26.723768+00:00",
     "c8a85d2612b1": "2026-12-07T16:21:01.839662+00:00",
@@ -4559,6 +4642,7 @@
     "d1c7539aab8f": "2026-12-01T12:13:15.821723+00:00",
     "d1d9954e6168": "2026-12-05T00:55:35.766722+00:00",
     "d1da95b618e1": "2026-12-02T11:17:47.543518+00:00",
+    "d1f976b90fa0": "2026-12-08T02:20:57.751708+00:00",
     "d229923e5307": "2026-12-06T17:04:49.452906+00:00",
     "d2364b02c412": "2026-12-06T13:02:53.491124+00:00",
     "d241122f1c73": "2026-12-02T08:55:12.691600+00:00",
@@ -4594,7 +4678,6 @@
     "d470b1c2575a": "2026-12-06T06:54:01.223083+00:00",
     "d475884b6cd1": "2026-12-01T10:48:26.723768+00:00",
     "d49a378899ab": "2026-12-07T08:00:04.221701+00:00",
-    "d4a3f841cfd5": "2026-11-30T23:40:16.409123+00:00",
     "d4aa96a9b40f": "2026-12-01T10:48:26.723768+00:00",
     "d4acbc9305f1": "2026-12-07T10:35:35.429462+00:00",
     "d4d024c4d4fd": "2026-12-05T19:49:00.796858+00:00",
@@ -4660,6 +4743,7 @@
     "d8e29019f665": "2026-12-06T13:02:53.491124+00:00",
     "d8e3476f72db": "2026-12-05T09:00:05.299723+00:00",
     "d8fe4eff5cd0": "2026-12-07T08:00:04.221701+00:00",
+    "d90e63731ac8": "2026-12-08T02:20:57.751708+00:00",
     "d9364177f642": "2026-12-01T10:48:26.723768+00:00",
     "d963963b286f": "2026-12-06T06:54:01.223083+00:00",
     "d96edd3f3a17": "2026-12-07T08:00:04.221701+00:00",
@@ -4755,6 +4839,7 @@
     "dfa310d61636": "2026-12-03T11:26:07.029415+00:00",
     "dfb925dee1f8": "2026-12-03T11:26:07.029415+00:00",
     "dfbabb5b7f90": "2026-12-03T16:49:00.168939+00:00",
+    "dfbc4ffa1834": "2026-12-08T02:20:57.751708+00:00",
     "dfe00e19ff2e": "2026-12-05T09:46:03.893338+00:00",
     "e01eb986f48f": "2026-12-05T00:55:35.766722+00:00",
     "e0221219f3ec": "2026-12-02T08:55:12.691600+00:00",
@@ -4855,7 +4940,6 @@
     "e706a5615ea0": "2026-12-02T08:55:12.691600+00:00",
     "e71b84e4a160": "2026-12-05T09:46:03.893338+00:00",
     "e71ba458e1d9": "2026-12-07T21:50:39.939715+00:00",
-    "e71cb6fda6a7": "2026-11-30T23:40:16.409123+00:00",
     "e7426f2e75c1": "2026-12-01T12:13:15.821723+00:00",
     "e755417f15ee": "2026-12-04T18:00:51.726192+00:00",
     "e78561290b54": "2026-12-06T23:20:06.936405+00:00",
@@ -4950,6 +5034,7 @@
     "ed70c0e5df17": "2026-12-07T00:38:48.384888+00:00",
     "ed798b61e44d": "2026-12-02T11:17:47.543518+00:00",
     "ed86e28e7a5b": "2026-12-05T09:00:05.299723+00:00",
+    "ed9a68f85f20": "2026-12-08T02:20:57.751708+00:00",
     "ed9d2b00d84d": "2026-12-06T17:04:49.452906+00:00",
     "edad1e2feb6b": "2026-12-07T10:35:35.429462+00:00",
     "edc3a121adba": "2026-12-03T16:49:00.168939+00:00",
@@ -4961,6 +5046,7 @@
     "ede76f5f23f4": "2026-12-01T10:48:26.723768+00:00",
     "edf7f01cc023": "2026-12-06T17:04:49.452906+00:00",
     "ee0d834095df": "2026-12-07T23:17:08.309162+00:00",
+    "ee15012c5063": "2026-12-08T02:20:57.751708+00:00",
     "ee1de824c7fd": "2026-12-05T09:00:05.299723+00:00",
     "ee2f7677c798": "2026-12-05T00:55:35.766722+00:00",
     "ee454cc8edfa": "2026-12-02T08:55:12.691600+00:00",
@@ -5187,7 +5273,6 @@
     "fe2ad39f525d": "2026-12-07T21:50:39.939715+00:00",
     "fe2e96a100bd": "2026-12-01T12:13:15.821723+00:00",
     "fe387cf8c534": "2026-12-04T09:10:28.336926+00:00",
-    "fe387d1d887f": "2026-11-30T23:40:16.409123+00:00",
     "fe5ca29421e5": "2026-12-05T17:56:39.805773+00:00",
     "fe5f8c4469f4": "2026-12-03T11:26:07.029415+00:00",
     "fe80d25e381c": "2026-12-04T18:00:51.726192+00:00",
