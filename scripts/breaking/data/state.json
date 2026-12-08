@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-08T20:51:19.774644+00:00",
-  "feed_hash": "78d4471904a5c066",
+  "checked_at": "2026-12-08T23:50:54.493757+00:00",
+  "feed_hash": "702c93cfd88a0245",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 819,
+      "ok": 820,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 873,
+      "ok": 874,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "etv-raj": {
@@ -108,122 +108,122 @@
     },
     "gnews-geo": {
       "disabled_until": null,
-      "fail": 0,
+      "fail": 1,
       "last_ok": "2026-12-08T20:51:19.775035+00:00",
-      "note": "",
+      "note": "HTTP 404",
       "ok": 1124,
-      "streak": 0
+      "streak": 1
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 873,
+      "ok": 874,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1123,
+      "ok": 1124,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1123,
+      "ok": 1124,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 873,
+      "ok": 874,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1123,
+      "ok": 1124,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 819,
+      "ok": 820,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 815,
+      "ok": 816,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 819,
+      "ok": 820,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-08T20:51:19.775035+00:00",
+      "last_ok": "2026-12-08T23:50:54.494044+00:00",
       "note": "",
-      "ok": 1124,
+      "ok": 1125,
       "streak": 0
     },
     "zee-raj": {
@@ -283,24 +283,38 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-08T20:23:28.356127+00:00",
+  "generated_at": "2026-12-08T23:50:54.493757+00:00",
   "last_snapshot_date": "2026-12-08",
   "lead": {
     "accountability_questions": [
-      "जोधपुर डिस्कॉम के कौन‑से विभाग में भ्रष्टाचार की संभावना अधिक है और उस विभाग की निगरानी कौन‑से प्राधिकरण को करनी चाहिए?",
-      "एसीबी की जांच में लिफाफे के गायब होने की घटना को कैसे दर्ज किया जाएगा और कौन‑सी कार्रवाई की जाएगी?",
-      "क्या डिस्कॉम के वरिष्ठ प्रबंधन को इस भ्रष्टाचार के मामलों की सूचना मिली थी और उनका उत्तर क्या था?"
+      "क्या एसीबी ने इन मामलों में शामिल अधिकारियों के खिलाफ अनुशासनात्मक कार्रवाई की है?",
+      "लोकायुक्त कार्यालय इस प्रकार की भ्रष्टाचार को रोकने के लिए कौन‑से निरीक्षण उपाय अपनाएगा?",
+      "डिस्कॉम के प्रबंधन ने तकनीकी सहायक की गिरफ्तारी के बाद कर्मचारियों के प्रशिक्षण या निगरानी में क्या बदलाव किया है?"
     ],
     "against_state": true,
-    "analysis": "जोधपुर विद्युत वितरण कंपनी (डिस्कॉम) के विभिन्न स्तरों पर भ्रष्टाचार के आरोप सामने आए हैं, रिपोर्ट के मुताबिक। एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने 8 दिसंबर 2026 को जैसलमेर, चूरू और जोधपुर में कुल चार अधिकारियों को 20 हज़ार से 75 हज़ार रुपये तक की रिश्वत लेने के आरोप में गिरफ्तार किया, रिपोर्ट के अनुसार। एक मामले में, गिरफ्तार किए गए ग्रामीण एईएन के पास रिश्वत का लिफाफा दराज में था, पर एसीबी के पहुंचने पर वह गायब मिला, रिपोर्ट के मुताबिक। इन घटनाओं से यह स्पष्ट है कि डिस्कॉम के भीतर रिश्वत लेन‑देनों की श्रृंखला है, रिपोर्ट के अनुसार। अब यह सवाल है कि एसीबी की आगे की जाँच में कौन‑से विभागीय प्रोटोकॉल की समीक्षा की जाएगी और क्या उच्च स्तर पर भी इस भ्रष्टाचार को रोकने के लिए ठोस कदम उठाए जाएंगे, रिपोर्ट के मुताबिक।",
+    "analysis": "राज्य के विभिन्न जिलों में बिजली कनेक्शन के बदले रिश्वत लेने के आरोपों में तकनीकी सहायक और लाइनमैन सहित कई कर्मचारियों को गिरफ्तार किया गया है, पुलिस के अनुसार। एंटी‑करेप्शन ब्यूरो (एसीबी) ने 75,000 रुपये की रिश्वत लेने वाले सहायक अभियंता को पकड़ा, जबकि लोकायुक्त ने 31,000 रुपये लेता हुआ लाइनमैन को रंगे हाथों पकड़ा। इसी प्रकार डिस्कॉम के तकनीकी सहायक से 20,000 रुपये की रिश्वत ली गई और एक और कर्मचारी से समान राशि की रिश्वत ली गई, रिपोर्ट के मुताबिक। सभी मामलों में आरोपियों को गिरफ्तार कर जेल भेजा गया, परंतु गिरफ्तारी के बाद भी यह स्पष्ट नहीं हुआ कि भ्रष्टाचार के मूल कारणों को कैसे समाप्त किया जाएगा, पुलिस के अनुसार। अब सवाल यह है कि एसीबी, लोकायुक्त कार्यालय और डिस्कॉम के प्रबंधन इन मामलों की जाँच के बाद क्या सुधारात्मक कदम उठाएंगे और भविष्य में ऐसी घटनाओं को रोकने के लिए कौन‑सी नीतियां लागू होंगी।",
     "beat": "corruption",
     "developments": [
+      {
+        "at": "2026-12-08T15:52:13+00:00",
+        "date_label": "8 दिसंबर, रात 9:22 बजे",
+        "key": "6706b16079e7",
+        "source_hi": "",
+        "text": "एसीबी ने 75,000 रुपये की रिश्वत के मामले में सहायक अभियंता को गिरफ्तार कर जेल भेजा"
+      },
       {
         "at": "2026-12-08T15:04:59+00:00",
         "date_label": "8 दिसंबर, शाम 8:34 बजे",
         "key": "27f95ee8e4fb",
         "source_hi": "दैनिक भास्कर हिन्दी",
         "text": "जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपये की रिश्वत मामले में गिरफ्तार किया गया।"
+      },
+      {
+        "at": "2026-12-08T11:48:18+00:00",
+        "date_label": "8 दिसंबर, शाम 5:18 बजे",
+        "key": "52b11fbc7f30",
+        "source_hi": "",
+        "text": "लोकायुक्त ने लाइनमैन को 31,000 रुपये लेता हुआ पकड़ा और तुरंत हिरासत में लिया"
       },
       {
         "at": "2026-12-08T05:38:41+00:00",
@@ -329,6 +343,20 @@
         "key": "ee66b0c4b7dd",
         "source_hi": "दैनिक भास्कर हिन्दी",
         "text": "जोधपुर डिस्कॉम के एक अधिकारी को चूरू में रिश्वत मामले में गिरफ्तार किया गया।"
+      },
+      {
+        "at": "2026-12-07T12:35:53+00:00",
+        "date_label": "7 दिसंबर, शाम 6:05 बजे",
+        "key": "9cc8c2bfb504",
+        "source_hi": "हिन्दुस्थान समाचार",
+        "text": "डिस्कॉम के तकनीकी सहायक को 20,000 रुपये की रिश्वत लेते हुए गिरफ्तार कर जेल भेजा गया"
+      },
+      {
+        "at": "2026-12-07T11:35:58+00:00",
+        "date_label": "7 दिसंबर, शाम 5:05 बजे",
+        "key": "41fd015915f3",
+        "source_hi": "",
+        "text": "एक अन्य बिजली कर्मचारी को 20,000 रुपये की रिश्वत लेते हुए गिरफ्तार किया गया"
       },
       {
         "at": "2026-12-07T10:18:37+00:00",
@@ -367,114 +395,100 @@
       }
     ],
     "general": false,
-    "headline": "जोधपुर डिस्कॉम के कई अधिकारी रिश्वत के आरोप में गिरफ्तार, एसीबी की जांच में कई लिफाफे गायब",
-    "id": "2dc362ea7727",
+    "headline": "राजस्थान में बिजली कनेक्शन के नाम पर रिश्वत लेन‑देने की कई गिरफ्तारी, एसीबी की कार्रवाई पर सवाल",
+    "id": "9176cd8ea533",
     "key_facts": [
       {
         "evidence_ids": [
-          0,
-          1
+          0
         ],
-        "text": "जोधपुर डिस्कॉम के ग्रामीण एईएन किशोर कुमार जांगिड़ को 75,000 रुपये की रिश्वत के आरोप में गिरफ्तार किया गया।"
+        "text": "एसीबी ने 75,000 रुपये की रिश्वत लेने वाले सहायक अभियंता को गिरफ्तार किया"
       },
       {
         "evidence_ids": [
-          3,
-          4
+          1
         ],
-        "text": "चूरू में जोधपुर डिस्कॉम के तकनीकी सहायक को प्रथम बिजली कनेक्शन जारी करने के बदले 20,000 रुपये की रिश्वत लेते पकड़ा गया।"
+        "text": "लोकायुक्त ने 31,000 रुपये लेता हुआ लाइनमैन को रंगे हाथों पकड़ा"
       },
       {
         "evidence_ids": [
           2
         ],
-        "text": "जोधपुर डिस्कॉम के एक अधिकारी को चूरू में रिश्वत मामले में गिरफ्तार किया गया।"
+        "text": "डिस्कॉम के तकनीकी सहायक से 20,000 रुपये की रिश्वत ली गई"
       },
       {
         "evidence_ids": [
-          1
+          3
         ],
-        "text": "जैसलमेर में एसीबी के पहुंचने पर गिरफ्तार किए गए व्यक्ति के लिफाफे में रखी रिश्वत गायब पाई गई।"
+        "text": "राजस्थान में एक और बिजली कर्मचारी से 20,000 रुपये की रिश्वत ली गई"
       }
     ],
-    "newest_evidence_at": "2026-12-08T15:04:59+00:00",
-    "severity": 6,
+    "newest_evidence_at": "2026-12-08T15:52:13+00:00",
+    "severity": 4,
     "sources": [
       {
-        "outlet": "दैनिक भास्कर हिन्दी",
-        "summary": "जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपये की रिश्वत के आरोप में गिरफ्तार किया गया।",
-        "title": "राजस्थान जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपए रिश्वत मामले में गिरफ्तार किया गया",
-        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNcVVudjRfWVRlalFVcnNCa2dXSlFNZkstUHVJdXhWdnpiY3VPb01EdlpFd1BiQ2dBdTI2ZnVYdEJXaXpYa1RueXVjc3RwdzlRNEZWS2M4aGRqY0pEelNzWHRQV2xCQmw3bzBMVXBCay0xWWJwMmZyRkFaZ2V2ejBfNmZmRXE3ZjFaUW1fNC14NkNqR1ZJdlF4QktlbUxXcEsxdUNfVUFmMk1STTRjOU5qWkprcXhXcmJvSnVsZ3lJcEdhdHRGclZpU3RvUjctcWNmZEJpdzJsMC1lWlNhZ3FoOThJR1g3YTU3dW4tT0NIbw?oc=5",
-        "when": "8 दिसंबर, शाम 8:34 बजे"
-      },
-      {
-        "outlet": "न्यूज डेस्क, अमर उजाला, जैसलमेर",
-        "summary": "",
-        "title": "जैसलमेर में एसीबी ने 75,000 रुपये की रिश्वत के लिफाफे को दराज में पाया, पर एसीबी पहुंचने पर वह गायब मिला।",
-        "url": "https://www.amarujala.com/rajasthan/jaisalmer/rs75000-bribe-envelope-goes-missing-rural-aen-arrested-jaisalmer-news-c-1-1-noi1592-5013541-2026-12-08",
-        "when": "8 दिसंबर, सुबह 8:16 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर हिन्दी",
-        "summary": "चूरू में जोधपुर डिस्कॉम के एक अधिकारी को रिश्वत मामले में गिरफ्तार किया गया।",
-        "title": "राजस्थान चूरू रिश्वत मामले में जोधपुर का अधिकारी गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYWRJNnF4a0RGaXpTSXFRTC00YmszMEFvLXBQRzV2Z19vRHpPSEw1aGNLUUhCelZ4TV9iaXlNOFF2d0ZyRmJ1UHlyUnhTUldqRUU3Vzd2ZElPdXNuMjI0Z0xUbHQ2cWN0MlZlTTVQS2kxWnRoWjViSEFIVXhrLVVVcHF0T3ZWYmNvRWlzc05sUU13WmdGNmdYZDFPUEFGTS11cGZYMXZkeldjMmxUMnYyX25zYTFhMzJZcjBtS3BSMEphTS1vV2RnclZ1QkpPQ3RnMUlkeFNRZFMwV3pvZGcxVFhlVU9sb2s1clExdG42YjZsZ0F6Mnp4UjZ3?oc=5",
-        "when": "7 दिसंबर, शाम 6:56 बजे"
+        "outlet": "",
+        "summary": "एसीबी ने 75,000 रुपये की रिश्वत लेने वाले सहायक अभियंता को गिरफ्तार किया।",
+        "title": "बिजली कनेक्शन के बदले मांगी 75 हजार की रिश्वत, एसीबी ने सहायक अभियंता को किया गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdnlCd3lNWHZFMDBjR3lzOEstVzlpdGhpUkx1XzQwUEcxeXVQUGFBVVA5VFQ3UllmNkJMWDJwRWFnQXh6dTlrNUZIcW9yd0ZoSGlNQUFtN0dERG5nblJlVld5SnVLNDFBSDlFdUFSYUhpN2tTUTJZM3JFazl3ZEtPTmJFT05CMllIa2t5RmFRODlyeXEwT04xaXpvNXhqdFFuUW9hZzFJLVVleGFreGZtQ2J6MjNxT1NVT2RXTTVOZjlZLVlHQllNY0tUNU90d9IB0wFBVV95cUxPVEpJekVQZi1vSE50eU9UdXJQajJZaEFBZXE5RXhJQ21HZUZoRndJby1hYXp5VVZhdnoySm1VNl91cGExdXJhR0pHdUNuX0haMFpZcWdNc05yNENoTERRQVlfQzJOVnRzc2VTT2dtc1hCMEJGOTUyYTljYXJpb2J3Tzl6Z3ZVRDFqc3F5M3JOYlVQY0tsU2ZqaGVXUTZSYjJ5cVp4Rm9CRm45NEhxZEsyMVZYd2YwUDBTcjAycGdHd1I4cTFQUzcwcVNDSDlxcVFPVlRr?oc=5",
+        "when": "8 दिसंबर, रात 9:22 बजे"
       },
       {
         "outlet": "",
-        "summary": "जोधपुर डिस्कॉम के तकनीकी सहायक को 20,000 रुपये की रिश्वत लेते गिरफ्तार किया गया।",
-        "title": "राजस्थान : जोधपुर डिस्कॉम का तकनीकी सहायक 20 हजार की रिश्वत लेते गिरफ्तार",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYzJFbllkVmdLeE1kTEFrSjlweWJKOWNjdzFTcjZnZmlxRkxBSGUwWlY3ZUpQRDVSS0syWG00aWRIX19HMDVITmIxTmlPVWgydEdGaHE2ZWZWck5XM0pTeWZ0NVBIOW90aDF4LWstMm96V2FvMDVWbmVwbkJPVWEwdGwwUEFBektXQTRlVHZkRVVHVXVpT3VIcWNJQVNFT3NmSXN2ZmpUZnpuNmNBb3FScFZtZHlIN2FTblNJWnlNckEyUdIBxAFBVV95cUxOUHJwajFmcmVOYTVPSVl0SWRrN3ZGcHdIbFdWSUZNeE8yamRjemd0RnJuYWJId0haV01Ubm93dWJ1RkZrWU91Z0g2Y2h3d2xzaGtoQ0pUZFh6U1BwcWdnSW9NWDMyYzNQUTZqa3Y4Rjd3VXg2LUxQWnhDc29XX3NmdTNsUDJkVldrdVhwQmhBbnNkNDZGc3dIWlRVSzY3dFk4N3RkVmtHVVRyNHpXYjUwUXM4SHRTQlZCVUFmM1FsUjJSd1N2?oc=5",
-        "when": "7 दिसंबर, दोपहर 3:48 बजे"
+        "summary": "लोकायुक्त ने 31,000 रुपये लेता हुआ लाइनमैन को पकड़ा।",
+        "title": "बिजली कनेक्शन के नाम पर मांगी रिश्वत, लोकायुक्त ने लाइनमैन को 31 हजार रुपए लेते रंगे हाथों पकड़ा",
+        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdldsblJRTVdaSzk2QmVDRE0tX3NYTkVMTWpTazRSb01OTjZGdjNYSzNtRm16eWNsb05Oc0ZWU1lDb0g0THlvNHVZNkZYN1IzSmZUdHdkMTZBcXBjdmdiVTVITXBRc21FdzEyVTZCcHVfTFpka0tMbGZuN2YwcVFmRklpZTNUYXFfemJoODV6eE5tOTNp?oc=5",
+        "when": "8 दिसंबर, शाम 5:18 बजे"
+      },
+      {
+        "outlet": "हिन्दुस्थान समाचार",
+        "summary": "डिस्कॉम के तकनीकी सहायक से 20,000 रुपये की रिश्वत ली गई।",
+        "title": "विद्युत कनेक्शन जारी करने की एवज में 20 हजार रुपये रिश्वत लेते डिस्कॉम का तकनीकी सहायक गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQeF9FVE5BNTVhajA0a1JaSnhtR1JLMDE0Rm1iMlg1VXdaaE1ibHBkaTdPUC1DZTd0MDd2SVhSUjRqQTFuRmg0MEZOZHFjTFdsZHlaYnQ0TEhKUzdPVEd2a0Nlc05kYXU0WDNEXzAwYmZ1bEd5VE4xYW9PQkIzUGtIYnFGR2pLbFBp?oc=5",
+        "when": "7 दिसंबर, शाम 6:05 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "एक और बिजली कर्मचारी से 20,000 रुपये की रिश्वत ली गई।",
+        "title": "राजस्थान में 20 हजार रुपये की रिश्वत लेते हुए बिजली कर्मचारी गिरफ्तार, बिजली कनेक्शन के नाम पर ले रहा था रिश्वत",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPS1huZlQ0cjlMUzc3eDJNWW9zQlhiV2NDbzlxTDNYRTVUMWZYZ21IRE5ncnpRQVZlTm02RXFYTTFSODJ0VEtwbWdWenh5cVdLMmVPQ0RZVjNFQ2JJQ1p2cEQzbGxIMGF6aDMyVkJZbjlSdEZxbEZmay1VbFpBc0EtSEpxbk9yU25jZkhQNDNiNnl0bUlxMld0aGJPckdDTFI1eVVla2xjdlBXVU8tcUhoYXg0TUVIZDV5RlJESjN1YXNFUzdURHpxMXl0TnhBekk?oc=5",
+        "when": "7 दिसंबर, शाम 5:05 बजे"
       }
     ],
     "started_at": "2026-12-08T20:23:28.356127+00:00",
     "story_id": "c9eaa41f0c67",
     "story_started_at": "2026-12-08T07:40:55.356437+00:00",
-    "what_next": "अगले दो हफ्तों में एसीबी की विस्तृत रिपोर्ट और संभावित अनुशासनात्मक कार्रवाई की सुनवाई पर नज़र रखें।",
+    "what_next": "अगले दो हफ्तों में एसीबी और लोकायुक्त कार्यालय की आधिकारिक रिपोर्टों की प्रतीक्षा रहेगी, जिसमें सुधारात्मक उपायों की विस्तृत रूपरेखा होनी चाहिए।",
     "words": [
       "acb",
-      "aen",
-      "churu",
-      "अधिकारी",
-      "आरोप",
+      "अभियंता",
+      "एवज",
       "कनेक्शन",
-      "किशोर",
-      "कुमार",
-      "गायब",
+      "कर्मचारी",
       "गिरफ्तार",
-      "ग्रामीण",
-      "चूरू",
-      "जांगिड़",
       "जारी",
-      "जैसलमेर",
-      "जोधपुर",
       "डिस्कॉम",
       "तकनीकी",
-      "दराज",
-      "धरे",
-      "परिवादी",
-      "पहुंची",
-      "प्रथम",
+      "नाम",
+      "पकड़ा",
       "बदले",
       "बिजली",
-      "मांगने",
-      "मामले",
-      "मिला",
-      "रखा",
+      "मांगी",
+      "रंगे",
       "रिश्वत",
       "रुपए",
       "रुपये",
-      "लिफाफा",
-      "लेकिन",
+      "लाइनमैन",
       "लेते",
+      "लोकायुक्त",
+      "विद्युत",
       "सहायक",
-      "हजार"
+      "हजार",
+      "हाथों"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-08T20:23:28.356127+00:00",
+    "fetched_at": "2026-12-08T23:50:54.493757+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -491,50 +505,76 @@
   },
   "other_stories": [
     {
+      "outlet": "राजस्थान पत्रिका",
+      "summary": "",
+      "title": "राजस्थान सरकार परीक्षा प्रणाली को तकनीक‑आधारित बनाकर पेपरलीक को रोकने की योजना बना रही है।",
+      "url": "https://www.patrika.com/jaipur-news/rajasthan-foolproof-exam-system-prevent-paper-leaks-pm-high-powered-task-force-met-cm-bhajan-lal-21162364",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "जिला क्रिकेट संघों ने आरसीए में नई चुनाव प्रक्रिया की मांग की है।",
+      "title": "राजस्थान बर्खास्त जिला क्रिकेट संघों की मांग, आरसीए में नए सिरे से चुनाव हों",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOOEVQVG5weXE0Nnktbkp6M0Zaam9QVWUtVEw2NDlyYno0QzBydWRPZEdtVXlna1daaElZdndEY3AzbEwyaXZnYXFrb3JQcHpNNXotTk5kQ2VBeHFJd1NEWWNYRlBnRXJLVzRNTHFkWldIMTlyOWxwTHp4N2hDRjdZeGVTV3J4OHRBTi0tQzMzNDU3bDlCV0xYNWQxWElMNnhfVjJEcnNuVEZSbVZyaWZWZzU4VmJWY3hXSFZTUWdiRmtEdw?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "ईटीवी भारत",
+      "summary": "संसदीय सत्र में किसान और सहकारिता मुद्दों पर हंगामा हुआ, कांग्रेस ने वॉकआउट किया।",
+      "title": "किसान, सहकारिता मुद्दे पर सदन में हंगामा, कांग्रेस ने किया वॉकआउट, मंत्री बोले दोगुना हुआ दुग्ध उत्पादन",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOVFlya1RSQ2FiYjd0TEc5Xy1GRGtNamgtT0Z6VEh0S2xMRE16aDJnbFNNcmhOZHNTMDZHUVNtVUJvOTBMc1BYelVLNUktdU9QU1BoclR2TUExVm1sV2tuanQweTlZUVZWZkNCWUQzR1lFdjd4dE50SV9lTDd5RnRiSXRtWFB3WVB3RU16c1FwZmo5YnZwaGRYYkRDdlpUY2xidXJkYmFBd19xdFFjVkp4SEpRX0V5QWtBdXFuTDVqX1JteWR5UEZnX1pqZ1V3UVNULVQ0bdIB2gFBVV95cUxPQ1pMbHB4MW9MSGd2R0llaWUtRk1qQ0xxZVh0MnFWRXNpamVXQ2NiMmExOFhZSDdNWTdSaG9sQUVhVUc4eEQ0QkhucUhhSVZ2VklzZWp5RjVyS0Zvbnd6YXlISGxqQlJqQlhoZlhFREhIZzUwVk16VGVXZmJaOXFMc0JHNlFoV3AxWTdFclRmcjd1TldoLW8wRnE3WkdLQmVwNGNSQzlBSUxRUTZxZzdqRl9qd1hERmNvdjF2ZEFKdzUwcnZzWkRIQVpVS3RCUGdfdmNxZjA2YWVPUQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "भाजपा में टिकट वितरण को लेकर आंतरिक विवाद उभरा।",
+      "title": "भाजपा में टिकट वितरण को लेकर बवाल: भिलाई-चरोदा नगर निगम के महापौर प्रत्याशी प्रेमलाल साहू का विरोध, दो मंडल अध्यक्षों समेत सात मोर्चा अध्यक्षों ने सौंपा इस्तीफा",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVGNVWlM5aDlTMlduV3NmVlNkU2tBOW04M2U0NTFCckI0aEZzRWFSWk9memJSYVNyNTIyTk5ZRFpUN2U0Nl8tWUdHYzlTYm1zMk5pdGoyWlk5YmRvLTBGQktZaUM2M3FPQ09Sb3drUUdBaXBIQXNhYnZTQ2xiQUV0VHpuYVFMN2xFQTNTcnF0OXp2blhLbkx3Q2NkcmloR2V6eFRqbDB5aUNHNXdYZWF3?oc=5",
+      "when": ""
+    },
+    {
       "outlet": "",
       "summary": "",
-      "title": "जैसलमेर में डिस्कॉम के सहायक अभियंता को 75,000 रुपये की रिश्वत मामले में गिरफ्तार किया गया।",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPT2dGU1lnMDRPQzM2d1JzVDZZUnN6OTNza1RiQk9YYi1MX1ZoeHNnYjNUNWEzazFmdFBiaEh5UW1XOG9CTXdPNVlnY1JpSEw3MUh0ZFd4ei1XMnptcGdGdFFKTFVRZ2p5UUlHMjA0RGI2V2tUbERNeW9wTVh4S2pJNkFnVG80bHdPTEctT0NZazJlaDdsVXAyMFVDYw?oc=5",
+      "title": "पाकिस्तान में पुलिस की अत्याचार और हिरासत में मौतों की बढ़ती घटनाएं।",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVExvY25DcVU3RlZwT0JldDdWaXNtZGJCN3FaX3UwdmtkNVk0MTRxMkV4b2F1RnY2eWdEejU2aklWQmphUUd5Vmg0d05Gd0wwZ2phUzJjZ0JDQWc5SURpcUhIVUtWVGZ4M25OSzRIeHJMOW1OU1N6ZGhRRVBXSElHQk1KTUlmSFV6NGZkOXMyNnBwUTlvNnc0ZDVkMGhnZndXbEczQmFDUUpNLTh6b3ZDS3lycFJDeG90ZGxGSUNsQ0pVRFB1RkdqTEhIMW9keXZsVmtDa0xqUzTSAdgBQVVfeXFMTVRMb2NuQ3FVN0ZWcE9CZXQ3VmlzbWRiQjdxWl91MHZrZDVZNDE0cTJFeG9hdUZ2NnlnRHo1NmpJVkJqYVFHeVZoNHdORndMMGdqYVMyY2dCQ0FnOUlEaXFISFVLVlRmeDNuTks0SHhyTDltTlNTemRoUUVQV0hJR0JNSk1JZkhVejRmZDlzMjZwcFE5bzZ3NGQ1ZDBoZ2Z3V2xHM0JhQ1FKTS04em92Q0t5cnBSQ3hvdGRsRklDbENKVURQdUZHakxISDFvZHl2bFZrQ2tMalM0?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "बिहार में एक महिला की नसबंदी के बाद मृत्यु, परिवार ने डॉक्टरों पर लापरवाही का आरोप लगाया।",
-      "title": "बिहार के सरकारी अस्पताल में नसबंदी के बाद महिला की मौत, परिजनों ने डॉक्टरों पर लगाया लापरवाही का आरोप",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdmRlNWVQclEwRFpaOTZDQ0w3WEI1eXJDbXlic1V4ZnhnV21HY0tZUmZHdDdWTDlGMXRxUmpBWUdldlc0TGcxUGpleHVJcUZBaV9Pb21kb1hwSDVKOF9YdktaV1FPTnp2MjF4Vlh3Z2U2ZUNkOFVQT29MX28zNHhaRGlwUHMwUXVUQUhuaW81TkhRZ0tPa3NWY2dUSW1PT3RET0VWRjA3RFozWVJFOWVyNlZ4OVNpTzAzaXd4LWZTbE9NYUHSAcgBQVVfeXFMT04wWXFSNzJEY1FEVkstRjhvOXdicG5URWtlaXZrTldyYk55bTZ0R1pCblNURm0tUUtLVTRpOWFCMWNXXzIxeC1ubGVxN3Q0eEFXUThZSU1lNFdsYTNTMnFrQ2JkTmNEWGVpLUJVQThlT3kwRkJNT0FYXzRHOW9Cb3liU2JOY3N2MkFnT3JTNGJoam4tZmtKZDBuZFp2ZmJrd0lGMnJ4czNCUU1BcVFqN2FuWXNVZ3Q2aURlQ2xtcHVDanc3TVlpc1I?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "जयपुर नगर निगम के दो अधिकारियों को सस्पेंड किया गया, मुख्य सचिव पर जुर्माना लगाया गया।",
-      "title": "हाईकोर्ट में लापरवाही पड़ी भारी, जयपुर नगर निगम के 2 अधिकारी सस्पेंड, मुख्य सचिव पर लग चुका जुर्माना",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPMEFnZng0Si13VTlGOGZMUmpnVTBMY0dhRzVXOGszZE1VaHJGbTdkYXEtUnBYSXRraEJOQno5dUktRzlwbWsxanFxaFh1ZG5jYlFGSGFId3BfLUhVMEJKTlItZi1SZ081QllVODRMeEJpMUdXRHNsR1RGRjI0V0tPUzZRVW5GUlE4RUdEWkRUVkFfc01TekpqMUlzYWtJOEtuemxwX2hEb1JhYU1PenptZUJFNFBuRXFackViamdSbW1pWExET1d1OUNnc2xkc2QyQlE2Rm5QNE9TdDNHQmJtNHZfeFE2UDFJRHpYZDFBa0tvNl9MMmU0UllzWWxuVG9PczZWQ3hHUXJ2T3U40gGSAkFVX3lxTFBvejVXcXpCZktDd0pVdzF2QVUzLUJ5SGRXTEhad2lpSlhXTUtuUVFES192eUFJSk9JQnlrYm9YN0NRVWR3SWJEcncwRFJOUFNMbFpBdDhMaGlkOURoUVk3OTIxMFZvRW02MWRmbzRtdWpvRWdkNVpDN1hVeXhWZkt1ZzlZRXRmT2xWSTNYQlRlTEtaNVdSQzNJN1JZWmtkLUlOcEc5RVlNb3BHTFAwdWRQaWZuVkpuY0hHRXRwYXZMMk9hbHh3OUh4c2YyQmJ0akRZWWFCRC14R2xxZDdxbUJxWUpJNnd5NWpBZENZQXViZDFfam5PNEFNX2FFWDJnUzV3WThGZG9nZ21ESENVcWJaZGc?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर हिन्दी",
-      "summary": "बंगाल में एसीबी और सीबीआई की कार्रवाई में दो अधिकारियों को गिरफ्तार किया गया।",
-      "title": "बंगाल एसीबी और सीबीआई के भ्रष्टाचार-विरोधी अभियानों में दो अधिकारी गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOM05OYXpMUnNuNHJNNHdZOHNZa0hlUm5fcEtrb2xvUE0yWXl1ckZFS09zMDIyM0YzcjA3OGdfWGRmRWZzWDR2SmtISUJmNDNJVVVCS3lTcGtvU3NYREpaclVnN0hhMjB4LVJjU1FlTFFyNmt0d0VFYWFIWE9IanFXNDJYMURSaDJXOGt5cThFOThsTUhGV1BMaXJINm81Q0ZyOG9FT0s0U0haSExWSk0xUUpFZTVpNFVhN1RuNXVacERLUWdCWkpMU2JFWXRkNGRfMlMtWXQxYzd6RDk2MXhaYmZ1R21MVUJ6QW5Rc052cFNXQ0VCM2NqVVNFTEY5UFU?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "हरियाणा में एसीबी ने 20,000 रुपये की रिश्वत लेने वाले जेई को गिरफ्तार किया।",
-      "title": "हरियाणा में एसीबी की बड़ी कारवाई, 20 हजार की रिश्वत के साथ जेई रंगे हाथ गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQQzhSS2lXSHE5YXk5UTFYazNpdFhGanZfcDkzNEtYUE9Za2sweWlaQ2pVQ2Jfb1BwMnZ5bmFWdWtET2F5WVl6R1FhMkFyZm12X0NlSmFBRW9QaXItczZFYkNLRnMzUXZsdlRxUk5EZHVYMjJ4TUI5dzhjTFlKcGhxWWs5YlJPTTV2eDZNYVVtUVhsSFpCNnFzTWR0TW5jWmZuMEJDZTljM0U5bFV1ejJ2Y0JoUjNoZVVDVjdvQUxR?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "",
-      "summary": "बिजली कनेक्शन के लिए 75,000 रुपये की रिश्वत लेने के आरोप में सहायक अभियंता को गिरफ्तार किया गया।",
-      "title": "बिजली कनेक्शन के बदले मांगी 75 हजार की रिश्वत, एसीबी ने सहायक अभियंता को किया गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPdnlCd3lNWHZFMDBjR3lzOEstVzlpdGhpUkx1XzQwUEcxeXVQUGFBVVA5VFQ3UllmNkJMWDJwRWFnQXh6dTlrNUZIcW9yd0ZoSGlNQUFtN0dERG5nblJlVld5SnVLNDFBSDlFdUFSYUhpN2tTUTJZM3JFazl3ZEtPTmJFT05CMllIa2t5RmFRODlyeXEwT04xaXpvNXhqdFFuUW9hZzFJLVVleGFreGZtQ2J6MjNxT1NVT2RXTTVOZjlZLVlHQllNY0tUNU90d9IB0wFBVV95cUxPVEpJekVQZi1vSE50eU9UdXJQajJZaEFBZXE5RXhJQ21HZUZoRndJby1hYXp5VVZhdnoySm1VNl91cGExdXJhR0pHdUNuX0haMFpZcWdNc05yNENoTERRQVlfQzJOVnRzc2VTT2dtc1hCMEJGOTUyYTljYXJpb2J3Tzl6Z3ZVRDFqc3F5M3JOYlVQY0tsU2ZqaGVXUTZSYjJ5cVp4Rm9CRm45NEhxZEsyMVZYd2YwUDBTcjAycGdHd1I4cTFQUzcwcVNDSDlxcVFPVlRr?oc=5",
+      "summary": "नगर निगम जयपुर के उपायुक्त को रिव्यू याचिका में देरी के कारण निलंबित किया गया।",
+      "title": "हाईकोर्ट में 7 महीने तक रिव्यू याचिका दबाए रखने पर नगर निगम जयपुर के उपायुक्त श्याम लाल जांगिड़ सस्पेंड",
+      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOWWxld2k3OURIZXJrZG9uNW96a2htUXlYRWpXN05xbFhRQUUxanZvRWdqOS13Y0NhM2JTZ0hQTUY3YW9wTjhnUUFIXzlMaUVOdDEza0wtaDRqVk54aFQ3akNWbXIzd3ZIWVdrS1RuY3JpVFBLYkhxY0Jvc2dzQVItS0hLTzlsTnlNRVFrQmxjY0JfMnpqM2FlblFRWEduX3Q5SF9kNU1lY1FSMzBJN2lIOFFFOVlzX0E0UUQ4T3ZON0pzeUl0LV9mY2tBenV2X3lUazROS3JENVdJaktCaHhIYjlsdHQtTWlWeFF5eEY5Y1lNOEE2VHFzckY1S2FYbFhTWGUyUlVjYUJ1VnpUblI4aVlkcEYxOVJiY2IxUUFGWklaeG5WVkcyaTVvT3B2STF3?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-08T23:50:54.493757+00:00",
+      "calls": 4,
+      "lead": "राजस्थान में बिजली कनेक्शन के नाम पर रिश्वत लेन‑देने की कई गिरफ्तारी, एसीबी की कार्रवाई…",
+      "lead_id": "9176cd8ea533",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “राज्य के विभिन्न जिलों में बिजली कनेक्शन के बदले रिश्वत लेने के आरोपों में तकनीकी सहायक और लाइनमैन सहित कई कर्मचारियों…”",
+          "sentence": "राज्य के विभिन्न जिलों में बिजली कनेक्शन के बदले रिश्वत लेने के आरोपों में तकनीकी सहायक और लाइनमैन सहित कई कर्मचारियों को गिरफ्तार किया गया है।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 167,
+      "trend": {
+        "ai": null,
+        "code": true,
+        "final": true,
+        "hours_led": 3.5,
+        "why": "no AI verdict — code check: new development: acb"
+      },
+      "tried": [
+        "बिजली कनेक्शन के बदले मांगी 75 हजार की रिश्वत, ACB ने सहायक अभियंता को किया गिरफ्तार"
+      ]
+    },
     {
       "at": "2026-12-08T20:51:19.774644+00:00",
       "calls": 4,
@@ -1688,26 +1728,6 @@
       "tried": [
         "बांसवाड़ा में ACB की कार्रवाई, हादसे में बेटा गंवाने वाले परिवार से बीमा क्लेम के लिए…"
       ]
-    },
-    {
-      "at": "2026-12-01T10:48:26.723768+00:00",
-      "calls": 3,
-      "lead": "राजस्थान हाई कोर्ट में शिखर अग्रवाल की एसीबी एफआईआर पर सुनवाई, न्यायिक प्रक्रिया में देरी…",
-      "lead_id": "97caff0ca5f8",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 91,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 13.5,
-        "why": "no AI verdict — code check: 1 new report(s) re-tell what is already published (novelty 0.36)"
-      },
-      "tried": [
-        "Rajasthan HC to hear IAS officer Shikhar Agrawal’s plea today seeking stay on FIR and ACB…"
-      ]
     }
   ],
   "schema": 1,
@@ -2107,6 +2127,7 @@
     "1ac84ad0af9f": "2026-12-04T18:00:51.726192+00:00",
     "1b032150071a": "2026-12-02T08:55:12.691600+00:00",
     "1b2e66735a94": "2026-12-04T09:10:28.336926+00:00",
+    "1b311e84f827": "2026-12-08T23:50:54.493757+00:00",
     "1b4e6e08b9e2": "2026-12-06T06:54:01.223083+00:00",
     "1b6596cca23a": "2026-12-04T18:00:51.726192+00:00",
     "1b6c0e780b5d": "2026-12-05T17:56:39.805773+00:00",
@@ -2236,6 +2257,7 @@
     "22f71f86a695": "2026-12-06T13:02:53.491124+00:00",
     "22fa0c57e9e9": "2026-12-02T08:55:12.691600+00:00",
     "2301e48a3e22": "2026-12-06T17:04:49.452906+00:00",
+    "231712ddcf80": "2026-12-08T23:50:54.493757+00:00",
     "23225fb058db": "2026-12-07T16:21:01.839662+00:00",
     "232bd1dca1ec": "2026-12-04T09:18:21.302046+00:00",
     "232eb047eb03": "2026-12-08T07:40:55.356437+00:00",
@@ -2690,6 +2712,7 @@
     "400df510e054": "2026-12-07T13:25:31.684641+00:00",
     "40b2d077b83d": "2026-12-06T17:04:49.452906+00:00",
     "40d0514dc22c": "2026-12-07T13:25:31.684641+00:00",
+    "40d65d90fbab": "2026-12-08T23:50:54.493757+00:00",
     "4112204c42b7": "2026-12-04T18:00:51.726192+00:00",
     "411391354a63": "2026-12-04T09:18:21.302046+00:00",
     "41211313dd74": "2026-12-08T17:31:02.527895+00:00",
@@ -2714,6 +2737,7 @@
     "4231deb71e81": "2026-12-02T11:17:47.543518+00:00",
     "423aefe8fcf9": "2026-12-04T18:00:51.726192+00:00",
     "424f71555e4c": "2026-12-04T09:10:28.336926+00:00",
+    "426cbf711e6a": "2026-12-08T23:50:54.493757+00:00",
     "428f9a9b4094": "2026-12-04T09:18:21.302046+00:00",
     "42b66929dbd6": "2026-12-06T00:00:32.113778+00:00",
     "42b9ac995c6f": "2026-12-02T08:55:12.691600+00:00",
@@ -2829,6 +2853,7 @@
     "4930045e9ea9": "2026-12-06T01:14:08.642666+00:00",
     "4931d8eaf67b": "2026-12-06T09:27:56.283062+00:00",
     "4935dc40373e": "2026-12-05T17:56:39.805773+00:00",
+    "493f32351369": "2026-12-08T23:50:54.493757+00:00",
     "4960270b1f62": "2026-12-06T23:20:06.936405+00:00",
     "49679f4721fd": "2026-12-08T14:31:00.071360+00:00",
     "49a2239575db": "2026-12-07T08:00:04.221701+00:00",
@@ -3072,6 +3097,7 @@
     "5a5cab8bfb65": "2026-12-08T11:31:00.844036+00:00",
     "5a66a93b0dc1": "2026-12-02T08:55:12.691600+00:00",
     "5a9e0ccb3321": "2026-12-07T16:21:01.839662+00:00",
+    "5a9ed22e5d6d": "2026-12-08T23:50:54.493757+00:00",
     "5aa5b280867a": "2026-12-05T17:56:39.805773+00:00",
     "5ab8c2bf6498": "2026-12-04T09:10:28.336926+00:00",
     "5abea3cd8016": "2026-12-02T08:55:12.691600+00:00",
@@ -3336,6 +3362,7 @@
     "6c9e39c28212": "2026-12-07T08:00:04.221701+00:00",
     "6ca80a3ded38": "2026-12-03T16:49:00.168939+00:00",
     "6cc771352c93": "2026-12-02T08:55:12.691600+00:00",
+    "6cddcc2ddfa8": "2026-12-08T23:50:54.493757+00:00",
     "6ce445139262": "2026-12-08T17:31:02.527895+00:00",
     "6d11a115676e": "2026-12-02T08:55:12.691600+00:00",
     "6d1ef4b33942": "2026-12-08T05:20:56.448376+00:00",
@@ -3367,6 +3394,7 @@
     "6eaa176bffe3": "2026-12-06T13:02:53.491124+00:00",
     "6ed4406684ba": "2026-12-04T09:10:28.336926+00:00",
     "6ef469f9f403": "2026-12-04T09:18:21.302046+00:00",
+    "6efa92e7b002": "2026-12-08T23:50:54.493757+00:00",
     "6efaf7a346f2": "2026-12-05T00:55:35.766722+00:00",
     "6efb85c8a264": "2026-12-03T11:26:07.029415+00:00",
     "6f106c3afc56": "2026-12-04T18:00:51.726192+00:00",
@@ -3462,6 +3490,7 @@
     "75ca3736931d": "2026-12-03T11:26:07.029415+00:00",
     "75e4c4656492": "2026-12-08T07:40:55.356437+00:00",
     "7601eb2c955f": "2026-12-08T02:20:57.751708+00:00",
+    "7609f267d79f": "2026-12-08T23:50:54.493757+00:00",
     "761c2a676710": "2026-12-05T09:00:05.299723+00:00",
     "761fe7121544": "2026-12-03T13:49:29.883449+00:00",
     "7635541ac0f7": "2026-12-07T16:21:01.839662+00:00",
@@ -3536,6 +3565,7 @@
     "7a8c30bf5ccf": "2026-12-04T09:10:28.336926+00:00",
     "7a97fbaa6a1b": "2026-12-08T07:40:55.356437+00:00",
     "7aac1695e0da": "2026-12-06T01:14:08.642666+00:00",
+    "7aad0be1335b": "2026-12-08T23:50:54.493757+00:00",
     "7aafc001d74d": "2026-12-07T00:38:48.384888+00:00",
     "7abe5617ee4c": "2026-12-03T11:26:07.029415+00:00",
     "7ac1bed99c37": "2026-12-08T14:31:00.071360+00:00",
@@ -3718,6 +3748,7 @@
     "863395f32210": "2026-12-07T10:35:35.429462+00:00",
     "8634d499d2fc": "2026-12-03T11:26:07.029415+00:00",
     "8644eba5f9d1": "2026-12-05T17:56:39.805773+00:00",
+    "86574e5e5e9b": "2026-12-08T23:50:54.493757+00:00",
     "8657bb87e25b": "2026-12-08T05:20:56.448376+00:00",
     "8664b0f6bf11": "2026-12-05T17:56:39.805773+00:00",
     "8670c56865b1": "2026-12-08T11:31:00.844036+00:00",
@@ -3839,6 +3870,7 @@
     "8f3492fb42ae": "2026-12-03T11:26:07.029415+00:00",
     "8f4183ea35c2": "2026-12-05T09:00:05.299723+00:00",
     "8f6e4476c40f": "2026-12-05T17:56:39.805773+00:00",
+    "8f7a2b4e2627": "2026-12-08T23:50:54.493757+00:00",
     "8f89e1b68fb2": "2026-12-03T13:49:29.883449+00:00",
     "8f9a0350c626": "2026-12-04T09:10:28.336926+00:00",
     "8f9c768ec5b4": "2026-12-03T11:26:07.029415+00:00",
@@ -3897,6 +3929,7 @@
     "9296881ca8bb": "2026-12-07T13:25:31.684641+00:00",
     "92a11c8a8685": "2026-12-08T02:20:57.751708+00:00",
     "92dfe6cb67f8": "2026-12-08T11:31:00.844036+00:00",
+    "92ea83dc7548": "2026-12-08T23:50:54.493757+00:00",
     "92ebcb66cdb6": "2026-12-03T11:26:07.029415+00:00",
     "92f03ae3e53a": "2026-12-07T10:35:35.429462+00:00",
     "92f7cbae7b5a": "2026-12-07T21:50:39.939715+00:00",
@@ -3999,6 +4032,7 @@
     "9a307c0b319e": "2026-12-05T17:56:39.805773+00:00",
     "9a6a3a6f9458": "2026-12-04T18:00:51.726192+00:00",
     "9a6ce5cc87aa": "2026-12-02T08:55:12.691600+00:00",
+    "9a8825271a79": "2026-12-08T23:50:54.493757+00:00",
     "9a92e4b4337a": "2026-12-02T08:55:12.691600+00:00",
     "9a98edd85f9e": "2026-12-07T21:50:39.939715+00:00",
     "9a9d166d594d": "2026-12-03T16:49:00.168939+00:00",
@@ -4086,6 +4120,7 @@
     "9fd0e565a8e1": "2026-12-04T09:10:28.336926+00:00",
     "9ff89752a8ba": "2026-12-06T17:04:49.452906+00:00",
     "a03117949a3b": "2026-12-04T18:21:34.047882+00:00",
+    "a0389db95fc9": "2026-12-08T23:50:54.493757+00:00",
     "a05aee49db30": "2026-12-07T21:50:39.939715+00:00",
     "a05eb0eedacf": "2026-12-08T20:23:28.356127+00:00",
     "a07f372369ca": "2026-12-03T11:26:07.029415+00:00",
@@ -4119,6 +4154,7 @@
     "a3167de936fa": "2026-12-05T00:55:35.766722+00:00",
     "a33ec12327f4": "2026-12-04T18:00:51.726192+00:00",
     "a343b7bf8dad": "2026-12-05T00:55:35.766722+00:00",
+    "a35b2311f9bc": "2026-12-08T23:50:54.493757+00:00",
     "a35debcd5a5e": "2026-12-07T10:35:35.429462+00:00",
     "a36bd61b1b61": "2026-12-02T08:55:12.691600+00:00",
     "a36da364f2b9": "2026-12-06T09:27:56.283062+00:00",
@@ -4126,6 +4162,7 @@
     "a3901fbe8bd0": "2026-12-08T11:31:00.844036+00:00",
     "a39118c4a5c2": "2026-12-04T09:10:28.336926+00:00",
     "a3b9068546b7": "2026-12-03T11:26:07.029415+00:00",
+    "a3ce383a7159": "2026-12-08T23:50:54.493757+00:00",
     "a3d21d8d49f0": "2026-12-05T01:21:48.550165+00:00",
     "a3d5caa0d39d": "2026-12-02T08:55:12.691600+00:00",
     "a3db67974f24": "2026-12-07T16:21:01.839662+00:00",
@@ -4137,6 +4174,7 @@
     "a425ec98afa4": "2026-12-04T09:10:28.336926+00:00",
     "a4270fd20487": "2026-12-07T23:17:08.309162+00:00",
     "a4343974d62a": "2026-12-08T05:20:56.448376+00:00",
+    "a44ff22cfbb3": "2026-12-08T23:50:54.493757+00:00",
     "a45aa953ab64": "2026-12-07T08:57:23.577703+00:00",
     "a45ee16e5f26": "2026-12-07T08:00:04.221701+00:00",
     "a46e0f4ec29f": "2026-12-03T16:49:00.168939+00:00",
@@ -4215,6 +4253,7 @@
     "a92a57aced60": "2026-12-03T16:49:00.168939+00:00",
     "a92e3e2548eb": "2026-12-04T18:00:51.726192+00:00",
     "a93106e64935": "2026-12-07T08:00:04.221701+00:00",
+    "a932a5aee8a6": "2026-12-08T23:50:54.493757+00:00",
     "a93ecad8ca31": "2026-12-04T18:00:51.726192+00:00",
     "a951a7b0374c": "2026-12-05T00:55:35.766722+00:00",
     "a969ba1cdfa4": "2026-12-04T18:00:51.726192+00:00",
@@ -4230,6 +4269,7 @@
     "aa2cba85ee6a": "2026-12-07T21:50:39.939715+00:00",
     "aa369dad1968": "2026-12-06T17:04:49.452906+00:00",
     "aa402b539060": "2026-12-07T08:00:04.221701+00:00",
+    "aa421149d0dd": "2026-12-08T23:50:54.493757+00:00",
     "aa5cdaa380ed": "2026-12-08T05:20:56.448376+00:00",
     "aa8318add758": "2026-12-07T21:50:39.939715+00:00",
     "aa8b185cb91d": "2026-12-03T11:26:07.029415+00:00",
@@ -4351,6 +4391,7 @@
     "b37e520f72a0": "2026-12-06T13:02:53.491124+00:00",
     "b3983db52b12": "2026-12-08T07:40:55.356437+00:00",
     "b39b39566b92": "2026-12-05T09:00:05.299723+00:00",
+    "b39f45ed4225": "2026-12-08T23:50:54.493757+00:00",
     "b3c49b38dcf7": "2026-12-03T11:26:07.029415+00:00",
     "b3dd7656ef42": "2026-12-07T08:00:04.221701+00:00",
     "b40892d6baa3": "2026-12-08T11:31:00.844036+00:00",
@@ -4440,6 +4481,7 @@
     "b98b4fdd8f10": "2026-12-07T08:00:04.221701+00:00",
     "b9ac5d447418": "2026-12-05T18:57:39.745236+00:00",
     "b9b2993d3b5c": "2026-12-02T11:17:47.543518+00:00",
+    "b9b3e8cbdd59": "2026-12-08T23:50:54.493757+00:00",
     "b9baa4541a21": "2026-12-06T13:02:53.491124+00:00",
     "b9c8a1115e83": "2026-12-04T18:21:34.047882+00:00",
     "b9d1c6b99ab1": "2026-12-03T11:26:07.029415+00:00",
@@ -4728,6 +4770,7 @@
     "cca6bc918000": "2026-12-04T18:00:51.726192+00:00",
     "cce751ed0596": "2026-12-05T09:46:03.893338+00:00",
     "cce7f0015814": "2026-12-07T13:25:31.684641+00:00",
+    "cd0749d85563": "2026-12-08T23:50:54.493757+00:00",
     "cd0d0f631258": "2026-12-02T08:55:12.691600+00:00",
     "cd18cedbdd19": "2026-12-08T14:31:00.071360+00:00",
     "cd1bf131f273": "2026-12-03T13:49:29.883449+00:00",
