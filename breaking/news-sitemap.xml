@@ -3,26 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-09T14:40:58.481307+05:30</lastmod>
+    <lastmod>2026-12-09T17:41:00.504572+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-09T09:10:58.481307+00:00</news:publication_date>
-      <news:title>परिसीमन बिल विरोध में यूथ कांग्रेस का प्रदर्शन, पुलिस ने कमिश्नरेट चौराहे पर बैरिकेडिंग कर रोका</news:title>
+      <news:publication_date>2026-12-09T12:11:00.504572+00:00</news:publication_date>
+      <news:title>राजस्थान विधानसभा में परिसीमन‑महिला आरक्षण बिल पर बहस के बाद पारित होने की तैयारी, कांग्रेस का विरोध जारी</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/c686e292cc0a/</loc>
-    <lastmod>2026-12-09T14:40:58.481307+05:30</lastmod>
+    <lastmod>2026-12-09T17:41:00.504572+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-09T09:10:58.481307+00:00</news:publication_date>
-      <news:title>परिसीमन बिल विरोध में यूथ कांग्रेस का प्रदर्शन, पुलिस ने कमिश्नरेट चौराहे पर बैरिकेडिंग कर रोका</news:title>
+      <news:title>राजस्थान विधानसभा में परिसीमन‑महिला आरक्षण बिल पर बहस के बाद पारित होने की तैयारी, कांग्रेस का विरोध जारी</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +95,6 @@
       </news:publication>
       <news:publication_date>2026-12-07T21:50:39.939715+00:00</news:publication_date>
       <news:title>बिहार विधानसभा ने महिला आरक्षण‑परिसीमन बिल पारित कर पहला राज्य बना, विरोध में प्रदर्शन जारी</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/44bdde3064b7/</loc>
-    <lastmod>2026-12-07T21:51:01.839662+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T10:35:35.429462+00:00</news:publication_date>
-      <news:title>जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये की रिश्वत लेने का मामला एसीबी ने दर्ज किया</news:title>
     </news:news>
   </url>
 </urlset>
