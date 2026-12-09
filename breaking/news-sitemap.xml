@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-09T23:41:03.145341+05:30</lastmod>
+    <lastmod>2026-12-10T02:19:41.333833+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-09T18:11:03.145341+00:00</news:publication_date>
-      <news:title>जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये रिश्वत लेने का मामला, एसीबी की बड़ी कार्रवाई</news:title>
+      <news:publication_date>2026-12-09T20:49:41.333833+00:00</news:publication_date>
+      <news:title>जैपुर में युवा कांग्रेस के परिसीमन विरोध मार्च में पुलिस ने जलकैनन से किया प्रहार</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/ad01eea136d2/</loc>
+    <lastmod>2026-12-10T02:19:41.333833+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T20:49:41.333833+00:00</news:publication_date>
+      <news:title>जैपुर में युवा कांग्रेस के परिसीमन विरोध मार्च में पुलिस ने जलकैनन से किया प्रहार</news:title>
     </news:news>
   </url>
   <url>
