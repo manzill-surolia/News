@@ -1010,7 +1010,7 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1021,8 +1021,14 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://news.manzill.com/breaking/0371aebf4bff/</loc>
+    <lastmod>2026-12-09T06:07:58+00:00</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://news.manzill.com/breaking/f252a06dc09a/</loc>
-    <lastmod>2026-12-08T17:31:02+00:00</lastmod>
+    <lastmod>2026-12-09T05:41:13+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1034,7 +1040,7 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/c9eaa41f0c67/</loc>
-    <lastmod>2026-12-08T11:31:00+00:00</lastmod>
+    <lastmod>2026-12-08T23:50:54+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1874,13 +1880,13 @@
   </url>
   <url>
     <loc>https://news.manzill.com/editor/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/editor/archive/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1903,6 +1909,12 @@
     <loc>https://news.manzill.com/editor/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/editor/20261209/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/editor/20261208/</loc>
