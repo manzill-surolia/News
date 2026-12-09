@@ -3,26 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-09T05:20:54.493757+05:30</lastmod>
+    <lastmod>2026-12-09T11:11:13.715770+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-08T23:50:54.493757+00:00</news:publication_date>
-      <news:title>राजस्थान में बिजली कनेक्शन के नाम पर रिश्वत लेन‑देने की कई गिरफ्तारी, एसीबी की कार्रवाई पर सवाल</news:title>
+      <news:publication_date>2026-12-09T05:41:13.715770+00:00</news:publication_date>
+      <news:title>जयपुर-भीलवाड़ा हाईवे पर फोरलेन की मांग में ग्रामीणों का अनिश्चितकालीन धरना</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/f252a06dc09a/</loc>
-    <lastmod>2026-12-08T23:01:02.527895+05:30</lastmod>
+    <lastmod>2026-12-09T11:11:13.715770+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-08T14:31:00.071360+00:00</news:publication_date>
-      <news:title>राज्य पुलिस ने योग प्रशिक्षकों के प्रदर्शन पर कई को हिरासत में ले कर जवाबदेही पर सवाल उठाए</news:title>
+      <news:title>जयपुर-भीलवाड़ा हाईवे पर फोरलेन की मांग में ग्रामीणों का अनिश्चितकालीन धरना</news:title>
     </news:news>
   </url>
   <url>
