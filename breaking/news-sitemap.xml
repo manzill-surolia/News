@@ -3,26 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-10T09:11:09.878931+05:30</lastmod>
+    <lastmod>2026-12-10T15:02:47.359128+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-10T03:41:09.878931+00:00</news:publication_date>
-      <news:title>जयपुर में IYC कार्यकर्ताओं पर जलधारा, पुलिस की कार्रवाई पर सवाल उठे</news:title>
+      <news:publication_date>2026-12-10T09:32:47.359128+00:00</news:publication_date>
+      <news:title>राजस्थान सरकार के शिक्षक को फर्जी बीएड डिग्री के कारण रिटायरमेंट से सात दिन पहले बर्खास्त किया गया</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/061ad43e9d26/</loc>
-    <lastmod>2026-12-10T06:10:54.435300+05:30</lastmod>
+    <lastmod>2026-12-10T15:02:47.359128+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-10T00:40:54.435300+00:00</news:publication_date>
-      <news:title>राजस्थान में फर्जी डिग्री से 33 साल सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले बर्खास्त और गिरफ्तार</news:title>
+      <news:title>राजस्थान सरकार के शिक्षक को फर्जी बीएड डिग्री के कारण रिटायरमेंट से सात दिन पहले बर्खास्त किया गया</news:title>
     </news:news>
   </url>
   <url>
@@ -95,30 +95,6 @@
       </news:publication>
       <news:publication_date>2026-12-08T14:31:00.071360+00:00</news:publication_date>
       <news:title>जयपुर-भीलवाड़ा हाईवे पर फोरलेन की मांग में ग्रामीणों का अनिश्चितकालीन धरना</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/8deed8066591/</loc>
-    <lastmod>2026-12-08T14:04:53.851988+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T08:34:53.851988+00:00</news:publication_date>
-      <news:title>आगरा‑लखनऊ एक्सप्रेसवे पर एंबुलेंस ट्रेलर में घुसने से तीन लोगों की मौत, पुलिस ने चालक को हिरासत में लिया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/c9eaa41f0c67/</loc>
-    <lastmod>2026-12-09T05:20:54.493757+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T07:40:55.356437+00:00</news:publication_date>
-      <news:title>राजस्थान में बिजली कनेक्शन के नाम पर रिश्वत लेन‑देने की कई गिरफ्तारी, एसीबी की कार्रवाई पर सवाल</news:title>
     </news:news>
   </url>
 </urlset>
