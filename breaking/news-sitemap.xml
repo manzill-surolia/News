@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-10T19:21:00.414618+05:30</lastmod>
+    <lastmod>2026-12-10T22:21:03.180586+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-10T13:51:00.414618+00:00</news:publication_date>
-      <news:title>राजस्थान के टोंक जिले में फर्जी बीएड डिग्री से 33 साल सरकारी शिक्षक को बर्खास्त कर SOG ने किया गिरफ्तार</news:title>
+      <news:publication_date>2026-12-10T16:51:03.180586+00:00</news:publication_date>
+      <news:title>राज्य स्वास्थ्य विभाग ने मोतियाबिंद ऑपरेशन की लेंस क्वालिटी में त्रुटि पर मौन बना, मरीजों को इंतजार में धकेल दिया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/c8b4045aed80/</loc>
+    <lastmod>2026-12-10T22:21:03.180586+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T16:51:03.180586+00:00</news:publication_date>
+      <news:title>राज्य स्वास्थ्य विभाग ने मोतियाबिंद ऑपरेशन की लेंस क्वालिटी में त्रुटि पर मौन बना, मरीजों को इंतजार में धकेल दिया</news:title>
     </news:news>
   </url>
   <url>
@@ -83,18 +95,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T06:07:58.787078+00:00</news:publication_date>
       <news:title>हस्तेड़ा चौकी के पुलिसकर्मी पर कार्रवाई के बाद आरोपी की हिस्ट्रीशीट खोली गई</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/f252a06dc09a/</loc>
-    <lastmod>2026-12-09T11:11:13.715770+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T14:31:00.071360+00:00</news:publication_date>
-      <news:title>जयपुर-भीलवाड़ा हाईवे पर फोरलेन की मांग में ग्रामीणों का अनिश्चितकालीन धरना</news:title>
     </news:news>
   </url>
 </urlset>
