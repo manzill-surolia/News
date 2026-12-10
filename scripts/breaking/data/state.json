@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-09T21:42:34.954358+00:00",
-  "feed_hash": "51f4e4d8a7b2b5e8",
+  "checked_at": "2026-12-10T00:40:54.435300+00:00",
+  "feed_hash": "5baffb85bd376796",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 829,
+      "ok": 830,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 883,
+      "ok": 884,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1133,
+      "ok": 1134,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 883,
+      "ok": 884,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1133,
+      "ok": 1134,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1133,
+      "ok": 1134,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 883,
+      "ok": 884,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1133,
+      "ok": 1134,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 829,
+      "ok": 830,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 825,
+      "ok": 826,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 829,
+      "ok": 830,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-09T21:42:34.954777+00:00",
+      "last_ok": "2026-12-10T00:40:54.435598+00:00",
       "note": "",
-      "ok": 1134,
+      "ok": 1135,
       "streak": 0
     },
     "zee-raj": {
@@ -283,140 +283,134 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-09T21:42:34.954358+00:00",
+  "generated_at": "2026-12-10T00:40:54.435300+00:00",
   "last_snapshot_date": "2026-12-09",
   "lead": {
     "accountability_questions": [
-      "क्या पुलिस आयुक्तालय ने जलकैनन के प्रयोग के लिए आधिकारिक आदेश जारी किया है?",
-      "कौन से विभाग ने जलकैनन के उपयोग की वैधता पर रिपोर्ट तैयार की है?",
-      "हिरासत में लिये गये कार्यकर्ताओं की पहचान और उनके खिलाफ लगाए गये आरोपों की सूची कब सार्वजनिक होगी?"
+      "क्या राज्य सरकार ने इस तरह की फर्जी डिग्री के उपयोग को रोकने के लिए कोई नीतिगत कदम उठाए हैं?",
+      "क्या शिक्षा विभाग ने इस मामले में शिक्षक की नियुक्ति प्रक्रिया की जांच का आदेश दिया है?",
+      "क्या SOG को इस मामले में आगे की जांच के लिए अतिरिक्त अधिकार प्रदान किए गए हैं?"
     ],
     "against_state": true,
-    "analysis": "9 दिसंबर को जयपुर में युवा कांग्रेस ने परिसीमन विधेयक के विरोध में कई शहरों में प्रदर्शन किया। पुलिस ने जलकैनन का प्रयोग करके प्रदर्शन को तोड़ दिया और कई कार्यकर्ताओं को हिरासत में लिया, जैसा कि विभिन्न समाचार स्रोतों ने बताया। इस दौरान एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई। अब तक पुलिस ने इस कार्रवाई के कारणों और हिरासत में लिये गए कार्यकर्ताओं की संख्या पर स्पष्ट बयान नहीं दिया, जिससे जवाबदेही की मांग बढ़ रही है।",
-    "beat": "citizen_demand",
+    "analysis": "राजस्थान में एक सरकारी शिक्षक ने फर्जी बीएड डिग्री का उपयोग करके 33 साल तक सेवा दी, जिससे वह सेवानिवृत्ति के सात दिन पहले बर्खास्त हुआ। विभिन्न समाचार स्रोतों ने बताया कि शिक्षक को अब विशेष जांच समूह (SOG) ने गिरफ्तार कर लिया है। शिक्षक के खिलाफ फर्जी डिग्री के आरोपों की पुष्टि विभिन्न मीडिया रिपोर्टों में की गई है, परंतु अब तक यह स्पष्ट नहीं है कि इस धोखाधड़ी में अन्य सहकर्मी या संस्थाएँ शामिल थीं, रिपोर्ट के मुताबिक. मामला वर्तमान में पुलिस जांच के अधीन है और आगे की कार्रवाई की प्रतीक्षा है।",
+    "beat": "corruption",
     "developments": [
       {
-        "at": "2026-12-09T17:41:46+00:00",
-        "date_label": "9 दिसंबर, रात 11:11 बजे",
-        "key": "368e1a0ce739",
-        "source_hi": "हिन्दुस्तान टाइम्स",
-        "text": "परिसीमन विधेयक के खिलाफ युवा कांग्रेस ने कई शहरों में विरोध प्रदर्शन किया।"
+        "at": "2026-12-10T00:30:00+00:00",
+        "date_label": "10 दिसंबर, सुबह 6:00 बजे",
+        "key": "3b646fc9e0c9",
+        "source_hi": "नवभारत टाइम्स",
+        "text": "नवभारत टाइम्स ने बताया कि शिक्षक को रिटायरमेंट के सात दिन पहले बर्खास्त किया गया और फर्जी डिग्री का खुलासा हुआ"
       },
       {
-        "at": "2026-12-09T17:41:46+00:00",
-        "date_label": "9 दिसंबर, रात 11:11 बजे",
-        "key": "613167ecf8d5",
-        "source_hi": "हिन्दुस्तान टाइम्स",
-        "text": "परिसीमन विधेयक पर युवा कांग्रेस का विरोध कई राज्यों में एक समान स्वर में जारी है"
-      },
-      {
-        "at": "2026-12-09T14:25:17+00:00",
-        "date_label": "9 दिसंबर, शाम 7:55 बजे",
-        "key": "8629a4d4c638",
-        "source_hi": "",
-        "text": "पुलिस ने जलकैनन से प्रदर्शन को तोड़ते हुए कई कार्यकर्ताओं को हिरासत में लिया।"
-      },
-      {
-        "at": "2026-12-09T14:25:17+00:00",
-        "date_label": "9 दिसंबर, शाम 7:55 बजे",
-        "key": "6d69ff5320e5",
-        "source_hi": "",
-        "text": "पुलिस ने जलकैनन के प्रयोग के बाद कार्यकर्ताओं को स्थानीय थाने में ले जाकर हिरासत में रखा"
-      },
-      {
-        "at": "2026-12-09T10:12:50+00:00",
-        "date_label": "9 दिसंबर, दोपहर 3:42 बजे",
-        "key": "94873852f743",
-        "source_hi": "भास्कर इंग्लिश",
-        "text": "एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई।"
-      },
-      {
-        "at": "2026-12-09T10:12:50+00:00",
-        "date_label": "9 दिसंबर, दोपहर 3:42 बजे",
-        "key": "1037a74d6df1",
-        "source_hi": "भास्कर इंग्लिश",
-        "text": "एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई, उसकी स्थिति अस्पताल में स्थिर बताई गई"
+        "at": "2026-12-09T17:22:54+00:00",
+        "date_label": "9 दिसंबर, रात 10:52 बजे",
+        "key": "c1054c8dc92a",
+        "source_hi": "दैनिक भास्कर हिन्दी",
+        "text": "दैनिक भास्कर हिन्दी ने बताया कि शिक्षक को फर्जी डिग्री के उपयोग के लिए गिरफ्तार किया गया"
       }
     ],
     "general": false,
-    "headline": "जिला पुलिस ने युवा कांग्रेस के परिसीमन विरोध प्रदर्शन को जलकैनन से तोड़ते हुए कई कार्यकर्ताओं को हिरासत में लिया",
-    "id": "ad01eea136d2",
+    "headline": "राजस्थान में फर्जी डिग्री से 33 साल सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले बर्खास्त और गिरफ्तार",
+    "id": "061ad43e9d26",
     "key_facts": [
+      {
+        "evidence_ids": [
+          0,
+          7
+        ],
+        "text": "शिक्षक ने फर्जी बीएड डिग्री से 33 साल तक सरकारी नौकरी की"
+      },
+      {
+        "evidence_ids": [
+          0,
+          1
+        ],
+        "text": "सेवानिवृत्ति से सात दिन पहले बर्खास्त किया गया"
+      },
       {
         "evidence_ids": [
           0
         ],
-        "text": "युवा कांग्रेस ने परिसीमन विधेयक के विरोध में कई शहरों में प्रदर्शन किया"
-      },
-      {
-        "evidence_ids": [
-          1
-        ],
-        "text": "पुलिस ने जलकैनन से प्रदर्शन को तोड़ते हुए कई कार्यकर्ताओं को हिरासत में लिया"
-      },
-      {
-        "evidence_ids": [
-          5
-        ],
-        "text": "एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई"
+        "text": "जांच के दौरान फर्जी डिग्री के दस्तावेज़ों की पुष्टि हुई"
       }
     ],
-    "newest_evidence_at": "2026-12-09T17:41:46+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-12-10T00:30:00+00:00",
+    "severity": 8,
     "sources": [
       {
-        "outlet": "हिन्दुस्तान टाइम्स",
-        "summary": "",
-        "title": "हिन्दुस्तान टाइम्स ने बताया कि 9 दिसंबर को कई शहरों में युवा कांग्रेस ने परिसीमन विधेयक के विरोध में प्रदर्शन…",
-        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNeFZpZWh3YWZVUk15LS04XzZyRFdmaEZMOEVpN1RRYm9KUUJORGJqVFUxelhVTDlQaXctZHRwQ1YzelVPemt3RkRIM0MtMXEzcFRSTTkzcERqNzlFNm5QV0Z2aGJDUVNMdkJmS1BRT1FaWHhoRUFPSXljaW92ZGJOS3ZUZDcwcWdZUmo5d0M5ZUdRLVF3QmxHcmx4NkJVUEdZdG5UX0JSOVRrT0JXMkdKYnhSQXVNckNVWkhYWFVlcHJNQzVHZmpR0gHMAUFVX3lxTE5qRDBzV0tSSWU5ekFfcHBaWF9CRFM4OVZCSV9SQm5wb3NVcTNtREw3NnFDV0tkUWRCVVU5TkIwMllvU0huNTdHMWNXb1JiYk1nMVh5OGhTdmRsekxsMHYzSW9BYVdvZkVqLS0tMjhfWjJNRTNLX0JtOXEwVERzVEpSS24yTjdkUUwwRzIzWlZ6ZnpzZTk5VWRFdGdUNnNoUmNnS0dPMVQtbzZEVUJPQ2Z0MVJKNjg4eVdaUS15TFpRakdJT3J6Q2hDNEx3Rg?oc=5",
-        "when": "9 दिसंबर, रात 11:11 बजे"
+        "outlet": "नवभारत टाइम्स",
+        "summary": "नवभारत टाइम्स ने बताया कि शिक्षक ने फर्जी बीएड डिग्री से 33 साल तक नौकरी की और रिटायरमेंट से सात दिन पहले बर्खास्त हुआ।",
+        "title": "33 साल की सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले फर्जी डिग्री का खुला राज, जयपुर में गजब हो गया",
+        "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOb1ZNdEw4REdOWU9WNjBhemNvcGtjcnV5bnhlQURjZE10Z0lrT3NDM0d6XzM3X3lXQTRSc00wS2NXeTJ4cHAyMXhIQW1nNWM1MmZ5TU9RdmpMZHRyUmFndjF3bWJETklDR0xuWVpWUm10WG50ZVlzeG1hWkNQeUpJYTBZVHlQcXd0WmFBRVRDOWxkVGloQVVxaS1TUGJteERraVdkb09FbnUwazRzWjhSN2wyT2F3OEFaR2dHTXpBQUMwVFlmZERnb1RyWm9SbnB2akZkY3Q5dngzUE5rYjFJU25IWjNGX2dKNVV1ZGQtVlJwZjVsbUxYWkEybXY4LUstVDhZ0gGIAkFVX3lxTE4zY0F1RnFmQlI1RFBob3BDa3VwWkpIdTRxWkl4M0t6TzFGSUFsaUNUaUxoM3RVTWoydF9VajA5OTJiV01lUG1KcHhKaHMxZFFYSnlfLVVYT3lwTDZHRkxxRlNWY2lQUDlhYlVLRTZPbHczY25hU2ZERnNNNDFyZXRhVWp4Uy1aSkM5RHAzNVhuMm83b1Z0YmRCdF9sMlcwZUtLR2NlcjlMRURXMEVwMVF4bEc1UWRoUFRWeGFmVmxiZ0gxZU1zTUlONk9ia2QtOW8ydlF2OS1WalpYanZiWFl2Y1hVM2o2bnA1SURRZ1FCRHk0RkFOdHI5X2Rfd3o0MUZSdDFqdjZKag?oc=5",
+        "when": "10 दिसंबर, सुबह 6:00 बजे"
       },
       {
-        "outlet": "भास्कर इंग्लिश",
+        "outlet": "जागरण",
         "summary": "",
-        "title": "भास्कर इंग्लिश ने बताया कि जलकैनन के प्रहार में एक महिला कांस्टेबल गिरकर घायल हुई।",
-        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOV0hQMkh4WnZNeDBRTC1QRjktQUcxM2VxMWhWTkF2N1IwRE4tNWVPcHZ5TkI1S2VSSnI1aVFOeExJSzJ6Zm12RGVFcldWT09OTzNiZFltQXppb3FreWhkeVlPU3RDQ1c2cVJTNFVWTFRYcTNvNXp5R2ZPZVpsaUl5Ym5lUmFPQlA1dHdlVUhaeFFKT0J4ZGFEWHl0cmdQMllQYUU5SlhOTmdSZlpocTFfTkNkczNzNTZTc3h5eWdmWFZuQ3RrclQ0VnE3X2lWQdIB0wFBVV95cUxQOU1VUmNvMW5jem1pWTNJNXFJT1VMaVBVLWUzOFkzMU41bmZteHBmODlZOTR4NGwxOUJaWUNheFVXeG5wQW1VNjNWam5qaU5zSTBhQkFWSkNzSWRVYngzdDR4SlR1WkEyZWJRVEJXc1JkbW80dDBpcGYtN01JS1ZEUVpPeTRXZDlVUDdDaHcyeTRGcllmRUcyZXpzY2liOGVObHdZODhobVlSaDY2N1NETU5WOVg2dFEzMS1NNXFSSjlySjRHd1IzYzZXZGxFVC1EdWJn?oc=5",
-        "when": "9 दिसंबर, दोपहर 3:42 बजे"
+        "title": "राजस्थान: फर्जी डिग्री से 33 साल नौकरी, सेवानिवृत्ति से सात दिन पहले बर्खास्त; अब गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUnoyeGZhMG9zNVJtR0RpX2xXQ0diNTQ3TnJaVXk0WC1SQmRLem1xeEpnUzdoa05LY1AxN0pkMkhURk9jVHZoSFRhclJzdUx3TkJ5dEo3eW5RRVBucE83RjI2ZC1nRkFSX1lHQ19GX3psLXFvU19KR2k4dUZUbi05VkQ1RDFaWkUzZ0czNjZCYWstbEpNNkRXTGttWkRqRXlEaFBQSWZIZkk3MXdiMVFBRXlGb084RGdjdjFLTGRfc3NhTklaVGdfb2Zn?oc=5",
+        "when": "10 दिसंबर, सुबह 5:38 बजे"
+      },
+      {
+        "outlet": "दैनिक भास्कर हिन्दी",
+        "summary": "दैनिक भास्कर हिन्दी ने बताया कि शिक्षक को फर्जी डिग्री के उपयोग के लिए गिरफ्तार किया गया।",
+        "title": "राजस्थान फर्जी डिग्री का इस्तेमाल कर 33 साल तक नौकरी करने वाले सरकारी टीचर को गिरफ्तार किया गया",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVUg4aEpEQXd6ajEwaHFVWmhwU1NOaDl3TGg1d1pRc1VnSkYtSFdEWFpiVHVxSXJvbHVVamhhck1aNU9CaDdPQzdVaXB0VVdybnRJYXl0LTBjWjhVWUhPSEZiVHNvdG5jWVVtZThLR0swWW9xVjBndHBvM2ItR1pRRkxVM0NUcUx4OFhlWUVobkR0a3ZhQ0JBcWhWUFgtakxGVDdiS01NWlRnOG1mUi05THZ1aEdoUUh5QURLdjNUWUxTXzlfLTFCVERYQldRd2wx?oc=5",
+        "when": "9 दिसंबर, रात 10:52 बजे"
+      },
+      {
+        "outlet": "ईटीवी भारत",
+        "summary": "",
+        "title": "फर्जी डिग्री से 33 साल पढ़ाया ईमानदारी का पाठ, रिटायरमेंट से 7 दिन पहले बर्खास्त शिक्षक गिरफ्तार",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOaTY2U3hmUHBKSm1IUklnaUVIck5zSy1iVmprZlBmSHFyZ283SS1kUm83Y1RSUzhUa29fSnVlVk9TNHpFampQdlczUE1QYVFoUi1xMFpKbXp5S2RSZ0k1a09RQmx2OEdRR0tEX1ZELVE1UGFULVlaUmxCV2xMZTNKcUNTWVVnOWV6eEtPaHgzbGN4dTdnWUNVbmhTUGJ0SnpTd1dtMHR1VkQ1WXlZdE9vWWxKa0NPMDl0YW1pQ0ZR0gHDAUFVX3lxTFBZUGF1NzNITU1veEpXSGhSSGg2U0xhMGhHZDRJb1JxMmQ0VnBCXy1ZSlJ6Qm9ueVFra0kyalZPSVdldkw5R2xrX05SLXVtUFMyODBsbTFYQkE3QmEwMlZFWXVsekFGWkdDZDAwUFptQmdNU2hOV2ExSW9HWHYzU3B5UXhYNjZQYkdaTk16OTh0RDJzaTFUQzduYk5XRHJhZXQ0Y1o5a3IyeTBuYmNCbDB0Tl9zUHc3WWJkUXREc0pySnJpbw?oc=5",
+        "when": "9 दिसंबर, शाम 7:41 बजे"
+      },
+      {
+        "outlet": "",
+        "summary": "",
+        "title": "सेवानिवृत्ति से सात दिन पहले नौकरी से बर्खास्त शिक्षक एसओजी के हत्थे चढा",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1STFhzdDlMSnZlUF9wbjY0Z3h4S0RyYXVwdWxpM0hzckI3ZGs4VklsWDBjcFlKREc0QXJmdmtjRlA2d1pzaHBDY3o5SVhGN3poSm4yVHRKbVBzQzBWcUdPMzRBVkI3ZDJzbXlVR2FBdEVOWDROdkhXVzJFVm1KQTg?oc=5",
+        "when": "9 दिसंबर, शाम 6:32 बजे"
       }
     ],
-    "started_at": "2026-12-09T20:49:41.333833+00:00",
-    "story_id": "ad01eea136d2",
-    "story_started_at": "2026-12-09T20:49:41.333833+00:00",
-    "what_next": "आगामी सप्ताह में जिला पुलिस आयुक्तालय की कार्यवाही रिपोर्ट और न्यायालय में संभावित सुनवाई पर नज़र रखें।",
+    "started_at": "2026-12-10T00:40:54.435300+00:00",
+    "story_id": "061ad43e9d26",
+    "story_started_at": "2026-12-10T00:40:54.435300+00:00",
+    "what_next": "जांच रिपोर्ट के आधार पर अगले हफ्ते राज्य सरकार के शिक्षा विभाग में सुनवाई की संभावना है, जिसमें फर्जी डिग्री के उपयोग पर सख्त कार्रवाई की चर्चा होगी।",
     "words": [
-      "against",
-      "assembly",
-      "bill",
-      "bjp",
-      "cannons",
-      "clash",
-      "congress",
-      "constable",
-      "delimitation",
-      "disperse",
-      "during",
-      "falls",
-      "iyc",
-      "march",
-      "marches",
-      "office",
-      "police",
-      "protest",
-      "scuffle",
-      "session",
-      "shorts",
-      "tense",
-      "turns",
-      "use",
-      "videos",
-      "water",
-      "woman",
-      "workers",
-      "youth"
+      "sog",
+      "इस्तेमाल",
+      "ईमानदारी",
+      "एसओजी",
+      "खुला",
+      "गजब",
+      "गिरफ्",
+      "गिरफ्तार",
+      "चढा",
+      "टीचर",
+      "डिग्री",
+      "दिन",
+      "नौकरी",
+      "पढ़ाया",
+      "पहले",
+      "पाठ",
+      "फर्जी",
+      "बर्खास्त",
+      "बीएड",
+      "राज",
+      "रिटायरमेंट",
+      "वाले",
+      "शिक्षक",
+      "सरकारी",
+      "सात",
+      "साल",
+      "सेवानिवृत्ति",
+      "हत्थे"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-09T21:42:34.954358+00:00",
+    "fetched_at": "2026-12-10T00:40:54.435300+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -435,41 +429,60 @@
     {
       "outlet": "",
       "summary": "",
-      "title": "राजस्थान : परिसीमन विधेयक के विरोध में युवा कांग्रेस का प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMmlfTXV3ajQ5NjRobVNrZ1A1TC00Q0NYdncyR1dvN0ZMbURQcU15cWRCb1h6QTlvMlAwUnI5LTJBMU9wMHAyR1hYRkV4SjlNNjhkS1ZfOVQ1QWpLdXFRbGl0NkkzLU9pN09JVzZzeE82d09qdHRPY09BSmRKc21xem9JTUFKVW1rVWhWbHU4OXRISTVIT09SeWVOa2pFY2wtSzhlc1JqcmtqQdIBrwFBVV95cUxOZkRGOXFHdHg5YU5GVVF0dkFNWmctN2k1djRtVzd4LWtVbWVvS3ZuY2ROS2VncFB5VUZtLUN0TmZFS19EV19XZC1qbVQyTjQ5Tk1IMWtfLU1zS25pelprRVotS0syNlo3VmxYWGIzMWJMX0JwSkFuc0RSeFJVUUpCQms2bHd4RWJhWXAwdm01S0UtX2wwNU1vQVdTNmhWYTQ4SjBlN3VpV3l1MEwyc0Rn?oc=5",
+      "title": "राजस्थान में 200 नहीं 300 विधायक, स्पीकर ने दिया बड़ा संकेत",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZjVJcXZhZkYxMGRWZzh2UG9lM2NRaHljUHcwQVMydm1RUDBLZTZjOGpOLWgzZC14M3MyRnFJaUY1b3RoQ2k1M2lWOTV5RjJpQkFTZkxWeEZXYWxiZVNCRk9KMzB1ODl6U3d6ZnExSWp4UjJTZjBKMWhlYTFUckNUMQ?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि विधायक भाटी ने जल और चारा संकट को उजागर किया।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/mla-bhati-reaches-assembly-with-calf-flags-fodder-water-crisis-in-rajasthan/articleshow/136601825.cms",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "जालोर में लाठीचार्ज के विरोध में प्रताप फाउंडेशन का विरोध: मुख्य सचिव के नाम एसडीएम को सौंपा ज्ञापन, पुलिस...",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMi1Ya0Rnb0kybW1EUVQ4YUhlU2JoMDM2bWxOSDZGSGJZVTl2OVJEbUxubGVGRVdYRFZXdUtZYndqQjFaTnNJM25tSHlWWnpya1hBMXRZQTdMTnRSa2Vzd0U5WXlwTFVZZ1VabjVIbnY4S214Q29XNnBBRWlTTmptWVNuamMwTFN2U0JOSnlrUU8xdkUyR3ZmZW1CYmdMTzRhbEVKblFzTlRmaElJdUZVS2lZVHhreDJPcm1LdEczTThrTUlBNXJUbzBnSGtNOGoyYjkwV0NCMGR2b1HSAeABQVVfeXFMT0o4RFBIQWFOTF9SVGFCVHBMVUxaejRNNXBVdmdMVFBOZEdFNGgyZjUydzVqQUd4RGZERlZHT2tjbmw3c2szZExTSnBJSXBsMUR4aEx3RzhIUl9NNm5Da3JEczl0QmVrUGpYenNXR25fb2M5bUFrUjdjekcxeDNvLWNsb2RxRDJ3eGZzUFBidTdUSW1IUm81QWduZU1CeEptMjdNYW5BbEpVVWdxQTJ6UVRHREJLWm0xU2RfTVJ3eVE5OVRJS0hXUnhCZ3M1ejZDNG5PZ1p1LUJUYWpKSmJDWkY?oc=5",
+      "summary": "दैनिक भास्कर ने रिपोर्ट किया कि यूथ कांग्रेस ने परिसीमन बिल के विरोध में प्रदर्शन किया।",
+      "title": "परिसीमन बिल के विरोध में जयपुर में यूथ कांग्रेस का प्रदर्शन, रामगंजमंडी के कार्यकर्ता शामिल रहे",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNaVQwaXd1Tkxsb1Z6LXQ3U01EZU9NUmoteS1idG4xVFc2UGJUcHdFT1hvNnAyYUpCRkhwVXRTOV9zRzFDdzUwNWtPVDFLaHFCRkJzTWREZEdEcEpyc21wdHJwRG1QWk9NYnZmQld0OFJSWVdVa2Y2TXN4eTh5dE1LcFM4VDVmNjFXR2FxUGR6RGpzY0EwdlBma2VTXzF4OUdHZzhOZEIzd29SU0Q5elBSTUpveWkzOVZHbFBCd3B5SlhlUlpjc08wUjdaZU1pdENhMUplczFuQUFrTVR2U1hjSzQ2ZE5LN0s0MTNydkY5UkZ0aGtSYVFCWmJpR1gycWR5VGJCTkhFa9IBjAJBVV95cUxObVRxWVpqZHBZT1BWa01WdXVIandkMHRfWHFzYl9RLTc1eER2WUxRVzJ6QlJQTm5QX0k4Z3R4ZHZCZVRHN1FpZlluODQ2NmtQWGVZeVVDMVF5ODZUUHE0V0ItbFRrd01ON2ZCSFh4VlAzX2lZZzlqOGpPcVR0MHVvc2dSZmp4eWdsOWdXYjR6ZnQ0ZHJUNU9iTnl3SkRBVDJmamlFQWVidjZiQ0xZU1BSWWVsZVJVZ2NMbUl2bTBiUkNVM3NUbnhsSXNyM2FRQnF4VVNuTlFBNTBOUHdad3Zoclh2QkhnS1EwMEhYc29iUWprdGNOcFV2Wi1YM1JzbmR2OTlYVzNXNmxqZ1pt?oc=5",
       "when": ""
     },
     {
-      "outlet": "नवभारत टाइम्स",
+      "outlet": "टाइम्स ऑफ़ इंडिया",
       "summary": "",
-      "title": "राजस्थान के अजमेर में पार्किंग विवाद ने लिया हिंसक रूप, 20 से अधिक लोग हिरासत में",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNQ1F1RmZqM2RlWF91TTc1bVVjRUYyVjJlSmtuRFR4OWxDZ182dVE1Z3BvVmR0Ykd1bGs5eWppSE5rS2JiaHk1YXhJOVlJVEhxV0Nreng5VXdpUThwR1Z5ZVMyV1B6bE5nRVNzSmFPU2tqZklkWkVRQ3JHSlhOM2tEd202bTJsN1Y1dnoxdnZPS2ZOQk9VSzFOMUl1ZVFDNVpZS2xzRjkwQlVZTExndXdrNXg4NDg4M1RHS0p3ajZLMERRbHBmclIzV3RNVmFaV3JhRC0zZ054ZjZKc2xEcWJQQ2I4VU42U2o3VmfSAe8BQVVfeXFMTkNXSHg4S2xYV1ZhY2pyN1VFRVVtUi1VbTRiRW5XdXlSQnJudzBrLVhOcGxTRlBaalBocWZpU0c2RGNob1VRakluZEZWY0hiQ0JEM1FnOUZYNVFjLVdRcmU0VUZRS0h2eVAwWlJPNUVjQm5DeEJSaTV3aDJGQmFUckFidGQ0NXlBQWxfd1JYUWlCZXFrYXR1eGtuUlJwckpTWk5fd3JEcjc4YVVvcnhPOVExcjZiZTFQQjhQZlBQWkdRRVdYUE1RTTFUbkZqZWtFRTJ2N3hya09qUTVWWGgzRzFOMERDZDE2WVlVMzhlNTg?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "",
-      "title": "बिजली विभाग का तकनीकी सहायक 6 हजार रुपए लेते ट्रैप: सिंचाई की छूट देने के बदले 8 हजार की डिमांड की थी; एसीबी...",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObDJsaE9PdWlPcmNLUFdkMUYxWDloZ1B3bUFMMVBHTndtemtjU1ZBYV9hVy1kVlVRcExxdERRSGNjR3NIODlXSko1dlRfN3htMnZ5dlFpQUs5X2l2UHBma3dMSThFa3R5eVFQdm1mZjZscmx5dzRLdFlyaWwzUjFnVHhXUDVMRHR1YkF4WmppN1lIbmVtM2g3RnZKZUhYWnpXUGxKNVZzaWhQTm1iOFl3VHFjcnEtUFFKZUY3NDhWS0hiWjZfWmtLa1FlOGNlRlJWbXfSAdcBQVVfeXFMTXpEeWFqVy1nX3BQc0NIdzF1NDNOemQ0X01hX2d0RW9zZm5FRjdtMExLQVhTS0tOLVlkVU9PRWs2SjlmSUN6bzV2TXNOWlQzMVdxb2RFbzRsUHNBSWl1TU9DcHZFQlc1VDU3LW00X1BTNWJmU1BiSFhBT2RpWVN6V0FRUzNlVFhIbTdqeWtOTlhwVHZJZzBSTXJ4OUpGX0NBLUp2TGdDX0RPUnRvenYxOHVrZU9KZ0lkejlZZF9Ocnh5ODVMbDZSMmRHSU81alBmNF81RkdvZlU?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "जागरण",
-      "summary": "",
-      "title": "राजस्थान: फर्जी डिग्री से 33 साल नौकरी, सेवानिवृत्ति से सात दिन पहले बर्खास्त; अब गिरफ्तार",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUnoyeGZhMG9zNVJtR0RpX2xXQ0diNTQ3TnJaVXk0WC1SQmRLem1xeEpnUzdoa05LY1AxN0pkMkhURk9jVHZoSFRhclJzdUx3TkJ5dEo3eW5RRVBucE83RjI2ZC1nRkFSX1lHQ19GX3psLXFvU19KR2k4dUZUbi05VkQ1RDFaWkUzZ0czNjZCYWstbEpNNkRXTGttWkRqRXlEaFBQSWZIZkk3MXdiMVFBRXlGb084RGdjdjFLTGRfc3NhTklaVGdfb2Zn?oc=5",
+      "title": "टाइम्स ऑफ़ इंडिया ने बताया कि राजस्थानी प्रवासी दिवस पर व्यापारिक नेताओं की मेजबानी होगी।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/raj-to-host-biz-leaders-at-pravasi-rajasthani-divas-today/articleshow/136601816.cms",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-10T00:40:54.435300+00:00",
+      "calls": 4,
+      "lead": "राजस्थान में फर्जी डिग्री से 33 साल सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले बर्खास्त और…",
+      "lead_id": "061ad43e9d26",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “शिक्षक के खिलाफ फर्जी डिग्री के आरोपों की पुष्टि विभिन्न मीडिया रिपोर्टों में की गई है, परंतु अब तक यह स्पष्ट नहीं है…”",
+          "sentence": "शिक्षक के खिलाफ फर्जी डिग्री के आरोपों की पुष्टि विभिन्न मीडिया रिपोर्टों में की गई है, परंतु अब तक यह स्पष्ट नहीं है कि इस धोखाधड़ी में अन्य सहकर्मी या संस्थाएँ शामिल थीं।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 152,
+      "trend": {
+        "ai": false,
+        "code": false,
+        "final": false,
+        "hours_led": 3.9,
+        "why": "AI and code agree (no new reports since the page last published)"
+      },
+      "tried": [
+        "33 साल की सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले फर्जी डिग्री का खुला राज, जयपुर में गजब…"
+      ]
+    },
     {
       "at": "2026-12-09T21:42:34.954358+00:00",
       "calls": 3,
@@ -1600,26 +1613,6 @@
       "tried": [
         "राजस्थान में भ्रष्टाचार पर CM का एक्शन, IAS समेत 4 अधिकारियों पर चलेगा मुकदमा, 14…"
       ]
-    },
-    {
-      "at": "2026-12-04T18:21:34.047882+00:00",
-      "calls": 3,
-      "lead": "भिलवाड़ा में एसीबी ने थानाधिकारी और कांस्टेबल को सवा करोड़ की रिश्वत के आरोप में गिरफ्तार…",
-      "lead_id": "d92e81b5dd65",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [],
-      "seconds": 115,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 0.3,
-        "why": "no AI verdict — code check: new development: acb, पकड़ा"
-      },
-      "tried": [
-        "राजस्थान: सवा करोड़ रुपये की रिश्वत के मामले में थाना प्रभारी, कांस्टेबल गिरफ्तार"
-      ]
     }
   ],
   "schema": 1,
@@ -2001,6 +1994,7 @@
     "179868829642": "2026-12-09T09:10:58.481307+00:00",
     "17a8523b948f": "2026-12-05T09:46:03.893338+00:00",
     "17ae4c65113f": "2026-12-03T16:49:00.168939+00:00",
+    "17bff617ea4c": "2026-12-10T00:40:54.435300+00:00",
     "17ce6acf238c": "2026-12-05T09:00:05.299723+00:00",
     "17d00175a69b": "2026-12-08T11:31:00.844036+00:00",
     "17d84818d845": "2026-12-07T08:00:04.221701+00:00",
@@ -2091,6 +2085,7 @@
     "1dc5197341bc": "2026-12-06T17:04:49.452906+00:00",
     "1dc92278fb81": "2026-12-09T12:11:00.504572+00:00",
     "1dcff56a0961": "2026-12-03T11:26:07.029415+00:00",
+    "1ddacbf1accc": "2026-12-10T00:40:54.435300+00:00",
     "1dfd2b1fef64": "2026-12-06T09:27:56.283062+00:00",
     "1e02783cfc82": "2026-12-07T16:21:01.839662+00:00",
     "1e092b78a200": "2026-12-04T18:00:51.726192+00:00",
@@ -2139,6 +2134,7 @@
     "2046de1ae8bb": "2026-12-08T11:31:00.844036+00:00",
     "204a29ab04c2": "2026-12-03T11:26:07.029415+00:00",
     "205c46a79db9": "2026-12-05T17:56:39.805773+00:00",
+    "205f3d14ca4c": "2026-12-10T00:40:54.435300+00:00",
     "206b693f5b82": "2026-12-05T09:00:05.299723+00:00",
     "2078382c2ace": "2026-12-05T00:55:35.766722+00:00",
     "20879c467d28": "2026-12-06T09:27:56.283062+00:00",
@@ -2191,6 +2187,7 @@
     "22f512528e99": "2026-12-08T14:31:00.071360+00:00",
     "22f71f86a695": "2026-12-06T13:02:53.491124+00:00",
     "2301e48a3e22": "2026-12-06T17:04:49.452906+00:00",
+    "23101559d50a": "2026-12-10T00:40:54.435300+00:00",
     "231712ddcf80": "2026-12-08T23:50:54.493757+00:00",
     "23225fb058db": "2026-12-07T16:21:01.839662+00:00",
     "232bd1dca1ec": "2026-12-04T09:18:21.302046+00:00",
@@ -2236,6 +2233,7 @@
     "2556d353a5f5": "2026-12-05T17:56:39.805773+00:00",
     "256617bfe7bb": "2026-12-03T13:49:29.883449+00:00",
     "25756054a809": "2026-12-05T17:56:39.805773+00:00",
+    "257a47cc244a": "2026-12-10T00:40:54.435300+00:00",
     "257dcbf61d9f": "2026-12-04T09:10:28.336926+00:00",
     "258260eec9d8": "2026-12-09T15:12:01.788216+00:00",
     "2584c7a877be": "2026-12-07T13:25:31.684641+00:00",
@@ -2258,6 +2256,7 @@
     "26ce14f3cf72": "2026-12-09T12:11:00.504572+00:00",
     "26d238fc432b": "2026-12-09T05:41:13.715770+00:00",
     "26d5e6699aef": "2026-12-07T08:37:46.706910+00:00",
+    "26e0486cbef9": "2026-12-10T00:40:54.435300+00:00",
     "2700245a55fb": "2026-12-07T16:21:01.839662+00:00",
     "27072b886a46": "2026-12-07T08:00:04.221701+00:00",
     "27096894965b": "2026-12-04T09:10:28.336926+00:00",
@@ -2367,6 +2366,7 @@
     "2d4f169c5bac": "2026-12-06T17:04:49.452906+00:00",
     "2d6761170487": "2026-12-04T09:10:28.336926+00:00",
     "2d67e2286159": "2026-12-07T08:00:04.221701+00:00",
+    "2d7f512fa5c1": "2026-12-10T00:40:54.435300+00:00",
     "2d83fd6a2eca": "2026-12-08T14:31:00.071360+00:00",
     "2da10aa891e1": "2026-12-08T07:40:55.356437+00:00",
     "2da4b05f0ee4": "2026-12-03T11:26:07.029415+00:00",
@@ -2509,6 +2509,7 @@
     "371f0b6d9448": "2026-12-04T09:18:21.302046+00:00",
     "37219ca71a94": "2026-12-09T09:10:58.481307+00:00",
     "37229bbc9559": "2026-12-03T11:26:07.029415+00:00",
+    "373440a7b895": "2026-12-10T00:40:54.435300+00:00",
     "3734abdeee60": "2026-12-04T09:10:28.336926+00:00",
     "374f271ba46f": "2026-12-09T12:11:00.504572+00:00",
     "3766adf4e8cf": "2026-12-07T13:25:31.684641+00:00",
@@ -2531,6 +2532,7 @@
     "3872eae51826": "2026-12-03T11:26:07.029415+00:00",
     "38ab9999aa65": "2026-12-09T09:10:58.481307+00:00",
     "38afc5e0c44c": "2026-12-07T21:50:39.939715+00:00",
+    "38dcc3de91b8": "2026-12-10T00:40:54.435300+00:00",
     "38fb93ec87f1": "2026-12-08T17:31:02.527895+00:00",
     "3909af6eff82": "2026-12-05T17:56:39.805773+00:00",
     "390b0ab550e1": "2026-12-03T16:49:00.168939+00:00",
@@ -2864,6 +2866,7 @@
     "4ba8d4cbb366": "2026-12-07T08:00:04.221701+00:00",
     "4bb88753641c": "2026-12-08T14:31:00.071360+00:00",
     "4bc07060a549": "2026-12-04T18:00:51.726192+00:00",
+    "4bc3e70ae0c7": "2026-12-10T00:40:54.435300+00:00",
     "4bccaa1c79bc": "2026-12-03T11:26:07.029415+00:00",
     "4bd213ff9270": "2026-12-04T09:10:28.336926+00:00",
     "4bd56356d78a": "2026-12-06T17:04:49.452906+00:00",
@@ -2886,6 +2889,7 @@
     "4d7c8f86d1de": "2026-12-09T02:50:57.904780+00:00",
     "4d7e2df4eafd": "2026-12-05T17:56:39.805773+00:00",
     "4dc4384b4259": "2026-12-05T09:46:03.893338+00:00",
+    "4de64677a258": "2026-12-10T00:40:54.435300+00:00",
     "4e0f3e10a5cb": "2026-12-03T16:49:00.168939+00:00",
     "4e1480f4cd69": "2026-12-05T09:00:05.299723+00:00",
     "4e5365b6e830": "2026-12-07T16:21:01.839662+00:00",
@@ -3031,6 +3035,7 @@
     "567d3b1bf47c": "2026-12-03T16:49:00.168939+00:00",
     "568d6b387177": "2026-12-09T18:11:03.145341+00:00",
     "569acaa883a2": "2026-12-08T11:31:00.844036+00:00",
+    "56bb38b776b1": "2026-12-10T00:40:54.435300+00:00",
     "56c1e3865d90": "2026-12-03T13:49:29.883449+00:00",
     "56e26ea6250f": "2026-12-04T18:00:51.726192+00:00",
     "5705468ae2ec": "2026-12-04T09:10:28.336926+00:00",
@@ -3223,6 +3228,7 @@
     "643f42983799": "2026-12-07T08:00:04.221701+00:00",
     "6443c6bebe76": "2026-12-03T11:26:07.029415+00:00",
     "64476149bf72": "2026-12-05T17:56:39.805773+00:00",
+    "6476947b670e": "2026-12-10T00:40:54.435300+00:00",
     "6484cc9762d9": "2026-12-07T08:00:04.221701+00:00",
     "64b65979e10f": "2026-12-07T10:35:35.429462+00:00",
     "64c8e8c70ff3": "2026-12-09T15:12:01.788216+00:00",
@@ -3404,6 +3410,7 @@
     "6efb85c8a264": "2026-12-03T11:26:07.029415+00:00",
     "6f106c3afc56": "2026-12-04T18:00:51.726192+00:00",
     "6f166fcffc9f": "2026-12-09T12:11:00.504572+00:00",
+    "6f25b2e6440c": "2026-12-10T00:40:54.435300+00:00",
     "6f27b9103e0c": "2026-12-09T05:41:13.715770+00:00",
     "6f62934635e9": "2026-12-06T13:02:53.491124+00:00",
     "6f7da23a4e43": "2026-12-07T21:50:39.939715+00:00",
@@ -3663,6 +3670,7 @@
     "8033dde9d03b": "2026-12-09T12:11:00.504572+00:00",
     "8038595d7ce3": "2026-12-09T18:11:03.145341+00:00",
     "80397781b284": "2026-12-08T14:31:00.071360+00:00",
+    "803a6782d98c": "2026-12-10T00:40:54.435300+00:00",
     "8043aa09e8b9": "2026-12-07T08:00:04.221701+00:00",
     "804b216a29d4": "2026-12-08T14:31:00.071360+00:00",
     "8066627ff488": "2026-12-05T17:56:39.805773+00:00",
@@ -4014,6 +4022,7 @@
     "93d5bfd8ab21": "2026-12-08T11:31:00.844036+00:00",
     "93e7cda6811d": "2026-12-09T09:10:58.481307+00:00",
     "93ec4a208f7f": "2026-12-07T21:50:39.939715+00:00",
+    "940f4c0c097e": "2026-12-10T00:40:54.435300+00:00",
     "941016dc200f": "2026-12-03T13:49:29.883449+00:00",
     "94184e910b8a": "2026-12-04T09:10:28.336926+00:00",
     "941c88bd50cf": "2026-12-04T18:00:51.726192+00:00",
@@ -4159,6 +4168,7 @@
     "9dc3d2cc7699": "2026-12-05T17:56:39.805773+00:00",
     "9dd6e5687595": "2026-12-07T08:00:04.221701+00:00",
     "9dedf718c133": "2026-12-04T09:10:28.336926+00:00",
+    "9df016c46abf": "2026-12-10T00:40:54.435300+00:00",
     "9df5e56b19f5": "2026-12-05T17:56:39.805773+00:00",
     "9e2c7c82cec2": "2026-12-05T00:55:35.766722+00:00",
     "9e5525131fdb": "2026-12-09T12:11:00.504572+00:00",
@@ -4185,6 +4195,7 @@
     "9f24b8d29d65": "2026-12-08T02:20:57.751708+00:00",
     "9f47ba2682be": "2026-12-07T08:00:04.221701+00:00",
     "9f5354531c63": "2026-12-07T16:21:01.839662+00:00",
+    "9f5e2a870b12": "2026-12-10T00:40:54.435300+00:00",
     "9f7d608c4e36": "2026-12-06T01:14:08.642666+00:00",
     "9f83ed86933a": "2026-12-05T17:56:39.805773+00:00",
     "9fb1860736cd": "2026-12-08T14:31:00.071360+00:00",
@@ -4229,6 +4240,7 @@
     "a2ad96643477": "2026-12-07T08:57:23.577703+00:00",
     "a2ccbe483156": "2026-12-03T11:26:07.029415+00:00",
     "a2d696ffe008": "2026-12-05T09:00:05.299723+00:00",
+    "a30cb298453d": "2026-12-10T00:40:54.435300+00:00",
     "a3167de936fa": "2026-12-05T00:55:35.766722+00:00",
     "a33ec12327f4": "2026-12-04T18:00:51.726192+00:00",
     "a33f10afe0ce": "2026-12-09T15:12:01.788216+00:00",
@@ -4303,6 +4315,7 @@
     "a770cd4808c3": "2026-12-06T01:14:08.642666+00:00",
     "a7795dbb8959": "2026-12-07T13:25:31.684641+00:00",
     "a792b6e717a5": "2026-12-06T06:54:01.223083+00:00",
+    "a79439acf786": "2026-12-10T00:40:54.435300+00:00",
     "a7a74c0ecd14": "2026-12-07T08:00:04.221701+00:00",
     "a7b3a8d1fa8e": "2026-12-04T18:21:34.047882+00:00",
     "a7cb04744bb9": "2026-12-06T00:00:32.113778+00:00",
@@ -4408,6 +4421,7 @@
     "ae0e31a8648d": "2026-12-05T09:00:05.299723+00:00",
     "ae2442d966a7": "2026-12-03T13:49:29.883449+00:00",
     "ae44c2cfd051": "2026-12-08T02:20:57.751708+00:00",
+    "ae54b43db2f2": "2026-12-10T00:40:54.435300+00:00",
     "ae54bdefbfb9": "2026-12-05T09:00:05.299723+00:00",
     "ae6907fac3af": "2026-12-09T09:10:58.481307+00:00",
     "ae71c056def9": "2026-12-04T09:10:28.336926+00:00",
@@ -4434,6 +4448,7 @@
     "b07ec876118e": "2026-12-05T00:55:35.766722+00:00",
     "b08d77551347": "2026-12-03T11:26:07.029415+00:00",
     "b0a204edb909": "2026-12-04T18:00:51.726192+00:00",
+    "b0c6f6973d35": "2026-12-10T00:40:54.435300+00:00",
     "b0e0490f6016": "2026-12-05T17:56:39.805773+00:00",
     "b0ef2f869622": "2026-12-09T15:12:01.788216+00:00",
     "b0ef7f35edb1": "2026-12-08T05:20:56.448376+00:00",
@@ -4503,11 +4518,13 @@
     "b554dc4055cc": "2026-12-06T09:27:56.283062+00:00",
     "b56353365812": "2026-12-09T02:50:57.904780+00:00",
     "b5638ce1e90d": "2026-12-04T09:10:28.336926+00:00",
+    "b564439d7b6d": "2026-12-10T00:40:54.435300+00:00",
     "b57c8b9ddae1": "2026-12-05T17:56:39.805773+00:00",
     "b5848cebc374": "2026-12-03T13:49:29.883449+00:00",
     "b5883c2430b0": "2026-12-05T17:56:39.805773+00:00",
     "b592855109d3": "2026-12-09T15:12:01.788216+00:00",
     "b5a879b52d48": "2026-12-08T07:40:55.356437+00:00",
+    "b5d872b33469": "2026-12-10T00:40:54.435300+00:00",
     "b5ee57b84184": "2026-12-05T17:56:39.805773+00:00",
     "b5efe332aa8b": "2026-12-08T05:20:56.448376+00:00",
     "b5f131b12d1b": "2026-12-08T14:31:00.071360+00:00",
@@ -4640,6 +4657,7 @@
     "becba90e5ea5": "2026-12-04T18:00:51.726192+00:00",
     "bee0b568d167": "2026-12-03T11:26:07.029415+00:00",
     "bee0ee3f06aa": "2026-12-09T09:10:58.481307+00:00",
+    "bee474c8f85b": "2026-12-10T00:40:54.435300+00:00",
     "beffd0a6796c": "2026-12-05T09:00:05.299723+00:00",
     "bf195cc16520": "2026-12-08T11:31:00.844036+00:00",
     "bf23643eb785": "2026-12-06T06:54:01.223083+00:00",
@@ -4718,6 +4736,7 @@
     "c37cddbbc071": "2026-12-04T09:10:28.336926+00:00",
     "c37e2e170e0e": "2026-12-07T21:50:39.939715+00:00",
     "c39a58070441": "2026-12-09T05:41:13.715770+00:00",
+    "c39b4dfdfe33": "2026-12-10T00:40:54.435300+00:00",
     "c39e26e314ad": "2026-12-04T18:00:51.726192+00:00",
     "c3a9a13c9cb1": "2026-12-09T18:11:03.145341+00:00",
     "c3b3b64f52c6": "2026-12-07T08:00:04.221701+00:00",
@@ -4741,6 +4760,7 @@
     "c4700583a60d": "2026-12-03T13:49:29.883449+00:00",
     "c4836c99478e": "2026-12-06T18:14:06.942838+00:00",
     "c48f4c3834f9": "2026-12-06T00:00:32.113778+00:00",
+    "c493b253dd90": "2026-12-10T00:40:54.435300+00:00",
     "c4bd72923023": "2026-12-07T21:50:39.939715+00:00",
     "c4dcb5eea120": "2026-12-09T09:10:58.481307+00:00",
     "c4e28f7eecc0": "2026-12-07T08:00:04.221701+00:00",
@@ -4854,6 +4874,7 @@
     "cadbea31c46a": "2026-12-08T11:31:00.844036+00:00",
     "cae05ff61104": "2026-12-08T08:34:53.851988+00:00",
     "caee5a498bd4": "2026-12-03T11:26:07.029415+00:00",
+    "caf3897537e2": "2026-12-10T00:40:54.435300+00:00",
     "caf5869d8bc9": "2026-12-03T11:26:07.029415+00:00",
     "caf5d60751fe": "2026-12-07T21:50:39.939715+00:00",
     "cafbfecf4ca9": "2026-12-06T13:02:53.491124+00:00",
@@ -4899,6 +4920,7 @@
     "cd1f23c9d9bd": "2026-12-06T00:00:32.113778+00:00",
     "cd38f3ed97e6": "2026-12-07T21:50:39.939715+00:00",
     "cd5cf9540147": "2026-12-09T15:12:01.788216+00:00",
+    "cd60b5771245": "2026-12-10T00:40:54.435300+00:00",
     "cd6254f6063c": "2026-12-06T17:04:49.452906+00:00",
     "cd8597eb3012": "2026-12-05T17:56:39.805773+00:00",
     "cd85bcec46fd": "2026-12-05T00:55:35.766722+00:00",
@@ -5008,6 +5030,7 @@
     "d3a9cf36744a": "2026-12-07T16:21:01.839662+00:00",
     "d3ddfbcfd377": "2026-12-06T09:27:56.283062+00:00",
     "d3e2560af606": "2026-12-05T17:56:39.805773+00:00",
+    "d3e86094473e": "2026-12-10T00:40:54.435300+00:00",
     "d4125c8a9ed4": "2026-12-03T11:26:07.029415+00:00",
     "d42913d2ad2e": "2026-12-06T07:07:24.799948+00:00",
     "d43bb5eb9482": "2026-12-07T13:25:31.684641+00:00",
@@ -5555,6 +5578,7 @@
     "f65eff416b19": "2026-12-09T02:50:57.904780+00:00",
     "f664fca8644d": "2026-12-08T17:31:02.527895+00:00",
     "f669d068ee28": "2026-12-03T11:26:07.029415+00:00",
+    "f66bef47cdb0": "2026-12-10T00:40:54.435300+00:00",
     "f675842b5a3c": "2026-12-08T07:40:55.356437+00:00",
     "f6928eb24768": "2026-12-03T11:26:07.029415+00:00",
     "f6abc1e79e47": "2026-12-08T20:23:28.356127+00:00",
@@ -5713,6 +5737,92 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-12-09T17:41:46+00:00",
+          "date_label": "9 दिसंबर, रात 11:11 बजे",
+          "key": "368e1a0ce739",
+          "source_hi": "हिन्दुस्तान टाइम्स",
+          "text": "परिसीमन विधेयक के खिलाफ युवा कांग्रेस ने कई शहरों में विरोध प्रदर्शन किया।"
+        },
+        {
+          "at": "2026-12-09T17:41:46+00:00",
+          "date_label": "9 दिसंबर, रात 11:11 बजे",
+          "key": "613167ecf8d5",
+          "source_hi": "हिन्दुस्तान टाइम्स",
+          "text": "परिसीमन विधेयक पर युवा कांग्रेस का विरोध कई राज्यों में एक समान स्वर में जारी है"
+        },
+        {
+          "at": "2026-12-09T14:25:17+00:00",
+          "date_label": "9 दिसंबर, शाम 7:55 बजे",
+          "key": "8629a4d4c638",
+          "source_hi": "",
+          "text": "पुलिस ने जलकैनन से प्रदर्शन को तोड़ते हुए कई कार्यकर्ताओं को हिरासत में लिया।"
+        },
+        {
+          "at": "2026-12-09T14:25:17+00:00",
+          "date_label": "9 दिसंबर, शाम 7:55 बजे",
+          "key": "6d69ff5320e5",
+          "source_hi": "",
+          "text": "पुलिस ने जलकैनन के प्रयोग के बाद कार्यकर्ताओं को स्थानीय थाने में ले जाकर हिरासत में रखा"
+        },
+        {
+          "at": "2026-12-09T10:12:50+00:00",
+          "date_label": "9 दिसंबर, दोपहर 3:42 बजे",
+          "key": "94873852f743",
+          "source_hi": "भास्कर इंग्लिश",
+          "text": "एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई।"
+        },
+        {
+          "at": "2026-12-09T10:12:50+00:00",
+          "date_label": "9 दिसंबर, दोपहर 3:42 बजे",
+          "key": "1037a74d6df1",
+          "source_hi": "भास्कर इंग्लिश",
+          "text": "एक महिला कांस्टेबल जलकैनन के प्रहार में गिरकर घायल हुई, उसकी स्थिति अस्पताल में स्थिर बताई गई"
+        }
+      ],
+      "headline": "जिला पुलिस ने युवा कांग्रेस के परिसीमन विरोध प्रदर्शन को जलकैनन से तोड़ते हुए कई कार्यकर्ताओं को हिरासत में लिया",
+      "id": "ad01eea136d2",
+      "led_from": "2026-12-09T20:49:41.333833+00:00",
+      "led_to": "2026-12-10T00:40:54.435300+00:00",
+      "severity": 4,
+      "story_id": "ad01eea136d2",
+      "story_started_at": "2026-12-09T20:49:41.333833+00:00",
+      "words": [
+        "against",
+        "assembly",
+        "bill",
+        "bjp",
+        "cannons",
+        "clash",
+        "congress",
+        "constable",
+        "delimitation",
+        "disperse",
+        "during",
+        "falls",
+        "iyc",
+        "march",
+        "marches",
+        "office",
+        "police",
+        "protest",
+        "scuffle",
+        "session",
+        "shorts",
+        "tense",
+        "turns",
+        "use",
+        "videos",
+        "water",
+        "woman",
+        "workers",
+        "youth"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "corruption",
       "developments": [
         {
@@ -5815,43 +5925,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-12-09T10:03:15+00:00",
-          "date_label": "9 दिसंबर, दोपहर 3:33 बजे",
-          "key": "e43b9a5011df",
-          "source_hi": "दैनिक भास्कर",
-          "text": "युवा कांग्रेस ने दो अलग‑अलग स्थानों पर प्रदर्शन किया, जिसमें कमिश्नरेट चौराहे पर बैरिकेडिंग का सामना किया गया"
-        },
-        {
-          "at": "2026-12-09T08:18:07+00:00",
-          "date_label": "9 दिसंबर, दोपहर 1:48 बजे",
-          "key": "2cdf64f0085e",
-          "source_hi": "ईटीवी भारत",
-          "text": "परिसीमन‑महिला आरक्षण बिल पर 11 दिसंबर को बहस के बाद पारित करने की संभावना पर चर्चा जारी"
-        },
-        {
-          "at": "2026-12-09T08:01:19+00:00",
-          "date_label": "9 दिसंबर, दोपहर 1:31 बजे",
-          "key": "698e93bb22b4",
-          "source_hi": "",
-          "text": "पुलिस ने कमिश्नरेट चौराहे पर बैरिकेडिंग कर प्रदर्शन को रोक दिया"
-        },
-        {
-          "at": "2026-12-09T08:01:19+00:00",
-          "date_label": "9 दिसंबर, दोपहर 1:31 बजे",
-          "key": "d91d833f3b9a",
-          "source_hi": "",
-          "text": "परिसीमन बिल के विरोध में यूथ कांग्रेस ने दो अलग-अलग स्थानों पर प्रदर्शन किया"
-        },
-        {
-          "at": "2026-12-08T21:03:34+00:00",
-          "date_label": "9 दिसंबर, रात 2:33 बजे",
-          "key": "cd1c5fe0e40b",
-          "source_hi": "न्यूज डेस्क, अमर उजाला, जयपुर",
-          "text": "यूथ कांग्रेस ने भाजपा मुख्यालय कूच किया और बंगलों पर कालिख पोती की"
-        }
-      ],
       "headline": "राजस्थान विधानसभा में परिसीमन‑महिला आरक्षण बिल पर बहस के बाद पारित होने की तैयारी, कांग्रेस का विरोध जारी",
       "id": "f2c6add3d19c",
       "led_from": "2026-12-09T09:10:58.481307+00:00",
@@ -6449,22 +6522,7 @@
       "id": "cd03dfbfc14d",
       "led_from": "2026-12-06T23:20:06.936405+00:00",
       "led_to": "2026-12-07T00:38:48.384888+00:00",
-      "severity": 7,
-      "words": [
-        "अवैध",
-        "गतिविधियों",
-        "छापा",
-        "तीन",
-        "दबिश",
-        "पुलिस",
-        "महिलाएं",
-        "मालिक",
-        "लोग",
-        "समेत",
-        "सेंटरों",
-        "स्पा",
-        "हिरासत"
-      ]
+      "severity": 7
     },
     {
       "against_state": true,
@@ -6473,40 +6531,7 @@
       "id": "e7eb0a584b05",
       "led_from": "2026-12-06T18:14:06.942838+00:00",
       "led_to": "2026-12-06T23:20:06.936405+00:00",
-      "severity": 3,
-      "words": [
-        "अनुमति",
-        "अवमानना",
-        "आदेश",
-        "इंस्टाग्राम",
-        "करना",
-        "कार्यवाही",
-        "केस",
-        "कोर्ट",
-        "जारी",
-        "नोटिस",
-        "पड़ा",
-        "फेसबुक",
-        "भारी",
-        "भेजा",
-        "मतलब",
-        "मीडिया",
-        "मेटा",
-        "युवक",
-        "यूट्यूब",
-        "लाइव",
-        "वीडियो",
-        "वीसी",
-        "संज्ञान",
-        "सुनवाई",
-        "सुविधा",
-        "सोशल",
-        "स्ट्रीमिंग",
-        "स्वतः",
-        "हटान",
-        "हटाने",
-        "हाईकोर्ट"
-      ]
+      "severity": 3
     },
     {
       "against_state": true,
