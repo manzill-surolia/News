@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-11T20:48:57.925497+00:00",
-  "feed_hash": "eba9f98553e8bb16",
+  "checked_at": "2026-12-11T22:24:20.140731+00:00",
+  "feed_hash": "f8250ae4561a2c8f",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 847,
+      "ok": 848,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 901,
+      "ok": 902,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1151,
+      "ok": 1152,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 901,
+      "ok": 902,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1151,
+      "ok": 1152,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1151,
+      "ok": 1152,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 901,
+      "ok": 902,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1151,
+      "ok": 1152,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 847,
+      "ok": 848,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 843,
+      "ok": 844,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 847,
+      "ok": 848,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T20:48:57.925796+00:00",
+      "last_ok": "2026-12-11T22:24:20.141222+00:00",
       "note": "",
-      "ok": 1152,
+      "ok": 1153,
       "streak": 0
     },
     "zee-raj": {
@@ -283,209 +283,95 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-11T19:41:39.495639+00:00",
+  "generated_at": "2026-12-11T22:24:20.140731+00:00",
   "last_snapshot_date": "2026-12-11",
   "lead": {
     "accountability_questions": [
-      "क्या जिला कलेक्टर ने याचिका के जवाब में फोरलेन निर्माण के लिए कोई कार्य योजना तैयार की है?",
-      "पुलिस द्वारा गठित विशेष टीम ने धरने के समाधान के लिए किन कदमों की रूपरेखा तैयार की है?",
-      "राज्य हाईवे विभाग ने फोरलेन की तकनीकी एवं वित्तीय संभावनाओं पर कब तक रिपोर्ट प्रस्तुत करनी है?"
+      "क्या पुलिस ने प्रदर्शन को नियंत्रित करने में अत्यधिक बल प्रयोग किया?",
+      "क्या पुलिस आयुक्तालय ने इस घटना में उपयोग किए गए बल की जांच का आदेश दिया है?",
+      "क्या नगर निगम या जेडीए को इस प्रदर्शन के दौरान सार्वजनिक व्यवस्था सुनिश्चित करने की जिम्मेदारी थी?"
     ],
     "against_state": true,
-    "analysis": "जिला रेनवाल टोल प्लाज़ा पर प्रदर्शनकारियों ने चार दिन से लगातार फोरलेन निर्माण की मांग की है। 11 दिसंबर को उन्होंने जिला कलेक्टर को लिखित याचिका सौंपी, जबकि 10 दिसंबर को पुलिस ने प्रथम सूचना रिपोर्ट दर्ज कर आगे की कार्रवाई के लिए विशेष टीम बनाई। इस दौरान टोल पर बैरिकेड तोड़ने, भजन‑कीर्तन और यातायात रोकने जैसी कई कार्रवाइयाँ हुईं, जिससे स्थानीय यात्रियों को असुविधा हुई। अब तक कोई स्पष्ट उत्तर नहीं मिला है, और फोरलेन की तकनीकी एवं वित्तीय पहलुओं पर स्पष्टता की मांग की जा रही है।",
+    "analysis": "दोनों रिपोर्टों में प्रदर्शनकारियों की संख्या और पुलिस की प्रतिक्रिया के विवरण अलग‑अलग हैं, जिससे यह स्पष्ट नहीं हो रहा कि पुलिस ने कितनी उचित कार्रवाई की। अब यह देखना बाकी है कि क्या इस घटना में कोई अनुचित बल प्रयोग हुआ या प्रदर्शन को वैध रूप से नियंत्रित किया गया।",
     "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-12-11T12:18:45+00:00",
-        "date_label": "11 दिसंबर, शाम 5:48 बजे",
-        "key": "b7452de2534b",
+        "at": "2026-12-11T17:13:09+00:00",
+        "date_label": "11 दिसंबर, रात 10:43 बजे",
+        "key": "f88281b1758e",
         "source_hi": "दैनिक भास्कर",
-        "text": "प्रदर्शनकारियों ने रेनवाल टोल प्लाज़ा पर जिला कलेक्टर को लिखित याचिका सौंपी, जिसमें फोरलेन निर्माण की तात्कालिकता पर बल दिया गया।"
+        "text": "दैनिक भास्कर ने उसी दिन दो अलग-अलग रिपोर्टें प्रकाशित कीं।"
       },
       {
-        "at": "2026-12-11T12:18:45+00:00",
-        "date_label": "11 दिसंबर, शाम 5:48 बजे",
-        "key": "0bd038b9cfb8",
+        "at": "2026-12-11T16:22:01+00:00",
+        "date_label": "11 दिसंबर, रात 9:52 बजे",
+        "key": "37d7fb47217d",
         "source_hi": "दैनिक भास्कर",
-        "text": "प्रदर्शनकारियों ने जिला कलेक्टर को लिखित याचिका सौंपी, जिसमें फोरलेन निर्माण की तात्कालिकता पर बल दिया गया।"
-      },
-      {
-        "at": "2026-12-11T07:40:02+00:00",
-        "date_label": "11 दिसंबर, दोपहर 1:10 बजे",
-        "key": "1b586a589606",
-        "source_hi": "दैनिक भास्कर",
-        "text": "धरने के दौरान प्रदर्शनकारियों ने टोल पर चौड़ाई बढ़ाने की मांग की और यातायात को रोका।"
-      },
-      {
-        "at": "2026-12-11T03:06:12+00:00",
-        "date_label": "11 दिसंबर, सुबह 8:36 बजे",
-        "key": "9f4bb09751df",
-        "source_hi": "दैनिक भास्कर",
-        "text": "धारणा के तीसरे दिन रेनवाल टोल पर रातभर भजन‑कीर्तन आयोजित किया गया।"
-      },
-      {
-        "at": "2026-12-10T12:49:47+00:00",
-        "date_label": "10 दिसंबर, शाम 6:19 बजे",
-        "key": "f285d4b90611",
-        "source_hi": "दैनिक भास्कर",
-        "text": "पुलिस ने धरने के संबंध में प्रथम सूचना रिपोर्ट (एफआईआर) दर्ज की और आगे की कार्रवाई के लिए विशेष टीम गठित की।"
-      },
-      {
-        "at": "2026-12-10T12:49:47+00:00",
-        "date_label": "10 दिसंबर, शाम 6:19 बजे",
-        "key": "fcad2de5d04c",
-        "source_hi": "दैनिक भास्कर",
-        "text": "पुलिस ने धरने के संबंध में एफआईआर दर्ज की और आगे की कार्रवाई के लिए विशेष टीम गठित की।"
-      },
-      {
-        "at": "2026-12-10T06:37:07+00:00",
-        "date_label": "10 दिसंबर, दोपहर 12:07 बजे",
-        "key": "cc34146bee78",
-        "source_hi": "पत्रिका",
-        "text": "स्थानीय ग्रामीणों ने फोरलेन निर्माण की मांग में समर्थन के लिए ज्ञापन सौंपा।"
-      },
-      {
-        "at": "2026-12-10T03:10:39+00:00",
-        "date_label": "10 दिसंबर, सुबह 8:40 बजे",
-        "key": "48b38a1b8612",
-        "source_hi": "पत्रिका",
-        "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर एलएनटी रोड की ओर बढ़ते हुए फोरलेन की मांग दोहराई।"
+        "text": "दैनिक भास्कर की 11 दिसंबर 2026 की रिपोर्ट में बताया गया कि रामगंजमंडी में कांग्रेस के कार्यकर्ता परिसीमन बिल के विरोध में जुटे थे।"
       }
     ],
     "general": false,
-    "headline": "जयपुर‑भीलवाड़ा हाईवे फोरलेन की मांग पर धरना, पुलिस ने एफआईआर दर्ज कर विशेष टीम गठित की",
-    "id": "7d987e924505",
+    "headline": "जयपुर में कांग्रेस युवा प्रदर्शन, परिसीमन बिल के विरोध में पुलिस कार्रवाई पर सवाल",
+    "id": "2c91f54d174d",
     "key_facts": [
+      {
+        "evidence_ids": [
+          1
+        ],
+        "text": "परिसीमन बिल के विरोध में युवा कांग्रेस ने रामगंजमंडी में प्रदर्शन किया।"
+      },
       {
         "evidence_ids": [
           0
         ],
-        "text": "प्रदर्शनकारियों ने रेनवाल टोल प्लाज़ा पर फोरलेन निर्माण की तात्कालिकता पर लिखित याचिका सौंपी।"
+        "text": "प्रदर्शन के दौरान पुलिस ने भीड़ को बिखेरने के लिए बल प्रयोग किया।"
       },
       {
         "evidence_ids": [
-          4
+          0
         ],
-        "text": "पुलिस ने 10 दिसंबर को धरने के संबंध में एफआईआर दर्ज की और विशेष टीम गठित की।"
-      },
-      {
-        "evidence_ids": [
-          6
-        ],
-        "text": "धरने के दौरान प्रदर्शनकारियों ने टोल पर बैरिकेड तोड़कर एलएनटी रोड की ओर बढ़े।"
-      },
-      {
-        "evidence_ids": [
-          5
-        ],
-        "text": "स्थानीय ग्रामीणों ने फोरलेन की मांग में समर्थन के लिए ज्ञापन सौंपा।"
-      },
-      {
-        "evidence_ids": [
-          3
-        ],
-        "text": "धारणा के तीसरे दिन रातभर भजन‑कीर्तन आयोजित किया गया।"
+        "text": "प्रदर्शन का आयोजन कांग्रेस के युवा शाखा ने किया।"
       }
     ],
-    "newest_evidence_at": "2026-12-11T12:18:45+00:00",
-    "severity": 4,
+    "newest_evidence_at": "2026-12-11T17:13:09+00:00",
+    "severity": 3,
     "sources": [
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "प्रदर्शनकारियों ने टोल पर धरना किया, लिखित याचिका सौंपी और फोरलेन की तात्कालिकता पर बल दिया।",
-        "title": "जयपुर-भीलवाड़ा हाईवे को फोरलेन किया जाए: रेनवाल मांजी टोल प्लाजा पर धरना, प्रदर्शनकारी बोले- मांग पूरी होने...",
-        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOc2J3Y01xR0xENzNfVU41dkRWajlLakY5MXZhRWdUenVwWW5Ka3hfV3A0b3dVUE1FTHhuRzhOVVR5VWZPbDdFZzRDLVFOOGFLRUFxUi1oM0NHQjhFcE9RUzRkY1dzYU1qVDMyaWlfQjdqQkZpNlBqY0RDX1lDSHlNZHE0RUF0OGFTekFQNkRkUFZlWXQ1ZXZNTmpzLTllbWp1bXRCZERBNFhLREdtd21saFhOUm5neHYzNmVzZ1NLSkd3ei1qc0ItY1dQd042ckhFbXJ2cWN5Y9IB3AFBVV95cUxQVDZQMkgwdHdSRDhDSWE2VGtHaHMxVkdySWtBUkR2X0dBU1J0bzBKeVl0LXZEUzY0WFlvYkx0dXRUSGQ2b25kSDloRXI1RTlabzB2ajg2X0t1eFRGdW5CdWt6QnoyWnNyd1J4aEFqZ014R095QmlwUUF2NG1hQ0ZBa0w1Y0lvb203U25nNmpGNzBFaWJEOXpkYVpxcE8td0tJeUNfcHQ3YWpzd0hrcHBCamlTTkVvRXl6aTlLQkJ2Y29uMUlYTWRucDBZUlc4bGxWVTNlTW8xRWo5NzBn?oc=5",
-        "when": "11 दिसंबर, शाम 5:48 बजे"
+        "summary": "",
+        "title": "विधानसभा सत्र-2026: परिसीमन बिल के विरोध में युवक कांग्रेस का प्रदर्शन",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUFFjLWdvTDZJRTdCYi1iSnhnQkJoQXdnRW5hWTRBT3ZFYXdCdGRXVmJkejNyVi0weVB6RVZaRDdvRUM0bWkwVTk1RlN2R3dJTU44Vkh1MEpBQU9nT3p2bWJkcVU2cDNBUzBiUnZkU2lTX05aN0s4Tm9DVC1uU3pJalNfVVNsUW5XbnFOMWdZeW1sMlZzTl9sQXU3WTFXUjNYWENjLW1fNTBPR3NHcldFNjgyUFZ3LUZwRXIweDd3bEVMUdIBxwFBVV95cUxOcTI3MGE5NWtvelFWZDVNQXNlNndleTBibVpua29VUjBpQ05feVFVRWsyWC1MWnlHSDhvYWV2cEE2NHl4ZUJMVklBc3RiVGVfdUpfLV9QUWFWOUtDSkY5WUwzM3pOa0wxVGR5NldORmxyM1F1RTlpMEdESGVkclZTWGhNeDYxalgyVFk0SUJoMExvdTBpQ0M1WjN0aDVraEEyVHlVekxfTXJLZHNCZ1U2N1VlcU5PRVFfeVlTY050aDhpNXdqSzZj?oc=5",
+        "when": "11 दिसंबर, रात 10:43 बजे"
       },
       {
         "outlet": "दैनिक भास्कर",
-        "summary": "धरने के चौथे दिन भी प्रदर्शन जारी, फोरलेन की मांग पर जोर।",
-        "title": "जयपुर-भीलवाड़ा मेगा हाईवे को फोरलेन बनाने की मांग: रेनवाल मांजी टोल प्लाजा पर चौथे दिन भी अनिश्चितकालीन धरन...",
-        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNQWkxRkZfMlNobFNiMXZUNlhBcHF6RV9oc3VaODJDQ2liUktrYzMydzBXV3VJNDdyLWIzbk5faktCaHEyNUNURzUxb2FJRXE5YTFBUUpxRzJXdlF1WUN1TlBmVkVOcW16dW9Hb0QyaEdKWkJIVW9ZTmxKV1d2anUwcVA0WEhsRjVrSGMyUG5MN3V2RDZkU3ZGNmRMQnJKaklDWlpCZXBycjNZclpGbjB3T1hKMlB2eW9xYzI3OW0xTnJmNzNzTmwwVGljRVFSQ05sWHRpNGNVamVoMWVUeUdGRWdEem3SAeoBQVVfeXFMTUU2Zmg1WFJjcmxidDktOXd2TnZTUVZaaWlvU1RCYmlpenR5UUFyUFhILWlKM1ZTVlFCTGo0Y0RvbjVrOHU3d2h4MFN1Z0szd2xKOVVRSzhuWm9wdnU1S2tCU2JNV2U5aEdkVld5UEFzdkN4bW5IS0xzV0JGQW5RNnl3TllaV3lLV29vcmZkaXl3VmZ6NFBma0lGY3k3WmkwOWFSSGZOQ1ZNUjJWNmk3cFlwZm5tUmxZNDQ5WjdNZklnZEdBMW9vcnlONm9wc2pEYjRPNmVfWEZJVGlqbklvTE94cUtMbzU0bWt3?oc=5",
-        "when": "11 दिसंबर, दोपहर 3:37 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "धरने के दौरान टोल पर चौड़ाई बढ़ाने की मांग और यातायात रोकना।",
-        "title": "फोरलेन की मांग पर टोल प्लाजा पर धरना जारी: जयपुर-भीलवाड़ा मेगा हाईवे की मरम्मत, प्रदर्शनकारी बोले- चौड़ाइकर...",
-        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPWjVNdGM1V2xkdjlMem8wbUFROFJrUllhUWZ1TGNQc0IzZlRWLTdoYnhoUGpEdWIxUDZrdkQ3dDZqc0ZBZTNzQnB2cnp6MGprd3JwZDZhb09zblVhRjhpLS1SQkVTeERJR0lyck9ieGkxeEEyTXp0ZVlVNEZ2Q19YUEtDRUpaTHNkQUxkVm92dVhOOExjUko4bmJGODdmMVAwSFZTdHhQeTl6ZUVKUDlScV8xdFQtaXowb3VTV25ySVZsSFZKWUtFOGQtcEhuMFBsWExxNW5wRjFjU2hpQVlBeERES044UdIB6wFBVV95cUxOcjRGQUxBWlc1eXBjRXg4eXpGalRYdnJDRFYtSDZMaFJyZE9sQmxZYVV3OXJUeVNXOXJqLTVMVGEtVjlwaHBhdm83VXUxdnd2WUM0RzZRSkFMcklLcmh1RzhLYUlsSmlEcVVHWU9fTDdKaHZmLXJrSWRTMFIwakRxVmtWaVJRdWNWLXBCanZ1cUdyaVFMcndteGJlaHNRWFJGVnJrU2lpVHNDZEl5bjBpM1BKUTh6SEFEZlF5bHZFN0dhUDByQ0EwbGFIZXJJVEFoT3RLM1F4R2lBRkVFY2JNc3J1WU41cmpnZjR3?oc=5",
-        "when": "11 दिसंबर, दोपहर 1:10 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "तीसरे दिन रातभर भजन‑कीर्तन के साथ धरना जारी।",
-        "title": "माधोराजपुरा में फोरलेन की मांग को लेकर तीसरे दिन धरना: रेनवाल मांजी टोल प्लाजा पर रातभर भजन-कीर्तन, स्थानीय...",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZ1lRdHBkR2FQWGM2MjhSUkdUYURPZzJMelB3dUJ4cFJLM1dJSFZhWEdxVGRFUzBPUkp5UXdjcVNydWJIb0NNWnNlSk1OZjNicVdKRi1lemVBXzRRMTRjTV9icnpGV0NoS0hoZVh0aFgtZzdfbnIzVVk2TXhrSlJKaE50cGFxMkllVWYxUEdSQlhualVMbFlkMnFHYlBUd2pjc1ZPUURxQmc5VkF1MzRpQ1kwTjVTamszU2ZldVRCakxiVklrQjItak1idFpZeWRoYWEydm5FTENzSHMtYzExRHhB0gHnAUFVX3lxTE5jaER5eU1HelB3T2V3TEE2cjl3T0dnTWc1aVBXcWFMeVBsSGE4U0MwVk5IVTVhcU9iUGhnUGUwWlZIUk5QcEJzSG5tYVFjQkFSWS1EN19Qc2RqMm5NVzJvcWxGNDdmdkFMbGdPSUs1M1gweFZIQ3M4OGNNNTNBQnRsQWdqNm9uWXVoTXRmSlZLWEJpckk0SERrNEs1ZmVZSkJaQ3FJYlJiOVpUOUU3blBha0hoNGpCZVBaQXJ5QVlvMkprM1UzR2hnUnpRUmhFZU9ZNEtKdUZXdGZTSjV5RjU1cmhId2lMOA?oc=5",
-        "when": "11 दिसंबर, सुबह 8:36 बजे"
-      },
-      {
-        "outlet": "दैनिक भास्कर",
-        "summary": "पुलिस ने एफआईआर दर्ज की और विशेष टीम गठित की।",
-        "title": "जयपुर–भीलवाड़ा मेगा हाईवे को फोरलेन बनाने की मांग पर धरना: तीसरे दिन प्रदर्शनकारियों ने रोका यातायात, पुलिस...",
-        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOb2ZQVERUWDhQOEt1WkYzV0Z4TkM1M2JycElqaWE0aTdrYnJvV2hPZFJlU0NDWFZsR2cwUWxXQ2xzTjFMZEpNRzJrc2hZRk83RUo1ZzRXZlJueXBFeC1iV0xPb0hMMjEtU3JKbUVfeTNrUWo5Y3VnM3lMa0FPaHZsMThLWnh1cGpwN1psaEo2MlBqS1JONVpGVUlrQWd4QVZsUVZaSTUxelNDV2M4Wm9sY2t1anpUcUQ3aUNrRWxCVEQ3UldWS0N6b2lDWWZBUnU0SmVuZDMzbnlnRUt5ZFd3b9IB5gFBVV95cUxOSFBUS0pGOUNxY3R4Mmp6YVV1ekpUZ0l0YmxoVkRZWEx2RnB6M1ZVcjVIbzdFNDBnaXM4T2tkRHBMT2dvMUNtcTNfSHNmcWJBVXZfMWR5QzdxZEpScTgyS3NmZ3liakF3SEJFbWY5eG9HSDFyTTVQMFIzdXlxUXRQblhoWndwUGtxbGxwcmRETnkzRmdGTzVCMXQwc1RjN0JaLXBBN203M0JtNWhWNThoWV9aMVNJV0ktd2poZWtrNFlfRFBkTEZ2ZE1JTndpSUlhSkt4cVJaZldFby1YN211V1VyMmFDUQ?oc=5",
-        "when": "10 दिसंबर, शाम 6:19 बजे"
-      },
-      {
-        "outlet": "पत्रिका",
-        "summary": "स्थानीय ग्रामीणों ने फोरलेन की मांग में समर्थन के लिए ज्ञापन सौंपा।",
-        "title": "मालपुरा: जयपुर-भीलवाड़ा स्टेट हाईवे को फोरलेन बनाने की मांग, ग्रामीणों ने सौंपा ज्ञापन",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNekdzZEFJUC13UmRFWHpTNkRqeDNtanM3WldSV2dfQmFDZTZwZm1PX3ZwSlJpbDUyWTRXZkl6emNHbC1FRUZxZEZwNTN2NURRdFVwRjBQNjN2U29OYzJUS24xOVlIdFFFUTBJR1h5UTA1QVFBU25sZ1RRZExvMDh1cHhxYzc0bHItcnQ3RkFyWVZEWmc0Ymhv0gGcAUFVX3lxTFA0OUhyY2pybkI0WWQ0c1BfbWFWcjN0M05zc3M0aU1zems4WWlJZjY0M3VlZ3RPLUx3YktZSE5NclVkcGNZTkZQakZPYmYzVGF2NFNXLUZtM2c2cUpKU2EtLUY2UU9vZmdLWGN0MkVndktQYy1hMWV0M29nNmgwQkg1SW9XOVRJYWhHS3ktUnVqM1plb0phRk9UUDMxdw?oc=5",
-        "when": "10 दिसंबर, दोपहर 12:07 बजे"
+        "summary": "",
+        "title": "परिसीमन बिल के विरोध में जयपुर में यूथ कांग्रेस का प्रदर्शन, रामगंजमंडी के कार्यकर्ता शामिल रहे",
+        "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNaVQwaXd1Tkxsb1Z6LXQ3U01EZU9NUmoteS1idG4xVFc2UGJUcHdFT1hvNnAyYUpCRkhwVXRTOV9zRzFDdzUwNWtPVDFLaHFCRkJzTWREZEdEcEpyc21wdHJwRG1QWk9NYnZmQld0OFJSWVdVa2Y2TXN4eTh5dE1LcFM4VDVmNjFXR2FxUGR6RGpzY0EwdlBma2VTXzF4OUdHZzhOZEIzd29SU0Q5elBSTUpveWkzOVZHbFBCd3B5SlhlUlpjc08wUjdaZU1pdENhMUplczFuQUFrTVR2U1hjSzQ2ZE5LN0s0MTNydkY5UkZ0aGtSYVFCWmJpR1gycWR5VGJCTkhFa9IBjAJBVV95cUxObVRxWVpqZHBZT1BWa01WdXVIandkMHRfWHFzYl9RLTc1eER2WUxRVzJ6QlJQTm5QX0k4Z3R4ZHZCZVRHN1FpZlluODQ2NmtQWGVZeVVDMVF5ODZUUHE0V0ItbFRrd01ON2ZCSFh4VlAzX2lZZzlqOGpPcVR0MHVvc2dSZmp4eWdsOWdXYjR6ZnQ0ZHJUNU9iTnl3SkRBVDJmamlFQWVidjZiQ0xZU1BSWWVsZVJVZ2NMbUl2bTBiUkNVM3NUbnhsSXNyM2FRQnF4VVNuTlFBNTBOUHdad3Zoclh2QkhnS1EwMEhYc29iUWprdGNOcFV2Wi1YM1JzbmR2OTlYVzNXNmxqZ1pt?oc=5",
+        "when": "11 दिसंबर, रात 9:52 बजे"
       }
     ],
-    "started_at": "2026-12-11T16:40:57.487813+00:00",
-    "story_id": "7d987e924505",
-    "story_started_at": "2026-12-11T16:40:57.487813+00:00",
-    "what_next": "आगामी दो हफ्तों में जिला कलेक्टर की प्रतिक्रिया और विशेष टीम की प्रगति रिपोर्ट पर नज़र रखें।",
+    "started_at": "2026-12-11T22:24:20.140731+00:00",
+    "story_id": "2c91f54d174d",
+    "story_started_at": "2026-12-11T22:24:20.140731+00:00",
+    "what_next": "आगे की सुनवाई या रिपोर्ट के लिए पुलिस आयुक्तालय की जांच रिपोर्ट पर नज़र रखें।",
     "words": [
-      "अनिश्चितकालीन",
-      "एलएनटी",
-      "कीर्तन",
-      "ग्रामीणों",
-      "चौड़ाइकर",
-      "चौथे",
-      "जाए",
-      "जारी",
-      "ज्ञापन",
-      "टोल",
-      "तीसरे",
-      "तोड़कर",
-      "दिन",
-      "धरन",
-      "धरना",
-      "पुलिस",
-      "पूरी",
-      "प्रदर्शनकारियों",
-      "प्रदर्शनकारी",
-      "प्लाजा",
-      "फोरलेन",
-      "बनाने",
-      "बैरिकेड्स",
-      "बोले",
-      "भजन",
-      "भीलवाड़ा",
-      "मरम्मत",
-      "मांग",
-      "मांजी",
-      "माधोराजपुरा",
-      "मालपुरा",
-      "मेगा",
-      "यातायात",
-      "रातभर",
-      "रेनवाल",
-      "रोका",
-      "रोड",
-      "लेकर",
-      "शुरू",
-      "सौंपा",
-      "स्टेट",
-      "स्थानीय",
-      "हाईवे",
-      "होने"
+      "कांग्रेस",
+      "कार्यकर्ता",
+      "परिसीमन",
+      "प्रदर्शन",
+      "बिल",
+      "युवक",
+      "यूथ",
+      "रामगंजमंडी",
+      "विधानसभा",
+      "विरोध",
+      "शामिल",
+      "सत्र"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-11T19:41:39.495639+00:00",
+    "fetched_at": "2026-12-11T22:24:20.140731+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -502,50 +388,62 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "युवक कांग्रेस ने परिसीमन बिल के विरोध में प्रदर्शन किया।",
-      "title": "विधानसभा सत्र-2026: परिसीमन बिल के विरोध में युवक कांग्रेस का प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUFFjLWdvTDZJRTdCYi1iSnhnQkJoQXdnRW5hWTRBT3ZFYXdCdGRXVmJkejNyVi0weVB6RVZaRDdvRUM0bWkwVTk1RlN2R3dJTU44Vkh1MEpBQU9nT3p2bWJkcVU2cDNBUzBiUnZkU2lTX05aN0s4Tm9DVC1uU3pJalNfVVNsUW5XbnFOMWdZeW1sMlZzTl9sQXU3WTFXUjNYWENjLW1fNTBPR3NHcldFNjgyUFZ3LUZwRXIweDd3bEVMUdIBxwFBVV95cUxOcTI3MGE5NWtvelFWZDVNQXNlNndleTBibVpua29VUjBpQ05feVFVRWsyWC1MWnlHSDhvYWV2cEE2NHl4ZUJMVklBc3RiVGVfdUpfLV9QUWFWOUtDSkY5WUwzM3pOa0wxVGR5NldORmxyM1F1RTlpMEdESGVkclZTWGhNeDYxalgyVFk0SUJoMExvdTBpQ0M1WjN0aDVraEEyVHlVekxfTXJLZHNCZ1U2N1VlcU5PRVFfeVlTY050aDhpNXdqSzZj?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "द न्यूज़ मिल",
-      "summary": "",
-      "title": "राजस्थान विधानसभा ने महिला आरक्षण और परिसीमन बिलों को मंजूरी दी।",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPcGVDZWtSWlYxcC1CSUhCa255VEI4TWE5NHVkbHRPdnpCbWdsakRHZ3ZQcDNuZl9BenJDT2lVY09tVk1GTVRuWWNaZ0VjTWhCM0wxV1VrNk5nb240bmFsWnRvMGZwTDdBODJVRFI4ZHplSnctamdIaVFDQVIzc1R0WEdKTS04U29Mdnd6c25fSVBIMV96NEhjOF85b0M0QXhkNHdOVw?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "जागरण",
-      "summary": "परिसीमन पर हंगामा, भाजपा विधायक ने राहुल गांधी की टिप्पणी की।",
+      "summary": "",
       "title": "राजस्थान विधानसभा में परिसीमन पर हंगामा, भाजपा विधायक बोले- शादी हुई होती तो महिला आरक्षण को बेहतर समझते राहुल गांधी",
       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQRjVmWjRGRGhtUjBTZjVDNUxtb3ZOb05RX2tpZ3JIMnFJNjh4VktDWGhYLWk0Umg1VnJOZ0FPbVd6UlhpWS05MVpnNEhQWk8xSEk5SnRnSGsyYzhPdVNPSkxIbW5XMGwtakl5cDByWHpGSmxENExJaVZqRUU5ZTBpRmFiWHNPQ3NNN2l1OU9kUlQtYUZIY2wwalBQLWF4ZHRLb0cxMVg5cWxTeXZYaUFsRTgwSmxiTm1LTXJJVXhyWVBLY1hLU0F1dWJZWVN2YnJNclZleGJ4b1dDUlU?oc=5",
       "when": ""
     },
     {
-      "outlet": "",
-      "summary": "परिसीमन और महिला आरक्षण संशोधन विधेयक ध्वनि मत से पारित हुआ।",
-      "title": "राजस्थान विधानसभा में परिसीमन और महिला आरक्षण संशाेधन विधेयक का प्रस्ताव ध्वनिमत से पारित",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa3BYUXBzRlJjdzNQSVZnMk43bS1wVUFzZFhRY3RNd0U0amtFTks2R1o4cFI5WWlWdU1iZ2w1c2UtRDAtTmZOMS1QSUtyR1lWdFlCYVN2QUZuSkFzbC03WXZ6aEFwVTl6dTAwa2s5cHVCZm5XR1VxN1VoOFROVF9ialhZVWFhM3pENHpGb0I5bw?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "पत्रिका",
+      "outlet": "युगवार्ता",
       "summary": "",
-      "title": "कांग्रेस विधायकों ने कंबल ओढ़कर सोने और भजन गाने का प्रदर्शन किया।",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbGdkNVhjeU1jRUR3anJnOEVvUmhicUxKU2UzSXVmR3l4eXNRZTExV2N4eEdURWhrSFhwb0tUVG54enlvdlR5Q3Q5X1NQY3VmLTdvelRWVUp0djBZSHpGck5rU05NclhNN1VtdENiaWE3SmE2NVgxMVg5MGRLLTgwNmxQeThZMXlrSHFVZ2EzZnZzbWVrc0R2VXpFRDdJRXhyQzZOcGV1bzF3dDhwSjh1VjNxNElGVDA?oc=5",
+      "title": "राजस्थान विधानसभा में परिसीमन और महिला आरक्षण संशोधन विधेयक का प्रस्ताव ध्वनिमत से पारित",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTzlLQXlwcTY5a0E1LXdzNVVBVDJiSGl6eGVreVZFNE4tNVVuMFo1aUtiMlRvaU15UTdzd3UybHRER0JyRldIa3lPTElSSlQtV2c4ZkVyMVczQW5JVUxRclFGd2RxTE03bUNGbzhteEtITHBxZWFUWllIUkxSN2xEeG1ta3BZdE4xX2hkX0FZYw?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "कांग्रेस विधायकों ने रातभर प्रदर्शन किया, प्रतिपक्ष ने सरकार पर जवाबदेही से बचने का आरोप लगाया।",
-      "title": "मध्य प्रदेश विधानसभा में कांग्रेस विधायकों का रातभर प्रदर्शन, नेता प्रतिपक्ष का सरकार पर जवाबदेही से बचने का आरोप",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOYmh4V2FtU2lSWGxsS0NhTFp3Qk1JZEM5cGozMmpsMjNGQnJFck8tMFZPaGd4UjVOTldwM1JRNy1zMTgyZTduVWdoZmt6WFRCdXFPRUtLUTJPdHMyc0lMRGdsM1hlQVloVExtWnJERVB5NENRb0l2c3l0TEFhTXpLeXdJR2htcGpZWEh1U2hoOEJLQjJ2MDJlQzBrZlo2aTNoVmVtSFplS3JVQmN5OEcwN3Rua0V2bmhkd3ZVR2FoZE1VMU1PWDBNTEpaY0JJY19LUENBcmpn?oc=5",
+      "summary": "",
+      "title": "'उत्तर प्रदेश सरकार शिक्षा विरोधी है', सपा विधायकों ने काले बैग लेकर किया प्रदर्शन",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOOEdXX1FyZXlHTi1HX0hQanVDMVp3N1RYZmJ1LVozbDNNbDhiMEV1dk5FRTJONkNvQllPdHNERUpKMkJIcWdTMnRzbEk2WVplbUlKQ3J0cHl2bWN0UTVOWFZTdk9KbGpjTnRCZGFwdnUwbjJtVE53X3JzTHF5MzFheFhVZHpLSzVKeS1wVmhOSV9qUVBKTXl6aG9NNFh4SzRvVkF3dUdXYU0zSHRoZDRDRkZPcnBjRkp3WmpFeHRfLUV6NWc4cWJ2V2RFS1V4VnZVX0pxV1B3?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "",
+      "title": "10 दिन से ठप पड़ा ई-प्रोक पोर्टल, नगर निगम-जेडीए-पीडब्ल्यूडी के टेंडर अटके, विकास कार्य होंगे प्रभावित",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNT1R2TE8wZkVwUV94aUFVNUs3VVN6M1p0NEVHVmEtY1ZtX3ZUbmVIaWowblRMVjMyeHp1bG5QVG0wRHFPUDgtSkFUUERiNS10SHVfS0E5TlZLQjYxQVJjZHhNbHFGcDJFU3pEUkt1YWNYNnZTZW1wMk9jclRzYXQwX1VWeHRlMWFnemFnWVpmZWlxZFNXbVFzZ0VBYkhyOFhYeWU5Y3NZZU9wSGZkbWNWdUZidlphUDNPSm9lMGpUSm5BQVpuYm9odGpPSTRuRHJNcTFjdFotVmJoRmhPV0NyTFppMzFuVGhpTUtaN1V1ZXprdkRUR3I2b0t5dzQ0cEdyWGdaLVRjY9IBjAJBVV95cUxPVDJ5SHdXRmphN3Y1UElFMVpPajVyRmdDRnBiMTE2WERzQzlVbVk5MkFjakN0UGpoNnk2NWJYNE1ocHNsbDdhX2NYUkZNVjNiTzJmSE1pTnk4Qi1CeFA2b0RNbEVxbjZuOTJpQURVa0ZCWlcwb2tWS2RWV2paY1ZzNk5URHlsN3FKM2xrMTlvOE9DdWFTeHNPaDU2THVPOHdRM1d2QjVXNUxZVFY0RWowRzFGNXdKVjdpZktIOGZ6aTNJc016ZVlDSGd4UzU0NTg5ZGhkMFFpb2R1aU42OXYtd0JodVpWY1JIUHlMNTBSSVZUaWNUZ0NTVXREbjdRbm5ZUUZMZ3hEamdJZVhk?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-11T22:24:20.140731+00:00",
+      "calls": 4,
+      "lead": "जयपुर में कांग्रेस युवा प्रदर्शन, परिसीमन बिल के विरोध में पुलिस कार्रवाई पर सवाल",
+      "lead_id": "2c91f54d174d",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [
+        {
+          "reason": "write-up asserts an uncited number (52)",
+          "sentence": "दैनिक भास्कर के अनुसार 11 दिसंबर 2026 को रात 9:52 बजे जयपुर के रामगंजमंडी में कांग्रेस के युवा कार्यकर्ता परिसीमन बिल के विरोध में प्रदर्शन कर रहे थे।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 161,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 5.7,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "विधानसभा सत्र-2026: परिसीमन बिल के विरोध में युवक कांग्रेस का प्रदर्शन"
+      ]
+    },
     {
       "at": "2026-12-11T20:48:57.925497+00:00",
       "calls": 4,
@@ -1666,32 +1564,6 @@
         "सफाई कर्मचारी भर्ती में फर्जीवाड़े को लेकर प्रदर्शन, SOG-ACB से जांच का आश्वासन",
         "तीन स्पा सेंटरों में पुलिस की एक साथ दबिश, 14 महिलाएं समेत 24 लोग हिरासत में"
       ]
-    },
-    {
-      "at": "2026-12-06T18:14:06.942838+00:00",
-      "calls": 4,
-      "lead": "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव करना पड़ा, युवक को अवमानना नोटिस जारी",
-      "lead_id": "e7eb0a584b05",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "only 0 sourced facts survived",
-          "sentence": "",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 161,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 5.2,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "हाईकोर्ट की सुनवाई को फेसबुक पर लाइव किया: कोर्ट ने युवक को भेजा अवमानना नोटिस…"
-      ]
     }
   ],
   "schema": 1,
@@ -1717,6 +1589,7 @@
     "0177ef6ed1ec": "2026-12-07T16:21:01.839662+00:00",
     "01883fb1dac7": "2026-12-06T00:00:32.113778+00:00",
     "01900bd5e1b9": "2026-12-07T10:35:35.429462+00:00",
+    "0193717fb1e1": "2026-12-11T22:24:20.140731+00:00",
     "01adcffc946d": "2026-12-08T20:23:28.356127+00:00",
     "01cd1257e096": "2026-12-05T00:55:35.766722+00:00",
     "01d06d5ff286": "2026-12-07T10:35:35.429462+00:00",
@@ -3011,6 +2884,7 @@
     "4e57923c4cb0": "2026-12-07T08:00:04.221701+00:00",
     "4e65ed1a9be3": "2026-12-08T17:31:02.527895+00:00",
     "4e6c586de073": "2026-12-09T12:11:00.504572+00:00",
+    "4eb46d164b99": "2026-12-11T22:24:20.140731+00:00",
     "4eba3df33bf2": "2026-12-10T13:51:00.414618+00:00",
     "4ec670f9a1a3": "2026-12-10T09:32:47.359128+00:00",
     "4ecc7fb2f01f": "2026-12-08T17:31:02.527895+00:00",
@@ -3212,6 +3086,7 @@
     "5baedc8202ba": "2026-12-05T09:00:05.299723+00:00",
     "5bafb056a561": "2026-12-09T15:12:01.788216+00:00",
     "5bb842213ed0": "2026-12-07T13:25:31.684641+00:00",
+    "5bc23cb6f921": "2026-12-11T22:24:20.140731+00:00",
     "5bcf9890a495": "2026-12-07T10:35:35.429462+00:00",
     "5bd0c7dfb1e8": "2026-12-07T16:21:01.839662+00:00",
     "5bdab71a0098": "2026-12-10T03:41:09.878931+00:00",
@@ -3236,6 +3111,7 @@
     "5d19b000663e": "2026-12-11T04:45:34.812426+00:00",
     "5d20a80ea790": "2026-12-11T13:41:00.557014+00:00",
     "5d2ed3538333": "2026-12-07T13:25:31.684641+00:00",
+    "5d3564d302db": "2026-12-11T22:24:20.140731+00:00",
     "5d373d96bf5e": "2026-12-11T04:45:34.812426+00:00",
     "5d37e2cdc3ab": "2026-12-10T03:41:09.878931+00:00",
     "5d76cf6a8260": "2026-12-11T01:51:11.005403+00:00",
@@ -3573,6 +3449,7 @@
     "71b1d57d7e31": "2026-12-10T03:41:09.878931+00:00",
     "71cb630b182d": "2026-12-11T19:41:39.495639+00:00",
     "71cdef880f80": "2026-12-09T12:11:00.504572+00:00",
+    "71e4bab0feda": "2026-12-11T22:24:20.140731+00:00",
     "71f4ed9e8c02": "2026-12-06T13:02:53.491124+00:00",
     "72060ac891b4": "2026-12-11T16:40:57.487813+00:00",
     "72162d675945": "2026-12-11T03:23:36.478092+00:00",
@@ -3672,6 +3549,7 @@
     "78446739b35b": "2026-12-09T20:49:41.333833+00:00",
     "78476c1132f2": "2026-12-11T19:41:39.495639+00:00",
     "784dd8e7f32e": "2026-12-06T13:02:53.491124+00:00",
+    "784fd1829e77": "2026-12-11T22:24:20.140731+00:00",
     "785c3aec47c8": "2026-12-08T17:31:02.527895+00:00",
     "78775559288b": "2026-12-08T17:31:02.527895+00:00",
     "78812cc25f2b": "2026-12-05T00:55:35.766722+00:00",
@@ -3856,6 +3734,7 @@
     "825ea833c8ff": "2026-12-11T10:40:59.726643+00:00",
     "82692006f2cb": "2026-12-05T18:57:39.745236+00:00",
     "827394e26407": "2026-12-09T02:50:57.904780+00:00",
+    "82741face98d": "2026-12-11T22:24:20.140731+00:00",
     "827a306cf540": "2026-12-06T09:27:56.283062+00:00",
     "82863532d233": "2026-12-08T14:31:00.071360+00:00",
     "82ab1045430c": "2026-12-05T00:55:35.766722+00:00",
@@ -3994,6 +3873,7 @@
     "89e7eb377be4": "2026-12-06T06:54:01.223083+00:00",
     "8a1c82a95f6d": "2026-12-06T13:02:53.491124+00:00",
     "8a215b2c672f": "2026-12-11T04:45:34.812426+00:00",
+    "8a4f0bf15ac2": "2026-12-11T22:24:20.140731+00:00",
     "8a707af2b62d": "2026-12-10T19:51:27.934102+00:00",
     "8a83cadaab91": "2026-12-08T02:20:57.751708+00:00",
     "8ab033105825": "2026-12-05T09:00:05.299723+00:00",
@@ -4011,6 +3891,7 @@
     "8b486811b0f0": "2026-12-07T00:38:48.384888+00:00",
     "8b4faaeaa1a2": "2026-12-06T23:20:06.936405+00:00",
     "8b6888b9e316": "2026-12-06T07:07:24.799948+00:00",
+    "8b6ea71a51a3": "2026-12-11T22:24:20.140731+00:00",
     "8b70434fb8e8": "2026-12-09T12:11:00.504572+00:00",
     "8b73b6d989d8": "2026-12-07T13:25:31.684641+00:00",
     "8b99f1070ff4": "2026-12-06T23:20:06.936405+00:00",
@@ -4044,6 +3925,7 @@
     "8da0ea565241": "2026-12-09T18:11:03.145341+00:00",
     "8db1803a7800": "2026-12-09T09:10:58.481307+00:00",
     "8dbe6edbdafa": "2026-12-11T07:40:58.297511+00:00",
+    "8dcb466ee2fb": "2026-12-11T22:24:20.140731+00:00",
     "8dd59733f80f": "2026-12-07T23:17:08.309162+00:00",
     "8dd92c5acb1e": "2026-12-06T06:54:01.223083+00:00",
     "8de0cd8a12b1": "2026-12-10T09:32:47.359128+00:00",
@@ -4096,6 +3978,7 @@
     "90b4682c0309": "2026-12-09T18:11:03.145341+00:00",
     "90bbeabeca0e": "2026-12-06T09:27:56.283062+00:00",
     "90be40fab0dd": "2026-12-09T12:11:00.504572+00:00",
+    "90ca68a9a6f9": "2026-12-11T22:24:20.140731+00:00",
     "90e362d1d3b2": "2026-12-11T20:48:57.925497+00:00",
     "90fb1ee5d56e": "2026-12-05T18:57:39.745236+00:00",
     "9100521106b7": "2026-12-07T13:25:31.684641+00:00",
@@ -4395,6 +4278,7 @@
     "a38d9fe38047": "2026-12-10T16:51:03.180586+00:00",
     "a3901fbe8bd0": "2026-12-08T11:31:00.844036+00:00",
     "a3994446ce08": "2026-12-10T03:41:09.878931+00:00",
+    "a3b70cbda791": "2026-12-11T22:24:20.140731+00:00",
     "a3bdf25f439e": "2026-12-09T02:50:57.904780+00:00",
     "a3ce383a7159": "2026-12-08T23:50:54.493757+00:00",
     "a3d21d8d49f0": "2026-12-05T01:21:48.550165+00:00",
@@ -4547,6 +4431,7 @@
     "ad562253e9f2": "2026-12-11T16:40:57.487813+00:00",
     "ad56db902816": "2026-12-05T17:56:39.805773+00:00",
     "ad63359ccc63": "2026-12-09T12:11:00.504572+00:00",
+    "ad746b8f2273": "2026-12-11T22:24:20.140731+00:00",
     "ad802a6bee09": "2026-12-10T09:32:47.359128+00:00",
     "ad89c85a3717": "2026-12-11T16:40:57.487813+00:00",
     "ad9fdef60a53": "2026-12-05T09:00:05.299723+00:00",
@@ -4760,6 +4645,7 @@
     "bb7783a3ff74": "2026-12-07T23:17:08.309162+00:00",
     "bb8742594e40": "2026-12-05T09:00:05.299723+00:00",
     "bbc2d44c2285": "2026-12-09T15:12:01.788216+00:00",
+    "bbe81ce95e4b": "2026-12-11T22:24:20.140731+00:00",
     "bbece9a41dee": "2026-12-07T08:37:46.706910+00:00",
     "bbf23883a33d": "2026-12-11T07:40:58.297511+00:00",
     "bbf35c2d9b3d": "2026-12-07T13:25:31.684641+00:00",
@@ -4961,6 +4847,7 @@
     "c7e8aafbc7eb": "2026-12-06T01:14:08.642666+00:00",
     "c7feb3783732": "2026-12-11T01:51:11.005403+00:00",
     "c805cf6fae58": "2026-12-09T12:11:00.504572+00:00",
+    "c805db6019b9": "2026-12-11T22:24:20.140731+00:00",
     "c810be285d81": "2026-12-05T17:56:39.805773+00:00",
     "c8151eb746c6": "2026-12-11T19:41:39.495639+00:00",
     "c84624a98a83": "2026-12-06T06:54:01.223083+00:00",
@@ -4976,6 +4863,7 @@
     "c8ab47350137": "2026-12-09T18:11:03.145341+00:00",
     "c8b4508337ab": "2026-12-10T09:32:47.359128+00:00",
     "c8d61f885e21": "2026-12-05T17:56:39.805773+00:00",
+    "c8eb5496a9b3": "2026-12-11T22:24:20.140731+00:00",
     "c90309de7603": "2026-12-07T16:21:01.839662+00:00",
     "c903e0eb9647": "2026-12-10T06:40:56.983555+00:00",
     "c907b35122ab": "2026-12-10T16:51:03.180586+00:00",
@@ -4991,6 +4879,7 @@
     "c9ab012d83bc": "2026-12-09T15:12:01.788216+00:00",
     "c9af734e637f": "2026-12-09T12:11:00.504572+00:00",
     "c9bb80cf9a77": "2026-12-06T23:20:06.936405+00:00",
+    "c9c58c69b5e0": "2026-12-11T22:24:20.140731+00:00",
     "c9f9c392d26f": "2026-12-11T19:41:39.495639+00:00",
     "ca02b619cc08": "2026-12-06T23:20:06.936405+00:00",
     "ca082957ab0e": "2026-12-08T14:31:00.071360+00:00",
@@ -5391,6 +5280,7 @@
     "e30d60a16aa9": "2026-12-07T16:21:01.839662+00:00",
     "e3249d714b4c": "2026-12-09T02:50:57.904780+00:00",
     "e333cbc56a88": "2026-12-10T03:41:09.878931+00:00",
+    "e3371b59958b": "2026-12-11T22:24:20.140731+00:00",
     "e34a63cbe8f3": "2026-12-11T19:41:39.495639+00:00",
     "e355893713a5": "2026-12-11T16:40:57.487813+00:00",
     "e35a615a7e8a": "2026-12-07T21:50:39.939715+00:00",
@@ -5566,6 +5456,7 @@
     "eea1c187f640": "2026-12-11T16:40:57.487813+00:00",
     "eebbd20c7247": "2026-12-08T17:31:02.527895+00:00",
     "eebf8484e294": "2026-12-10T19:51:27.934102+00:00",
+    "eec86f3f36f4": "2026-12-11T22:24:20.140731+00:00",
     "eec9d2810704": "2026-12-05T17:56:39.805773+00:00",
     "eed2523f2ebc": "2026-12-08T17:31:02.527895+00:00",
     "eee1d03f1617": "2026-12-09T05:41:13.715770+00:00",
@@ -5730,6 +5621,7 @@
     "f919192fd53d": "2026-12-07T08:00:04.221701+00:00",
     "f92e182de109": "2026-12-11T16:40:57.487813+00:00",
     "f93c91e944df": "2026-12-07T16:21:01.839662+00:00",
+    "f94b917bd19d": "2026-12-11T22:24:20.140731+00:00",
     "f95171d5baa0": "2026-12-05T09:00:05.299723+00:00",
     "f9527cf85925": "2026-12-11T07:40:58.297511+00:00",
     "f953d526a580": "2026-12-11T13:41:00.557014+00:00",
@@ -5841,6 +5733,7 @@
     "ff34a671c346": "2026-12-11T19:41:39.495639+00:00",
     "ff3f082047d4": "2026-12-07T16:21:01.839662+00:00",
     "ff667cd0f3dd": "2026-12-10T09:32:47.359128+00:00",
+    "ff741c4815a1": "2026-12-11T22:24:20.140731+00:00",
     "ffa4b922d67f": "2026-12-06T17:04:49.452906+00:00",
     "ffa5364883ff": "2026-12-06T23:20:06.936405+00:00",
     "ffa7fa47d788": "2026-12-08T17:31:02.527895+00:00",
@@ -5850,6 +5743,121 @@
     "fffd32c4137d": "2026-12-07T10:35:35.429462+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-12-11T12:18:45+00:00",
+          "date_label": "11 दिसंबर, शाम 5:48 बजे",
+          "key": "b7452de2534b",
+          "source_hi": "दैनिक भास्कर",
+          "text": "प्रदर्शनकारियों ने रेनवाल टोल प्लाज़ा पर जिला कलेक्टर को लिखित याचिका सौंपी, जिसमें फोरलेन निर्माण की तात्कालिकता पर बल दिया गया।"
+        },
+        {
+          "at": "2026-12-11T12:18:45+00:00",
+          "date_label": "11 दिसंबर, शाम 5:48 बजे",
+          "key": "0bd038b9cfb8",
+          "source_hi": "दैनिक भास्कर",
+          "text": "प्रदर्शनकारियों ने जिला कलेक्टर को लिखित याचिका सौंपी, जिसमें फोरलेन निर्माण की तात्कालिकता पर बल दिया गया।"
+        },
+        {
+          "at": "2026-12-11T07:40:02+00:00",
+          "date_label": "11 दिसंबर, दोपहर 1:10 बजे",
+          "key": "1b586a589606",
+          "source_hi": "दैनिक भास्कर",
+          "text": "धरने के दौरान प्रदर्शनकारियों ने टोल पर चौड़ाई बढ़ाने की मांग की और यातायात को रोका।"
+        },
+        {
+          "at": "2026-12-11T03:06:12+00:00",
+          "date_label": "11 दिसंबर, सुबह 8:36 बजे",
+          "key": "9f4bb09751df",
+          "source_hi": "दैनिक भास्कर",
+          "text": "धारणा के तीसरे दिन रेनवाल टोल पर रातभर भजन‑कीर्तन आयोजित किया गया।"
+        },
+        {
+          "at": "2026-12-10T12:49:47+00:00",
+          "date_label": "10 दिसंबर, शाम 6:19 बजे",
+          "key": "f285d4b90611",
+          "source_hi": "दैनिक भास्कर",
+          "text": "पुलिस ने धरने के संबंध में प्रथम सूचना रिपोर्ट (एफआईआर) दर्ज की और आगे की कार्रवाई के लिए विशेष टीम गठित की।"
+        },
+        {
+          "at": "2026-12-10T12:49:47+00:00",
+          "date_label": "10 दिसंबर, शाम 6:19 बजे",
+          "key": "fcad2de5d04c",
+          "source_hi": "दैनिक भास्कर",
+          "text": "पुलिस ने धरने के संबंध में एफआईआर दर्ज की और आगे की कार्रवाई के लिए विशेष टीम गठित की।"
+        },
+        {
+          "at": "2026-12-10T06:37:07+00:00",
+          "date_label": "10 दिसंबर, दोपहर 12:07 बजे",
+          "key": "cc34146bee78",
+          "source_hi": "पत्रिका",
+          "text": "स्थानीय ग्रामीणों ने फोरलेन निर्माण की मांग में समर्थन के लिए ज्ञापन सौंपा।"
+        },
+        {
+          "at": "2026-12-10T03:10:39+00:00",
+          "date_label": "10 दिसंबर, सुबह 8:40 बजे",
+          "key": "48b38a1b8612",
+          "source_hi": "पत्रिका",
+          "text": "प्रदर्शनकारियों ने बैरिकेड तोड़कर एलएनटी रोड की ओर बढ़ते हुए फोरलेन की मांग दोहराई।"
+        }
+      ],
+      "headline": "जयपुर‑भीलवाड़ा हाईवे फोरलेन की मांग पर धरना, पुलिस ने एफआईआर दर्ज कर विशेष टीम गठित की",
+      "id": "7d987e924505",
+      "led_from": "2026-12-11T16:40:57.487813+00:00",
+      "led_to": "2026-12-11T22:24:20.140731+00:00",
+      "severity": 4,
+      "story_id": "7d987e924505",
+      "story_started_at": "2026-12-11T16:40:57.487813+00:00",
+      "words": [
+        "अनिश्चितकालीन",
+        "एलएनटी",
+        "कीर्तन",
+        "ग्रामीणों",
+        "चौड़ाइकर",
+        "चौथे",
+        "जाए",
+        "जारी",
+        "ज्ञापन",
+        "टोल",
+        "तीसरे",
+        "तोड़कर",
+        "दिन",
+        "धरन",
+        "धरना",
+        "पुलिस",
+        "पूरी",
+        "प्रदर्शनकारियों",
+        "प्रदर्शनकारी",
+        "प्लाजा",
+        "फोरलेन",
+        "बनाने",
+        "बैरिकेड्स",
+        "बोले",
+        "भजन",
+        "भीलवाड़ा",
+        "मरम्मत",
+        "मांग",
+        "मांजी",
+        "माधोराजपुरा",
+        "मालपुरा",
+        "मेगा",
+        "यातायात",
+        "रातभर",
+        "रेनवाल",
+        "रोका",
+        "रोड",
+        "लेकर",
+        "शुरू",
+        "सौंपा",
+        "स्टेट",
+        "स्थानीय",
+        "हाईवे",
+        "होने"
+      ]
+    },
     {
       "against_state": true,
       "beat": "oversight",
@@ -6132,36 +6140,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-12-11T02:40:39+00:00",
-          "date_label": "11 दिसंबर, सुबह 8:10 बजे",
-          "key": "32ae7f331a13",
-          "source_hi": "",
-          "text": "धरना के दौरान विधायकों ने विधानसभा के बाहर भी प्रदर्शन जारी रखा"
-        },
-        {
-          "at": "2026-12-11T02:40:39+00:00",
-          "date_label": "11 दिसंबर, सुबह 8:10 बजे",
-          "key": "72d049ca94a3",
-          "source_hi": "",
-          "text": "अविश्वास प्रस्ताव को बहुमत ने खारिज कर दिया"
-        },
-        {
-          "at": "2026-12-11T02:40:39+00:00",
-          "date_label": "11 दिसंबर, सुबह 8:10 बजे",
-          "key": "73b98e49b194",
-          "source_hi": "",
-          "text": "विधायकों ने सुरक्षा बलों के साथ टकराव से बचने के लिए वैकल्पिक मार्ग अपनाए"
-        },
-        {
-          "at": "2026-12-11T02:40:39+00:00",
-          "date_label": "11 दिसंबर, सुबह 8:10 बजे",
-          "key": "652683445094",
-          "source_hi": "",
-          "text": "धरना के दौरान कांग्रेस विधायकों ने विधानसभा के बाहर भी प्रदर्शन जारी रखा"
-        }
-      ],
       "headline": "MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी प्रदर्शन जारी",
       "id": "dc629cf4cce9",
       "led_from": "2026-12-11T03:23:36.478092+00:00",
@@ -6761,39 +6739,7 @@
       "led_to": "2026-12-08T20:23:28.356127+00:00",
       "severity": 6,
       "story_id": "f252a06dc09a",
-      "story_started_at": "2026-12-08T14:31:00.071360+00:00",
-      "words": [
-        "उचित",
-        "ऑफिस",
-        "काम",
-        "कार्यालय",
-        "क्यों",
-        "घंटा",
-        "घंटे",
-        "चलेगा",
-        "टाइम",
-        "ट्रेनर्स",
-        "दाम",
-        "देखें",
-        "पुलिस",
-        "प्रदर्शन",
-        "प्रदर्शनकारियों",
-        "प्रशिक्षकों",
-        "फुल",
-        "बढ़ाने",
-        "बाहर",
-        "बीजेपी",
-        "बोले",
-        "भाजपा",
-        "मांग",
-        "मुख्यालय",
-        "योग",
-        "रुपए",
-        "लेकर",
-        "वीडियो",
-        "वेतन",
-        "हिरासत"
-      ]
+      "story_started_at": "2026-12-08T14:31:00.071360+00:00"
     },
     {
       "against_state": true,
@@ -7717,15 +7663,6 @@
       "led_from": "2026-11-11T23:02:06.476736+00:00",
       "led_to": "2026-11-12T10:58:00.283642+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "राजस्थान एसीबी ने कनिष्ठ लेखाकार पर एफआईआर दर्ज कर 1 लाख की घूस की मांग को उजागर किया",
-      "id": "ddd4a5c7ab51",
-      "led_from": "2026-11-11T21:25:56.422865+00:00",
-      "led_to": "2026-11-11T23:02:06.476736+00:00",
-      "severity": 8
     }
   ]
 }
