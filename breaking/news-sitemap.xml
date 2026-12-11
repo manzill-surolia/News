@@ -3,26 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-11T22:10:57.487813+05:30</lastmod>
+    <lastmod>2026-12-12T01:11:39.495639+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-11T16:40:57.487813+00:00</news:publication_date>
-      <news:title>जयपुर‑भीलवाड़ा मेगा हाईवे के फोरलेन की मांग पर लगातार धरने, प्रशासन की प्रतिक्रिया अनिश्चित</news:title>
+      <news:publication_date>2026-12-11T19:41:39.495639+00:00</news:publication_date>
+      <news:title>जयपुर‑भीलवाड़ा हाईवे फोरलेन की मांग पर धरना, पुलिस ने एफआईआर दर्ज कर विशेष टीम गठित की</news:title>
     </news:news>
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/7d987e924505/</loc>
-    <lastmod>2026-12-11T22:10:57.487813+05:30</lastmod>
+    <lastmod>2026-12-12T01:11:39.495639+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-11T16:40:57.487813+00:00</news:publication_date>
-      <news:title>जयपुर‑भीलवाड़ा मेगा हाईवे के फोरलेन की मांग पर लगातार धरने, प्रशासन की प्रतिक्रिया अनिश्चित</news:title>
+      <news:title>जयपुर‑भीलवाड़ा हाईवे फोरलेन की मांग पर धरना, पुलिस ने एफआईआर दर्ज कर विशेष टीम गठित की</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +95,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T20:49:41.333833+00:00</news:publication_date>
       <news:title>जयपुर में IYC कार्यकर्ताओं पर जलधारा, पुलिस की कार्रवाई पर सवाल उठे</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/b05c99093801/</loc>
-    <lastmod>2026-12-09T23:41:03.145341+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T18:11:03.145341+00:00</news:publication_date>
-      <news:title>जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये रिश्वत लेने का मामला, एसीबी की बड़ी कार्रवाई</news:title>
     </news:news>
   </url>
 </urlset>
