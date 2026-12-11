@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-11T19:11:00.557014+05:30</lastmod>
+    <lastmod>2026-12-11T22:10:57.487813+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-11T13:41:00.557014+00:00</news:publication_date>
-      <news:title>मध्य प्रदेश विधानसभा में अविश्वास प्रस्ताव पर सरकार की कार्यवाही अनिश्चितकाल के लिए स्थगित</news:title>
+      <news:publication_date>2026-12-11T16:40:57.487813+00:00</news:publication_date>
+      <news:title>जयपुर‑भीलवाड़ा मेगा हाईवे के फोरलेन की मांग पर लगातार धरने, प्रशासन की प्रतिक्रिया अनिश्चित</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/7d987e924505/</loc>
+    <lastmod>2026-12-11T22:10:57.487813+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T16:40:57.487813+00:00</news:publication_date>
+      <news:title>जयपुर‑भीलवाड़ा मेगा हाईवे के फोरलेन की मांग पर लगातार धरने, प्रशासन की प्रतिक्रिया अनिश्चित</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +107,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T18:11:03.145341+00:00</news:publication_date>
       <news:title>जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये रिश्वत लेने का मामला, एसीबी की बड़ी कार्रवाई</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/28dbfb93b879/</loc>
-    <lastmod>2026-12-09T20:42:01.788216+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T15:12:01.788216+00:00</news:publication_date>
-      <news:title>जोधपुर डिस्कॉम सहायक अभियंता पर 75,000 रुपये की रिश्वत केस में पुलिस की कार्रवाई पर सवाल</news:title>
     </news:news>
   </url>
 </urlset>
