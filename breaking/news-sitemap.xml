@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-11T04:21:10.901983+05:30</lastmod>
+    <lastmod>2026-12-11T07:21:11.005403+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-10T22:51:10.901983+00:00</news:publication_date>
-      <news:title>राजस्थान में फर्जी बीएड डिग्री से 33 साल की सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले बर्खास्तगी</news:title>
+      <news:publication_date>2026-12-11T01:51:11.005403+00:00</news:publication_date>
+      <news:title>राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/da76c53c3483/</loc>
+    <lastmod>2026-12-11T07:21:11.005403+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T01:51:11.005403+00:00</news:publication_date>
+      <news:title>राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल</news:title>
     </news:news>
   </url>
   <url>
