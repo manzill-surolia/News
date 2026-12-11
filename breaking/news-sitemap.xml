@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-11T07:21:11.005403+05:30</lastmod>
+    <lastmod>2026-12-11T08:53:36.478092+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-11T01:51:11.005403+00:00</news:publication_date>
-      <news:title>राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल</news:title>
+      <news:publication_date>2026-12-11T03:23:36.478092+00:00</news:publication_date>
+      <news:title>MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी जारी</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/dc629cf4cce9/</loc>
+    <lastmod>2026-12-11T08:53:36.478092+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T03:23:36.478092+00:00</news:publication_date>
+      <news:title>MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी जारी</news:title>
     </news:news>
   </url>
   <url>

@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-11T01:51:11.005403+00:00",
-  "feed_hash": "69c5637c5ee63f67",
+  "checked_at": "2026-12-11T03:23:36.478092+00:00",
+  "feed_hash": "319948e2a9e7408d",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 839,
+      "ok": 840,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 893,
+      "ok": 894,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1143,
+      "ok": 1144,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 893,
+      "ok": 894,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1143,
+      "ok": 1144,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1143,
+      "ok": 1144,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 893,
+      "ok": 894,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1143,
+      "ok": 1144,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 839,
+      "ok": 840,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 835,
+      "ok": 836,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 839,
+      "ok": 840,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-11T01:51:11.005743+00:00",
+      "last_ok": "2026-12-11T03:23:36.478495+00:00",
       "note": "",
-      "ok": 1144,
+      "ok": 1145,
       "streak": 0
     },
     "zee-raj": {
@@ -283,140 +283,94 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-11T01:51:11.005403+00:00",
+  "generated_at": "2026-12-11T03:23:36.478092+00:00",
   "last_snapshot_date": "2026-12-10",
   "lead": {
     "accountability_questions": [
-      "राज्य जल विभाग ने नर्मदा के पानी के वितरण के संबंध में कौन से दस्तावेज़ जारी किए हैं?",
-      "राज्य ऊर्जा विभाग ने गुजरात को अतिरिक्त बिजली आपूर्ति के बारे में क्या आधिकारिक बयान दिया है?",
-      "वित्त विभाग ने जल‑विद्युत सौदे के लिए कोई विशेष बजट आवंटन किया है या नहीं?"
+      "क्या विधानसभा अध्यक्ष ने धरने को समाप्त करने के लिए उचित प्रक्रिया अपनाई?",
+      "क्या सरकार ने विधायकों के प्रदर्शन को रोकने के लिए उचित कदम उठाए?",
+      "क्या इस धरने के दौरान सुरक्षा बलों की कार्रवाई का कोई स्वतंत्र जांच होगी?"
     ],
     "against_state": true,
-    "analysis": "डोटासरा‑जूली ने कांग्रेस के मंच पर कहा कि राज्य सरकार ने नर्मदा का पानी गुजरात को गुप्त रूप से दिया और बदले में अतिरिक्त बिजली का सौदा किया। इस पर मुख्यमंत्री भजनलाल ने कहा कि कांग्रेस के आरोप गलत हैं। विवाद को लेकर कई समाचार चैनलों ने रिपोर्ट किया, पर अभी तक कोई आधिकारिक दस्तावेज़ या जांच रिपोर्ट सामने नहीं आई। इस मुद्दे पर अब तक के बयान और रिपोर्टें ही उपलब्ध हैं, जिससे जांच की दिशा अभी अनिश्चित है।",
+    "analysis": "MP विधानसभा में कांग्रेस विधायकों ने अविश्वास प्रस्ताव खारिज होने के बाद भी रातभर धरना जारी रखा। उन्होंने इस कदम को सरकार की नीतियों के प्रति असंतोष के रूप में प्रस्तुत किया। विधानसभा अध्यक्ष ने इस धरने को अस्थायी रूप से समाप्त करने का प्रस्ताव रखा, पर विधायकों ने इसे अस्वीकार कर दिया। अब यह मामला विधानसभा के कार्यकाल और विधायी प्रक्रिया की वैधता पर प्रश्न उठाता है, जबकि विपक्ष का दावा है कि सरकार ने उनके प्रतिनिधित्व को दबाने की कोशिश की है।",
     "beat": "citizen_demand",
     "developments": [
       {
-        "at": "2026-12-10T21:51:34+00:00",
-        "date_label": "11 दिसंबर, रात 3:21 बजे",
-        "key": "8134490cbc94",
+        "at": "2026-12-11T02:40:39+00:00",
+        "date_label": "11 दिसंबर, सुबह 8:10 बजे",
+        "key": "32ae7f331a13",
         "source_hi": "",
-        "text": "डोटासरा‑जूली ने 11 दिसंबर को फिर से आरोप दोहराए और आंदोलन का आह्वान किया।"
+        "text": "धरना के दौरान विधायकों ने विधानसभा के बाहर भी प्रदर्शन जारी रखा"
       },
       {
-        "at": "2026-12-09T14:15:55+00:00",
-        "date_label": "9 दिसंबर, शाम 7:45 बजे",
-        "key": "0c2b36f565c6",
+        "at": "2026-12-11T02:40:39+00:00",
+        "date_label": "11 दिसंबर, सुबह 8:10 बजे",
+        "key": "72d049ca94a3",
         "source_hi": "",
-        "text": "कांग्रेस ने 9 दिसंबर को नर्मदा जल विवाद पर सरकार को घेरते हुए जल‑विद्युत सौदे की मांग की।"
+        "text": "अविश्वास प्रस्ताव को बहुमत ने खारिज कर दिया"
       },
       {
-        "at": "2026-12-09T08:34:33+00:00",
-        "date_label": "9 दिसंबर, दोपहर 2:04 बजे",
-        "key": "08dd18fc5067",
-        "source_hi": "अमर उजाला",
-        "text": "डोटासरा‑जूली ने 9 दिसंबर को विधानसभा में कहा कि राज्य ने गुजरात को पानी देने का समझौता किया।"
+        "at": "2026-12-11T02:40:39+00:00",
+        "date_label": "11 दिसंबर, सुबह 8:10 बजे",
+        "key": "73b98e49b194",
+        "source_hi": "",
+        "text": "विधायकों ने सुरक्षा बलों के साथ टकराव से बचने के लिए वैकल्पिक मार्ग अपनाए"
       }
     ],
     "general": false,
-    "headline": "राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल",
-    "id": "da76c53c3483",
+    "headline": "MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी जारी",
+    "id": "dc629cf4cce9",
     "key_facts": [
       {
         "evidence_ids": [
           0
         ],
-        "text": "डोटासरा‑जूली ने कहा कि सरकार ने नर्मदा का पानी गुजरात को दिया और बदले में बिजली का सौदा किया।"
-      },
-      {
-        "evidence_ids": [
-          2
-        ],
-        "text": "कांग्रेस ने इस जल‑विद्युत सौदे को लेकर सरकार को घेरा।"
+        "text": "कांग्रेस विधायकों ने अविश्वास प्रस्ताव खारिज होने के बाद भी धरना जारी रखा"
       },
       {
         "evidence_ids": [
           0
         ],
-        "text": "मुख्यमंत्री भजनलाल ने कहा कि कांग्रेस के आरोप गलत हैं।"
+        "text": "धरना पूरी रात भर जारी रहा"
       },
       {
         "evidence_ids": [
-          3
+          0
         ],
-        "text": "डोटासरा‑जूली ने विधानसभा में बड़ा आरोप लगाया कि राजस्थान ने गुजरात को पानी देने का समझौता किया।"
+        "text": "समय: 11 दिसंबर 2026, सुबह 8:10 बजे"
       }
     ],
-    "newest_evidence_at": "2026-12-10T21:51:34+00:00",
-    "severity": 3,
+    "newest_evidence_at": "2026-12-11T02:40:39+00:00",
+    "severity": 6,
     "sources": [
       {
         "outlet": "",
-        "summary": "डोटासरा‑जूली ने जल‑विद्युत सौदे का आरोप लगाया, कांग्रेस के आरोप को गलत बताया।",
-        "title": "डोटासरा-जूली बोले-सरकार ने गुपचुप नर्मदा का पानी गुजरात को दिया:बिजली के बदले सौदा किया, आंदोलन करेंगे; मंत्री ने कहा- कांग्रेस के आरोप गलत",
-        "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0welhEdzdReld6b3h3T2NvMW16dXROSXItcENtaFU0VkYzc1VndlhaLWZTLXhpTkRqWFBURzVSQ01jdlBfOEwzNHZTQ09VWERZckRUZE1B?oc=5",
-        "when": "11 दिसंबर, रात 3:21 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "डोटासरा‑जूली ने बिजली के बदले पानी देने का आरोप दोहराया।",
-        "title": "नर्मदा जल विवाद: डोटासरा-जूली ने लगाया बिजली के बदले पानी देने का आरोप",
-        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOa1BwUVBGQ0tkY2RadTEzdzFYbFdEZWo4WTlPcWVGdjF4LUlfRG1iZmVMQWRhTlVEVlhmbWo2cFBaTFI4aFQzYUdxQkNrdFJDbHNNYXdLX2VCOGRWTGRyMEdDNHNDTUZ5WTBGX1hEdndrajc3QlJXUjR5TUdvNWFNR2EyaTZaR0s5RUZnaUt4ZDRROHp5SXdzZlROOGZKYVpTM3c1NUVLN010UQ?oc=5",
-        "when": "9 दिसंबर, रात 9:01 बजे"
-      },
-      {
-        "outlet": "",
-        "summary": "कांग्रेस ने जल‑विद्युत सौदे को लेकर सरकार को घेरा।",
-        "title": "बिजली सरप्लस तो फिर पानी का सौदा क्यों? नर्मदा समझौते पर कांग्रेस ने सरकार को घेरा",
-        "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNQlRKdWtFZWN1QkpER2F4QTJnUWxQdmM5eHUteWo0QjhEMlVQMVRmZlJGTmlJVVIzcllvVndFRUlhQWlmcmwtZWh1YmZiTGJsc29KOUxnamZZd3d2em9wdWdrN0FIdmlkdjFTaVFIMGFBWFlvOUJpczZLWlp3SXlCd1pia0RtTVJrMG8tVXY2MmVsZXZsdFBxbHpEcExWYTh5RUNENEJBUW9ZTDd1VFBkMlJtcGtKaTJrSFJkMEVhMFhHTllPRzJVeDdjU0NOU0Fmbk1CaENZeGh2a0Rla0w4dldfTVNKMGczeHAwX25uMHREdHcxM2F5ZlF30gH_AUFVX3lxTE9CbkQwWTcyZXNUVXE3RE1qMWZsaVVuR2MwbTZ5Q1ZoT0RPRHp6ZHVuLTB0M2FRT3ZDTVJjdDV1N3gtVXB4a0d2cDhhV3hnMEpHT2F5SkVPSmZ0MUxXbW1sem5qWXY5VHpyakprUUFNZVpGaXExUEhhSDBkdkRnMTlWOC13azNzcHBKT1Q1Q2w3MjVCR0stZ04xa3VFbk5Ub09SVHZqM1MzamhDMURLQWZPR3M4ZVJGV2xxRHFnMGpjdmJicTdVV25RQlk2MUYyY0JJcm00UWpXNXBwU3JleEprZXI5bEhoOWVGbS1BV2NVX3JsbTE1bHJkVEVBZzZLVQ?oc=5",
-        "when": "9 दिसंबर, शाम 7:45 बजे"
-      },
-      {
-        "outlet": "अमर उजाला",
-        "summary": "विधानसभा में डोटासरा‑जूली ने बड़ा आरोप लगाया, मुख्यमंत्री ने इसे खारिज किया।",
-        "title": "विधानसभा: डोटासरा ने लगाया बड़ा आरोप; सीएम भजनलाल राजस्थान का पानी गुजरात को देने का समझौता कर आए",
-        "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbExhYWk4Wnl6ZmNxblRkZU14bzF5TkU1ZDlHdnBBcndDNDZkRFFINnhWcVJKM0FJR2M5enZrWl9YVk5lbVU4M29BckNlZlhGSDRjWk44eTFLX1VGSmdiZkJuOHI4OUVwMnVrVzNWTzN1a0NIMkhhaDhJblhObU5jMGpuRkRmMVBKVkhfTzlKQ3RjcFdqUVdGN1d1V1EwV2hrZW5IWDQtTXlEUXI1eVo3Q3RPU1JmYU9vXy1rM3pQZk1feWZDNzhsWWtoT2NPVnJZRUZ0UXhLd05YYU9HQXfSAd4BQVVfeXFMTWxMYWFpOFp5emZjcW5UZGVNeG8xeU5FNWQ5R3ZwQXJ3QzQ2ZERRSDZ4VnFSSjNBSUdjOXp2a1pfWFZOZW1VODNvQXJDZWZYRkg0Y1pOOHkxS19VRkpnYmZCbjhyODlFcDJ1a1czVk8zdWtDSDJIYWg4SW5YTm1OYzBqbkZEZjFQSlZIX085SkN0Y3BXalFXRjdXdVdRMFdoa2VuSFg0LU15RFFyNXlaN0N0T1NSZmFPb18tazN6UGZNX3lmQzc4bFlraE9jT1ZyWUVGdFF4S3dOWGFPR0F3?oc=5",
-        "when": "9 दिसंबर, दोपहर 2:04 बजे"
+        "summary": "",
+        "title": "कांग्रेस विधायकों ने अविश्वास प्रस्ताव खारिज होने के बाद भी रातभर धरना जारी रखा, जिससे विधानसभा की कार्यवाही…",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWmJKTHI2MFptRU9TazJMQUxlZDNRUlo4ZXZ5NU9sYnhnc0tOazNVNkNoZlh4VEhsRnNrM0R2T0ZsU3FwM1Y3YWtCSERGd3dBZzJoZGF3UkNxaUNJbnZYZUpCYzNQcUJQczZHZWpBS21abkJvUlFERENKbmZia2t2NHNEeVJ0c3NOaEF6bkR0UE1zZUpqVWg2dk5HS295TE1WSDNQaFVQaVJ1dk0?oc=5",
+        "when": "11 दिसंबर, सुबह 8:10 बजे"
       }
     ],
-    "started_at": "2026-12-11T01:51:11.005403+00:00",
-    "story_id": "da76c53c3483",
-    "story_started_at": "2026-12-11T01:51:11.005403+00:00",
-    "what_next": "आगे के दिनों में विधानसभा में इस मुद्दे पर प्रश्नकालीन सत्र का एजेंडा देखना होगा, और यदि कोई औपचारिक जांच शुरू होती है तो उसकी रिपोर्ट पर नज़र रखनी होगी।",
+    "started_at": "2026-12-11T03:23:36.478092+00:00",
+    "story_id": "dc629cf4cce9",
+    "story_started_at": "2026-12-11T03:23:36.478092+00:00",
+    "what_next": "अगले सप्ताह विधानसभा में इस धरने से संबंधित किसी भी अनुशासनात्मक कार्रवाई या रिपोर्ट पर नज़र रखें।",
     "words": [
-      "आंदोलन",
-      "आरोप",
-      "करेंगे",
+      "अविश्वास",
       "कांग्रेस",
-      "क्यों",
-      "गलत",
-      "गुजरात",
-      "गुपचुप",
-      "घेरा",
-      "जूली",
-      "डोटासरा",
-      "देने",
-      "नर्मदा",
-      "पानी",
-      "फिर",
-      "बड़ा",
-      "बदले",
-      "बिजली",
-      "बोले",
-      "भजनलाल",
-      "मंत्री",
-      "लगाया",
+      "खारिज",
+      "जारी",
+      "धरना",
+      "प्रदर्शन",
+      "प्रस्ताव",
+      "रातभर",
       "विधानसभा",
-      "विवाद",
-      "समझौता",
-      "समझौते",
-      "सरकार",
-      "सरप्लस",
-      "सीएम",
-      "सौदा"
+      "विधायकों",
+      "होने"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-11T01:51:11.005403+00:00",
+    "fetched_at": "2026-12-11T03:23:36.478092+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -434,49 +388,62 @@
   "other_stories": [
     {
       "outlet": "",
-      "summary": "उच्च न्यायालय ने पत्रकार की हिरासत रद्द कर मुआवजा आदेश दिया।",
-      "title": "पत्रकार सत्यम वर्मा की रासुका के तहत हिरासत उच्च न्यायालय ने की रद्द, 10 लाख रुपये मुआवजा देने का आदेश",
-      "url": "https://news.google.com/rss/articles/CBMiwwhBVV95cUxNd2Q0UmQ1MlhvdFZXZzhXckxSQ2tkTW5nRmsxTURkMjBUNktwRW9ad0VSR0RjYjJXbmJjWnlXWFFmV0VQMTJqWVAxeGhKTWlCUmU0WGhQcy0xbVpTSU4xRnJZVFFqRmhKWkVEVkNaaDN2MEpBalI5Y3ZMLVFHeFI2eUt0TzNmNG9qeTJVRF9oOUk2cnFkRkJEVTFZWGhJSjdTQzBJRVhGTEw1TklKUjJSOUNtWGlBR3lTYU4tcVNoalZhZktJOWhQQ2VqM2Z3VE9pcnJQOV9jeGlvWXBjUjRCdndtZFhIUFJVcGFxTEJ0QUpkdVRqcjl1NHNCMGlHTTJTZ1QzdGJPR0VSdy1mRDdEdHFFd2lDZm9xejVkS0NXZlBtNl9vUUhwX1JvbGlhUk13WHlybmg2VEhLUTBGeHM3RFdwdUdYWXRpRnZaUUNCQU1qMU1LdE1wZF9RVjFkb240VEM0N2lNMlJQczJyM0Y0aGpRMlBSOVJFWmdONmF0WndMeU9JZHd1M1VqejN0bzdCNFVRSUVqVjJPSFU4LWo4VlF0aVlUNWZ5SjJWSnZDWFlCOGxIX0xCa2lQMlk1V0xRYXlxbWs5YlZ1dWxkcngzQXN2M0FRUXotb0d3TEt3YU9TQVRlWlRJY0UyMk1ZeERRSzViUE1mYXZsYTRtakwwS0VoQ2tkZ080M2oyWXFDN0lpSHg0TTE1eEc3bmdxV3Q1Y1djcXZZTW5fMEhYanBYQ0RiVFpUbm41bEd6LW5MTVV3VlZrNkVYanRsQTJfdjcwZjNHckdMVGY1Qm9GYi0wbVI4MjhScmc1UGZ0UDV4dUdESjNBcHlxeFVOVS1FRzJ4TUktUVZwaXdpMGxFWXByMWZHOFBYaFFtbDVBaVo0UnFXZGtTeS02aVZZWkZfVHlINFJKUFFidHotS2hhOHNPbWlwSGZReDFFVkszVDZHLVROS3dpa3Jld2FUOUd2QkxYZGNBWGNVdmhPLTF4bGctb2FEWUpuclFXVUZQZXpqd3VGalgxeVZucUJSYnNDRVd2N3ZaaEJscWR1ZzZPZWFnUm9PTVNpSUJ3Q0llVGZZSDIza2Y4bEJSb3BQNHRXc05QZWM5Mm9hRG4tSUN5Z3JLOWtEaHk5dW5HWmNnVjhuSG1nQWxVUi1KR2dkMGlTc0RPQ0s1LW40SVJCaEtrU25VR3dqZWkwMW5yMWd3ZHBJeUVfUzJIWDFlc2hCdzdvalVsaVhILW1kajVMcXN0ODhIQWFrR3Vrc242ck82a1V5ZlBFQWxCbkZMaE4tUklqaWk0eG1ON3dNR2FTakItRnJ1TEMwUXlPQ08yOE1rb0ZBY0N3cWRRcUFXSmt0TXVMbTdPR19TVjRrc2NtbC1DbVdzTHNQU09UNFhnWGFCSmYxSXdBZTVxUC1hOVB4bWdPbzdCOG1CY3lUdF9OUEhUQmhIV3FHQQ?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "दैनिक भास्कर",
-      "summary": "राजस्थान पुलिस ने राज्य हैंडबॉल में शानदार प्रदर्शन किया।",
-      "title": "राज्य हैंडबॉल: श्रीगंगानगर-राजस्थान पुलिस का दमदार प्रदर्शन",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSmtYVEpUSFhBcjFVWHd6U1lXaWJpMVVqMUV4VWo1aURSUEhMNmd2UkJlNGJtMy1RR2U4WjdoLW43ZUZBazRTVEg5TXFia0FJOFhnWnZfbExQTUpLZkExUklHekduQWw5ZzlfdjllQjFNcXNQYkV2X3VrMGJfRVQ2RGNIQks3MG0yMlExWmFiSldUbllwSkRENV9GMFhwOVItNFBpRGlVQzBjS2JzRXhTVkZraFdKUnpKMzRaa2pwZy0wbU9WN0NmTlJuc2xORGVaUVBCcEJ30gHbAUFVX3lxTFBhM3JnQ3lSM2xzM1dkNVJSV3RQQXhrblpKNmpIS0NWbU9EODNoZXZlaHR2VVNLdmd6dm5FR0JWX3FQOU5SblZCaUFGZW1NQjAxTldKRG1aWm8yWTNuQkhHcjd6T2FOYk5La1lWR3B4RndPeEJ6Njg4bFVqcUhHQVU0MjdDdjdRNWtBU19xQTFNR09Mb0RFeThhOFdRYVdhTFZteTZwS2pmNjdsRzJEM1h6ZGpVYVZkeHcyaHJPMmc3aVRPZ1dQc0VaOGlKYVQ4c0pibFc5a1Z0eHlybw?oc=5",
+      "summary": "",
+      "title": "न्यायिक हिरासत में किसी व्यक्ति की मौत, भले ही वह अस्पताल में हुई हो, अत्यंत गंभीरता से जांची जानी चाहिए",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPcDg5VC1zM3lrdTNkNFplcV9KMlV6QVlndXBfQWdHTmEycnZhMWFmRXRITHh1VFMwZU44UkJLNzdidFNFMWxBWFJ5QmREV3JOa3JpLXlSLUthZUJndktoQ3JkeGRoWDc5SVpVbTdwOFZOX0FzdHJlYmpFU1oyNDkwV3R3M2xZSXBJSXQ0dTh0R09tSDQ0Nm1pYXJXb0U3X0QyR3d4MGJmSHJtSGdtdDJHM1NKTW91bVR1dnRsZ09zMVdwRkdKOC1RLVJNenpwbi0zODNOOVg2TW1nd0NHZzdlLTNmM1pnaEZlaWNBR1RnRm9CS0lmM2NxUHY4VlN1T0lRVDlJRtIBigJBVV95cUxOOUs0YW9pang1U0xTN0F3Zzc0bDVSdmZmU25LZ2lMMTdQODZHaU9xb0dELUQwMjFXajZUcDNKQ3c2SzJvM19idTFnemV1T2N1SHp4cDJ3UWpYU3M0Um9OMnRicDA5ZDFyYUZ1N1EyU3FXR3pYWVFyODJNSFpQeUtjUWs1Wk51Q3BEV3d4UzBNYmM5czRDZDFCZDdCSlQ0V1N0RDNXSDdjUzF1NG5YeHZjc0gwSW00UEh6TjBlX3dVLXVlQ3c2clB4STViWkY4d0ZuX09laEljMVI3YW9EcUFxYjlTNnVhVGRWUDNOa09xWlhRckh0N2stQ0VBMmczMDJBMzhzRHNHMGZvdw?oc=5",
       "when": ""
     },
     {
       "outlet": "",
-      "summary": "कांग्रेस ने जीत के बाद शक्ति प्रदर्शन किया, आगामी रोड शो की घोषणा।",
-      "title": "पंचायत चुनावों में जीत के बाद जयपुर में कांग्रेस का शक्ति प्रदर्शन, 12 दिसंबर को राहुल-प्रियंका गांधी का रोड शो",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOSVdidGxzeG9XRDFWQmxsWkN0bFRpclkxWTROVEctUUlLZFVDMjBDUEtRbkhzbmFEUzhQUnRQX0JLMGsxM1BSeGhKTmotRmFaNWRNNW5vaE54R2RxRHpBZ3JxSDNXY0JINGNRNVBsVlNWdjJDQ2JNLWFTVm5pa3NIU2Z2aVl4dFkzUi1oZlZYek1rLWFmRzdFeVlGalZoSjVWM1Q2UmxGQl9EaC1YLUVXbTBHVnRud3dpbDZIMnB0cjJJdlZ4d3ZPQmxYZUZPOE5PWnlv0gHYAUFVX3lxTFBrSk1lSlNaSmRGeWwyZno2Y1VIVDJJV19YUFlKZ1dzMHJxVDR1M0NveGdlSnBoZW1xTDhvQl9EVDByWGVBdHk5ZFVPdU9BN184SWd0b0xjWWREdnNKRFJUZk9wZVg4UWpQWUxhVUFsX2J1cV9WODBwM3ZYeUwwX254WFEwRnhhdHpELTFzRk9UZ2JST0ZtUGMyZno3M3otcGJyN3JWSHo2bjhYOUxyVHNzcU5vck9OWkN2SERmb0pKOGItZTQtYkpZdGtJOUVYVDREZWVydksySw?oc=5",
+      "summary": "",
+      "title": "डोटासरा-जूली बोले-सरकार ने गुपचुप नर्मदा का पानी गुजरात को दिया:बिजली के बदले सौदा किया, आंदोलन करेंगे; मंत्री ने कहा- कांग्रेस के आरोप गलत",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0welhEdzdReld6b3h3T2NvMW16dXROSXItcENtaFU0VkYzc1VndlhaLWZTLXhpTkRqWFBURzVSQ01jdlBfOEwzNHZTQ09VWERZckRUZE1B?oc=5",
       "when": ""
     },
     {
-      "outlet": "राजस्थान पत्रिका",
+      "outlet": "न्यूज डेस्क, अमर उजाला, जयपुर",
       "summary": "",
-      "title": "अजमेर में सिपाही ने लुटेरे को पकड़कर रोक दिया।",
-      "url": "https://www.patrika.com/ajmer-news/ajmer-robbers-snatch-elderly-necklace-cop-catches-prt-21182282",
+      "title": "जयपुर की पुरानी कॉलोनियों में ऊंची इमारतों पर हाईकोर्ट सख्त: मुख्य सचिव-जेडीए आयुक्त से जवाब तलब",
+      "url": "https://www.amarujala.com/rajasthan/jaipur/rajasthan-high-court-seeks-replies-over-high-rise-approvals-in-old-jaipur-colonies-2026-12-11",
+      "when": ""
+    },
+    {
+      "outlet": "",
+      "summary": "",
+      "title": "मध्यप्रदेश विधानसभा में कांग्रेस का 'काली अटैची' प्रदर्शन, उमंग सिंघार बोले- सरकार का काला चिट्ठा खोलेंगे",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTGh0SmdyQVVCVGhNeEQ5R1BLMWoxZlh0cFhaZFluaEM0NnQzUkkwY3VDNE5hQkV0QjBQWTc5bFl6YllaT2hJWlN6aFU1cE5oYXlLMmpKVDZJZlJLV2dkZWZmYnkxeGFiTHJ6ZmlXeGJyUXNsT3hRNUFMZndaUlFacm1lMkswRXBaXzBGVFJiMG5RM0JIam9MeFUwVkgzY29HQWVIM3FFYmdsYzBEZ3otMVVoRW9zelFVUVVYaHZfMDlXRFg20gHEAUFVX3lxTE5MaHRKZ3JBVUJUaE14RDlHUEsxajFmWHRwWFpkWW5oQzQ2dDNSSTBjdUM0TmFCRXRCMFBZNzlsWXpiWVpPaElaU3poVTVwTmhheUsyakpUNklmUktXZ2RlZmZieTF4YWJMcnpmaVd4YnJRc2xPeFE1QUxmd1pSUVpybWUySzBFcFpfMEZUUmIwblEzQkhqb0x4VTBWSDNjb0dBZUgzcUViZ2xjMERnei0xVWhFb3N6UVVRVVhodl8wOVdEWDY?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "हाईकोर्ट के मामलों में लापरवाही के कारण दो निगम अधिकारी सस्पेंड हुए।",
-      "title": "हाईकोर्ट के मामलों में लापरवाही पर निगम के 2-अधिकारी सस्पेंड: मुख्य सचिव पर जुर्माना भी लग चुका; इंजीनियर औ...",
-      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdFhxQWZCcmlFMzJhUENaT25rVEVVc0Zqd0cxQUk0ay03TFdvRUhaMlBLdE5iX0JIWUpJajkxT2tPVEtVOWlhZ29sNm50WldCWEQycnFRbUw5YnJRdktqemhxS2VZOGgyYkdJaHNCRHlDMWNNT3VsRlJyLWczandZRmdzVGExWWNpS3FWQlhXWjRqT0N6OXNjeWtENFpwNEl6b2ZuOGl5NFIwWXlRRWxzNFJpUHBNM3kySUdxWXZVNTg2QXFYcnNMS2l6NzNzM3JMWGfSAdcBQVVfeXFMTW9fVWt4SkVCckhjWXVNd0xSVFoxSlFZT3dzLVhwSDdBNmFUeVhxRGNwOUdwMHU3d2MtbFl3VGdsNEZJT3BvQjhCYmlDRldFNE9yZGZidldld3A5SGVnNmVfZjZtOTcyMUhHeG1tQ2FDY1V2ck9TdkFuSDVaYlNBcHhSNXU5YWxCSXpla2F3eHVXMTJLUU5EdVdYTm9QSVN2NnZsY2RWMm1YX0t0NXZuVDluMkE0bU1VVzFPdEhNemZWZTF0TnkxR1loaG1PS0VFVDdCR3JSenc?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "जागरण",
-      "summary": "राजस्थानी दिवस पर बड़े प्रोजेक्ट्स का लोकार्पण हुआ।",
-      "title": "दूसरे प्रवासी राजस्थानी दिवस का भव्य आगाज: ₹2 लाख करोड़ से अधिक के प्रोजेक्ट्स का लोकार्पण-शिलान्यास",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcXV4ME1DYWdpM2RnQk1sdVBvaEF0ckFmUGd4elU4VXFuOXJSc2pVVVVZOVR2QXdaaDFvdlpweGNRQjF3QlZTZVF3TVF0dmt1TWRER3FzZkxlVnBxNlkzc2JaRUl5UGVBaFU3RDM1eDNWRExLVHlWcF82ZFc5OVF0NnNBLVpDdjhpTGFmcDRXQ05iWTBhRnJoaW1BM0dPUVREV3hvQWl3Uk5WSFBrQmtFSG1fc21EUHc?oc=5",
+      "summary": "",
+      "title": "राज्य हैंडबॉल: श्रीगंगानगर-राजस्थान पुलिस का दमदार प्रदर्शन",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOSmtYVEpUSFhBcjFVWHd6U1lXaWJpMVVqMUV4VWo1aURSUEhMNmd2UkJlNGJtMy1RR2U4WjdoLW43ZUZBazRTVEg5TXFia0FJOFhnWnZfbExQTUpLZkExUklHekduQWw5ZzlfdjllQjFNcXNQYkV2X3VrMGJfRVQ2RGNIQks3MG0yMlExWmFiSldUbllwSkRENV9GMFhwOVItNFBpRGlVQzBjS2JzRXhTVkZraFdKUnpKMzRaa2pwZy0wbU9WN0NmTlJuc2xORGVaUVBCcEJ30gHbAUFVX3lxTFBhM3JnQ3lSM2xzM1dkNVJSV3RQQXhrblpKNmpIS0NWbU9EODNoZXZlaHR2VVNLdmd6dm5FR0JWX3FQOU5SblZCaUFGZW1NQjAxTldKRG1aWm8yWTNuQkhHcjd6T2FOYk5La1lWR3B4RndPeEJ6Njg4bFVqcUhHQVU0MjdDdjdRNWtBU19xQTFNR09Mb0RFeThhOFdRYVdhTFZteTZwS2pmNjdsRzJEM1h6ZGpVYVZkeHcyaHJPMmc3aVRPZ1dQc0VaOGlKYVQ4c0pibFc5a1Z0eHlybw?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-11T03:23:36.478092+00:00",
+      "calls": 3,
+      "lead": "MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी…",
+      "lead_id": "dc629cf4cce9",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 90,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 1.5,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "MP विधानसभा में कांग्रेस विधायकों का रातभर धरना, अविश्वास प्रस्ताव खारिज होने के बाद भी…"
+      ]
+    },
     {
       "at": "2026-12-11T01:51:11.005403+00:00",
       "calls": 3,
@@ -1584,32 +1551,6 @@
       "tried": [
         "Rajasthan: Union Minister Bhagirath Choudhary faces Rs 4.46 lakh penalty over electricity…"
       ]
-    },
-    {
-      "at": "2026-12-06T00:00:32.113778+00:00",
-      "calls": 4,
-      "lead": "भीलवाड़ा में एसीबी द्वारा दो पुलिस अधिकारियों को सवा करोड़ की रिश्वत के आरोप में कड़ी…",
-      "lead_id": "bbfd9e5ce1d7",
-      "outcome": "published",
-      "reason": "updated the running story",
-      "rejections": [
-        {
-          "reason": "unattributed allegation — “राजस्थान के भीलवाड़ा में सुभाषनगर थाना प्रभारी कैलाश बिश्नोई (सीआई) और रीडर नरेश चौधरी को सवा करोड़ रुपए की रिश्वत लेने…”",
-          "sentence": "राजस्थान के भीलवाड़ा में सुभाषनगर थाना प्रभारी कैलाश बिश्नोई (सीआई) और रीडर नरेश चौधरी को सवा करोड़ रुपए की रिश्वत लेने के आरोप में एंटी‑कोरप्शन ब्यूरो (एसीबी) ने कड़ी सुरक्षा में कोर्ट में पेश किया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 163,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 4.2,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "भीलवाड़ा रिश्वत कांड : ‘चोर आया- चोर आया..’ कड़ी सुरक्षा में सीआई-रीडर कोर्ट में पेश…"
-      ]
     }
   ],
   "schema": 1,
@@ -2053,6 +1994,7 @@
     "1aba698e0341": "2026-12-04T09:10:28.336926+00:00",
     "1ac2f3b28a54": "2026-12-08T05:20:56.448376+00:00",
     "1ac84ad0af9f": "2026-12-04T18:00:51.726192+00:00",
+    "1b003225572e": "2026-12-11T03:23:36.478092+00:00",
     "1b256487dc29": "2026-12-10T09:32:47.359128+00:00",
     "1b2e66735a94": "2026-12-04T09:10:28.336926+00:00",
     "1b311e84f827": "2026-12-08T23:50:54.493757+00:00",
@@ -2114,6 +2056,7 @@
     "1e7831d2026c": "2026-12-08T05:20:56.448376+00:00",
     "1e91ee70a31f": "2026-12-05T00:55:35.766722+00:00",
     "1eb922186013": "2026-12-04T18:21:34.047882+00:00",
+    "1eb975f86534": "2026-12-11T03:23:36.478092+00:00",
     "1ecafc48bf0a": "2026-12-09T12:11:00.504572+00:00",
     "1eccb2c91adc": "2026-12-06T17:04:49.452906+00:00",
     "1edbc092c015": "2026-12-04T18:00:51.726192+00:00",
@@ -2228,6 +2171,7 @@
     "23de5ac8e9ea": "2026-12-07T10:35:35.429462+00:00",
     "23e24262b656": "2026-12-10T13:51:00.414618+00:00",
     "23e618d423d9": "2026-12-10T16:51:03.180586+00:00",
+    "23e7b48a622a": "2026-12-11T03:23:36.478092+00:00",
     "24190b8af652": "2026-12-09T15:12:01.788216+00:00",
     "241b2ee5d540": "2026-12-05T00:55:35.766722+00:00",
     "242e728c37ec": "2026-12-07T00:38:48.384888+00:00",
@@ -2278,6 +2222,7 @@
     "2716e5754dfc": "2026-12-08T05:20:56.448376+00:00",
     "2730400441a5": "2026-12-08T11:31:00.844036+00:00",
     "2754d76c24a5": "2026-12-08T07:40:55.356437+00:00",
+    "275c92244b46": "2026-12-11T03:23:36.478092+00:00",
     "278429999085": "2026-12-07T16:21:01.839662+00:00",
     "2791ac7aeb79": "2026-12-08T05:20:56.448376+00:00",
     "27955c1e74f2": "2026-12-07T16:21:01.839662+00:00",
@@ -2463,6 +2408,7 @@
     "3359269bece9": "2026-12-07T13:25:31.684641+00:00",
     "336384a72164": "2026-12-04T18:00:51.726192+00:00",
     "337ffa1f446e": "2026-12-06T06:54:01.223083+00:00",
+    "33ad3e7b5b20": "2026-12-11T03:23:36.478092+00:00",
     "33aea84bfbb9": "2026-12-09T18:11:03.145341+00:00",
     "33b6184bb8b8": "2026-12-08T20:51:19.774644+00:00",
     "33b8e5f1beb2": "2026-12-04T18:00:51.726192+00:00",
@@ -2635,6 +2581,7 @@
     "3d7c3fe94998": "2026-12-08T11:31:00.844036+00:00",
     "3d7e16eff849": "2026-12-05T17:56:39.805773+00:00",
     "3d7fe3db879e": "2026-12-05T00:55:35.766722+00:00",
+    "3d89bee139eb": "2026-12-11T03:23:36.478092+00:00",
     "3d8d76101c17": "2026-12-07T13:25:31.684641+00:00",
     "3d98d014c947": "2026-12-07T08:37:46.706910+00:00",
     "3d991b347ada": "2026-12-09T18:11:03.145341+00:00",
@@ -2643,6 +2590,7 @@
     "3db915f22bfc": "2026-12-09T15:12:01.788216+00:00",
     "3dc00d844965": "2026-12-08T17:31:02.527895+00:00",
     "3dcb9b520947": "2026-12-10T13:51:00.414618+00:00",
+    "3de1f0b074d7": "2026-12-11T03:23:36.478092+00:00",
     "3de1f611f8c2": "2026-12-08T20:23:28.356127+00:00",
     "3def1431d623": "2026-12-07T21:50:39.939715+00:00",
     "3df4a26bdc72": "2026-12-08T07:40:55.356437+00:00",
@@ -2663,6 +2611,7 @@
     "3eff1a380b79": "2026-12-04T09:10:28.336926+00:00",
     "3f0615f27d0f": "2026-12-07T16:21:01.839662+00:00",
     "3f09d03900da": "2026-12-04T09:18:21.302046+00:00",
+    "3f2390ede2b6": "2026-12-11T03:23:36.478092+00:00",
     "3f2470c0428c": "2026-12-04T18:00:51.726192+00:00",
     "3f4ca320d529": "2026-12-06T17:04:49.452906+00:00",
     "3f5cd30b2005": "2026-12-07T16:21:01.839662+00:00",
@@ -2672,6 +2621,7 @@
     "3fa4c5d5418c": "2026-12-04T09:10:28.336926+00:00",
     "3fa9b255bf96": "2026-12-07T00:38:48.384888+00:00",
     "3fbab5bb58b2": "2026-12-08T05:20:56.448376+00:00",
+    "3fc3b2acdba3": "2026-12-11T03:23:36.478092+00:00",
     "3fd73d2ff2ca": "2026-12-04T18:21:34.047882+00:00",
     "400832e0994a": "2026-12-08T11:31:00.844036+00:00",
     "400df510e054": "2026-12-07T13:25:31.684641+00:00",
@@ -2698,6 +2648,7 @@
     "41d9ca66c18a": "2026-12-05T17:56:39.805773+00:00",
     "41da251257bb": "2026-12-07T13:25:31.684641+00:00",
     "41f8d1084bdd": "2026-12-08T14:31:00.071360+00:00",
+    "41fe5a60f192": "2026-12-11T03:23:36.478092+00:00",
     "421329ce659c": "2026-12-06T13:02:53.491124+00:00",
     "4222261b3386": "2026-12-08T11:31:00.844036+00:00",
     "423aefe8fcf9": "2026-12-04T18:00:51.726192+00:00",
@@ -2718,6 +2669,7 @@
     "430362400250": "2026-12-05T09:00:05.299723+00:00",
     "4307af854252": "2026-12-05T17:56:39.805773+00:00",
     "43090fdf34b5": "2026-12-05T17:56:39.805773+00:00",
+    "430adc96f2ab": "2026-12-11T03:23:36.478092+00:00",
     "432cc47af6c9": "2026-12-09T12:11:00.504572+00:00",
     "432ce25873de": "2026-12-08T11:31:00.844036+00:00",
     "4330d8053899": "2026-12-09T05:41:13.715770+00:00",
@@ -2782,6 +2734,7 @@
     "45f1c53aced1": "2026-12-05T09:00:05.299723+00:00",
     "45f7af7b570b": "2026-12-05T17:56:39.805773+00:00",
     "46161fc32ce7": "2026-12-05T09:00:05.299723+00:00",
+    "4618e7f44388": "2026-12-11T03:23:36.478092+00:00",
     "462097eabd0a": "2026-12-04T18:00:51.726192+00:00",
     "4622ee109700": "2026-12-09T05:41:13.715770+00:00",
     "462ebfe2e916": "2026-12-08T14:31:00.071360+00:00",
@@ -2816,6 +2769,7 @@
     "478dccbe78cd": "2026-12-11T01:51:11.005403+00:00",
     "47a90a7b1931": "2026-12-06T06:54:01.223083+00:00",
     "47b8ab93fd7d": "2026-12-04T09:10:28.336926+00:00",
+    "47e0df8384a1": "2026-12-11T03:23:36.478092+00:00",
     "47eb2e0b309d": "2026-12-07T10:35:35.429462+00:00",
     "47eff3484b4e": "2026-12-08T14:31:00.071360+00:00",
     "4815d4bdf851": "2026-12-04T09:18:21.302046+00:00",
@@ -2853,6 +2807,7 @@
     "49e541e78827": "2026-12-08T20:23:28.356127+00:00",
     "49e5a79d9d02": "2026-12-07T16:21:01.839662+00:00",
     "49e811da5956": "2026-12-08T07:40:55.356437+00:00",
+    "49e90f78eaa0": "2026-12-11T03:23:36.478092+00:00",
     "4a1bf2989201": "2026-12-08T20:23:28.356127+00:00",
     "4a2764701b2f": "2026-12-08T08:34:53.851988+00:00",
     "4a4fb3fc8b74": "2026-12-08T14:31:00.071360+00:00",
@@ -3041,6 +2996,7 @@
     "55ff998743ac": "2026-12-07T00:38:48.384888+00:00",
     "5609921ad3f0": "2026-12-10T06:40:56.983555+00:00",
     "560d4300731c": "2026-12-07T23:17:08.309162+00:00",
+    "560d75135a11": "2026-12-11T03:23:36.478092+00:00",
     "560e6b065bdd": "2026-12-04T09:18:21.302046+00:00",
     "561d8ce57708": "2026-12-05T17:56:39.805773+00:00",
     "563c5b319963": "2026-12-10T16:51:03.180586+00:00",
@@ -3353,6 +3309,7 @@
     "6a8683a38c36": "2026-12-08T02:20:57.751708+00:00",
     "6aa36e68efa9": "2026-12-10T09:32:47.359128+00:00",
     "6aa76f3444b3": "2026-12-07T21:50:39.939715+00:00",
+    "6ab4cac2017c": "2026-12-11T03:23:36.478092+00:00",
     "6ad00767c3e2": "2026-12-09T18:11:03.145341+00:00",
     "6ae1ea392f80": "2026-12-04T18:00:51.726192+00:00",
     "6aecf2926bc8": "2026-12-07T13:25:31.684641+00:00",
@@ -3459,12 +3416,14 @@
     "714b7641d7f4": "2026-12-09T02:50:57.904780+00:00",
     "71514cc5a026": "2026-12-05T09:00:05.299723+00:00",
     "7158f51b3beb": "2026-12-05T17:56:39.805773+00:00",
+    "715f4ba0efea": "2026-12-11T03:23:36.478092+00:00",
     "7175ea2e46fb": "2026-12-07T10:35:35.429462+00:00",
     "718fec10fafe": "2026-12-09T12:11:00.504572+00:00",
     "719efc222ac2": "2026-12-08T14:31:00.071360+00:00",
     "71b1d57d7e31": "2026-12-10T03:41:09.878931+00:00",
     "71cdef880f80": "2026-12-09T12:11:00.504572+00:00",
     "71f4ed9e8c02": "2026-12-06T13:02:53.491124+00:00",
+    "72162d675945": "2026-12-11T03:23:36.478092+00:00",
     "72680b38d465": "2026-12-08T05:20:56.448376+00:00",
     "726a2e46d266": "2026-12-09T15:12:01.788216+00:00",
     "726f4fd2724b": "2026-12-07T10:35:35.429462+00:00",
@@ -3501,6 +3460,7 @@
     "73f92bd4e905": "2026-12-04T18:00:51.726192+00:00",
     "7405bc77def6": "2026-12-09T20:49:41.333833+00:00",
     "741ccc63f63a": "2026-12-09T20:49:41.333833+00:00",
+    "7421befa1562": "2026-12-11T03:23:36.478092+00:00",
     "74574572fd22": "2026-12-08T11:31:00.844036+00:00",
     "7480d5cca3d4": "2026-12-09T18:11:03.145341+00:00",
     "749bff87d5a3": "2026-12-10T09:32:47.359128+00:00",
@@ -3523,6 +3483,7 @@
     "75c6192cea97": "2026-12-10T09:32:47.359128+00:00",
     "75c6a5ff2492": "2026-12-09T15:12:01.788216+00:00",
     "75e4c4656492": "2026-12-08T07:40:55.356437+00:00",
+    "75fdcd5539d7": "2026-12-11T03:23:36.478092+00:00",
     "7600bd9c75cc": "2026-12-09T02:50:57.904780+00:00",
     "7601eb2c955f": "2026-12-08T02:20:57.751708+00:00",
     "7609f267d79f": "2026-12-08T23:50:54.493757+00:00",
@@ -3551,6 +3512,7 @@
     "7745057e6423": "2026-12-06T18:14:06.942838+00:00",
     "7746bc3f1c6c": "2026-12-08T07:40:55.356437+00:00",
     "7753f5c68c23": "2026-12-07T08:00:04.221701+00:00",
+    "775948a921e3": "2026-12-11T03:23:36.478092+00:00",
     "7769f81474d0": "2026-12-05T00:55:35.766722+00:00",
     "778b7f3814a7": "2026-12-10T13:51:00.414618+00:00",
     "7796f2079294": "2026-12-05T17:56:39.805773+00:00",
@@ -3568,6 +3530,7 @@
     "78775559288b": "2026-12-08T17:31:02.527895+00:00",
     "78812cc25f2b": "2026-12-05T00:55:35.766722+00:00",
     "7888bbe61ced": "2026-12-05T17:56:39.805773+00:00",
+    "788a79c4b080": "2026-12-11T03:23:36.478092+00:00",
     "789f7eaa3942": "2026-12-06T00:00:32.113778+00:00",
     "78d4bdeb1f64": "2026-12-10T16:51:03.180586+00:00",
     "78e0d85ed2bd": "2026-12-09T09:10:58.481307+00:00",
@@ -3719,6 +3682,7 @@
     "8188ca1ba050": "2026-12-08T11:31:00.844036+00:00",
     "818918c22437": "2026-12-09T05:41:13.715770+00:00",
     "81a4adbf1d53": "2026-12-07T08:00:04.221701+00:00",
+    "81a759632399": "2026-12-11T03:23:36.478092+00:00",
     "81a8feddba35": "2026-12-09T18:11:03.145341+00:00",
     "81af3710b423": "2026-12-05T17:56:39.805773+00:00",
     "81b2c61c599b": "2026-12-09T05:41:13.715770+00:00",
@@ -3750,6 +3714,7 @@
     "82e2b92146ab": "2026-12-04T18:00:51.726192+00:00",
     "82eacae72c15": "2026-12-05T17:56:39.805773+00:00",
     "82fe5abfb4cb": "2026-12-04T09:10:28.336926+00:00",
+    "830ce4245fcb": "2026-12-11T03:23:36.478092+00:00",
     "830d576b2645": "2026-12-04T18:00:51.726192+00:00",
     "83137dea43ee": "2026-12-09T20:49:41.333833+00:00",
     "832142d51b9f": "2026-12-05T00:55:35.766722+00:00",
@@ -4305,6 +4270,7 @@
     "a5e146f0b40d": "2026-12-04T09:10:28.336926+00:00",
     "a5fa6e2ff10b": "2026-12-08T11:31:00.844036+00:00",
     "a5ff598a5a65": "2026-12-11T01:51:11.005403+00:00",
+    "a611ca7cb641": "2026-12-11T03:23:36.478092+00:00",
     "a62c2eafab2e": "2026-12-10T06:40:56.983555+00:00",
     "a63c82fe4756": "2026-12-06T17:04:49.452906+00:00",
     "a64665de6cbd": "2026-12-04T18:00:51.726192+00:00",
@@ -4361,6 +4327,7 @@
     "a9a338a05ae2": "2026-12-10T16:51:03.180586+00:00",
     "a9baa18137e1": "2026-12-04T09:10:28.336926+00:00",
     "a9c5a1cc5757": "2026-12-04T09:10:28.336926+00:00",
+    "a9c9e37aed99": "2026-12-11T03:23:36.478092+00:00",
     "a9dc47d77468": "2026-12-09T18:11:03.145341+00:00",
     "a9f2e628ff81": "2026-12-08T08:34:53.851988+00:00",
     "aa0821f9d8e7": "2026-12-08T20:51:19.774644+00:00",
@@ -4507,6 +4474,7 @@
     "b3dd7656ef42": "2026-12-07T08:00:04.221701+00:00",
     "b3f07afc03fb": "2026-12-10T13:51:00.414618+00:00",
     "b40892d6baa3": "2026-12-08T11:31:00.844036+00:00",
+    "b41827342a07": "2026-12-11T03:23:36.478092+00:00",
     "b42066aff7c3": "2026-12-07T08:00:04.221701+00:00",
     "b46a49af2d57": "2026-12-07T13:25:31.684641+00:00",
     "b46ec7964c6f": "2026-12-05T00:55:35.766722+00:00",
@@ -4588,6 +4556,7 @@
     "b900dfb8b54b": "2026-12-07T16:21:01.839662+00:00",
     "b90130c78291": "2026-12-10T13:51:00.414618+00:00",
     "b90dc232c381": "2026-12-08T05:20:56.448376+00:00",
+    "b910427119f2": "2026-12-11T03:23:36.478092+00:00",
     "b9142a1c9e37": "2026-12-04T09:10:28.336926+00:00",
     "b915c8c6f210": "2026-12-09T02:50:57.904780+00:00",
     "b917a035165a": "2026-12-08T17:31:02.527895+00:00",
@@ -4648,6 +4617,7 @@
     "bc9a23b6654c": "2026-12-08T17:31:02.527895+00:00",
     "bc9df7ded19d": "2026-12-08T11:31:00.844036+00:00",
     "bcfe17fd1843": "2026-12-06T09:27:56.283062+00:00",
+    "bd1d39f9c2b5": "2026-12-11T03:23:36.478092+00:00",
     "bd332c8628db": "2026-12-07T21:50:39.939715+00:00",
     "bd480332d820": "2026-12-09T09:10:58.481307+00:00",
     "bd5c1ee4adaa": "2026-12-08T14:31:00.071360+00:00",
@@ -4718,6 +4688,7 @@
     "c17aaf944a66": "2026-12-09T09:10:58.481307+00:00",
     "c19fe9cb2fca": "2026-12-09T18:11:03.145341+00:00",
     "c1cc10440ca7": "2026-12-08T05:20:56.448376+00:00",
+    "c1dd1bc3aafa": "2026-12-11T03:23:36.478092+00:00",
     "c1e8606fd6eb": "2026-12-07T08:00:04.221701+00:00",
     "c1ecb432aa35": "2026-12-05T17:56:39.805773+00:00",
     "c1f0f076bfcd": "2026-12-08T17:31:02.527895+00:00",
@@ -4792,10 +4763,12 @@
     "c545c92253a9": "2026-12-05T17:56:39.805773+00:00",
     "c549ab83456c": "2026-12-05T17:56:39.805773+00:00",
     "c5678dee6cd2": "2026-12-07T13:25:31.684641+00:00",
+    "c582fcfa2f2b": "2026-12-11T03:23:36.478092+00:00",
     "c59140af6181": "2026-12-06T13:02:53.491124+00:00",
     "c5b86b913b9a": "2026-12-11T01:51:11.005403+00:00",
     "c5c3bc93b658": "2026-12-05T09:00:05.299723+00:00",
     "c5c6490fda83": "2026-12-09T20:49:41.333833+00:00",
+    "c5dd26c4b63d": "2026-12-11T03:23:36.478092+00:00",
     "c5ed50a7351f": "2026-12-07T13:25:31.684641+00:00",
     "c5ee4e226eec": "2026-12-10T13:51:00.414618+00:00",
     "c5f22bee6ab9": "2026-12-07T23:17:08.309162+00:00",
@@ -4911,6 +4884,7 @@
     "cc4443c6b4ae": "2026-12-07T13:25:31.684641+00:00",
     "cc466aff0d84": "2026-12-10T06:40:56.983555+00:00",
     "cc591cbb20ee": "2026-12-07T16:21:01.839662+00:00",
+    "cc733be017dd": "2026-12-11T03:23:36.478092+00:00",
     "cc7c485e5f43": "2026-12-05T00:55:35.766722+00:00",
     "cc8f2cee1b12": "2026-12-07T08:57:23.577703+00:00",
     "cca6bc918000": "2026-12-04T18:00:51.726192+00:00",
@@ -4952,6 +4926,7 @@
     "ced4bb98e6c8": "2026-12-05T09:00:05.299723+00:00",
     "cedbe56d83d0": "2026-12-05T17:56:39.805773+00:00",
     "cee19f50b5a8": "2026-12-10T16:51:03.180586+00:00",
+    "cef5635cb86e": "2026-12-11T03:23:36.478092+00:00",
     "cefacda8b1d5": "2026-12-04T18:00:51.726192+00:00",
     "cf00cc76c38f": "2026-12-05T09:00:05.299723+00:00",
     "cf0461d46f8f": "2026-12-04T09:18:21.302046+00:00",
@@ -4964,6 +4939,7 @@
     "cf9f858125f2": "2026-12-09T12:11:00.504572+00:00",
     "cfa401ed7308": "2026-12-10T10:47:27.378853+00:00",
     "cfa9478cfd3d": "2026-12-04T09:18:21.302046+00:00",
+    "cfca8c273d97": "2026-12-11T03:23:36.478092+00:00",
     "cfe2e8ff8c53": "2026-12-09T02:50:57.904780+00:00",
     "cfea35f42361": "2026-12-05T17:56:39.805773+00:00",
     "cfeb3c9c56f4": "2026-12-10T16:51:03.180586+00:00",
@@ -5407,6 +5383,7 @@
     "eb55d01d03a4": "2026-12-10T13:51:00.414618+00:00",
     "eb597e56f6ac": "2026-12-10T16:51:03.180586+00:00",
     "eb81c07bc3d6": "2026-12-08T07:40:55.356437+00:00",
+    "eb9b1a27d03e": "2026-12-11T03:23:36.478092+00:00",
     "ebc3c85e67fd": "2026-12-07T16:21:01.839662+00:00",
     "ebcafa1113df": "2026-12-11T01:51:11.005403+00:00",
     "ebd26b5093d1": "2026-12-04T18:00:51.726192+00:00",
@@ -5421,6 +5398,7 @@
     "ec98ee087526": "2026-12-08T14:31:00.071360+00:00",
     "ec9c365be321": "2026-12-04T18:00:51.726192+00:00",
     "ecc524381c87": "2026-12-10T22:51:10.901983+00:00",
+    "ecc75078a6f9": "2026-12-11T03:23:36.478092+00:00",
     "ecd4686f7f9e": "2026-12-04T18:00:51.726192+00:00",
     "eceb9bc2dffb": "2026-12-08T17:31:02.527895+00:00",
     "ecf3a10b619b": "2026-12-07T08:00:04.221701+00:00",
@@ -5442,6 +5420,7 @@
     "edced16cc6dd": "2026-12-04T18:21:34.047882+00:00",
     "edd253781b83": "2026-12-04T18:00:51.726192+00:00",
     "edd2ec4846f2": "2026-12-07T21:50:39.939715+00:00",
+    "edec3cc866c8": "2026-12-11T03:23:36.478092+00:00",
     "edf7f01cc023": "2026-12-06T17:04:49.452906+00:00",
     "edf8d40b51cc": "2026-12-08T17:31:02.527895+00:00",
     "ee0d834095df": "2026-12-07T23:17:08.309162+00:00",
@@ -5728,6 +5707,72 @@
   "story_log": [
     {
       "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-12-10T21:51:34+00:00",
+          "date_label": "11 दिसंबर, रात 3:21 बजे",
+          "key": "8134490cbc94",
+          "source_hi": "",
+          "text": "डोटासरा‑जूली ने 11 दिसंबर को फिर से आरोप दोहराए और आंदोलन का आह्वान किया।"
+        },
+        {
+          "at": "2026-12-09T14:15:55+00:00",
+          "date_label": "9 दिसंबर, शाम 7:45 बजे",
+          "key": "0c2b36f565c6",
+          "source_hi": "",
+          "text": "कांग्रेस ने 9 दिसंबर को नर्मदा जल विवाद पर सरकार को घेरते हुए जल‑विद्युत सौदे की मांग की।"
+        },
+        {
+          "at": "2026-12-09T08:34:33+00:00",
+          "date_label": "9 दिसंबर, दोपहर 2:04 बजे",
+          "key": "08dd18fc5067",
+          "source_hi": "अमर उजाला",
+          "text": "डोटासरा‑जूली ने 9 दिसंबर को विधानसभा में कहा कि राज्य ने गुजरात को पानी देने का समझौता किया।"
+        }
+      ],
+      "headline": "राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल",
+      "id": "da76c53c3483",
+      "led_from": "2026-12-11T01:51:11.005403+00:00",
+      "led_to": "2026-12-11T03:23:36.478092+00:00",
+      "severity": 3,
+      "story_id": "da76c53c3483",
+      "story_started_at": "2026-12-11T01:51:11.005403+00:00",
+      "words": [
+        "आंदोलन",
+        "आरोप",
+        "करेंगे",
+        "कांग्रेस",
+        "क्यों",
+        "गलत",
+        "गुजरात",
+        "गुपचुप",
+        "घेरा",
+        "जूली",
+        "डोटासरा",
+        "देने",
+        "नर्मदा",
+        "पानी",
+        "फिर",
+        "बड़ा",
+        "बदले",
+        "बिजली",
+        "बोले",
+        "भजनलाल",
+        "मंत्री",
+        "लगाया",
+        "विधानसभा",
+        "विवाद",
+        "समझौता",
+        "समझौते",
+        "सरकार",
+        "सरप्लस",
+        "सीएम",
+        "सौदा"
+      ]
+    },
+    {
+      "against_state": true,
       "beat": "corruption",
       "developments": [
         {
@@ -5917,22 +5962,6 @@
     {
       "against_state": true,
       "beat": "neglect",
-      "developments": [
-        {
-          "at": "2026-12-10T15:42:17+00:00",
-          "date_label": "10 दिसंबर, रात 9:12 बजे",
-          "key": "fc555c793c17",
-          "source_hi": "",
-          "text": "राज्य में मोतियाबिंद सर्जरी के लिए वार्षिक रूप से लाखों रोगियों को लेंस प्रदान किए जाते हैं"
-        },
-        {
-          "at": "2026-12-10T15:42:17+00:00",
-          "date_label": "10 दिसंबर, रात 9:12 बजे",
-          "key": "49412672cbcc",
-          "source_hi": "",
-          "text": "क्वालिटी टेस्ट में फेल लेंस की पहचान हुई, पर वैकल्पिक लेंस की उपलब्धता अभी स्पष्ट नहीं हुई"
-        }
-      ],
       "headline": "राज्य स्वास्थ्य विभाग ने मोतियाबिंद ऑपरेशन की लेंस क्वालिटी में त्रुटि पर मौन बना, मरीजों को इंतजार में धकेल दिया",
       "id": "c8b4045aed80",
       "led_from": "2026-12-10T16:51:03.180586+00:00",
@@ -7519,15 +7548,6 @@
       "led_from": "2026-11-11T08:22:16.853708+00:00",
       "led_to": "2026-11-11T14:13:47.255039+00:00",
       "severity": 5
-    },
-    {
-      "against_state": true,
-      "beat": "corruption",
-      "headline": "एसीबी ने जूनियर अकाउंटेंट पर एक लाख की घूस माँगने का मामला दर्ज किया",
-      "id": "1f2ac11cfaed",
-      "led_from": "2026-11-11T06:04:20.577058+00:00",
-      "led_to": "2026-11-11T08:22:16.853708+00:00",
-      "severity": 7
     }
   ]
 }
