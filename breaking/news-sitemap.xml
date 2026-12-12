@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-12T06:50:55.975934+05:30</lastmod>
+    <lastmod>2026-12-12T09:50:56.435714+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-12T01:20:55.975934+00:00</news:publication_date>
-      <news:title>राजस्थान विधानसभा में परिसीमन व महिला आरक्षण बिल पर ध्वनि मत के बाद विधायक के तंज से उत्पन्न हंगामा</news:title>
+      <news:publication_date>2026-12-12T04:20:56.435714+00:00</news:publication_date>
+      <news:title>कोटा के सरकारी अस्पताल में गर्भवती महिला की इलाज के दौरान मौत, स्वास्थ्य सेवा की जवाबदेही पर सवाल</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/cb2e9b42f438/</loc>
+    <lastmod>2026-12-12T09:50:56.435714+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T04:20:56.435714+00:00</news:publication_date>
+      <news:title>कोटा के सरकारी अस्पताल में गर्भवती महिला की इलाज के दौरान मौत, स्वास्थ्य सेवा की जवाबदेही पर सवाल</news:title>
     </news:news>
   </url>
   <url>
