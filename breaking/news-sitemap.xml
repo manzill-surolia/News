@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-12T15:51:00.560315+05:30</lastmod>
+    <lastmod>2026-12-12T16:32:42.051811+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-12T10:21:00.560315+00:00</news:publication_date>
-      <news:title>एबीवीपी ने मोहनलाल सुखाड़िया विश्वविद्यालय में बॉम बैठक के दौरान प्रदर्शन किया, प्रशासनिक अव्यवस्था पर सवाल उठाए</news:title>
+      <news:publication_date>2026-12-12T11:02:42.051811+00:00</news:publication_date>
+      <news:title>जयपुर-भीलवाड़ा मेगा हाईवे पर फोरलेन की मांग पर पाँचवें दिन भी धरना जारी, प्रशासन की प्रतिक्रिया अस्पष्ट</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/c96c536f0874/</loc>
+    <lastmod>2026-12-12T16:32:42.051811+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T11:02:42.051811+00:00</news:publication_date>
+      <news:title>जयपुर-भीलवाड़ा मेगा हाईवे पर फोरलेन की मांग पर पाँचवें दिन भी धरना जारी, प्रशासन की प्रतिक्रिया अस्पष्ट</news:title>
     </news:news>
   </url>
   <url>
