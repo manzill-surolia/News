@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-12T23:31:00.481836+05:30</lastmod>
+    <lastmod>2026-12-13T02:31:00.226563+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-12T18:01:00.481836+00:00</news:publication_date>
-      <news:title>भदोही में साधन सहकारी समिति के 1.24 करोड़ रुपये के गबन के आरोपी की जेल में अचानक मौत</news:title>
+      <news:publication_date>2026-12-12T21:01:00.226563+00:00</news:publication_date>
+      <news:title>जोधपुर में जसु खान हत्या केस में पुलिस ने रिछपाल सिंह चारण को हिरासत में लिया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/9f1eab15f950/</loc>
+    <lastmod>2026-12-13T02:31:00.226563+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T21:01:00.226563+00:00</news:publication_date>
+      <news:title>जोधपुर में जसु खान हत्या केस में पुलिस ने रिछपाल सिंह चारण को हिरासत में लिया</news:title>
     </news:news>
   </url>
   <url>
@@ -107,18 +119,6 @@
       </news:publication>
       <news:publication_date>2026-12-11T01:51:11.005403+00:00</news:publication_date>
       <news:title>राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/32e0c68d8d4d/</loc>
-    <lastmod>2026-12-11T01:21:27.934102+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T19:51:27.934102+00:00</news:publication_date>
-      <news:title>राज्य ने आईएएस शिखर अग्रवाल के खिलाफ एफआईआर दायर की, हाईकोर्ट में चुनौती का सामना</news:title>
     </news:news>
   </url>
 </urlset>
