@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-12T03:54:20.140731+05:30</lastmod>
+    <lastmod>2026-12-12T06:50:55.975934+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-11T22:24:20.140731+00:00</news:publication_date>
-      <news:title>जयपुर में कांग्रेस युवा प्रदर्शन, परिसीमन बिल के विरोध में पुलिस कार्रवाई पर सवाल</news:title>
+      <news:publication_date>2026-12-12T01:20:55.975934+00:00</news:publication_date>
+      <news:title>राजस्थान विधानसभा में परिसीमन व महिला आरक्षण बिल पर ध्वनि मत के बाद विधायक के तंज से उत्पन्न हंगामा</news:title>
     </news:news>
   </url>
   <url>
@@ -39,14 +39,14 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/dc629cf4cce9/</loc>
-    <lastmod>2026-12-11T19:11:00.557014+05:30</lastmod>
+    <lastmod>2026-12-12T06:50:55.975934+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-11T03:23:36.478092+00:00</news:publication_date>
-      <news:title>मध्य प्रदेश विधानसभा में अविश्वास प्रस्ताव पर सरकार की कार्यवाही अनिश्चितकाल के लिए स्थगित</news:title>
+      <news:title>राजस्थान विधानसभा में परिसीमन व महिला आरक्षण बिल पर ध्वनि मत के बाद विधायक के तंज से उत्पन्न हंगामा</news:title>
     </news:news>
   </url>
   <url>
@@ -83,18 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-10T16:51:03.180586+00:00</news:publication_date>
       <news:title>राज्य स्वास्थ्य विभाग ने मोतियाबिंद ऑपरेशन की लेंस क्वालिटी में त्रुटि पर मौन बना, मरीजों को इंतजार में धकेल दिया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/061ad43e9d26/</loc>
-    <lastmod>2026-12-11T16:10:59.726643+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T00:40:54.435300+00:00</news:publication_date>
-      <news:title>राजस्थान विशेष जांच टीम ने रिटायरमेंट से सात दिन पहले फर्जी बीएड डिग्री वाले शिक्षक को बर्खास्त किया</news:title>
     </news:news>
   </url>
 </urlset>
