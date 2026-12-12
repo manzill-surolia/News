@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-12T20:31:00.147508+05:30</lastmod>
+    <lastmod>2026-12-12T23:31:00.481836+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-12T15:01:00.147508+00:00</news:publication_date>
-      <news:title>कांग्रेस के अविश्वास प्रस्ताव विरोध में जलधारा पर पुलिस ने वाटर कैनन चलाया, कार्रवाई पर सवाल</news:title>
+      <news:publication_date>2026-12-12T18:01:00.481836+00:00</news:publication_date>
+      <news:title>भदोही में साधन सहकारी समिति के 1.24 करोड़ रुपये के गबन के आरोपी की जेल में अचानक मौत</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/107774c5d0f7/</loc>
+    <lastmod>2026-12-12T23:31:00.481836+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-12T18:01:00.481836+00:00</news:publication_date>
+      <news:title>भदोही में साधन सहकारी समिति के 1.24 करोड़ रुपये के गबन के आरोपी की जेल में अचानक मौत</news:title>
     </news:news>
   </url>
   <url>
@@ -107,18 +119,6 @@
       </news:publication>
       <news:publication_date>2026-12-10T19:51:27.934102+00:00</news:publication_date>
       <news:title>राज्य ने आईएएस शिखर अग्रवाल के खिलाफ एफआईआर दायर की, हाईकोर्ट में चुनौती का सामना</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/c8b4045aed80/</loc>
-    <lastmod>2026-12-10T22:21:03.180586+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-10T16:51:03.180586+00:00</news:publication_date>
-      <news:title>राज्य स्वास्थ्य विभाग ने मोतियाबिंद ऑपरेशन की लेंस क्वालिटी में त्रुटि पर मौन बना, मरीजों को इंतजार में धकेल दिया</news:title>
     </news:news>
   </url>
 </urlset>
