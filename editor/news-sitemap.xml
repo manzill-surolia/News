@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/editor/20261214/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T07:00:00+05:30</news:publication_date>
+      <news:title>विधायक निधि से बस खरीद: जनसुविधा और प्राथमिकताओं का संतुलन</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/editor/20261213/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-13T07:00:00+05:30</news:publication_date>
       <news:title>राहुल गांधी का जयपुर रोडशो और संगठनात्मक संदेश</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261212/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-12T07:00:00+05:30</news:publication_date>
-      <news:title>नगर निगमों के पुनर्गठन और प्रमाणपत्रों के लिए भटकते नागरिक</news:title>
     </news:news>
   </url>
 </urlset>
