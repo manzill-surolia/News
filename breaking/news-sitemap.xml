@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-13T10:24:30.475723+05:30</lastmod>
+    <lastmod>2026-12-13T13:20:56.810653+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T04:54:30.475723+00:00</news:publication_date>
-      <news:title>बिजली विभाग के तकनीकी सहायक पर 6 हजार की रिश्वत लेन‑देने का आरोप, एसीबी की जांच शुरू</news:title>
+      <news:publication_date>2026-12-13T07:50:56.810653+00:00</news:publication_date>
+      <news:title>एससीबी ने महिला एसआई पर रिश्वत के आरोप में एफआईआर दर्ज, 40 हजार की वापसी की मांग</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/d02e7f77e010/</loc>
+    <lastmod>2026-12-13T13:20:56.810653+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T07:50:56.810653+00:00</news:publication_date>
+      <news:title>एससीबी ने महिला एसआई पर रिश्वत के आरोप में एफआईआर दर्ज, 40 हजार की वापसी की मांग</news:title>
     </news:news>
   </url>
   <url>
