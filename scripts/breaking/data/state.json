@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-13T17:31:33.843228+00:00",
-  "feed_hash": "28fc1a4fb17c2391",
+  "checked_at": "2026-12-13T20:21:23.269778+00:00",
+  "feed_hash": "beec2b60bd55d94b",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 865,
+      "ok": 866,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 919,
+      "ok": 920,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1169,
+      "ok": 1170,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 919,
+      "ok": 920,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1169,
+      "ok": 1170,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1169,
+      "ok": 1170,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 919,
+      "ok": 920,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 4,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1169,
+      "ok": 1170,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 865,
+      "ok": 866,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 861,
+      "ok": 862,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 865,
+      "ok": 866,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-13T17:31:33.843665+00:00",
+      "last_ok": "2026-12-13T20:21:23.270281+00:00",
       "note": "",
-      "ok": 1170,
+      "ok": 1171,
       "streak": 0
     },
     "zee-raj": {
@@ -283,225 +283,123 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-13T17:31:33.843228+00:00",
+  "generated_at": "2026-12-13T20:21:23.269778+00:00",
   "last_snapshot_date": "2026-12-13",
   "lead": {
     "accountability_questions": [
-      "धारा 163 के तहत इंटरनेट बंद करने का आदेश किस विभाग ने जारी किया और क्या इस पर कोई वैधानिक आधार है?",
-      "गिरफ्तारी किए गए चार आरोपियों के खिलाफ कौन-से आरोप लगाए गए और क्या उन्हें उचित प्रक्रिया मिली?",
-      "बाजार बंदी के कारण हुए आर्थिक नुकसान की भरपाई के लिए कौन-सी प्रशासनिक व्यवस्था की जाएगी?"
+      "क्या राज्य सरकार ने यूसीसी बिल पर मुस्लिम समुदाय से परामर्श करने की प्रक्रिया शुरू की है?",
+      "क्या पुलिस को यूसीसी बिल के तहत जोड़े की निजी जानकारी तक पहुँचने का अधिकार दिया गया है, और इस पर कौन जिम्मेदार है?",
+      "क्या विधानसभा में यूसीसी बिल के प्रावधानों पर विस्तृत चर्चा और संशोधन के लिए समय निर्धारित किया गया है?"
     ],
     "against_state": true,
-    "analysis": "उदयपुर में 20 वर्षीय राहुल गायरी की हत्या के बाद शहर में तनाव बढ़ा। प्रशासन ने धारा 163 लागू कर शांति बहाल करने के लिए 24 घंटे का मोबाइल इंटरनेट बंद कर दिया। पुलिस ने लाठीचार्ज के बाद कई प्रदर्शनकारियों को हिरासत में लिया और चार आरोपियों को गिरफ्तार किया। इन कदमों के बावजूद कई इलाकों में पथराव, आगजनी और बाजार बंदी जारी रही, जिससे स्थानीय व्यापारियों को नुकसान हुआ और सुरक्षा व्यवस्था पर सवाल उठे। अब प्रशासनिक और पुलिसीय कार्यवाही की वैधता तथा इंटरनेट बंद की वैधता पर जांच का सवाल बना हुआ है।",
-    "beat": "citizen_demand",
+    "analysis": "राजस्थान मुस्लिम गठबंधन ने 13 दिसंबर को मुख्यमंत्री को यूसीसी बिल के विभिन्न प्रावधानों—जैसे उत्तराधिकार, रीति-रिवाज़ी तलाक, लिव‑इन रिलेशनशिप और पुलिस द्वारा जोड़े की निजी जानकारी तक पहुँच—पर अपनी चिंताएँ व्यक्त कीं। गठबंधन के प्रतिनिधियों ने कहा कि बिल को तालिका में लाने के बाद भी समुदाय से कोई परामर्श नहीं हुआ है। टाइम्स ऑफ़ इंडिया के अनुसार, रशीद ने कहा कि परामर्श शुरू ही नहीं हुए और क़ादरी ने लिव‑इन प्रावधानों को विशेष रूप से चुनौती दी। इस पर सरकार की प्रतिक्रिया अभी तक स्पष्ट नहीं है, जिससे मुद्दा अस्थिर बना हुआ है।",
+    "beat": "overreach",
     "developments": [
       {
-        "at": "2026-12-13T14:19:24+00:00",
-        "date_label": "13 दिसंबर, शाम 7:49 बजे",
-        "key": "fdd5ff170089",
-        "source_hi": "चेतन कुमार, उदयपुर",
-        "text": "उदयपुर संभागीय आयुक्त ने धारा 163 के तहत 24 घंटे के लिए इंटरनेट सेवा बंद करने का आदेश जारी किया"
+        "at": "2026-12-13T16:54:59+00:00",
+        "date_label": "13 दिसंबर, रात 10:24 बजे",
+        "key": "6ca375da84e4",
+        "source_hi": "",
+        "text": "द सियासत डेली ने बताया कि गठबंधन ने मुख्यमंत्री को लिखित रूप में अपने आपत्तियों को संप्रेषित किया।"
       },
       {
-        "at": "2026-12-13T11:12:08+00:00",
-        "date_label": "13 दिसंबर, दोपहर 4:42 बजे",
-        "key": "4561522f7cfa",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "दिल्ली गेट पर स्थित धार्मिक स्थल में आग लगने से आसपास के आवासीय क्षेत्रों में धुआँ फैला"
+        "at": "2026-12-13T16:54:59+00:00",
+        "date_label": "13 दिसंबर, रात 10:24 बजे",
+        "key": "6defcf4670e7",
+        "source_hi": "",
+        "text": "सरकार ने अभी तक इन चिंताओं पर कोई सार्वजनिक बयान नहीं दिया है।"
       },
       {
-        "at": "2026-12-13T11:12:08+00:00",
-        "date_label": "13 दिसंबर, दोपहर 4:42 बजे",
-        "key": "e33884fc157e",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "पथराव के दौरान उप प्रधान का सिर फूटने के बाद उसे अस्पताल ले जाया गया"
-      },
-      {
-        "at": "2026-12-13T10:52:29+00:00",
-        "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
-        "key": "20795fccac06",
-        "source_hi": "एबीपी न्यूज़",
-        "text": "पुलिस ने लाठीचार्ज के बाद कई प्रदर्शनकारियों को हिरासत में लिया"
-      },
-      {
-        "at": "2026-12-13T10:52:29+00:00",
-        "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
-        "key": "e6562782419d",
-        "source_hi": "एबीपी न्यूज़",
-        "text": "कई प्रमुख बाजारों को बंद कर दिया गया, जिससे स्थानीय व्यापारियों को नुकसान हुआ"
-      },
-      {
-        "at": "2026-12-13T10:52:29+00:00",
-        "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
-        "key": "e2e4a7f1f318",
-        "source_hi": "अमर उजाला",
-        "text": "पुलिस ने हत्याकांड से जुड़े चार व्यक्तियों को गिरफ्तार किया, जबकि कई प्रदर्शनकारियों को लाठीचार्ज के बाद हिरासत में लिया गया"
-      },
-      {
-        "at": "2026-12-13T07:19:27+00:00",
-        "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
-        "key": "64e4648a01ef",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "रविवार सुबह स्थानीय लोगों ने हत्यारों के खिलाफ एनकाउंटर की मांग करते हुए आक्रोश रैली निकाली।"
-      },
-      {
-        "at": "2026-12-13T07:19:27+00:00",
-        "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
-        "key": "f8f4098b0f8a",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "परिवार ने शव लेने से इनकार किया, जिससे पुलिस को मृतक के अंतिम संस्कार की व्यवस्था में बाधा आई।"
-      },
-      {
-        "at": "2026-12-13T07:19:27+00:00",
-        "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
-        "key": "8c761c57093c",
-        "source_hi": "राजस्थान पत्रिका",
-        "text": "हत्याकांड का कारण लोडिंग ऑटो से बाइक को कट लगने की मामूली बात पर विवाद था।"
+        "at": "2026-12-13T09:18:41+00:00",
+        "date_label": "13 दिसंबर, दोपहर 2:48 बजे",
+        "key": "cf34eec0edfd",
+        "source_hi": "टाइम्स ऑफ़ इंडिया",
+        "text": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि मुस्लिम नेताओं ने यूसीसी बिल पर सवाल उठाए और उत्तराधिकार व लिव‑इन नियमों को लेकर चिंताएँ व्यक्त कीं।"
       }
     ],
     "general": false,
-    "headline": "उदयपुर में राहुल गायरी हत्याकांड के बाद धारा 163 लागू, इंटरनेट बंद और चार आरोपियों की गिरफ्तारी",
-    "id": "86b2a0483a3f",
+    "headline": "राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की",
+    "id": "03f77f4e3dca",
     "key_facts": [
       {
         "evidence_ids": [
-          0
+          1
         ],
-        "text": "राहुल गायरी की हत्या के बाद धारा 163 लागू की गई"
+        "text": "राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल के उत्तराधिकार, रीति‑रिवाज़ी तलाक, लिव‑इन रिलेशनशिप और पुलिस की पहुँच पर चिंताएँ जताईं।"
       },
       {
         "evidence_ids": [
           0,
-          6
+          1
         ],
-        "text": "उदयपुर में 24 घंटे के लिए मोबाइल इंटरनेट बंद किया गया"
+        "text": "गठबंधन ने कहा कि बिल तालिका में लाने के बाद समुदाय से कोई परामर्श नहीं हुआ।"
       },
       {
         "evidence_ids": [
-          5
+          1
         ],
-        "text": "पुलिस ने चार आरोपियों को गिरफ्तार किया"
+        "text": "रशीद ने कहा कि परामर्श शुरू ही नहीं हुए।"
       },
       {
         "evidence_ids": [
-          2,
-          3
+          1
         ],
-        "text": "पथराव और लाठीचार्ज के बाद कई बाजार बंद कर दिए गए"
+        "text": "क़ादरी ने लिव‑इन रिलेशनशिप प्रावधान को चुनौती दी।"
       }
     ],
-    "newest_evidence_at": "2026-12-13T14:19:24+00:00",
+    "newest_evidence_at": "2026-12-13T16:54:59+00:00",
     "severity": 7,
     "sources": [
       {
-        "outlet": "चेतन कुमार, उदयपुर",
-        "summary": "उदयपुर में राहुल गायरी की हत्या के बाद धारा 163 लागू कर इंटरनेट 24 घंटे के लिए बंद किया गया।",
-        "title": "उदयपुर में तनाव, राहुल गायरी हत्याकांड के बाद धारा 163 लागू; इंटरनेट भी बंद",
-        "url": "https://www.abplive.com/states/rajasthan/udaipur-murder-case-protest-bnss-section-163-applied-internet-shutdown-for-24-hours-ann-3226742",
-        "when": "13 दिसंबर, शाम 7:49 बजे"
-      },
-      {
         "outlet": "",
         "summary": "",
-        "title": "पथराव-आगजनी और लाठीचार्ज… राहुल की हत्या के बाद उदयपुर में तनाव, धारा 163 लागू",
-        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTllBSmN1NnZMMndZS2d2dmZ0RUtVMFZ5dW1kaUJNS2VXUERJdHNGTkl4ZlF6Ry1fQnVQY2Z1UlNNaXZFUEVNMUVJOXB4My16OVdWSzNta0UyYjkwMTRZMnpVN3dDZ19RUHdHRi0tRm9KRzRudmY5aGc4QzZaeTJMU25vSU00ckxaSkFEMTlFbndvby02RTF4YklCci1EazV2MVgtVWtHMFRiejZyZkdHbTBQanlyV0E1QXRYeDRlZU1jeXJSbFNv?oc=5",
-        "when": "13 दिसंबर, शाम 7:33 बजे"
+        "title": "सियासत डेली ने बताया कि गठबंधन ने यूसीसी बिल के विभिन्न प्रावधानों पर अपनी चिंताएँ मुख्यमंत्री को लिखित रूप…",
+        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNzFyWGxBQXJzbW5KV2xKcWo2dmZJOG1naUJzQkltVzFheUNIYXlkSGpPMTBiU1F4cUVWUGkxY3VDcHBtZm9GcVE5eXI0UVhNOC1ISmxMOTI3US00QUJMWnVjUjMyYktEODBDVzZ1NlBkaUVzT2dmT0xVQV93dDN3Wm5wR3d2STVwQ1lwbk15YVJRUGEzaWFz0gGcAUFVX3lxTE4xSUZtbDB3dHhYU3RkekNSMGYwaS03ZkxXbmFIekJRSU1WRE1DRHAtR2dKYXdULXRmSEFqZk5jUFQyaTNzUGluTUJuVzBSVmZLSHFzVTZXdEJaMTBMZlJJUkNsNHRFT3dTUS1DZFRyN2JSeEVFVWUwZFd3R2xsV0RtbFNva2p2M2YxUVFUVnpvMXNTOFpjVmdLOWRrTQ?oc=5",
+        "when": "13 दिसंबर, रात 10:24 बजे"
       },
       {
-        "outlet": "चेतन कुमार, उदयपुर",
-        "summary": "हत्याकांड के बाद कई इलाकों में प्रदर्शन और बाजार बंदी हुई।",
-        "title": "उदयपुर में राहुल हत्याकांड के बाद पथराव और लाठीचार्ज, कई इलाकों में बाजार बंद",
-        "url": "https://www.abplive.com/states/rajasthan/udaipur-violence-rahul-murder-case-police-lathi-charge-to-protester-ann-3226666",
-        "when": "13 दिसंबर, दोपहर 4:22 बजे"
-      },
-      {
-        "outlet": "चेतन कुमार, उदयपुर",
-        "summary": "हत्याकांड के बाद दुकानों में आगजनी और बाजार बंदी की रिपोर्ट।",
-        "title": "उदयपुर में राहुल हत्याकांड के बाद दुकानों में आगजनी, बाजार बंद",
-        "url": "https://www.abplive.com/states/rajasthan/rahul-gayari-murder-case-protest-turn-violent-fire-breaks-out-at-waqf-board-shops-near-delhi-gate-ann-3226665",
-        "when": "13 दिसंबर, दोपहर 4:21 बजे"
-      },
-      {
-        "outlet": "अमर उजाला",
-        "summary": "पुलिस ने हत्याकांड से जुड़े चार व्यक्तियों को गिरफ्तार किया।",
-        "title": "राहुल गायरी की हत्या से शहर में तनाव, पुलिस ने चार आरोपियों को किया गिरफ्तार",
-        "url": "https://www.amarujala.com/video/india-news/tension-in-the-city-following-the-murder-of-rahul-gayari-police-have-arrested-four-suspects-2026-12-13",
-        "when": "13 दिसंबर, सुबह 10:40 बजे"
-      },
-      {
-        "outlet": "अमर उजाला",
-        "summary": "धारा 163 लागू और इंटरनेट बंद करने का प्रशासनिक आदेश।",
-        "title": "उदयपुर में धारा 163 लागू, 24 घंटे के लिए मोबाइल इंटरनेट बंद, प्रतापनगर की घटना के बाद प्रशासन अलर्ट",
-        "url": "https://www.amarujala.com/video-shots/short-videos/section-163-imposed-in-udaipur-mobile-internet-suspended-for-24-hours-administration-on-alert-following-the-2026-12-13",
-        "when": "13 दिसंबर, सुबह 8:05 बजे"
+        "outlet": "टाइम्स ऑफ़ इंडिया",
+        "summary": "",
+        "title": "टाइम्स ऑफ़ इंडिया ने रिपोर्ट किया कि मुस्लिम नेताओं ने उत्तराधिकार, रीति‑रिवाज़ी तलाक, लिव‑इन रिलेशनशिप और…",
+        "url": "https://timesofindia.indiatimes.com/city/jaipur/rajasthan-muslim-leaders-question-ucc-bill-ahead-of-assembly-discussion-flag-concerns-over-inheritance-customary-divorce-live-in-relationship-rules-and-police-access-to-couples-personal-details/articleshow/136697656.cms",
+        "when": "13 दिसंबर, दोपहर 2:48 बजे"
       }
     ],
-    "started_at": "2026-12-13T13:50:59.400157+00:00",
-    "story_id": "cd4a1689cfbc",
-    "story_started_at": "2026-12-13T13:50:59.400157+00:00",
-    "what_next": "आगामी 5 दिनों में उदयपुर संभागीय आयुक्तालय की कार्यवाही रिपोर्ट और पुलिस द्वारा गिरफ्तारियों की न्यायिक सुनवाई पर नज़र रखें।",
+    "started_at": "2026-12-13T20:21:23.269778+00:00",
+    "story_id": "03f77f4e3dca",
+    "story_started_at": "2026-12-13T20:21:23.269778+00:00",
+    "what_next": "अगले सप्ताह विधानसभा में यूसीसी बिल पर चर्चा होने की संभावना है; इस सत्र के मिनट्स और किसी भी सरकारी प्रतिक्रिया पर नज़र रखें।",
     "words": [
-      "align",
-      "justify",
-      "quot",
-      "style",
-      "text",
-      "अलर्ट",
-      "आक्रोश",
-      "आक्रोशित",
-      "आगजनी",
-      "आयुक्त",
-      "आरोपियों",
-      "इंटरनेट",
-      "इलाकों",
-      "उतर",
-      "उदयपुर",
-      "ऑटो",
-      "गायरी",
-      "गिरफ्तार",
-      "घंटे",
-      "घटना",
-      "चार",
-      "चालक",
-      "तनाव",
-      "तनावपूर्ण",
-      "दुकानों",
-      "देखने",
-      "धारा",
-      "पथराव",
-      "पुलिस",
-      "प्रतापनगर",
-      "प्रदर्शन",
-      "प्रशासन",
-      "बंद",
-      "बड़ी",
-      "बवाल",
-      "बाजार",
-      "भारी",
-      "माहौल",
-      "मिला",
-      "मोबाइल",
-      "रविवार",
-      "राहुल",
-      "लागू",
-      "लाठीचार्ज",
-      "लोग",
-      "वक्त",
-      "वर्षीय",
-      "वहीं",
-      "शहर",
-      "संगठनों",
-      "संभागीय",
-      "सड़कों",
-      "सामने",
-      "हत्या",
-      "हत्याकांड",
-      "हालात",
-      "हिंदू"
+      "access",
+      "ahead",
+      "alliance",
+      "assembly",
+      "bill",
+      "concerns",
+      "couples",
+      "customary",
+      "details",
+      "discussion",
+      "divorce",
+      "flag",
+      "flags",
+      "groups",
+      "inheritance",
+      "leaders",
+      "live",
+      "muslim",
+      "objected",
+      "personal",
+      "plans",
+      "police",
+      "question",
+      "relationship",
+      "rules",
+      "ucc"
     ]
   },
   "models": {
-    "fetched_at": "2026-12-13T17:31:33.843228+00:00",
+    "fetched_at": "2026-12-13T20:21:23.269778+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -518,36 +416,70 @@
   },
   "other_stories": [
     {
-      "outlet": "दैनिक भास्कर",
-      "summary": "दैनिक भास्कर ने बताया कि कांग्रेस विधायक अविश्वास प्रस्ताव पर चर्चा न होने से असंतोष व्यक्त कर धरने पर बैठे।",
-      "title": "विधानसभा में विरोध: अविश्वास प्रस्ताव पर चर्चा नहीं होने से नाराज कांग्रेस विधायक देर रात तक धरने पर बैठे रहे",
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTlZpbllBR1BROWVMT1lRdEloQ3lPYnY0YUNBbmVySlFFU3ZoektXX0ZWYnAxdGcyWEZvRVZUcFkyNzdsaU9FbktkU2hiaWhoWHpvUTRnaHdkNjFnSEI2R09waFNQRnhFRTJzbWJXdXY3STdRb2dxOGkyc1ZpUGVCZHdmc3VEcTZHV1dqdGdKaGNRRnlmWTEzWWVSWnFIazdkSlotc2hsMERwdFpFX01oa082U196cXR0UkxuQXM0a0Q2MGFQTjFxeC1IcHRSSGRzRUR0OUVlZV8tVHkwc1dVc21jREE0Z1pzMlAtQU1qYjI3ajRvLVpNLWNtUdIBgAJBVV95cUxNZzlhMUMzTVU5Qk5ibFJJYkY0N2lCOG16NVlnbmdDNFdiSWFycHE3ZF9KdnZCblBrUHk4ZExvWEI3ZC01YzF4akcxaS1ENmIxWHVxbmUxTUFSY204NDBsUTBBcU05MGNlUkg4cWl0R1hoZndYMUl3MjRISUdOVjF3TFJGSVo2bTFLV2V1bmpzNGFfODJfQ2drdXUzMU9CcGczbmRKbUZEcVJUN1NOQjRTRW1MU01YaXRJSHVQTS1KVzAxYmhYaTZ5MkRnRUtMWW5nZEdvWDd6ejZFaXQtXzJiVVpsZV91ZlVnQkdEMlVxMWVTdGtNN1hPRjBXMGNTOTdV?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "पत्रिका",
-      "summary": "",
-      "title": "पत्रिका ने रिपोर्ट किया कि कांग्रेस ने विश्वास प्रस्ताव पर चर्चा न होने पर प्रदर्शन किया।",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVWkzMVJISXh3WnBvREMwSHNSanJpUTdXNFBGZXFMU3E0OThfREdYX0J0aEdCVDNpN1pxZFZkWlVKUmtsSVMyeHVWMGlyNjdBNFBzQzcxZS1wX3hSU1Q4NXZUX2x0VFNWbDZNcUFsUUtKY1N3TXllZFRwdV9lVjFXN2cwMmE0VDBWdEtjdVYxN3YtWHdhZnpB0gGcAUFVX3lxTE5EeE1DOXRnWkJoQzRxS0hjNTgxNFVkMV85azROMF9mLUxSNE1MMmFVdTFoYmNiQ2E0cUZZNFVpZFYtUEx5Z3BiRjRzWlhMelBONVI3dmdnT1lrVnFSeDlCR1NJbThURjBkSGlfb2hhNnU3d2doSm56cm9GcVB4QXViZ1hCTzBrOW5DLTEzSk1xZl9fckt0dHh1ejRnYg?oc=5",
-      "when": ""
-    },
-    {
-      "outlet": "राजस्थान पत्रिका",
-      "summary": "राजस्थान पत्रिका ने बताया कि राहुल गायरी की हत्या के बाद दिल्ली गेट पर धार्मिक स्थल में आग और पथराव में उप प्रधान को चोट लगी।",
-      "title": "उदयपुर में युवक की हत्या के बाद उग्र प्रदर्शन, धार्मिक स्थल में लगाई आग, पथराव में उप प्रधान का फूटा सिर",
-      "url": "https://www.patrika.com/udaipur-news/udaipur-violence-stone-pelting-lathi-charge-protest-murder-case-21202309",
+      "outlet": "",
+      "summary": "उदयपुर में एक युवक की हत्या के बाद स्थानीय तनाव बढ़ा, इंटरनेट बंद किया गया और धारा 163 लागू की गई।",
+      "title": "राजस्थान के उदयपुर में युवक की हत्या के बाद तनाव, इंटरनेट बंद, धारा 163 लागू",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZHFfQlJTaFFXMnBDZjNqWEJaMVZDNS0wSW13MzQ2RmhZM2x3TlJNcmhQdzRXS2FMdW9YU3ZCM2F6MEVIcEFwQmhrbUhVeU9BOXBZNVIzLWRmdTdDT1dHbW1pY3cyOTREM1JKMVBGSmRhZVNCZXZfdV9SMjFPem90VEdBVGVUZ19jTlliZUJCdEpUQ0ZXVXNxWXoyaTNKMHZVdllNLWdCUVJXeGl3RjVaYUFTRzVKX21md2t3WXJDV0tDVXdP?oc=5",
       "when": ""
     },
     {
       "outlet": "",
       "summary": "",
-      "title": "विधानसभा का विशेष सत्र बुलाने की मांग पर लोकभवन पहुंचे कांग्रेस विधायक, पुलिस ने रोका तो सड़क पर दिया धरना",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOcWg3bVhrUmFvakJDMG80cGhQMVp5aEM5eC12aDVrM0NjcTRpc2NGcFZjWW1YU3lVQzFSLVpULVdRUG9yRUpReHBGV055WFNuT3I3cHgwLWRWbHJPX3RfWjVEZkhoRjRlN0pXdWZEMnkxQ2NMeE5TM2x4TGdQYUNWUTExcUtmbmN3ak1DMFZabDJNUVByN1VCc09kQlVjaFNvSXJlQllUYWJmSG9DdXZKalBiLXdMTzAyMzJMNUF6NFBLQWhtWlpvV0ozSTg1ZHM0WVlBcVB1bw?oc=5",
+      "title": "राजस्थान यूनाइटेड ने बेंगलुरु यूनाइटेड के खिलाफ महत्वपूर्ण मध्य‑टेबल मुकाबला खेला।",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPZ0VqeG5xOS1zalhwaDVyaTRZekFSQTBhdHlSVDZnXzZrY2MyVWRxVWZfRVFyMlN1SFc2bnhLWExVVjUwTllqYURMYmFHSlBvd3oyT015ZVBmOEJKV2RtWFZvcTFMejJGdkdYdW9RTGZIMXJpOVFjM19KZkNvNEZNRmhyYmpXTG5oUFh3Z2FhcHZ6NFpzSjQzTFl5RkhPVVI0a0NfdHZSNEJNaWlCVXBjUVlWeTVBcjJPMlNZeDRKLXdiek0td0J3aU9YbnbSAdIBQVVfeXFMUHlLeW9XQ1RLb0lQZVVWZWlVb0hDY3h5aTY5QjlBWV82MjQ4V3NHUVA5UXA1MDVnYlVCUkVsRUtQdmdydUtfSVlWLXA5YmN5RnR0NTVVczVTTkMtYVc4ZDRPUEd6N0RSS3l6YkVyamtUUURLOWY0Vjh0azFlWkwwRzdic0tKbTF0MWVOZEtxTlFFZjB5Ri0wWVFHWkxhOXViRi0wX2NYV28yS1N0eGZHcUtZV1JCX2xWSmE4RkRYaG5JbGxEWVpNZFdlZXJEZ1VJUVV3?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "पिछले पाँच दिनों में जयपुर हवाई अड्डे पर 160 अनियमित उड़ानें दर्ज की गईं।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/jaipur-airport-sees-160-non-scheduled-flights-in-five-days/articleshow/136706217.cms",
+      "when": ""
+    },
+    {
+      "outlet": "टाइम्स ऑफ़ इंडिया",
+      "summary": "",
+      "title": "राजस्थान में 15‑दिन की सड़क सुरक्षा अभियान शुरू किया गया।",
+      "url": "https://timesofindia.indiatimes.com/city/jaipur/15-day-road-safety-campaign-launched-across-rajasthan/articleshow/136706263.cms",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "राहुल और प्रियंका गांधी ने पंचायत चुनाव जीत के बाद जयपुर में रोड शो करने की घोषणा की।",
+      "title": "जयपुर में रोड शो करेंगे राहुल-प्रियंका गांधी: पंचायत चुनावों में जीत के बाद पहला राजस्थान दौरा; राष्ट्रीय स...",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORVhpa2MybFRXRlRnMHdKZEVxdG9ESlRIREUwOHFfVW9WMHplT0hpdTdMQjlDVDRmYzZwdFJfVm9KSFdsVnF2QUhXUXFwSWNpNFpsb256aHJPMGJJYTNYSWhSZXRoVXpScG9fMEZQMEpobUQxZldPZWhXbVVPMlBCelJmYkdmZmJmREZJeElLb3BidnZHOHZFWExkblA1eUFWWmRTSlZFQjIyZXRmT0hVb2ZJSEswWGd0bG5pbi0tWdIBxAFBVV95cUxQaWZFMGtmWjhzUjVtRmo5SGJ4NWFNMkFpUnI0X25HUVc3YnY1MHpYOEFSWlBoUFM0eHh5RUtnRWl1bFF1clp4S09zcXlSenpDdVJrcDY2eERBU2J4a3AxeGpSMnR3XzJ6VXpobzR1QUlOcHZiUFdNUUowenBwNUluYVRZbjdxWEE0VGU2Mzc3RFkweEJ2TVJ6WDBXajE0Y2FDakpwVlhIaUtHR2tvX2o1Y3cyQTFSYVQtQzFxbTZmbk5hYk9X?oc=5",
+      "when": ""
+    },
+    {
+      "outlet": "दैनिक भास्कर",
+      "summary": "कांग्रेस विधायक अविश्वास प्रस्ताव पर चर्चा न होने से असंतुष्ट होकर देर रात तक धरने पर रहे।",
+      "title": "विधानसभा में विरोध: अविश्वास प्रस्ताव पर चर्चा नहीं होने से नाराज कांग्रेस विधायक देर रात तक धरने पर बैठे रहे",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPTlZpbllBR1BROWVMT1lRdEloQ3lPYnY0YUNBbmVySlFFU3ZoektXX0ZWYnAxdGcyWEZvRVZUcFkyNzdsaU9FbktkU2hiaWhoWHpvUTRnaHdkNjFnSEI2R09waFNQRnhFRTJzbWJXdXY3STdRb2dxOGkyc1ZpUGVCZHdmc3VEcTZHV1dqdGdKaGNRRnlmWTEzWWVSWnFIazdkSlotc2hsMERwdFpFX01oa082U196cXR0UkxuQXM0a0Q2MGFQTjFxeC1IcHRSSGRzRUR0OUVlZV8tVHkwc1dVc21jREE0Z1pzMlAtQU1qYjI3ajRvLVpNLWNtUdIBgAJBVV95cUxNZzlhMUMzTVU5Qk5ibFJJYkY0N2lCOG16NVlnbmdDNFdiSWFycHE3ZF9KdnZCblBrUHk4ZExvWEI3ZC01YzF4akcxaS1ENmIxWHVxbmUxTUFSY204NDBsUTBBcU05MGNlUkg4cWl0R1hoZndYMUl3MjRISUdOVjF3TFJGSVo2bTFLV2V1bmpzNGFfODJfQ2drdXUzMU9CcGczbmRKbUZEcVJUN1NOQjRTRW1MU01YaXRJSHVQTS1KVzAxYmhYaTZ5MkRnRUtMWW5nZEdvWDd6ejZFaXQtXzJiVVpsZV91ZlVnQkdEMlVxMWVTdGtNN1hPRjBXMGNTOTdV?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-13T20:21:23.269778+00:00",
+      "calls": 3,
+      "lead": "राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की",
+      "lead_id": "03f77f4e3dca",
+      "outcome": "published",
+      "reason": "rolled over",
+      "rejections": [],
+      "seconds": 101,
+      "trend": {
+        "ai": false,
+        "code": true,
+        "final": false,
+        "hours_led": 6.5,
+        "why": "AI said not trending; code disagrees (new development: कार्रवाई, सस्पेंड) — AI stands"
+      },
+      "tried": [
+        "Rajasthan Muslim Alliance flags concerns over UCC Bill to CM"
+      ]
+    },
     {
       "at": "2026-12-13T17:31:33.843228+00:00",
       "calls": 3,
@@ -1639,32 +1571,6 @@
       "tried": [
         "राजस्थान जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपए रिश्वत मामले में गिरफ्तार किया गया"
       ]
-    },
-    {
-      "at": "2026-12-08T20:23:28.356127+00:00",
-      "calls": 4,
-      "lead": "जोधपुर डिस्कॉम के कई अधिकारी रिश्वत के आरोप में गिरफ्तार, एसीबी की जांच में कई लिफाफे गायब",
-      "lead_id": "2dc362ea7727",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (7)",
-          "sentence": "एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने 7‑8 दिसंबर 2026 को जैसलमेर, चूरू और जोधपुर में कुल चार अधिकारियों को 20 हज़ार से 75 हज़ार रुपये तक की रिश्वत लेने के आरोप में गिरफ्तार किया।",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 161,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 5.9,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "राजस्थान जोधपुर के अधिकारी को जैसलमेर में 75,000 रुपए रिश्वत मामले में गिरफ्तार किया गया"
-      ]
     }
   ],
   "schema": 1,
@@ -1709,6 +1615,7 @@
     "02807ceb0db9": "2026-12-07T13:25:31.684641+00:00",
     "02812f6baf67": "2026-12-08T14:31:00.071360+00:00",
     "02ae0c668882": "2026-12-10T06:40:56.983555+00:00",
+    "02b71fd41959": "2026-12-13T20:21:23.269778+00:00",
     "02bda8ec0aa8": "2026-12-11T13:41:00.557014+00:00",
     "02bf9dd2bff6": "2026-12-10T13:51:00.414618+00:00",
     "02c2747e2dba": "2026-12-09T05:41:13.715770+00:00",
@@ -1728,6 +1635,7 @@
     "03b051ecf3d7": "2026-12-11T16:40:57.487813+00:00",
     "03c17f67f4d4": "2026-12-11T16:40:57.487813+00:00",
     "03c21a66fc5d": "2026-12-08T05:20:56.448376+00:00",
+    "03fa930659b5": "2026-12-13T20:21:23.269778+00:00",
     "0408511eb313": "2026-12-11T16:40:57.487813+00:00",
     "040deeb8a98c": "2026-12-12T15:01:00.147508+00:00",
     "041210ce0b63": "2026-12-07T10:35:35.429462+00:00",
@@ -1839,6 +1747,7 @@
     "098cd998913b": "2026-12-12T01:20:55.975934+00:00",
     "099d9b89baa1": "2026-12-07T21:50:39.939715+00:00",
     "099e7fbed20f": "2026-12-07T13:25:31.684641+00:00",
+    "09a07ccf646b": "2026-12-13T20:21:23.269778+00:00",
     "09a234bd3626": "2026-12-10T16:51:03.180586+00:00",
     "09a34dde1e5f": "2026-12-10T19:51:27.934102+00:00",
     "09c3e4ad910d": "2026-12-13T13:50:59.400157+00:00",
@@ -1935,6 +1844,7 @@
     "0f8d7c5d2534": "2026-12-07T21:50:39.939715+00:00",
     "0f9f66db53e5": "2026-12-11T07:40:58.297511+00:00",
     "0fa149ddf3b4": "2026-12-08T20:23:28.356127+00:00",
+    "0fa19d9e9c53": "2026-12-13T20:21:23.269778+00:00",
     "0fa78566794b": "2026-12-08T14:31:00.071360+00:00",
     "0fc0aba31abf": "2026-12-07T13:25:31.684641+00:00",
     "0fc8464c61b2": "2026-12-10T09:32:47.359128+00:00",
@@ -2106,6 +2016,7 @@
     "19992004540a": "2026-12-11T16:40:57.487813+00:00",
     "199b59934333": "2026-12-10T03:41:09.878931+00:00",
     "19a1add93218": "2026-12-13T16:50:57.471397+00:00",
+    "19b8892c6414": "2026-12-13T20:21:23.269778+00:00",
     "19bb7c28db4c": "2026-12-09T21:42:34.954358+00:00",
     "19c60ae3def3": "2026-12-12T11:02:42.051811+00:00",
     "19e246729533": "2026-12-12T15:01:00.147508+00:00",
@@ -2114,7 +2025,6 @@
     "1a0cf9ebed5c": "2026-12-08T08:34:53.851988+00:00",
     "1a0e5f814d45": "2026-12-11T16:40:57.487813+00:00",
     "1a0ead5dc066": "2026-12-12T18:01:00.481836+00:00",
-    "1a16425f30d9": "2026-12-06T18:14:06.942838+00:00",
     "1a182d1a4a49": "2026-12-09T15:12:01.788216+00:00",
     "1a33e7ae2c5e": "2026-12-08T17:31:02.527895+00:00",
     "1a41dd56a202": "2026-12-11T19:41:39.495639+00:00",
@@ -2133,6 +2043,7 @@
     "1b5d1ffde2e3": "2026-12-13T02:51:22.422444+00:00",
     "1b5fd4da36c0": "2026-12-11T01:51:11.005403+00:00",
     "1b85ad251e09": "2026-12-11T04:45:34.812426+00:00",
+    "1b863862a641": "2026-12-13T20:21:23.269778+00:00",
     "1bab45b384f1": "2026-12-13T04:54:30.475723+00:00",
     "1bc484879694": "2026-12-12T21:01:00.226563+00:00",
     "1bed148d9efd": "2026-12-08T17:31:02.527895+00:00",
@@ -2239,7 +2150,6 @@
     "2188a27e90fc": "2026-12-11T07:40:58.297511+00:00",
     "21974d32202a": "2026-12-08T05:20:56.448376+00:00",
     "21a4df252ade": "2026-12-09T02:50:57.904780+00:00",
-    "21c7123cd9da": "2026-12-06T18:14:06.942838+00:00",
     "21cc95ccbbb6": "2026-12-08T20:23:28.356127+00:00",
     "21faf62dc986": "2026-12-08T14:31:00.071360+00:00",
     "2204a314420e": "2026-12-07T23:17:08.309162+00:00",
@@ -2281,6 +2191,7 @@
     "23e95dba7511": "2026-12-13T02:51:22.422444+00:00",
     "23fee473a9cf": "2026-12-12T10:21:00.560315+00:00",
     "240196c30059": "2026-12-12T01:20:55.975934+00:00",
+    "241066b2d4ed": "2026-12-13T20:21:23.269778+00:00",
     "24190b8af652": "2026-12-09T15:12:01.788216+00:00",
     "241b1daf0663": "2026-12-11T13:41:00.557014+00:00",
     "242e728c37ec": "2026-12-07T00:38:48.384888+00:00",
@@ -2417,7 +2328,6 @@
     "2bb2c855b09d": "2026-12-11T16:40:57.487813+00:00",
     "2bec6df86598": "2026-12-12T18:01:00.481836+00:00",
     "2c053fa9ce7d": "2026-12-11T07:40:58.297511+00:00",
-    "2c12545f89f9": "2026-12-06T18:14:06.942838+00:00",
     "2c2953c6d7db": "2026-12-09T05:41:13.715770+00:00",
     "2c7a619492df": "2026-12-08T14:31:00.071360+00:00",
     "2c8ec70b2110": "2026-12-09T12:11:00.504572+00:00",
@@ -2452,6 +2362,7 @@
     "2e309eacfa3e": "2026-12-11T01:51:11.005403+00:00",
     "2e5466d9a83b": "2026-12-09T18:11:03.145341+00:00",
     "2e5f2280672a": "2026-12-10T09:32:47.359128+00:00",
+    "2e7d1fd7f28d": "2026-12-13T20:21:23.269778+00:00",
     "2e9250cf657e": "2026-12-09T12:11:00.504572+00:00",
     "2e93876d2514": "2026-12-11T10:40:59.726643+00:00",
     "2e9424384b33": "2026-12-07T10:35:35.429462+00:00",
@@ -2474,7 +2385,6 @@
     "2f43dfa4e5bb": "2026-12-11T13:41:00.557014+00:00",
     "2f46f37a21c9": "2026-12-13T07:50:56.810653+00:00",
     "2f520b717482": "2026-12-08T05:20:56.448376+00:00",
-    "2f53bdad75df": "2026-12-06T18:14:06.942838+00:00",
     "2f835257de9d": "2026-12-13T10:51:01.632197+00:00",
     "2f85c44556f2": "2026-12-10T13:51:00.414618+00:00",
     "2f931794a87d": "2026-12-11T16:40:57.487813+00:00",
@@ -2569,9 +2479,9 @@
     "34db11d61051": "2026-12-09T05:41:13.715770+00:00",
     "34dee6bdffdb": "2026-12-11T16:40:57.487813+00:00",
     "34ef71403a20": "2026-12-09T15:12:01.788216+00:00",
-    "351ed5adc96c": "2026-12-06T18:14:06.942838+00:00",
     "35299be9264a": "2026-12-12T07:20:54.185898+00:00",
     "35342bfd65c5": "2026-12-07T21:50:39.939715+00:00",
+    "353930592712": "2026-12-13T20:21:23.269778+00:00",
     "354347f79bd8": "2026-12-13T16:50:57.471397+00:00",
     "35482fe506b4": "2026-12-11T10:40:59.726643+00:00",
     "354df89ffab0": "2026-12-07T10:35:35.429462+00:00",
@@ -2631,6 +2541,7 @@
     "37f79720e1f0": "2026-12-12T07:20:54.185898+00:00",
     "38118c2eb69a": "2026-12-08T20:23:28.356127+00:00",
     "3817e818ad3e": "2026-12-10T16:51:03.180586+00:00",
+    "383b402a9da5": "2026-12-13T20:21:23.269778+00:00",
     "38421d60240b": "2026-12-13T10:51:01.632197+00:00",
     "384bea00dbbc": "2026-12-11T16:40:57.487813+00:00",
     "3862150bdb79": "2026-12-09T12:11:00.504572+00:00",
@@ -2779,6 +2690,7 @@
     "417706549574": "2026-12-13T13:50:59.400157+00:00",
     "41885b427197": "2026-12-09T12:11:00.504572+00:00",
     "4189bbe1c8c2": "2026-12-09T02:50:57.904780+00:00",
+    "418c26df34a7": "2026-12-13T20:21:23.269778+00:00",
     "41ad4586ce11": "2026-12-12T07:20:54.185898+00:00",
     "41b550a1f4b8": "2026-12-07T23:17:08.309162+00:00",
     "41b6eccbfb58": "2026-12-08T05:20:56.448376+00:00",
@@ -2818,7 +2730,6 @@
     "43acbdfb5170": "2026-12-09T05:41:13.715770+00:00",
     "43c09047f695": "2026-12-09T09:10:58.481307+00:00",
     "43c934cc7252": "2026-12-09T15:12:01.788216+00:00",
-    "4401e5ff4bc6": "2026-12-06T18:14:06.942838+00:00",
     "441bdfa04394": "2026-12-11T10:40:59.726643+00:00",
     "44273efb2891": "2026-12-09T18:11:03.145341+00:00",
     "4436867bff88": "2026-12-12T15:01:00.147508+00:00",
@@ -2862,6 +2773,7 @@
     "45dcd94779b9": "2026-12-09T05:41:13.715770+00:00",
     "45e265edfbfa": "2026-12-10T09:32:47.359128+00:00",
     "45e5cf155f29": "2026-12-07T13:25:31.684641+00:00",
+    "45f2fe6437a8": "2026-12-13T20:21:23.269778+00:00",
     "4618e7f44388": "2026-12-11T03:23:36.478092+00:00",
     "4622ee109700": "2026-12-09T05:41:13.715770+00:00",
     "462ebfe2e916": "2026-12-08T14:31:00.071360+00:00",
@@ -2888,7 +2800,9 @@
     "478256464088": "2026-12-12T15:01:00.147508+00:00",
     "478dccbe78cd": "2026-12-11T01:51:11.005403+00:00",
     "4791d56bdd8f": "2026-12-11T13:41:00.557014+00:00",
+    "47a3a7f2805f": "2026-12-13T20:21:23.269778+00:00",
     "47ca91086c34": "2026-12-13T07:50:56.810653+00:00",
+    "47dc8e74a34d": "2026-12-13T20:21:23.269778+00:00",
     "47e0df8384a1": "2026-12-11T03:23:36.478092+00:00",
     "47eb2e0b309d": "2026-12-07T10:35:35.429462+00:00",
     "47eff3484b4e": "2026-12-08T14:31:00.071360+00:00",
@@ -2948,6 +2862,7 @@
     "4b40a8b20ba2": "2026-12-08T08:34:53.851988+00:00",
     "4b447934d947": "2026-12-09T12:11:00.504572+00:00",
     "4b4954b21709": "2026-12-09T18:11:03.145341+00:00",
+    "4b5146616208": "2026-12-13T20:21:23.269778+00:00",
     "4b588884a7fc": "2026-12-07T08:00:04.221701+00:00",
     "4b5bcb1f98a9": "2026-12-12T07:20:54.185898+00:00",
     "4b6793e68371": "2026-12-08T14:31:00.071360+00:00",
@@ -2995,6 +2910,7 @@
     "4e5365b6e830": "2026-12-07T16:21:01.839662+00:00",
     "4e56ee48e846": "2026-12-11T01:51:11.005403+00:00",
     "4e57923c4cb0": "2026-12-07T08:00:04.221701+00:00",
+    "4e5f84ca6e3b": "2026-12-13T20:21:23.269778+00:00",
     "4e65ed1a9be3": "2026-12-08T17:31:02.527895+00:00",
     "4e6c586de073": "2026-12-09T12:11:00.504572+00:00",
     "4e800cc50659": "2026-12-12T04:20:56.435714+00:00",
@@ -3131,6 +3047,7 @@
     "5665b5e70fd6": "2026-12-07T10:35:35.429462+00:00",
     "568d6b387177": "2026-12-09T18:11:03.145341+00:00",
     "5693d983e15a": "2026-12-11T19:41:39.495639+00:00",
+    "56992f1f26af": "2026-12-13T20:21:23.269778+00:00",
     "569acaa883a2": "2026-12-08T11:31:00.844036+00:00",
     "56b3b95b46c1": "2026-12-13T02:51:22.422444+00:00",
     "56bb38b776b1": "2026-12-10T00:40:54.435300+00:00",
@@ -3185,6 +3102,7 @@
     "59c2a80f4f8f": "2026-12-11T16:40:57.487813+00:00",
     "59d6370f5577": "2026-12-13T13:50:59.400157+00:00",
     "59dbeea75585": "2026-12-07T00:38:48.384888+00:00",
+    "5a0ba6620bc2": "2026-12-13T20:21:23.269778+00:00",
     "5a17e3abbd0b": "2026-12-09T18:11:03.145341+00:00",
     "5a1ddd2c5da3": "2026-12-07T13:25:31.684641+00:00",
     "5a1e0510234a": "2026-12-13T07:50:56.810653+00:00",
@@ -3225,6 +3143,7 @@
     "5bf889362125": "2026-12-11T19:41:39.495639+00:00",
     "5c05eee5b6fa": "2026-12-11T13:41:00.557014+00:00",
     "5c1359514eeb": "2026-12-13T10:51:01.632197+00:00",
+    "5c372390029b": "2026-12-13T20:21:23.269778+00:00",
     "5c4af973b0de": "2026-12-10T09:32:47.359128+00:00",
     "5c5e00a0f5b9": "2026-12-07T08:00:04.221701+00:00",
     "5c666229f6e5": "2026-12-12T15:01:00.147508+00:00",
@@ -3309,6 +3228,7 @@
     "60eb89ba8dcc": "2026-12-12T10:21:00.560315+00:00",
     "6107ba615d50": "2026-12-09T12:11:00.504572+00:00",
     "610926c34a7c": "2026-12-07T16:21:01.839662+00:00",
+    "611151c28644": "2026-12-13T20:21:23.269778+00:00",
     "611bed9fa383": "2026-12-12T15:01:00.147508+00:00",
     "61351dcb1a4d": "2026-12-10T16:51:03.180586+00:00",
     "615ea44fc972": "2026-12-08T05:20:56.448376+00:00",
@@ -3398,7 +3318,6 @@
     "6695cac0906c": "2026-12-09T21:42:34.954358+00:00",
     "66b5ce1cce88": "2026-12-12T15:01:00.147508+00:00",
     "66cfcef86a90": "2026-12-09T02:50:57.904780+00:00",
-    "66da55b01c60": "2026-12-06T18:14:06.942838+00:00",
     "66da7daa3d36": "2026-12-11T19:41:39.495639+00:00",
     "66de18a8fcb9": "2026-12-12T15:01:00.147508+00:00",
     "66ffddf48618": "2026-12-12T01:20:55.975934+00:00",
@@ -3410,7 +3329,6 @@
     "67666ed9899d": "2026-12-12T18:01:00.481836+00:00",
     "676bb99c6fd2": "2026-12-11T10:40:59.726643+00:00",
     "676c0b9d7cc8": "2026-12-07T08:00:04.221701+00:00",
-    "67838cc43d3d": "2026-12-06T18:14:06.942838+00:00",
     "679c2ee4d6af": "2026-12-07T16:21:01.839662+00:00",
     "67ab05f35d5d": "2026-12-11T13:41:00.557014+00:00",
     "67bcf25b4b35": "2026-12-13T16:50:57.471397+00:00",
@@ -3647,6 +3565,7 @@
     "750995736114": "2026-12-09T18:11:03.145341+00:00",
     "7531bd8faff3": "2026-12-12T15:01:00.147508+00:00",
     "7553c7783b1a": "2026-12-13T10:51:01.632197+00:00",
+    "755fea13be19": "2026-12-13T20:21:23.269778+00:00",
     "75663dfca2ef": "2026-12-07T13:25:31.684641+00:00",
     "7568992e9028": "2026-12-11T13:41:00.557014+00:00",
     "756dcaa93f88": "2026-12-10T13:51:00.414618+00:00",
@@ -3685,7 +3604,6 @@
     "7729dd4e39f2": "2026-12-07T08:00:04.221701+00:00",
     "7732c788f305": "2026-12-08T07:40:55.356437+00:00",
     "773baa806c92": "2026-12-08T11:31:00.844036+00:00",
-    "7745057e6423": "2026-12-06T18:14:06.942838+00:00",
     "7746bc3f1c6c": "2026-12-08T07:40:55.356437+00:00",
     "7753f5c68c23": "2026-12-07T08:00:04.221701+00:00",
     "775948a921e3": "2026-12-11T03:23:36.478092+00:00",
@@ -3794,6 +3712,7 @@
     "7d84d5aafbd5": "2026-12-11T07:40:58.297511+00:00",
     "7d9874b200bf": "2026-12-09T12:11:00.504572+00:00",
     "7d9d59318a56": "2026-12-12T10:21:00.560315+00:00",
+    "7db18dfe4c31": "2026-12-13T20:21:23.269778+00:00",
     "7dc3a54144c7": "2026-12-08T07:40:55.356437+00:00",
     "7dce5ce0f8ea": "2026-12-11T07:40:58.297511+00:00",
     "7dd3862f6825": "2026-12-12T10:21:00.560315+00:00",
@@ -3876,6 +3795,7 @@
     "81a8feddba35": "2026-12-09T18:11:03.145341+00:00",
     "81ad5f4bed82": "2026-12-13T07:50:56.810653+00:00",
     "81b2c61c599b": "2026-12-09T05:41:13.715770+00:00",
+    "81d571fe5f45": "2026-12-13T20:21:23.269778+00:00",
     "81f0c6d26ac9": "2026-12-13T10:51:01.632197+00:00",
     "823584d32c82": "2026-12-09T02:50:57.904780+00:00",
     "823770a3ac75": "2026-12-09T18:11:03.145341+00:00",
@@ -3907,6 +3827,7 @@
     "83712d499ece": "2026-12-09T09:10:58.481307+00:00",
     "8388040c074d": "2026-12-10T13:51:00.414618+00:00",
     "83a8a0570c6a": "2026-12-12T15:01:00.147508+00:00",
+    "83e6cc690e43": "2026-12-13T20:21:23.269778+00:00",
     "83fb431a42cc": "2026-12-09T02:50:57.904780+00:00",
     "840f925c8641": "2026-12-13T04:54:30.475723+00:00",
     "8414104e2608": "2026-12-11T07:40:58.297511+00:00",
@@ -3925,7 +3846,6 @@
     "846f8d1f8e72": "2026-12-11T16:40:57.487813+00:00",
     "8481a4792029": "2026-12-09T05:41:13.715770+00:00",
     "848f1b6fdaab": "2026-12-12T11:58:58.813675+00:00",
-    "84998cc5728a": "2026-12-06T18:14:06.942838+00:00",
     "84a199d8203c": "2026-12-09T12:11:00.504572+00:00",
     "84a79d512208": "2026-12-10T13:51:00.414618+00:00",
     "84c0839af90d": "2026-12-07T13:25:31.684641+00:00",
@@ -4356,6 +4276,7 @@
     "9d1d04ce241c": "2026-12-09T15:12:01.788216+00:00",
     "9d26e4d7ed10": "2026-12-07T08:00:04.221701+00:00",
     "9d41a8c9cf44": "2026-12-11T16:40:57.487813+00:00",
+    "9d421966ab01": "2026-12-13T20:21:23.269778+00:00",
     "9d4c55139e12": "2026-12-08T07:40:55.356437+00:00",
     "9d7f6397529e": "2026-12-11T16:40:57.487813+00:00",
     "9d935860232c": "2026-12-09T20:49:41.333833+00:00",
@@ -4433,6 +4354,7 @@
     "a2a99318b076": "2026-12-12T18:01:00.481836+00:00",
     "a2ac0075c17e": "2026-12-08T14:31:00.071360+00:00",
     "a2ad96643477": "2026-12-07T08:57:23.577703+00:00",
+    "a2ba8a1aa09d": "2026-12-13T20:21:23.269778+00:00",
     "a2bceaf86579": "2026-12-12T10:21:00.560315+00:00",
     "a2cc6a266f84": "2026-12-11T01:51:11.005403+00:00",
     "a2e1047e450f": "2026-12-11T13:41:00.557014+00:00",
@@ -4468,7 +4390,6 @@
     "a48b7f15c227": "2026-12-12T10:21:00.560315+00:00",
     "a49373ab6820": "2026-12-10T09:32:47.359128+00:00",
     "a4b7c0365b94": "2026-12-12T15:01:00.147508+00:00",
-    "a4ba15c43fb1": "2026-12-06T18:14:06.942838+00:00",
     "a4bcd1977f6c": "2026-12-10T09:32:47.359128+00:00",
     "a4cfd8de6dfa": "2026-12-07T10:35:35.429462+00:00",
     "a4d196f09d12": "2026-12-07T21:50:39.939715+00:00",
@@ -4527,7 +4448,6 @@
     "a8fa9fd9748b": "2026-12-09T15:12:01.788216+00:00",
     "a91f6ffe6978": "2026-12-10T16:51:03.180586+00:00",
     "a921076162fb": "2026-12-09T02:50:57.904780+00:00",
-    "a923bba6c6be": "2026-12-06T18:14:06.942838+00:00",
     "a93106e64935": "2026-12-07T08:00:04.221701+00:00",
     "a932a5aee8a6": "2026-12-08T23:50:54.493757+00:00",
     "a93e35ec1f3b": "2026-12-12T10:21:00.560315+00:00",
@@ -4550,6 +4470,7 @@
     "aa2cba85ee6a": "2026-12-07T21:50:39.939715+00:00",
     "aa402b539060": "2026-12-07T08:00:04.221701+00:00",
     "aa421149d0dd": "2026-12-08T23:50:54.493757+00:00",
+    "aa54fdfc484d": "2026-12-13T20:21:23.269778+00:00",
     "aa5cdaa380ed": "2026-12-08T05:20:56.448376+00:00",
     "aa8318add758": "2026-12-07T21:50:39.939715+00:00",
     "aa86eeceefe8": "2026-12-09T15:12:01.788216+00:00",
@@ -4558,6 +4479,7 @@
     "aabf43b7e11b": "2026-12-11T13:41:00.557014+00:00",
     "aacfcf11675b": "2026-12-11T04:45:34.812426+00:00",
     "aaf3ce8cf9c1": "2026-12-12T10:21:00.560315+00:00",
+    "aaf41d47c3a5": "2026-12-13T20:21:23.269778+00:00",
     "aaf7f269b904": "2026-12-07T08:00:04.221701+00:00",
     "ab0cc1a60183": "2026-12-11T10:40:59.726643+00:00",
     "ab20c3aee86c": "2026-12-07T21:50:39.939715+00:00",
@@ -4568,6 +4490,7 @@
     "ab60f6cad300": "2026-12-11T13:41:00.557014+00:00",
     "ab6309246ae4": "2026-12-07T13:25:31.684641+00:00",
     "ab74537a9a64": "2026-12-13T16:50:57.471397+00:00",
+    "ab745c33ceea": "2026-12-13T20:21:23.269778+00:00",
     "ab8ac6175723": "2026-12-12T04:20:56.435714+00:00",
     "ab9085c604af": "2026-12-11T04:45:34.812426+00:00",
     "aba4a6b010f1": "2026-12-11T04:45:34.812426+00:00",
@@ -4628,6 +4551,7 @@
     "aefbd557e043": "2026-12-08T11:31:00.844036+00:00",
     "aefd3f5302ba": "2026-12-12T07:20:54.185898+00:00",
     "af39bc636363": "2026-12-07T10:35:35.429462+00:00",
+    "af3d7e22b075": "2026-12-13T20:21:23.269778+00:00",
     "af57867a333b": "2026-12-13T13:50:59.400157+00:00",
     "af82aa80bd52": "2026-12-11T04:45:34.812426+00:00",
     "af847f03ae92": "2026-12-13T17:31:33.843228+00:00",
@@ -4717,6 +4641,7 @@
     "b41827342a07": "2026-12-11T03:23:36.478092+00:00",
     "b41e3b5ba6d3": "2026-12-13T07:50:56.810653+00:00",
     "b42066aff7c3": "2026-12-07T08:00:04.221701+00:00",
+    "b448e3fc6ba0": "2026-12-13T20:21:23.269778+00:00",
     "b44d6c3f05ce": "2026-12-11T10:40:59.726643+00:00",
     "b45d3a0c356e": "2026-12-12T15:01:00.147508+00:00",
     "b46a49af2d57": "2026-12-07T13:25:31.684641+00:00",
@@ -4749,7 +4674,6 @@
     "b6494d4b56d5": "2026-12-13T02:51:22.422444+00:00",
     "b64c43bfea7c": "2026-12-12T11:58:58.813675+00:00",
     "b655ca07b8ae": "2026-12-13T13:50:59.400157+00:00",
-    "b66835282a79": "2026-12-06T18:14:06.942838+00:00",
     "b66b27c42b57": "2026-12-10T09:32:47.359128+00:00",
     "b68496cfb47e": "2026-12-08T11:31:00.844036+00:00",
     "b68a9860ebb5": "2026-12-11T01:51:11.005403+00:00",
@@ -4795,6 +4719,7 @@
     "b93db7cf4993": "2026-12-09T18:11:03.145341+00:00",
     "b94116f6d7c0": "2026-12-13T13:50:59.400157+00:00",
     "b94b7535eb0d": "2026-12-08T11:31:00.844036+00:00",
+    "b969487083b9": "2026-12-13T20:21:23.269778+00:00",
     "b96d8f846854": "2026-12-09T12:11:00.504572+00:00",
     "b98b4fdd8f10": "2026-12-07T08:00:04.221701+00:00",
     "b98eb955c448": "2026-12-12T07:20:54.185898+00:00",
@@ -4958,14 +4883,12 @@
     "c454431806a0": "2026-12-09T12:11:00.504572+00:00",
     "c45b5702c2bc": "2026-12-09T15:12:01.788216+00:00",
     "c462b01a4d0c": "2026-12-10T19:51:27.934102+00:00",
-    "c4836c99478e": "2026-12-06T18:14:06.942838+00:00",
     "c493b253dd90": "2026-12-10T00:40:54.435300+00:00",
     "c4bd72923023": "2026-12-07T21:50:39.939715+00:00",
     "c4d2baecc2aa": "2026-12-11T19:41:39.495639+00:00",
     "c4dcb5eea120": "2026-12-09T09:10:58.481307+00:00",
     "c4e28f7eecc0": "2026-12-07T08:00:04.221701+00:00",
     "c4eae98ee81a": "2026-12-11T10:40:59.726643+00:00",
-    "c4fd4b5b2a2f": "2026-12-06T18:14:06.942838+00:00",
     "c50b2a593f3b": "2026-12-12T15:01:00.147508+00:00",
     "c50f9e485834": "2026-12-09T02:50:57.904780+00:00",
     "c521ab169014": "2026-12-09T02:50:57.904780+00:00",
@@ -5027,6 +4950,7 @@
     "c89de4bfd347": "2026-12-08T17:31:02.527895+00:00",
     "c89f2b1e3314": "2026-12-08T14:31:00.071360+00:00",
     "c8a85d2612b1": "2026-12-07T16:21:01.839662+00:00",
+    "c8a9ac97f6ad": "2026-12-13T20:21:23.269778+00:00",
     "c8ab47350137": "2026-12-09T18:11:03.145341+00:00",
     "c8b4508337ab": "2026-12-10T09:32:47.359128+00:00",
     "c8eb5496a9b3": "2026-12-11T22:24:20.140731+00:00",
@@ -5049,6 +4973,7 @@
     "c9f9c392d26f": "2026-12-11T19:41:39.495639+00:00",
     "ca02b619cc08": "2026-12-06T23:20:06.936405+00:00",
     "ca082957ab0e": "2026-12-08T14:31:00.071360+00:00",
+    "ca1428b211f0": "2026-12-13T20:21:23.269778+00:00",
     "ca212393d49b": "2026-12-11T20:48:57.925497+00:00",
     "ca2c3dcd937f": "2026-12-09T15:12:01.788216+00:00",
     "ca35ce23a785": "2026-12-11T07:40:58.297511+00:00",
@@ -5195,6 +5120,7 @@
     "d2b5efb1ee1a": "2026-12-11T16:40:57.487813+00:00",
     "d2e8d1fd5ca3": "2026-12-12T10:21:00.560315+00:00",
     "d30199cb6600": "2026-12-09T09:10:58.481307+00:00",
+    "d30ddd3d6ca8": "2026-12-13T20:21:23.269778+00:00",
     "d31dae728e44": "2026-12-10T19:51:27.934102+00:00",
     "d3233309e9b8": "2026-12-10T16:51:03.180586+00:00",
     "d329c37c1b65": "2026-12-07T16:21:01.839662+00:00",
@@ -5210,10 +5136,13 @@
     "d3cd9b062964": "2026-12-12T07:20:54.185898+00:00",
     "d3e5331b7405": "2026-12-12T04:20:56.435714+00:00",
     "d3e86094473e": "2026-12-10T00:40:54.435300+00:00",
+    "d3efb3b1ae53": "2026-12-13T20:21:23.269778+00:00",
     "d43bb5eb9482": "2026-12-07T13:25:31.684641+00:00",
+    "d442dd707e62": "2026-12-13T20:21:23.269778+00:00",
     "d44a3d26d3b7": "2026-12-07T10:35:35.429462+00:00",
     "d470736e5fe5": "2026-12-11T16:40:57.487813+00:00",
     "d480f415449f": "2026-12-12T21:01:00.226563+00:00",
+    "d489bfcc3704": "2026-12-13T20:21:23.269778+00:00",
     "d49a378899ab": "2026-12-07T08:00:04.221701+00:00",
     "d4acbc9305f1": "2026-12-07T10:35:35.429462+00:00",
     "d4c292916094": "2026-12-09T05:41:13.715770+00:00",
@@ -5428,6 +5357,7 @@
     "e34a63cbe8f3": "2026-12-11T19:41:39.495639+00:00",
     "e355893713a5": "2026-12-11T16:40:57.487813+00:00",
     "e35a615a7e8a": "2026-12-07T21:50:39.939715+00:00",
+    "e373b3431e32": "2026-12-13T20:21:23.269778+00:00",
     "e3854ab94cc6": "2026-12-11T04:45:34.812426+00:00",
     "e38aa34a1811": "2026-12-11T10:40:59.726643+00:00",
     "e3a6f1c7c8df": "2026-12-09T15:12:01.788216+00:00",
@@ -5630,7 +5560,6 @@
     "f00f1d2d995c": "2026-12-09T12:11:00.504572+00:00",
     "f011a87112de": "2026-12-13T10:51:01.632197+00:00",
     "f01a3362245e": "2026-12-13T17:31:33.843228+00:00",
-    "f030598fe1b8": "2026-12-06T18:14:06.942838+00:00",
     "f0351cc479cf": "2026-12-12T07:20:54.185898+00:00",
     "f049138e3e4f": "2026-12-07T13:25:31.684641+00:00",
     "f07ca83f012d": "2026-12-09T09:10:58.481307+00:00",
@@ -5888,6 +5817,7 @@
     "fe6a9d93b870": "2026-12-13T13:50:59.400157+00:00",
     "fe7000c0b734": "2026-12-10T09:32:47.359128+00:00",
     "fe7c1a3c70ea": "2026-12-09T15:12:01.788216+00:00",
+    "fe903c659b3d": "2026-12-13T20:21:23.269778+00:00",
     "fe9f4a7af76d": "2026-12-11T01:51:11.005403+00:00",
     "feb51b5ffb39": "2026-12-10T19:51:27.934102+00:00",
     "fefd534d73f6": "2026-12-08T17:31:02.527895+00:00",
@@ -5909,6 +5839,141 @@
     "fffd32c4137d": "2026-12-07T10:35:35.429462+00:00"
   },
   "story_log": [
+    {
+      "against_state": true,
+      "beat": "citizen_demand",
+      "developments": [
+        {
+          "at": "2026-12-13T14:19:24+00:00",
+          "date_label": "13 दिसंबर, शाम 7:49 बजे",
+          "key": "fdd5ff170089",
+          "source_hi": "चेतन कुमार, उदयपुर",
+          "text": "उदयपुर संभागीय आयुक्त ने धारा 163 के तहत 24 घंटे के लिए इंटरनेट सेवा बंद करने का आदेश जारी किया"
+        },
+        {
+          "at": "2026-12-13T11:12:08+00:00",
+          "date_label": "13 दिसंबर, दोपहर 4:42 बजे",
+          "key": "4561522f7cfa",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "दिल्ली गेट पर स्थित धार्मिक स्थल में आग लगने से आसपास के आवासीय क्षेत्रों में धुआँ फैला"
+        },
+        {
+          "at": "2026-12-13T11:12:08+00:00",
+          "date_label": "13 दिसंबर, दोपहर 4:42 बजे",
+          "key": "e33884fc157e",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "पथराव के दौरान उप प्रधान का सिर फूटने के बाद उसे अस्पताल ले जाया गया"
+        },
+        {
+          "at": "2026-12-13T10:52:29+00:00",
+          "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
+          "key": "20795fccac06",
+          "source_hi": "एबीपी न्यूज़",
+          "text": "पुलिस ने लाठीचार्ज के बाद कई प्रदर्शनकारियों को हिरासत में लिया"
+        },
+        {
+          "at": "2026-12-13T10:52:29+00:00",
+          "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
+          "key": "e6562782419d",
+          "source_hi": "एबीपी न्यूज़",
+          "text": "कई प्रमुख बाजारों को बंद कर दिया गया, जिससे स्थानीय व्यापारियों को नुकसान हुआ"
+        },
+        {
+          "at": "2026-12-13T10:52:29+00:00",
+          "date_label": "13 दिसंबर, दोपहर 4:22 बजे",
+          "key": "e2e4a7f1f318",
+          "source_hi": "अमर उजाला",
+          "text": "पुलिस ने हत्याकांड से जुड़े चार व्यक्तियों को गिरफ्तार किया, जबकि कई प्रदर्शनकारियों को लाठीचार्ज के बाद हिरासत में लिया गया"
+        },
+        {
+          "at": "2026-12-13T07:19:27+00:00",
+          "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
+          "key": "64e4648a01ef",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "रविवार सुबह स्थानीय लोगों ने हत्यारों के खिलाफ एनकाउंटर की मांग करते हुए आक्रोश रैली निकाली।"
+        },
+        {
+          "at": "2026-12-13T07:19:27+00:00",
+          "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
+          "key": "f8f4098b0f8a",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "परिवार ने शव लेने से इनकार किया, जिससे पुलिस को मृतक के अंतिम संस्कार की व्यवस्था में बाधा आई।"
+        },
+        {
+          "at": "2026-12-13T07:19:27+00:00",
+          "date_label": "13 दिसंबर, दोपहर 12:49 बजे",
+          "key": "8c761c57093c",
+          "source_hi": "राजस्थान पत्रिका",
+          "text": "हत्याकांड का कारण लोडिंग ऑटो से बाइक को कट लगने की मामूली बात पर विवाद था।"
+        }
+      ],
+      "headline": "उदयपुर में राहुल गायरी हत्याकांड के बाद धारा 163 लागू, इंटरनेट बंद और चार आरोपियों की गिरफ्तारी",
+      "id": "86b2a0483a3f",
+      "led_from": "2026-12-13T13:50:59.400157+00:00",
+      "led_to": "2026-12-13T20:21:23.269778+00:00",
+      "severity": 7,
+      "story_id": "cd4a1689cfbc",
+      "story_started_at": "2026-12-13T13:50:59.400157+00:00",
+      "words": [
+        "align",
+        "justify",
+        "quot",
+        "style",
+        "text",
+        "अलर्ट",
+        "आक्रोश",
+        "आक्रोशित",
+        "आगजनी",
+        "आयुक्त",
+        "आरोपियों",
+        "इंटरनेट",
+        "इलाकों",
+        "उतर",
+        "उदयपुर",
+        "ऑटो",
+        "गायरी",
+        "गिरफ्तार",
+        "घंटे",
+        "घटना",
+        "चार",
+        "चालक",
+        "तनाव",
+        "तनावपूर्ण",
+        "दुकानों",
+        "देखने",
+        "धारा",
+        "पथराव",
+        "पुलिस",
+        "प्रतापनगर",
+        "प्रदर्शन",
+        "प्रशासन",
+        "बंद",
+        "बड़ी",
+        "बवाल",
+        "बाजार",
+        "भारी",
+        "माहौल",
+        "मिला",
+        "मोबाइल",
+        "रविवार",
+        "राहुल",
+        "लागू",
+        "लाठीचार्ज",
+        "लोग",
+        "वक्त",
+        "वर्षीय",
+        "वहीं",
+        "शहर",
+        "संगठनों",
+        "संभागीय",
+        "सड़कों",
+        "सामने",
+        "हत्या",
+        "हत्याकांड",
+        "हालात",
+        "हिंदू"
+      ]
+    },
     {
       "against_state": true,
       "beat": "corruption",
@@ -6023,57 +6088,6 @@
     {
       "against_state": true,
       "beat": "citizen_demand",
-      "developments": [
-        {
-          "at": "2026-12-12T16:33:07+00:00",
-          "date_label": "12 दिसंबर, रात 10:03 बजे",
-          "key": "ba024c9c767d",
-          "source_hi": "",
-          "text": "जैन मंदिर में पूजा‑अर्चना के बाद राहुल गांधी ने शक्ति प्रदर्शन के रूप में रोड शो जारी रखा"
-        },
-        {
-          "at": "2026-12-12T15:32:00+00:00",
-          "date_label": "12 दिसंबर, रात 9:02 बजे",
-          "key": "21efd4470a53",
-          "source_hi": "",
-          "text": "पंचायत चुनाव में कांग्रेस की जीत ने पार्टी को 2028 विधानसभा चुनाव के लिए आत्मविश्वास दिया"
-        },
-        {
-          "at": "2026-12-12T10:21:03+00:00",
-          "date_label": "12 दिसंबर, दोपहर 3:51 बजे",
-          "key": "ad667400af93",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "पुलिस ने रिछपाल सिंह चारण को पकड़ लिया और हिरासत में ले लिया"
-        },
-        {
-          "at": "2026-12-12T10:21:03+00:00",
-          "date_label": "12 दिसंबर, दोपहर 3:51 बजे",
-          "key": "39cd26792ea6",
-          "source_hi": "राजस्थान पत्रिका",
-          "text": "जसु खान की हत्या के बाद स्थानीय पुलिस ने तेज़ी से जांच शुरू की"
-        },
-        {
-          "at": "2026-12-12T08:42:02+00:00",
-          "date_label": "12 दिसंबर, दोपहर 2:12 बजे",
-          "key": "60d392cbecb9",
-          "source_hi": "",
-          "text": "राहुल गांधी ने जयपुर एयरपोर्ट पर कांग्रेस कार्यकर्ताओं के साथ जमावड़ा किया"
-        },
-        {
-          "at": "2026-12-12T08:15:03+00:00",
-          "date_label": "12 दिसंबर, दोपहर 1:45 बजे",
-          "key": "f23c10fa4cc6",
-          "source_hi": "ईटीवी भारत",
-          "text": "जांच में रिछपाल सिंह के सरकारी पद की जानकारी मिली"
-        },
-        {
-          "at": "2026-12-12T03:03:09+00:00",
-          "date_label": "12 दिसंबर, सुबह 8:33 बजे",
-          "key": "e4abd4139b75",
-          "source_hi": "आज तक",
-          "text": "राजस्थान में पंचायत चुनाव जीत के बाद जयपुर में कांग्रेस का बड़ा शक्ति प्रदर्शन शुरू हुआ"
-        }
-      ],
       "headline": "राजस्थान में पंचायत चुनाव जीत के बाद जयपुर में कांग्रेस का शक्ति प्रदर्शन, सुरक्षा व्यवस्था में कई चूकें",
       "id": "73b6c8eecbce",
       "led_from": "2026-12-13T02:51:22.422444+00:00",
@@ -6860,20 +6874,7 @@
       "led_to": "2026-12-10T19:51:27.934102+00:00",
       "severity": 6,
       "story_id": "c8b4045aed80",
-      "story_started_at": "2026-12-10T16:51:03.180586+00:00",
-      "words": [
-        "इंतजाम",
-        "ऑपरेशन",
-        "क्वालिटी",
-        "टेस्ट",
-        "फेल",
-        "मोतियाबिंद",
-        "मौन",
-        "लेंस",
-        "वेटिंग",
-        "वैकल्पिक",
-        "सरकार"
-      ]
+      "story_started_at": "2026-12-10T16:51:03.180586+00:00"
     },
     {
       "against_state": true,
@@ -6884,73 +6885,7 @@
       "led_to": "2026-12-10T16:51:03.180586+00:00",
       "severity": 8,
       "story_id": "061ad43e9d26",
-      "story_started_at": "2026-12-10T00:40:54.435300+00:00",
-      "words": [
-        "arrested",
-        "case",
-        "degree",
-        "fake",
-        "sog",
-        "teacher",
-        "tonk",
-        "आया",
-        "इतना",
-        "इस्तेमाल",
-        "ईमानदारी",
-        "एक्शन",
-        "एसओजी",
-        "करता",
-        "कुर्सी",
-        "क्या",
-        "क्यों",
-        "खुला",
-        "खुली",
-        "गंभीर",
-        "गजब",
-        "गिरफ्",
-        "गिरफ्तार",
-        "घूस",
-        "चढा",
-        "छिनी",
-        "जिले",
-        "टीचर",
-        "टोंक",
-        "ठीक",
-        "डिग्री",
-        "दिन",
-        "नौकरी",
-        "पढ़ाया",
-        "पहले",
-        "पाठ",
-        "पूर्व",
-        "पोल",
-        "प्रक्रिया",
-        "फर्जी",
-        "फिर",
-        "बड़ा",
-        "बर्खास्त",
-        "बीएड",
-        "भर्ती",
-        "महज",
-        "मामला",
-        "राज",
-        "रिटायरमेंट",
-        "रिश्वतखोरी",
-        "वाले",
-        "विश्वसनीयता",
-        "व्यवस्था",
-        "शिक्षक",
-        "सप्ताह",
-        "सरकारी",
-        "सवाल",
-        "सहारे",
-        "सात",
-        "सामने",
-        "साल",
-        "सेवानिवृत्ति",
-        "हत्थे",
-        "हफ्तेभर"
-      ]
+      "story_started_at": "2026-12-10T00:40:54.435300+00:00"
     },
     {
       "against_state": true,
@@ -7858,15 +7793,6 @@
       "led_from": "2026-11-15T01:51:15.732327+00:00",
       "led_to": "2026-11-15T03:03:36.749668+00:00",
       "severity": 7
-    },
-    {
-      "against_state": true,
-      "beat": "state_excess",
-      "headline": "राजस्थान में रेलवे ट्रैक धमाके में दो पंजाबियों की गिरफ्तारी, सहयोगियों को भी हिरासत में",
-      "id": "1e0ed597bbfe",
-      "led_from": "2026-11-14T23:22:00.949631+00:00",
-      "led_to": "2026-11-15T01:51:15.732327+00:00",
-      "severity": 4
     }
   ]
 }

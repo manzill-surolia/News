@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-13T23:01:33.843228+05:30</lastmod>
+    <lastmod>2026-12-14T01:51:23.269778+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T17:31:33.843228+00:00</news:publication_date>
-      <news:title>उदयपुर में राहुल गायरी हत्याकांड के बाद धारा 163 लागू, इंटरनेट बंद और चार आरोपियों की गिरफ्तारी</news:title>
+      <news:publication_date>2026-12-13T20:21:23.269778+00:00</news:publication_date>
+      <news:title>राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/03f77f4e3dca/</loc>
+    <lastmod>2026-12-14T01:51:23.269778+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T20:21:23.269778+00:00</news:publication_date>
+      <news:title>राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की</news:title>
     </news:news>
   </url>
   <url>
