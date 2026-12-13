@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-13T08:21:22.422444+05:30</lastmod>
+    <lastmod>2026-12-13T10:24:30.475723+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T02:51:22.422444+00:00</news:publication_date>
-      <news:title>राजस्थान में पंचायत चुनाव जीत के बाद जयपुर में कांग्रेस का शक्ति प्रदर्शन, सुरक्षा व्यवस्था में कई चूकें</news:title>
+      <news:publication_date>2026-12-13T04:54:30.475723+00:00</news:publication_date>
+      <news:title>बिजली विभाग के तकनीकी सहायक पर 6 हजार की रिश्वत लेन‑देने का आरोप, एसीबी की जांच शुरू</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/8e425b95652a/</loc>
+    <lastmod>2026-12-13T10:24:30.475723+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-13T04:54:30.475723+00:00</news:publication_date>
+      <news:title>बिजली विभाग के तकनीकी सहायक पर 6 हजार की रिश्वत लेन‑देने का आरोप, एसीबी की जांच शुरू</news:title>
     </news:news>
   </url>
   <url>
@@ -107,18 +119,6 @@
       </news:publication>
       <news:publication_date>2026-12-11T16:40:57.487813+00:00</news:publication_date>
       <news:title>जयपुर‑भीलवाड़ा हाईवे फोरलेन की मांग पर धरना, पुलिस ने एफआईआर दर्ज कर विशेष टीम गठित की</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/dc629cf4cce9/</loc>
-    <lastmod>2026-12-12T20:31:00.147508+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T03:23:36.478092+00:00</news:publication_date>
-      <news:title>कांग्रेस के अविश्वास प्रस्ताव विरोध में जलधारा पर पुलिस ने वाटर कैनन चलाया, कार्रवाई पर सवाल</news:title>
     </news:news>
   </url>
 </urlset>
