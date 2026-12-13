@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-13T05:30:52.519025+05:30</lastmod>
+    <lastmod>2026-12-13T08:21:22.422444+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T00:00:52.519025+00:00</news:publication_date>
-      <news:title>नगर निगम के दो अधिकारी लापरवाही के कारण सस्पेंड, मुख्य सचिव पर जुर्माना लागू</news:title>
+      <news:publication_date>2026-12-13T02:51:22.422444+00:00</news:publication_date>
+      <news:title>राजस्थान में पंचायत चुनाव जीत के बाद जयपुर में कांग्रेस का शक्ति प्रदर्शन, सुरक्षा व्यवस्था में कई चूकें</news:title>
     </news:news>
   </url>
   <url>
@@ -27,14 +27,14 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/9f1eab15f950/</loc>
-    <lastmod>2026-12-13T02:31:00.226563+05:30</lastmod>
+    <lastmod>2026-12-13T08:21:22.422444+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-12T21:01:00.226563+00:00</news:publication_date>
-      <news:title>जोधपुर में जसु खान हत्या केस में पुलिस ने रिछपाल सिंह चारण को हिरासत में लिया</news:title>
+      <news:title>राजस्थान में पंचायत चुनाव जीत के बाद जयपुर में कांग्रेस का शक्ति प्रदर्शन, सुरक्षा व्यवस्था में कई चूकें</news:title>
     </news:news>
   </url>
   <url>
@@ -119,18 +119,6 @@
       </news:publication>
       <news:publication_date>2026-12-11T03:23:36.478092+00:00</news:publication_date>
       <news:title>कांग्रेस के अविश्वास प्रस्ताव विरोध में जलधारा पर पुलिस ने वाटर कैनन चलाया, कार्रवाई पर सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/da76c53c3483/</loc>
-    <lastmod>2026-12-11T07:21:11.005403+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T01:51:11.005403+00:00</news:publication_date>
-      <news:title>राज्य सरकार पर जल-विद्युत सौदे का आरोप, डोटासरा‑जूली ने उठाया सवाल</news:title>
     </news:news>
   </url>
 </urlset>
