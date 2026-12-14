@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-14T17:41:00.465480+05:30</lastmod>
+    <lastmod>2026-12-14T20:41:02.042539+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-14T12:11:00.465480+00:00</news:publication_date>
-      <news:title>राजस्थान में साइबर ठगी मामले में पुलिस ने पाँच आरोपी, एक भाजपा नेता सहित, हिरासत में लिया</news:title>
+      <news:publication_date>2026-12-14T15:11:02.042539+00:00</news:publication_date>
+      <news:title>नगर निगम की 100‑दिन की अवधि में वार्ड कार्य न होने पर पार्षद ने मुंडन करवाया, व्यवस्था का पिंडदान</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/991ab83a52e2/</loc>
+    <lastmod>2026-12-14T20:41:02.042539+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T15:11:02.042539+00:00</news:publication_date>
+      <news:title>नगर निगम की 100‑दिन की अवधि में वार्ड कार्य न होने पर पार्षद ने मुंडन करवाया, व्यवस्था का पिंडदान</news:title>
     </news:news>
   </url>
   <url>
