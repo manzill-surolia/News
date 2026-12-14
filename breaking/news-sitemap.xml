@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-14T01:51:23.269778+05:30</lastmod>
+    <lastmod>2026-12-14T07:50:59.193915+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-13T20:21:23.269778+00:00</news:publication_date>
-      <news:title>राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की</news:title>
+      <news:publication_date>2026-12-14T02:20:59.193915+00:00</news:publication_date>
+      <news:title>कांग्रेस विधायक ने अविश्वास प्रस्ताव पर चर्चा न होने से धरने पर बैठकर सरकार को जवाबदेह ठहराया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/1e2127525f21/</loc>
+    <lastmod>2026-12-14T07:50:59.193915+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T02:20:59.193915+00:00</news:publication_date>
+      <news:title>कांग्रेस विधायक ने अविश्वास प्रस्ताव पर चर्चा न होने से धरने पर बैठकर सरकार को जवाबदेह ठहराया</news:title>
     </news:news>
   </url>
   <url>
@@ -131,18 +143,6 @@
       </news:publication>
       <news:publication_date>2026-12-12T04:20:56.435714+00:00</news:publication_date>
       <news:title>कोटा के सरकारी अस्पताल में गर्भवती महिला की इलाज के दौरान मौत, स्वास्थ्य सेवा की जवाबदेही पर सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/2c91f54d174d/</loc>
-    <lastmod>2026-12-12T03:54:20.140731+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T22:24:20.140731+00:00</news:publication_date>
-      <news:title>जयपुर में कांग्रेस युवा प्रदर्शन, परिसीमन बिल के विरोध में पुलिस कार्रवाई पर सवाल</news:title>
     </news:news>
   </url>
 </urlset>
