@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-14T07:50:59.193915+05:30</lastmod>
+    <lastmod>2026-12-14T13:19:34.030753+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-14T02:20:59.193915+00:00</news:publication_date>
-      <news:title>कांग्रेस विधायक ने अविश्वास प्रस्ताव पर चर्चा न होने से धरने पर बैठकर सरकार को जवाबदेह ठहराया</news:title>
+      <news:publication_date>2026-12-14T07:49:34.030753+00:00</news:publication_date>
+      <news:title>राजस्थान में साइबर ठगी मामले में पुलिस ने पाँच आरोपी, जिसमें एक भाजपा नेता, को हिरासत में लिया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/b75ebf514840/</loc>
+    <lastmod>2026-12-14T13:19:34.030753+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T07:49:34.030753+00:00</news:publication_date>
+      <news:title>राजस्थान में साइबर ठगी मामले में पुलिस ने पाँच आरोपी, जिसमें एक भाजपा नेता, को हिरासत में लिया</news:title>
     </news:news>
   </url>
   <url>
