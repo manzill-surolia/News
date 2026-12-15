@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-15T18:31:12.315760+05:30</lastmod>
+    <lastmod>2026-12-15T21:31:22.819037+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-15T13:01:12.315760+00:00</news:publication_date>
-      <news:title>उदयपुर में शराब के बाद दोस्त द्वारा चाकू से हत्या, पुलिस की जांच में अस्पष्टता</news:title>
+      <news:publication_date>2026-12-15T16:01:22.819037+00:00</news:publication_date>
+      <news:title>भ्रष्टाचार निरोधक ब्यूरो ने ग्राम विकास अधिकारी और दलालों को रिश्वतखोरी के आरोप में गिरफ्तार किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/ac93f510a474/</loc>
+    <lastmod>2026-12-15T21:31:22.819037+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T16:01:22.819037+00:00</news:publication_date>
+      <news:title>भ्रष्टाचार निरोधक ब्यूरो ने ग्राम विकास अधिकारी और दलालों को रिश्वतखोरी के आरोप में गिरफ्तार किया</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +107,6 @@
       </news:publication>
       <news:publication_date>2026-12-13T20:21:23.269778+00:00</news:publication_date>
       <news:title>राजस्थान मुस्लिम गठबंधन ने यूसीसी बिल पर सरकार से विस्तृत परामर्श की मांग की</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/cd4a1689cfbc/</loc>
-    <lastmod>2026-12-13T23:01:33.843228+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T13:50:59.400157+00:00</news:publication_date>
-      <news:title>उदयपुर में राहुल गायरी हत्याकांड के बाद धारा 163 लागू, इंटरनेट बंद और चार आरोपियों की गिरफ्तारी</news:title>
     </news:news>
   </url>
 </urlset>
