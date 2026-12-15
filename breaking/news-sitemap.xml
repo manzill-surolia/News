@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-15T02:40:57.796459+05:30</lastmod>
+    <lastmod>2026-12-15T08:40:58.348403+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-14T21:10:57.796459+00:00</news:publication_date>
-      <news:title>विधानसभा में अविश्वास प्रस्ताव खारिज, कांग्रेस ने विरोध प्रदर्शन किया</news:title>
+      <news:publication_date>2026-12-15T03:10:58.348403+00:00</news:publication_date>
+      <news:title>एसीबी द्वारा महिला सब-इंस्पेक्टर पर दहेज केस में घूस के आरोप में एफआईआर दर्ज</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/a91c14b70791/</loc>
+    <lastmod>2026-12-15T08:40:58.348403+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T03:10:58.348403+00:00</news:publication_date>
+      <news:title>एसीबी द्वारा महिला सब-इंस्पेक्टर पर दहेज केस में घूस के आरोप में एफआईआर दर्ज</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +107,6 @@
       </news:publication>
       <news:publication_date>2026-12-13T04:54:30.475723+00:00</news:publication_date>
       <news:title>बिजली विभाग के तकनीकी सहायक पर 6 हजार की रिश्वत लेन‑देने का आरोप, एसीबी की जांच शुरू</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/9ba3b8db7e61/</loc>
-    <lastmod>2026-12-13T05:30:52.519025+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T00:00:52.519025+00:00</news:publication_date>
-      <news:title>नगर निगम के दो अधिकारी लापरवाही के कारण सस्पेंड, मुख्य सचिव पर जुर्माना लागू</news:title>
     </news:news>
   </url>
 </urlset>
