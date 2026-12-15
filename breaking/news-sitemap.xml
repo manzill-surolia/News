@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-15T12:32:53.480985+05:30</lastmod>
+    <lastmod>2026-12-15T18:31:12.315760+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-15T07:02:53.480985+00:00</news:publication_date>
-      <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर एफआईआर दर्ज की, दहेज केस में घूस की मांग की</news:title>
+      <news:publication_date>2026-12-15T13:01:12.315760+00:00</news:publication_date>
+      <news:title>उदयपुर में शराब के बाद दोस्त द्वारा चाकू से हत्या, पुलिस की जांच में अस्पष्टता</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/82118f513c14/</loc>
+    <lastmod>2026-12-15T18:31:12.315760+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-15T13:01:12.315760+00:00</news:publication_date>
+      <news:title>उदयपुर में शराब के बाद दोस्त द्वारा चाकू से हत्या, पुलिस की जांच में अस्पष्टता</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +107,6 @@
       </news:publication>
       <news:publication_date>2026-12-13T13:50:59.400157+00:00</news:publication_date>
       <news:title>उदयपुर में राहुल गायरी हत्याकांड के बाद धारा 163 लागू, इंटरनेट बंद और चार आरोपियों की गिरफ्तारी</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/d02e7f77e010/</loc>
-    <lastmod>2026-12-13T16:21:01.632197+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-13T07:50:56.810653+00:00</news:publication_date>
-      <news:title>एसीबी ने महिला एसआई पर 40 हजार रुपये की रिश्वत के आरोप में एफआईआर दर्ज की, जांच में दहेज‑छेड़छाड़ केस की राहत भी शामिल</news:title>
     </news:news>
   </url>
 </urlset>
