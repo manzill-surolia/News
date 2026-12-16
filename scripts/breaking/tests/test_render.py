@@ -397,8 +397,11 @@ class ContractTest(unittest.TestCase):
 
 class ArchiveIndexTest(unittest.TestCase):
     def test_index_lists_every_snapshot_on_disk(self):
+        # What the pipeline lists (pipeline.build_archive_index): story pages and
+        # self-canonical dated pages. A noon snapshot whose canonical is its story
+        # page is reached through that story page instead.
         from breaking import syndicate
-        days = syndicate.scan_archive(config.BREAKING_DIR)
+        days = syndicate.scan_entries(config.BREAKING_DIR)
         html = render.render_archive_index([d.as_dict() for d in days])
         self.assertEqual(render.unfilled(html), [])
         for day in days:
@@ -413,7 +416,7 @@ class ArchiveIndexTest(unittest.TestCase):
         """The archive is how Google reaches every dated page: its day links
         must not be nofollow (Ahrefs: 135 pages with one followed link)."""
         from breaking import syndicate
-        days = syndicate.scan_archive(config.BREAKING_DIR)
+        days = syndicate.scan_entries(config.BREAKING_DIR)
         html = render.render_archive_index([d.as_dict() for d in days])
         for day in days[:5]:
             self.assertIn(f'<a href="{day.url}">', html)

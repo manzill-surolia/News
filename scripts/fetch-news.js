@@ -196,6 +196,13 @@ function loadPrev() {
   }
 }
 
+/** True when every section holds the same items (link + title; order ignored) as before. */
+function sameNews(prev, sections) {
+  const key = (items) => (items || []).map(i => `${i.link}\n${i.title}`).sort().join('\n\n');
+  return sections.length === Object.keys(prev).length
+    && sections.every(s => prev[s.id] && key(prev[s.id]) === key(s.items));
+}
+
 async function main() {
   const prev = loadPrev();
   const sections = [];
@@ -220,6 +227,12 @@ async function main() {
   if (totalItems === 0) {
     throw new Error('All sources returned zero items — refusing to overwrite news.json');
   }
+  // Nothing new (same headlines and links in every section): leave news.json
+  // alone, so the workflow has nothing to commit and Pages does not rebuild.
+  if (sameNews(prev, sections)) {
+    console.log(`No new news (${totalItems} items, unchanged) — news.json left as is`);
+    return;
+  }
   const out = { generated_at: new Date().toISOString(), sections };
   fs.writeFileSync('news.json', JSON.stringify(out, null, 2) + '\n');
   console.log(`Wrote news.json (${totalItems} items)`);
@@ -229,4 +242,4 @@ if (require.main === module) {
   main().catch(e => { console.error(e); process.exit(1); });
 }
 
-module.exports = { isListing };
+module.exports = { isListing, sameNews };
