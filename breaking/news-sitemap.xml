@@ -3,14 +3,14 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-16T11:40:56.075315+05:30</lastmod>
+    <lastmod>2026-12-16T21:19:41.580460+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-16T06:10:56.075315+00:00</news:publication_date>
-      <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर दहेज घूस के आरोप में एफआईआर दर्ज, राहत की मांग पर सवाल</news:title>
+      <news:publication_date>2026-12-16T15:49:41.580460+00:00</news:publication_date>
+      <news:title>कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते तीन कर्मचारियों को गिरफ्तार किया</news:title>
     </news:news>
   </url>
   <url>
@@ -39,14 +39,14 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/5c68d79e769a/</loc>
-    <lastmod>2026-12-16T06:37:06.442604+05:30</lastmod>
+    <lastmod>2026-12-16T21:19:41.580460+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2026-12-15T19:01:01.300587+00:00</news:publication_date>
-      <news:title>नागौर नगर परिषद के वरिष्ठ लिपिक को एसीबी ने पाँच हजार रुपये की रिश्वत लेते रंगे हाथों गिरफ्तार किया</news:title>
+      <news:title>कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते तीन कर्मचारियों को गिरफ्तार किया</news:title>
     </news:news>
   </url>
   <url>
@@ -83,30 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T05:01:35.901798+00:00</news:publication_date>
       <news:title>राजस्थान हाईकोर्ट ने एक्स‑एसओजी अधिकारी को 2 करोड़ रुपये की रिश्वत मामले में जमानत दी, अभियोजन की मंजूरी अभी लंबित</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/991ab83a52e2/</loc>
-    <lastmod>2026-12-14T20:41:02.042539+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T15:11:02.042539+00:00</news:publication_date>
-      <news:title>नगर निगम की 100‑दिन की अवधि में वार्ड कार्य न होने पर पार्षद ने मुंडन करवाया, व्यवस्था का पिंडदान</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/b75ebf514840/</loc>
-    <lastmod>2026-12-14T17:41:00.465480+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T07:49:34.030753+00:00</news:publication_date>
-      <news:title>राजस्थान में साइबर ठगी मामले में पुलिस ने पाँच आरोपी, एक भाजपा नेता सहित, हिरासत में लिया</news:title>
     </news:news>
   </url>
 </urlset>
