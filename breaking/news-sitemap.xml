@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-16T06:37:06.442604+05:30</lastmod>
+    <lastmod>2026-12-16T08:41:02.823289+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-16T01:07:06.442604+00:00</news:publication_date>
-      <news:title>नागौर नगर परिषद के वरिष्ठ लिपिक को एसीबी ने पाँच हजार रुपये की रिश्वत लेते रंगे हाथों गिरफ्तार किया</news:title>
+      <news:publication_date>2026-12-16T03:11:02.823289+00:00</news:publication_date>
+      <news:title>नगर निगम ने उदयपुर में खुदाई के बाद सड़कों और जल-सीवर लाइनों की मरम्मत न करने पर कंपनी को नोटिस जारी किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/f583ef326bae/</loc>
+    <lastmod>2026-12-16T08:41:02.823289+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T03:11:02.823289+00:00</news:publication_date>
+      <news:title>नगर निगम ने उदयपुर में खुदाई के बाद सड़कों और जल-सीवर लाइनों की मरम्मत न करने पर कंपनी को नोटिस जारी किया</news:title>
     </news:news>
   </url>
   <url>
@@ -95,18 +107,6 @@
       </news:publication>
       <news:publication_date>2026-12-14T07:49:34.030753+00:00</news:publication_date>
       <news:title>राजस्थान में साइबर ठगी मामले में पुलिस ने पाँच आरोपी, एक भाजपा नेता सहित, हिरासत में लिया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/1e2127525f21/</loc>
-    <lastmod>2026-12-15T02:40:57.796459+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T02:20:59.193915+00:00</news:publication_date>
-      <news:title>विधानसभा में अविश्वास प्रस्ताव खारिज, कांग्रेस ने विरोध प्रदर्शन किया</news:title>
     </news:news>
   </url>
 </urlset>
