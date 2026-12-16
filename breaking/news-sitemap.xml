@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-16T08:41:02.823289+05:30</lastmod>
+    <lastmod>2026-12-16T11:40:56.075315+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-16T03:11:02.823289+00:00</news:publication_date>
-      <news:title>नगर निगम ने उदयपुर में खुदाई के बाद सड़कों और जल-सीवर लाइनों की मरम्मत न करने पर कंपनी को नोटिस जारी किया</news:title>
+      <news:publication_date>2026-12-16T06:10:56.075315+00:00</news:publication_date>
+      <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर दहेज घूस के आरोप में एफआईआर दर्ज, राहत की मांग पर सवाल</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/a91c14b70791/</loc>
+    <lastmod>2026-12-16T11:40:56.075315+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T06:10:56.075315+00:00</news:publication_date>
+      <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर दहेज घूस के आरोप में एफआईआर दर्ज, राहत की मांग पर सवाल</news:title>
     </news:news>
   </url>
   <url>
@@ -71,18 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T05:01:35.901798+00:00</news:publication_date>
       <news:title>राजस्थान हाईकोर्ट ने एक्स‑एसओजी अधिकारी को 2 करोड़ रुपये की रिश्वत मामले में जमानत दी, अभियोजन की मंजूरी अभी लंबित</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/a91c14b70791/</loc>
-    <lastmod>2026-12-15T12:32:53.480985+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T03:10:58.348403+00:00</news:publication_date>
-      <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर एफआईआर दर्ज की, दहेज केस में घूस की मांग की</news:title>
     </news:news>
   </url>
   <url>
