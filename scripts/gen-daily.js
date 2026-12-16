@@ -1178,7 +1178,7 @@ function buildRssFeed(data) {
     <atom:link href="${SELF}" rel="self" type="application/rss+xml"/>
     <description>जयपुर, राजस्थान, भारत और दुनिया की ताज़ा खबरें हिंदी में — हर 20 मिनट पर अपडेट।</description>
     <language>hi</language>
-    <ttl>20</ttl>${built ? `\n    <lastBuildDate>${built}</lastBuildDate>` : ''}
+    <ttl>720</ttl>${built ? `\n    <lastBuildDate>${built}</lastBuildDate>` : ''}
 ${items.join('\n')}
   </channel>
 </rss>

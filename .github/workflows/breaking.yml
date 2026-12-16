@@ -1,6 +1,6 @@
 name: Breaking News Update
 
-# Regenerates news.manzill.com/breaking every hour: pulls the Jaipur feeds, uses
+# Regenerates news.manzill.com/breaking twice a day (11:30 and 18:30 IST): pulls the Jaipur feeds, uses
 # Groq to pick the story that most badly indicts government/police/administration
 # and to write it up in Hindi, validates every generated claim against its
 # sources, and commits the page plus rss.xml and news-sitemap.xml.
@@ -15,16 +15,14 @@ name: Breaking News Update
 
 on:
   schedule:
-    # :11 UTC = :41 IST, hourly. Deliberately off the :00 boundary — GitHub drops
-    # scheduled runs under contention, and the top of the hour is the most
-    # contended minute there is.
-    - cron: "11 * * * *"
-    # And :41 UTC. In practice GitHub fired the hourly slot only every five to
-    # seven hours (28-30 Sep), so each failed run cost the page most of a
-    # working day. A second slot doubles the chances a run happens at all; the
-    # `breaking` concurrency group queues any overlap, and a quiet hour costs a
-    # feed sweep and zero Groq calls (store.is_quiet).
-    - cron: "41 * * * *"
+    # Twice a day (owner, 16 Dec 2026; was hourly + every 3 h by the timer, which
+    # with its Pages builds used up the account's free Actions minutes):
+    # 06:00 UTC = 11:30 IST, so the 12:00 snapshot (breaking-archive.yml) holds a
+    # fresh story, and 13:00 UTC = 18:30 IST. scripts/timer starts both on time;
+    # these crons are the fallback, and the `keys` job makes a late scheduled run
+    # step aside when the slot already ran.
+    - cron: "0 6 * * *"
+    - cron: "0 13 * * *"
   # A merge that changes the generator runs it once straight away, so a fix
   # (or the move to this repo) goes live without waiting for a cron slot that
   # GitHub may drop. The bot's own commits use GITHUB_TOKEN and never trigger it.
@@ -69,6 +67,8 @@ jobs:
   keys:
     # Gate: no key, no run. Secrets cannot be read in a job-level `if`, so this
     # job turns "is NEWSBREAKING1 set?" into an output the update job can test.
+    # Also: a scheduled run steps aside when this workflow already started (not
+    # by a push) in the last 90 minutes — the timer's run of the same slot.
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -77,7 +77,19 @@ jobs:
       - id: check
         env:
           KEY1: ${{ secrets.NEWSBREAKING1 }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
         run: |
+          if [ "$EVENT" = "schedule" ]; then
+            since=$(date -u -d '-90 minutes' +%Y-%m-%dT%H:%M:%SZ)
+            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/breaking.yml/runs?created=%3E%3D$since&per_page=10" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"push\")] | length") || ran=0
+            if [ "$ran" -gt 0 ]; then
+              echo "::notice::This slot already ran — the scheduled run steps aside."
+              echo "ok=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           if [ -n "$KEY1" ]; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
@@ -238,7 +250,7 @@ jobs:
           cat /tmp/health.txt
           if [ -z "$NUM" ]; then
             {
-              echo "The hourly run keeps the same story up while its attempts to replace it fail. Run: $RUN_URL"
+              echo "The twice-daily run keeps the same story up while its attempts to replace it fail. Run: $RUN_URL"
               echo
               echo '```'
               cat /tmp/health.txt
@@ -250,8 +262,8 @@ jobs:
           fi
 
       - name: Start today's editorial if it is missing
-        # GitHub drops most of editor.yml's scheduled runs; this job runs far
-        # more often. Warn-only (the script always exits 0).
+        # GitHub drops most of editor.yml's scheduled runs; this is a retry at
+        # 11:30 and 18:30 IST. Warn-only (the script always exits 0).
         if: ${{ always() && github.ref == 'refs/heads/main' && github.event.inputs.dry_run != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -271,9 +283,8 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           TITLE="/breaking is frozen — the update workflow is failing"
-          BODY="The hourly run failed, so /breaking is still serving the previous story. Run: $RUN_URL"
-          # One issue, re-commented. At 24 runs a day, one issue per failed run
-          # would be unusable noise.
+          BODY="The /breaking run failed, so /breaking is still serving the previous story. Run: $RUN_URL"
+          # One issue, re-commented, rather than one issue per failed run.
           NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then
             gh issue comment "$NUM" --body "$BODY"

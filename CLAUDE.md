@@ -32,7 +32,7 @@ to static HTML by a **Python + Gemini** pipeline (`scripts/editor/`). Moved here
 index.html                 Live homepage SPA (fetches news.json, auto-refresh) + generated title/description + footer
 site-links.css             Shared styles for the site-wide footer, the header section nav + /sitemap/ page (single source)
 sec-nav.js                 Fills every header's "पुराने …" dropdown from its section's editions.json
-news.json                  Current feed data (regenerated every ~20 min by CI)
+news.json                  Current feed data (fetched twice a day: 12:00 + 19:00 IST)
 scripts/
   fetch-news.js            RSS → news.json (Node, uses fast-xml-parser)
   gen-daily.js             Builds dated snapshot + listing pages + both sitemaps + both RSS feeds
@@ -71,12 +71,12 @@ CNAME                      news.manzill.com
 20d26c6a62ff694f3f8c1104756928f2.txt   IndexNow key file (public by protocol; = indexnow.js KEY)
 site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets.py)
 .github/workflows/
-  fetch-news.yml           Cron */20 min: refresh feed (+ self-heal today's snapshot)
+  fetch-news.yml           Cron 13:30 UTC (= 19:00 IST): evening feed refresh (+ self-heal today's snapshot)
   daily-snapshot.yml       Cron 06:30 UTC (= noon IST): authoritative daily snapshot
-  breaking.yml             Cron :11 + :41 UTC: regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
+  breaking.yml             Cron 06:00 + 13:00 UTC (11:30 + 18:30 IST): regenerate /breaking (Groq; secrets NEWSBREAKING1-3)
   breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
-  editor.yml               Cron 01:30 UTC (= 07:00 IST) + 3 backup slots to 13:41 IST: daily editorial (/editor)
+  editor.yml               Cron 01:30 UTC (= 07:00 IST): daily editorial (/editor)
   seo-checks.yml           Every PR: scripts/check_seo.py over the whole site (+ indexnow.js parses, editor tests)
 backup/                    Legacy static HTML — NOT used by the live site, ignore
 ```
@@ -99,17 +99,38 @@ Six sections, each up to 20 items, in this fixed order:
 **Who starts the jobs:** the **on-time timer** (see below) by `workflow_dispatch`, because GitHub
 runs only a fraction of this repo's crons. The crons stay as the fallback.
 
-- **`fetch-news.yml`** — cron `*/20 * * * *` (also on push to `main` that touches the
-  script). Runs `fetch-news.js` → rewrites `news.json`, then runs `gen-daily.js` with
-  `SNAPSHOT_ONLY_IF_MISSING=1` (a self-healing net that creates today's dated page if the
-  noon cron missed it, otherwise a no-op). Commits `chore: refresh news feed`.
+**Cadence: news and /breaking twice a day (owner, 16 Dec 2026).** Until then news was fetched
+hourly and /breaking every 3 h (plus hourly crons). By 16 Dec this repo had used ~2,100 of the
+account's 3,000 free Actions minutes (GitHub Pro via the student plan; **~1,200 of them on "pages
+build and deployment"**: 3 billed jobs per build, one build per push), and every job stopped. The
+owner made the repo **public** (free Actions minutes) and cut the cadence. **Every push costs a
+Pages build, so commit only when something changed**; don't bring back hourly jobs.
+
+| UTC / IST | Job |
+|---|---|
+| 01:30 / 07:00 | `editor.yml` |
+| 06:00 / 11:30 | `breaking.yml` (the noon /breaking snapshot then holds a fresh story) |
+| 06:30 / 12:00 | `daily-snapshot.yml` (**fetches news first**) + `breaking-archive.yml` |
+| 13:00 / 18:30 | `breaking.yml` |
+| 13:30 / 19:00 | `fetch-news.yml` |
+
+- **`fetch-news.yml`** — cron `30 13 * * *` (also on push to `main` that touches the
+  script). Runs `fetch-news.js` → rewrites `news.json` **only when a headline is new**
+  (`sameNews`: every section's link + title set unchanged → the file is left alone), then runs
+  `gen-daily.js` with `SNAPSHOT_ONLY_IF_MISSING=1` (a self-healing net that creates today's dated
+  page if the noon run missed it, otherwise a no-op). **Commits `chore: refresh news feed` only
+  when `news.json` or a dated page changed** — `feed.xml` / homepage-pick changes alone are not
+  pushed (they ride along with the next commit). A scheduled run steps aside when the timer
+  already started this workflow in the last 90 min (`gate` step); `breaking.yml`'s `keys` job does
+  the same.
 - **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
-  authoritative `gen-daily.js` run: writes today's snapshot and rebuilds all listing
+  authoritative `gen-daily.js` run, **after its own `fetch-news.js`** (the noon fetch; a failed
+  fetch is non-fatal and snapshots the last `news.json`): writes today's snapshot and rebuilds all listing
   pages + `sitemap/` + both sitemaps + `editions.xml` + the footer on every page.
   Commits `chore: daily news snapshot`.
 - **RSS feeds** — `feed.xml` (combined live headlines, all `news.json` items) is written on
   **every** `gen-daily.js` run, *before* the `SNAPSHOT_ONLY_IF_MISSING` early-return, so it
-  refreshes with the every-20-min feed job. `editions.xml` (one item per daily snapshot,
+  refreshes with the evening feed job. `editions.xml` (one item per daily snapshot,
   newest 50) is rebuilt with the sitemaps in the full run. Both are committed by the same
   `git add -A` step — no workflow changes needed. Advertised via `<link rel="alternate">`.
 - **Homepage `<title>` + meta description** are re-patched on **every** `gen-daily.js` run
@@ -333,23 +354,17 @@ full run by `patchDailyPage` (news content is never touched):
 
 ## On-time timer — Cloudflare Worker `news-timer` (`scripts/timer/`)
 
-Added 7 Dec 2026. **Why:** GitHub drops most scheduled runs in this (private) repo. On 7 Dec it ran
+Added 7 Dec 2026. **Why:** GitHub drops most scheduled runs in this repo. On 7 Dec it ran
 5 of ~26 /breaking slots and 2 of 39 news slots; the 07:00 editorial came at 16:12 IST, and the noon
 snapshot hadn't run by evening. A Cloudflare Worker cron fires on time, so it starts the workflows
 itself (`workflow_dispatch`) through the GitHub REST API.
 
-- **What it starts** (`plan.mjs`, every 10 min, cron `*/10 * * * *`):
-  - **Gap-based:** `fetch-news.yml` when its newest run (any trigger) is ≥ 60 min old,
-    `breaking.yml` ≥ 180 min. GitHub's own scheduled runs count, so the two never double up.
-    Nothing starts while a run of that workflow is queued or running.
-  - **Daily, once:** `editor.yml` at 01:30 UTC (07:00 IST); `daily-snapshot.yml` and
-    `breaking-archive.yml` at 06:30 UTC (12:00 IST). Only if no non-push run has started since
-    then, and only within 6 h (`DAILY_WINDOW`). Editorial retries stay with `kick_if_missing.sh`.
-- **Budget (owner, 7 Dec 2026: keep the repo private).** Each run uses GitHub Pro's 3,000 free
-  Actions minutes a month. The estimate is this month's `breaking.yml` runs × 5 + `fetch-news.yml`
-  runs × 1 + 8 a day (`PER_DAY`). While it is above its pro-rata share of `BUDGET` = 2,600 (with
-  a day's headroom), the intervals double (6 h / 2 h). Pages builds are free per GitHub's billing
-  doc. Faster cadence = make the repo public (free minutes), then lower `EVERY[].minutes`.
+- **What it starts** (`plan.mjs`, ticks every 10 min, cron `*/10 * * * *`): **fixed slots**
+  (`DAILY`, one entry per slot — see the cadence table in "How it updates"). A slot starts its
+  workflow once, if no non-push run has started since the slot's time (GitHub's own scheduled
+  runs count, so the two never double up), and only within 6 h (`DAILY_WINDOW`). Editorial
+  retries stay with `kick_if_missing.sh`. (Until 16 Dec 2026 it was gap-based — news hourly,
+  /breaking every 3 h — with a minutes budget; both were removed with the twice-a-day cadence.)
 - **GitHub's crons stay as the fallback.** A late scheduled run must not redo the noon snapshot
   with evening news. So `daily-snapshot.yml` and `breaking-archive.yml` start with a `gate` job: a
   **scheduled** run steps aside once a run has succeeded since the last 06:20 UTC.
@@ -358,7 +373,7 @@ itself (`workflow_dispatch`) through the GitHub REST API.
   write**. The owner keeps it in the Worker's settings (Cloudflare dashboard → Workers & Pages →
   news-timer → Settings → Variables and Secrets). Claude never sees it. **When it is missing or
   expired**, the last step of `daily-snapshot.yml` opens the issue **"On-time timer is not
-  running"** with the steps (no timer-started `fetch-news.yml` run in 3 h). The issue closes itself
+  running"** with the steps (no timer-started `breaking.yml` run in the 3 h before noon). The issue closes itself
   once the timer is back.
 - **Change it:** edit `plan.mjs` (tests: `node --test scripts/timer/plan.test.mjs`, also in
   `seo-checks.yml`). Then deploy with `bash scripts/timer/deploy.sh` (Cloudflare API; keeps the
@@ -384,9 +399,9 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   or element (not `rss.xml`/`og.png`), so frozen pages heal on `--refresh-pages`. The archive's
   day cards are followed links (`rel=""`, they were `nofollow`). Old `www.manzill.com/breaking…`
   stubs (Manzill repo) should point at the slash URLs.
-- **Hourly** — `scripts/build_breaking.py` ← `breaking.yml` (crons `11 * * * *` and
-  `41 * * * *`: GitHub drops many scheduled runs, so two slots; also on a push to `main` that
-  changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
+- **Twice a day** (11:30 + 18:30 IST; hourly until 16 Dec 2026, see "How it updates") —
+  `scripts/build_breaking.py` ← `breaking.yml` (crons `0 6 * * *` and `0 13 * * *`, started on
+  time by the timer; also on a push to `main` that changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
   story that most badly indicts government/police/administration and write it in Hindi,
   **validates every generated claim against its cited sources**, and commits
   `breaking/index.html` + `rss.xml` + `news-sitemap.xml` + `og.png` + `state.json`
@@ -538,13 +553,8 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
   (both imported from `scripts/breaking/render.py`).
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call).
-  - **Backup slots:** GitHub drops most scheduled runs in this repo (Dec 2026: fetch-news got 1–3
-    of 72 a day, /breaking 3–6 of 48; the old Editorial repo missed 2 Dec, and 6 Dec's 07:00 run
-    never started). So `editor.yml` has 3 more crons: 08:43, 10:53 and 13:41 IST. A scheduled run
-    whose day's `.md` already exists stops at the "Already published today?" step and commits
-    nothing, but still bills ~1 Actions minute (private repo), so the list is kept short.
-    Cutting the news or /breaking crons would not help: GitHub drops each slot on its own, with
-    no per-repo pool to free up.
+  - **No backup crons** (16 Dec 2026; there were three, 08:43, 10:53 and 13:41 IST): the timer
+    starts the 07:00 run on time, and the safety net below retries at 11:30, 18:30 and 19:00 IST.
   - **Safety net (7 Dec 2026, after 2, 6 and 7 Dec had no editorial):** `breaking.yml` and
     `fetch-news.yml` end with `scripts/editor/kick_if_missing.sh`, which starts `editor.yml` by
     `workflow_dispatch` (allowed with `GITHUB_TOKEN`; both workflows have `actions: write`) when,

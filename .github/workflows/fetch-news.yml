@@ -2,7 +2,11 @@ name: Fetch news
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    # 13:30 UTC = 19:00 IST: the evening fetch. The noon fetch is part of
+    # daily-snapshot.yml. Twice a day, not every 20 min (owner, 16 Dec 2026):
+    # the hourly fetches and their Pages builds used up the account's free
+    # Actions minutes. scripts/timer starts this on time; this cron is the fallback.
+    - cron: '30 13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,7 +16,7 @@ on:
 
 permissions:
   contents: write
-  actions: write   # scripts/editor/kick_if_missing.sh starts editor.yml
+  actions: write   # kick_if_missing.sh starts editor.yml; the gate lists this workflow's runs
 
 concurrency:
   group: fetch-news
@@ -22,21 +26,51 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # A scheduled run steps aside when the on-time timer (scripts/timer) has
+      # already started this workflow in the last 90 minutes — no double runs.
+      - name: Already ran this slot?
+        id: gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d '-90 minutes' +%Y-%m-%dT%H:%M:%SZ)
+          ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-news.yml/runs?created=%3E%3D$since&per_page=10" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"push\")] | length") || ran=0
+          if [ "$ran" -gt 0 ]; then
+            echo "::notice::This slot already ran — the scheduled run steps aside."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.go == 'true'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.go == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install --no-save fast-xml-parser@4
-      - run: node scripts/fetch-news.js
-      # Self-healing daily snapshot: the schedule cron in daily-snapshot.yml is
-      # unreliable (GitHub drops/delays scheduled events), so this reliable
-      # every-20-min job creates today's dated page if it's still missing. It is
-      # a no-op once the page exists, leaving the noon cron as the authority.
-      - run: node scripts/gen-daily.js
+      - if: steps.gate.outputs.go == 'true'
+        run: npm install --no-save fast-xml-parser@4
+      # Leaves news.json untouched when no headline is new (scripts/fetch-news.js).
+      - if: steps.gate.outputs.go == 'true'
+        run: node scripts/fetch-news.js
+      # Self-healing daily snapshot: creates today's dated page if the noon
+      # daily-snapshot.yml run never happened. A no-op once the page exists.
+      - if: steps.gate.outputs.go == 'true'
+        run: node scripts/gen-daily.js
         env:
           SNAPSHOT_ONLY_IF_MISSING: '1'
-      - name: Commit updates
+      - name: Commit updates (only when there is new news)
+        # Every push costs a Pages build, so commit only when news.json changed
+        # (= new headlines) or today's snapshot page was just created. feed.xml
+        # and the homepage picks alone ride along with the next real commit.
+        if: steps.gate.outputs.go == 'true'
         run: |
+          if [[ -z "$(git status --porcelain -- news.json '20[0-9][0-9]/')" ]]; then
+            echo "No new news — nothing committed."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -54,7 +88,7 @@ jobs:
           fi
       - name: Start today's editorial if it is missing
         # GitHub drops most of editor.yml's scheduled runs. Warn-only.
-        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        if: ${{ always() && github.ref == 'refs/heads/main' && steps.gate.outputs.go == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash scripts/editor/kick_if_missing.sh

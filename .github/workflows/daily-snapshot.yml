@@ -56,6 +56,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # The noon fetch (one of the two a day; the other is fetch-news.yml at
+      # 19:00 IST), so the snapshot holds the noon news, not the evening's.
+      - run: npm install --no-save fast-xml-parser@4
+      - run: node scripts/fetch-news.js
+        continue-on-error: true   # a failed fetch still snapshots the last news.json
       - run: node scripts/gen-daily.js
       - name: Commit daily snapshot
         id: commit
@@ -119,9 +124,10 @@ jobs:
           fi
 
       - name: Is the on-time timer running?
-        # scripts/timer (Cloudflare Worker "news-timer") starts fetch-news.yml
-        # every hour by workflow_dispatch; nothing else dispatches it. No such run
-        # in 3 hours means the timer is off: its GH_TOKEN is missing or expired.
+        # scripts/timer (Cloudflare Worker "news-timer") starts breaking.yml at
+        # 06:00 UTC by workflow_dispatch, half an hour before this noon run. No
+        # such run in 3 hours means the timer is off: its GH_TOKEN is missing or
+        # expired (or someone started this run by hand at another time).
         # One issue, closed again once the timer is back. Never fails the job.
         if: always()
         continue-on-error: true
@@ -132,14 +138,14 @@ jobs:
           TITLE="On-time timer is not running"
           NUM=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
           since=$(date -u -d '-3 hours' +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fetch-news.yml/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=1" --jq '.total_count')
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/breaking.yml/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=1" --jq '.total_count')
           if [ "$n" -gt 0 ]; then
-            echo "The timer is running ($n timer run(s) of fetch-news.yml in 3 hours)."
+            echo "The timer is running ($n timer run(s) of breaking.yml in 3 hours)."
             if [ -n "$NUM" ]; then gh issue close "$NUM" --comment "The timer is running again. Run: $RUN_URL"; fi
             exit 0
           fi
           cat > /tmp/timer-issue.md <<'MD'
-          GitHub skips most scheduled runs in this repository, so a small timer on Cloudflare (Worker **news-timer**, code in `scripts/timer/`) starts the jobs on time: news hourly, /breaking every 3 hours, the editorial at 07:00 and the snapshots at 12:00 IST. It has not started anything in 3 hours, so it needs its GitHub token (missing, or expired).
+          GitHub skips most scheduled runs in this repository, so a small timer on Cloudflare (Worker **news-timer**, code in `scripts/timer/`) starts the jobs on time: the editorial at 07:00, /breaking at 11:30 and 18:30, the news fetch + snapshots at 12:00 and the news fetch at 19:00 IST. It did not start this morning's /breaking run, so it needs its GitHub token (missing, or expired).
 
           **1. Make a token (about 5 minutes)**
           - Go to github.com → your profile photo → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**
