@@ -1,21 +1,21 @@
 {
-  "checked_at": "2026-12-16T01:01:10.865517+00:00",
-  "feed_hash": "8b983acca389abca",
+  "checked_at": "2026-12-16T01:07:06.442604+00:00",
+  "feed_hash": "824d4af96577bfde",
   "feed_health": {
     "abp-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "amarujala-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "bhaskar-raj": {
@@ -29,65 +29,65 @@
     "en-assembly": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 939,
+      "ok": 940,
       "streak": 0
     },
     "en-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-corruption": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-court": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-police": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "en-protest": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "etv-raj": {
@@ -109,121 +109,121 @@
     "gnews-geo": {
       "disabled_until": null,
       "fail": 2,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1188,
+      "ok": 1189,
       "streak": 0
     },
     "hi-assembly": {
       "disabled_until": null,
       "fail": 8,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 939,
+      "ok": 940,
       "streak": 0
     },
     "hi-broad": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-civicbody": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-corruption": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-court": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1189,
+      "ok": 1190,
       "streak": 0
     },
     "hi-health": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-negligence": {
       "disabled_until": null,
       "fail": 12,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1189,
+      "ok": 1190,
       "streak": 0
     },
     "hi-opposition": {
       "disabled_until": null,
       "fail": 9,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 938,
+      "ok": 939,
       "streak": 0
     },
     "hi-oversight": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-police": {
       "disabled_until": null,
       "fail": 5,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1189,
+      "ok": 1190,
       "streak": 0
     },
     "hi-protest": {
       "disabled_until": null,
       "fail": 11,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "hi-rajasthan": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1189,
+      "ok": 1190,
       "streak": 0
     },
     "hi-services": {
       "disabled_until": null,
       "fail": 1,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1189,
+      "ok": 1190,
       "streak": 0
     },
     "hi-tender": {
       "disabled_until": null,
       "fail": 3,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "ie-jaipur": {
@@ -237,9 +237,9 @@
     "livelaw-rajhc": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "news18-raj": {
@@ -253,25 +253,25 @@
     "patrika-jaipur": {
       "disabled_until": null,
       "fail": 23,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 881,
+      "ok": 882,
       "streak": 0
     },
     "patrika-raj": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 885,
+      "ok": 886,
       "streak": 0
     },
     "toi-jaipur": {
       "disabled_until": null,
       "fail": 0,
-      "last_ok": "2026-12-16T01:01:10.865865+00:00",
+      "last_ok": "2026-12-16T01:07:06.442858+00:00",
       "note": "",
-      "ok": 1190,
+      "ok": 1191,
       "streak": 0
     },
     "zee-raj": {
@@ -283,16 +283,16 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-16T01:01:10.865517+00:00",
+  "generated_at": "2026-12-16T01:07:06.442604+00:00",
   "last_snapshot_date": "2026-12-15",
   "lead": {
     "accountability_questions": [
-      "नगर परिषद के नियंत्रण एवं निरीक्षण विभाग ने इस प्रकार की रिश्वतखोरी को रोकने के लिए कौन से प्रोटोकॉल लागू किए हैं?",
-      "डीडवाना‑कुचामन एसीबी की इस कार्रवाई के बाद क्या नगर परिषद में भ्रष्टाचार विरोधी विशेष कार्यदल का गठन होगा?",
-      "रिपोर्ट के अनुसार, एसीबी ने अभी तक औपचारिक आरोपपत्र क्यों नहीं जारी किया, और यह प्रक्रिया कब पूरी होगी?"
+      "नगर परिषद के कौन से विभाग ने इस भ्रष्टाचार को रोकने के लिए उचित नियंत्रण तंत्र स्थापित किया है?",
+      "डीडवाना‑कुचामन एसीबी टीम की जाँच प्रक्रिया में किस विभाग को निगरानी और रिपोर्टिंग की जिम्मेदारी दी गई है?",
+      "हिरासत में लिए गए लिपिक के खिलाफ औपचारिक आरोपपत्र जारी करने में देरी का कारण क्या है और कौन जिम्मेदार है?"
     ],
     "against_state": true,
-    "analysis": "डीडवाना‑कुचामन एंटी‑कॉरप्शन ब्यूरो (एसीबी) ने नागौर नगर परिषद के वरिष्ठ लिपिक भंवरलाल कड़लवा को पाँच हजार रुपये की रिश्वत लेते रंगे हाथों पकड़ा। आरोपी ने संविदा पर नौकरी दिलाने के नाम पर 30,000 रुपये की मांग की, जिसके बाद 15,000 रुपये में सौदा तय हुआ, रिपोर्ट के अनुसार न्यूज डेस्क, अमर उजाला, नागौर ने बताया। एसीबी ने गिरफ्तार के बाद अभी तक औपचारिक आरोपपत्र जारी नहीं किया, जबकि स्थानीय मीडिया ने कई बार घटना की पुष्टि की है। अब सवाल यह है कि इस मामले में नगर परिषद की आंतरिक नियंत्रण व्यवस्था कितनी प्रभावी थी और एसीबी की आगे की जाँच किस दिशा में जाएगी।",
+    "analysis": "नागौर नगर परिषद के वरिष्ठ लिपिक भंवरलाल कड़लवा को डीडवाना‑कुचामन एसीबी ने पाँच हजार रुपये की रिश्वत लेते रंगे हाथों पकड़ा। एसीबी ने गिरफ्तार के बाद अभी तक कोई औपचारिक आरोपपत्र जारी नहीं किया, जिससे आगे की जाँच की दिशा अनिश्चित बनी है। रिपोर्ट के मुताबिक, लिपिक ने संविदा पर नौकरी दिलाने के नाम पर दबिश देकर रिश्वत ली, जबकि नगर परिषद के यूडीसी कर्मचारी को भी समान आरोप में पकड़ा गया। अब इस मामले में नगर परिषद, एसीबी और संबंधित विभाग की जवाबदेही स्पष्ट करनी होगी।",
     "beat": "corruption",
     "developments": [
       {
@@ -300,7 +300,14 @@
         "date_label": "15 दिसंबर, रात 10:46 बजे",
         "key": "aeab8e4b08c8",
         "source_hi": "राजस्थान पत्रिका",
-        "text": "एसीबी ने गिरफ्तार के बाद अभी तक कोई औपचारिक आरोपपत्र जारी नहीं किया, जिससे आगे की जाँच की दिशा अनिश्चित बनी है"
+        "text": "एसीबी ने गिरफ्तार के बाद अभी तक कोई औपचारिक आरोपपत्र जारी नहीं किया"
+      },
+      {
+        "at": "2026-12-15T17:16:38+00:00",
+        "date_label": "15 दिसंबर, रात 10:46 बजे",
+        "key": "553e35be62dc",
+        "source_hi": "राजस्थान पत्रिका",
+        "text": "लिपिक ने नगर परिषद के एक विभाग में अनुबंध कार्य के लिए रिश्वत ली"
       },
       {
         "at": "2026-12-15T12:22:07+00:00",
@@ -339,47 +346,47 @@
         "evidence_ids": [
           0
         ],
-        "text": "एसीबी की डीडवाना‑कुचामन इकाई ने वरिष्ठ लिपिक भंवरलाल कड़लवा को पाँच हजार रुपये की रिश्वत लेते रंगे हाथों गिरफ्तार किया"
+        "text": "भंवरलाल कड़लवा, वरिष्ठ लिपिक, पाँच हजार रुपये की रिश्वत लेते गिरफ्तार"
       },
       {
         "evidence_ids": [
           3
         ],
-        "text": "लिपिक ने संविदा पर नौकरी दिलाने के नाम पर 30,000 रुपये की मांग की, बाद में 15,000 रुपये में सौदा तय हुआ"
+        "text": "डीडवाना‑कुचामन एसीबी की टीम ने दबिश देकर रिश्वत लेते पकड़ा"
       },
       {
         "evidence_ids": [
-          1
+          0
         ],
-        "text": "हिंदी समाचार स्रोत हिन्दुस्थान समाचार ने भी लिपिक को पाँच हजार रुपये की रिश्वत लेते गिरफ्तार बताया"
+        "text": "रिश्वत के बदले संविदा पर नौकरी दिलाने का वादा किया गया"
       },
       {
         "evidence_ids": [
-          2
+          3
         ],
-        "text": "हेड टॉपिक्स ने घटना को अंग्रेज़ी शीर्षक के साथ रिपोर्ट किया, जिसमें राशि पाँच हजार रुपये बताई गई"
+        "text": "नगर परिषद के यूडीसी कर्मचारी को भी समान आरोप में पकड़ा गया"
       }
     ],
     "newest_evidence_at": "2026-12-15T17:16:38+00:00",
     "severity": 8,
     "sources": [
       {
+        "outlet": "राजस्थान पत्रिका",
+        "summary": "",
+        "title": "डीडवाना‑कुचामन एसीबी ने वरिष्ठ लिपिक भंवरलाल कड़लवा को पाँच हजार रुपये रिश्वत लेते रंगे हाथों गिरफ्तार किया…",
+        "url": "https://www.patrika.com/nagaur-news/nagaur-municipal-council-senior-clerk-taking-bribe-of-rs-5000-acb-arrested-21219427",
+        "when": "15 दिसंबर, रात 10:46 बजे"
+      },
+      {
         "outlet": "हिन्दुस्थान समाचार",
-        "summary": "हिन्दुस्थान समाचार ने लिपिक को पाँच हजार रुपये की रिश्वत लेते गिरफ्तार करने की खबर प्रकाशित की।",
+        "summary": "हिन्दुस्थान समाचार ने वही घटना रिपोर्ट की, जिसमें वरिष्ठ लिपिक को पाँच हजार रुपये की रिश्वत लेते गिरफ्तार बताया गया।",
         "title": "नागौर नगर परिषद का वरिष्ठ लिपिक पांच हजार रुपये की रिश्वत लेते गिरफ्तार",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNGwtc3dKTXc4TG1CdklVNkN5OWZEX3VCNi1WRjV4bVQ3MzJMLWo2ZGJrZXlUUG1VQ3c1WEdVcUdNdU0zSnpsU0xYZmdENzFjbl9SbEdwZEJFZDNmV29nMXR3SWItRUZBZG5NM1B3dmVEUm44ZnJDdHRlcEExVzFPckROc25sMHMzM2d2X01ncHY?oc=5",
         "when": "15 दिसंबर, शाम 5:50 बजे"
       },
       {
-        "outlet": "",
-        "summary": "",
-        "title": "हेड टॉपिक्स ने अंग्रेज़ी शीर्षक के साथ घटना की रिपोर्ट की, जिसमें रिश्वत की राशि पाँच हजार रुपये बताई गई।",
-        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xanF3M3VHNUxUSVFDOGpVWGd5SkxWTWltWU1OZTVuVnllWUJ5YXdhc2VOSDZha2JkdXpmWWZqR2tFdG5sS3I2QzAzOWZsN3l5b2FrQ0x2WjZFbXNqNjktLU1ISXkwWkNVTThaVQ?oc=5",
-        "when": "15 दिसंबर, शाम 5:09 बजे"
-      },
-      {
         "outlet": "न्यूज डेस्क, अमर उजाला, नागौर",
-        "summary": "डीडवाना‑कुचामन एसीबी ने यूडीसी कर्मचारी को दबिश देकर रिश्वत लेते पकड़ा; आरोपी ने 30,000 रुपये की मांग की, बाद में 15,000 रुपये में सौदा तय हुआ।",
+        "summary": "एसीबी टीम ने यूडीसी कर्मचारी को दबिश देकर पाँच हजार रुपये की रिश्वत लेते पकड़ा; आरोपी 30 हजार रुपये की मांग कर रहा था, बाद में 15 हजार में सौदा तय हुआ।",
         "title": "नागौरः संविदा पर नौकरी दिलाने के एवज में रिश्वतखोरी, एसीबी टीम ने नगर परिषद के यूडीसी को पांच हजार लेते पकड़ा",
         "url": "https://www.amarujala.com/video/rajasthan/nagaur/nagaur-acb-arrests-municipal-udc-red-handed-accepting-rs5000-bribe-for-job-promise-nagaur-news-c-1-1-noi1346-5035917-2026-12-15",
         "when": "15 दिसंबर, सुबह 7:03 बजे"
@@ -440,7 +447,7 @@
     ]
   },
   "models": {
-    "fetched_at": "2026-12-16T01:01:10.865517+00:00",
+    "fetched_at": "2026-12-16T01:07:06.442604+00:00",
     "ids": [
       "allam-2-7b",
       "canopylabs/orpheus-arabic-saudi",
@@ -457,50 +464,69 @@
   },
   "other_stories": [
     {
-      "outlet": "",
-      "summary": "",
-      "title": "राजस्थान विधानसभा में यूनिफॉर्म सिविल कोड बिल पारित, कांग्रेस ने विरोध किया।",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOaWFKMjNvOUNnVlRWTVlTRk56WEFiT1FwRkZrbC1YaHpTRDRsbDhQOUtpcUtUMWxYSVFlai1JcFV2WDJYTlVQcENQQTMwbWhMblBwaU9YUUhZUEVrczd3VDZfLVpsVVFTU1VoWmhQMzluaDI1OVlUQVVaQlZTNktGcmNKZzZnT3JRdGpvLVk3dHZwcWFIb25kSTdvcHg2VmtwdmNid25SekVLQnRUOVZZN0Z1eUE1OXZTV3NlNA?oc=5",
-      "when": ""
-    },
-    {
       "outlet": "राजस्थान पत्रिका",
-      "summary": "",
-      "title": "राजस्थान पुलिस ने गुजरात से कंपनी डायरेक्टर को ऑनलाइन गोल्ड ट्रेडिंग स्कैम में 12 करोड़ रुपए के धोखाधड़ी के…",
+      "summary": "ऑनलाइन गोल्ड ट्रेडिंग में 12 करोड़ से अधिक की साइबर ठगी के मामले में राज्य साइबर क्राइम पुलिस ने गुजरात के वडोदरा निवासी कंपनी डायरेक्टर को गिरफ्तार किया।",
+      "title": "गोल्ड ट्रेडिंग में 12 करोड़ का धोखा, गुजरात से कंपनी डायरेक्टर गिरफ्तार",
       "url": "https://www.patrika.com/jaipur-news/jaipur-online-gold-trading-profits-lure-12-crore-game-company-director-arrested-from-gujarat-21220171",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "ई-प्रोक पोर्टल में देरी के कारण नगर निगम, जेडीए, पीडब्ल्यूडी के टेंडर कार्य प्रभावित।",
-      "title": "10 दिन से ठप पड़ा ई-प्रोक पोर्टल, नगर निगम-जेडीए-पीडब्ल्यूडी के टेंडर अटके",
+      "summary": "ई-प्रोक पोर्टल की तकनीकी समस्याओं के कारण नगर निगम, जेडीए और पीडब्ल्यूडी के टेंडर प्रक्रिया में देरी और विकास कार्यों पर असर पड़ा।",
+      "title": "ई-प्रोक पोर्टल 10 दिन से ठप, नगर निगम‑जेडीए‑पीडब्ल्यूडी के टेंडर अटके",
       "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNT1R2TE8wZkVwUV94aUFVNUs3VVN6M1p0NEVHVmEtY1ZtX3ZUbmVIaWowblRMVjMyeHp1bG5QVG0wRHFPUDgtSkFUUERiNS10SHVfS0E5TlZLQjYxQVJjZHhNbHFGcDJFU3pEUkt1YWNYNnZTZW1wMk9jclRzYXQwX1VWeHRlMWFnemFnWVpmZWlxZFNXbVFzZ0VBYkhyOFhYeWU5Y3NZZU9wSGZkbWNWdUZidlphUDNPSm9lMGpUSm5BQVpuYm9odGpPSTRuRHJNcTFjdFotVmJoRmhPV0NyTFppMzFuVGhpTUtaN1V1ZXprdkRUR3I2b0t5dzQ0cEdyWGdaLVRjY9IBjAJBVV95cUxPVDJ5SHdXRmphN3Y1UElFMVpPajVyRmdDRnBiMTE2WERzQzlVbVk5MkFjakN0UGpoNnk2NWJYNE1ocHNsbDdhX2NYUkZNVjNiTzJmSE1pTnk4Qi1CeFA2b0RNbEVxbjZuOTJpQURVa0ZCWlcwb2tWS2RWV2paY1ZzNk5URHlsN3FKM2xrMTlvOE9DdWFTeHNPaDU2THVPOHdRM1d2QjVXNUxZVFY0RWowRzFGNXdKVjdpZktIOGZ6aTNJc016ZVlDSGd4UzU0NTg5ZGhkMFFpb2R1aU42OXYtd0JodVpWY1JIUHlMNTBSSVZUaWNUZ0NTVXREbjdRbm5ZUUZMZ3hEamdJZVhk?oc=5",
       "when": ""
     },
     {
       "outlet": "राजस्थान पत्रिका",
       "summary": "",
-      "title": "राजस्थान के सीएम भजनलाल शर्मा के जन्मदिन पर विभिन्न राजनेताओं ने बधाई दी।",
+      "title": "राजस्थान के मुख्यमंत्री भजनलाल शर्मा को जन्मदिन की बधाइयाँ मिलीं, साथ ही यह उल्लेख किया गया कि इस अवसर पर…",
       "url": "https://www.patrika.com/jaipur-news/ashok-gehlot-wishes-cm-bhajan-lal-birthday-know-why-only-3-marks-given-21219323",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "वार्ड 73 के निवासियों ने नगर निगम पर नल की खराबी के समाधान में अनदेखी का आरोप लगाया।",
-      "title": "गोविन्दापुर में सरकारी नल खराब, शिकायतों पर सुनवाई नहीं",
+      "summary": "वार्ड 73 के निवासियों ने नगर निगम पर नल की खराबी के संबंध में अनदेखी का आरोप लगाया, लेकिन कोई सुनवाई नहीं हुई।",
+      "title": "गोविंदापुर में सरकारी नल खराब, शिकायतों पर सुनवाई नहीं",
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOTjVoVUhSdzZOTWFXR1IwNElCeDhFZWx1VlJFTk5xZ3lPRXQtdmpSRW14eHgxSEdWM0NEallvT254aWFMS01XOTRCUVdIX3RrQ2VfeFlhRXdpV2VsdDcyTHZsQm51SFBZLUp6M2dlZktzSkxNdzYzTkxoRWpWU3dSS3g4VjJaUGhYN3ktUXNtVHNNZU5LdXYwS0xXWmYxbXpQV3V6WGJXTF9wdmdTdEx5U1hQdUwzSXBsSFh5Rnc4RV9nV2dhOTFtckNNdTdSaTRmUDVrT0EtUVljMmdKSUpqZlFfalp2MjlCTG1oZU530gHzAUFVX3lxTFBtT200QWMyZDRaNWpXTWRLSnNKMHQxVTRnQTdVcDRyY0JLQ2pDQ0cxcGIwTUNWanVaWnNlZFNGUlMyWDBTSzZLLXJCX3JiR3RjNkxPX2pnRHpvbDFBam5rV3lYaUtWQ1ZHV3phVVdtQVJrX3laOEo5d0hSeXVQaXdlM3ZBc2pFbjRPU2lCLVdLajYyRkxJcDh1TU1uYTJ0WTNEZGpwUURuaG1DVnpaUjd0UGRvOW03ZG1senNaVlJXZ0t0Z3dIVUV6YU5jVDBybV93VU96NFNIMkxuQkhfdkxmUmhzQ1g1cTRlZDFSQUhmdzh3aw?oc=5",
       "when": ""
     },
     {
       "outlet": "दैनिक भास्कर",
-      "summary": "सुझानगढ़ के दो अस्पतालों में दवा काउंटर 24 घंटे नहीं खुलने के कारण हाईकोर्ट में याचिका दायर।",
-      "title": "हाईकोर्ट का स्टे, अवमानना याचिका व नोटिस... सुजानगढ़ के 2 अस्पतालों में फिर भी 24 घंटे नहीं खुल रहे दवा काउंटर",
+      "summary": "सुझानगढ़ के दो अस्पतालों में 24 घंटे दवा काउंटर न चलाने के कारण हाईकोर्ट ने अवमानना याचिका दायर की।",
+      "title": "हाईकोर्ट की स्टे, अवमानना याचिका व नोटिस: सुजानगढ़ के अस्पतालों में 24 घंटे दवा काउंटर नहीं",
       "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNWVdWMmluaElSal91LVk4ZXhnWmZVZjNoODh2enBKaUZOTzFiVlA3SEs4M3lVR1dOZXU3SWNXS0NQRXBvaHFVSzVaRjVGYWZwOUlRdGtIdTNoUGFMVlhOcnllMHJld2dpbzJVX29MVFowTmlMRlRPOWpXcHB2T21TUGsxeDMtMko1OVNEWXJ0dG5ySUJRSnFITlo3X2RQd1I1NWE5T3d5bFpzWkl3VWk2QmVwZ1d0ZkZFRVAtbVJNd3RPTEVaekFLSW84RXdHMEhnZmJLVURNcXNsV01yTUx3ZDhLR2lqbVlIQVpTVlZqLVA1YUZCcGhqdmt3bVdEZ2Z0UklXZm94U1UyOWcxZTZIeC1SbGl1VVVsS2VORdIBogJBVV95cUxQVVM4dFNtM0hxcUVoNWJfV2E2X0l4QVZYWUNwbERBRndORUk3WmtPR1QyQksybGo5RWlmVGxOMDRQeFBuY0xHUno4VzJMdTNNeTZwWVRXbDhmM3FuZUhOcHJobWNacElDNWZmUURWaVdwZFZOc203SDB3cWcwdmJaNjl2anNSNWoxdC1hRVVMTDdnSFlSV1hkWi1wNjFtWnQzUWM3Q2JuVHg0d0pzaXBDMThKd1czU2FEODRhbkRFOGRYdXZWZ29mREFhUUExZXRBbGxSZmpqMEFoUUZ3WWdoTjg2cHNUdEY0ejh2THZEeUZHdkh3MGh2NW14WUZqT3MyNlMzRXdERV9pRFNtNWFBVFFFSm1SVXRQbTY1dmN0bXc4UQ?oc=5",
       "when": ""
     }
   ],
   "render_version": "14",
   "run_log": [
+    {
+      "at": "2026-12-16T01:07:06.442604+00:00",
+      "calls": 5,
+      "lead": "नागौर नगर परिषद के वरिष्ठ लिपिक को एसीबी ने पाँच हजार रुपये की रिश्वत लेते रंगे हाथों…",
+      "lead_id": "3a571cee413c",
+      "outcome": "published",
+      "reason": "updated the running story",
+      "rejections": [
+        {
+          "reason": "unattributed allegation — “लिपिक ने संविदा पर नौकरी दिलाने के नाम पर दबिश देकर रिश्वत ली, जबकि यूडीसी कर्मचारी को भी समान आरोप में पकड़ा गया।”",
+          "sentence": "लिपिक ने संविदा पर नौकरी दिलाने के नाम पर दबिश देकर रिश्वत ली, जबकि यूडीसी कर्मचारी को भी समान आरोप में पकड़ा गया।",
+          "stage": "writer"
+        }
+      ],
+      "seconds": 218,
+      "trend": {
+        "ai": null,
+        "code": false,
+        "final": false,
+        "hours_led": 6.1,
+        "why": "no AI verdict — code check: no new reports since the page last published"
+      },
+      "tried": [
+        "Nagaur : नागौर नगर परिषद का वरिष्ठ लिपिक रिश्वत लेते गिरफ्तार, एसीबी ने रंगे हाथों पकड़ा"
+      ]
+    },
     {
       "at": "2026-12-16T01:01:10.865517+00:00",
       "calls": 5,
@@ -1604,26 +1630,6 @@
       "tried": [
         "डोटासरा-जूली बोले-सरकार ने गुपचुप नर्मदा का पानी गुजरात को दिया:बिजली के बदले सौदा किया…"
       ]
-    },
-    {
-      "at": "2026-12-10T22:51:10.901983+00:00",
-      "calls": 3,
-      "lead": "राजस्थान में फर्जी बीएड डिग्री से 33 साल की सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले…",
-      "lead_id": "df443591316f",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 103,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "टोंक में फर्जी बीएड डिग्री से 33 साल तक करता रहा सरकारी नौकरी, रिटायरमेंट से 7 दिन पहले…"
-      ]
     }
   ],
   "schema": 1,
@@ -1706,6 +1712,7 @@
     "04d2018396f2": "2026-12-15T07:02:53.480985+00:00",
     "04d56b83ced6": "2026-12-10T13:51:00.414618+00:00",
     "04d6f3875e3e": "2026-12-14T02:20:59.193915+00:00",
+    "04dcff9f36ae": "2026-12-16T01:07:06.442604+00:00",
     "04e228592870": "2026-12-11T01:51:11.005403+00:00",
     "04e6a27d3c3d": "2026-12-15T13:01:12.315760+00:00",
     "04ef1cac4f0a": "2026-12-11T13:41:00.557014+00:00",
@@ -2412,6 +2419,7 @@
     "2f835257de9d": "2026-12-13T10:51:01.632197+00:00",
     "2f85c44556f2": "2026-12-10T13:51:00.414618+00:00",
     "2f931794a87d": "2026-12-11T16:40:57.487813+00:00",
+    "2f950b5004ed": "2026-12-16T01:07:06.442604+00:00",
     "2f954b5334e0": "2026-12-13T10:51:01.632197+00:00",
     "2f9fabe60b63": "2026-12-12T01:20:55.975934+00:00",
     "2fa003da5f88": "2026-12-15T03:10:58.348403+00:00",
@@ -2890,6 +2898,7 @@
     "4bc3e70ae0c7": "2026-12-10T00:40:54.435300+00:00",
     "4be87ed53b5d": "2026-12-09T18:11:03.145341+00:00",
     "4beac23fbec2": "2026-12-11T13:41:00.557014+00:00",
+    "4c0fa53e1e4d": "2026-12-16T01:07:06.442604+00:00",
     "4c42f7e8bae5": "2026-12-13T16:50:57.471397+00:00",
     "4c4d888c4d60": "2026-12-13T10:51:01.632197+00:00",
     "4c5e5721670e": "2026-12-15T05:01:35.901798+00:00",
@@ -3456,6 +3465,7 @@
     "6ccb64a94df4": "2026-12-11T13:41:00.557014+00:00",
     "6cd7319d59a7": "2026-12-13T16:50:57.471397+00:00",
     "6cd97163d493": "2026-12-14T21:10:57.796459+00:00",
+    "6cddcc2ddfa8": "2026-12-16T01:07:06.442604+00:00",
     "6ced23761d8e": "2026-12-13T10:51:01.632197+00:00",
     "6ceef4bd4d57": "2026-12-12T10:21:00.560315+00:00",
     "6cffeaf495c2": "2026-12-14T15:11:02.042539+00:00",
@@ -4303,6 +4313,7 @@
     "9f1676631ad5": "2026-12-11T10:40:59.726643+00:00",
     "9f1c358459d1": "2026-12-15T13:01:12.315760+00:00",
     "9f3508a67180": "2026-12-12T11:02:42.051811+00:00",
+    "9f352b73f29a": "2026-12-16T01:07:06.442604+00:00",
     "9f365ce85419": "2026-12-13T00:00:52.519025+00:00",
     "9f39da30d3d9": "2026-12-12T01:20:55.975934+00:00",
     "9f58786fc295": "2026-12-15T10:01:02.648924+00:00",
@@ -5499,6 +5510,7 @@
     "eb55d01d03a4": "2026-12-10T13:51:00.414618+00:00",
     "eb597e56f6ac": "2026-12-10T16:51:03.180586+00:00",
     "eb6d92bc8d06": "2026-12-12T18:01:00.481836+00:00",
+    "eb7769aac221": "2026-12-16T01:07:06.442604+00:00",
     "eb8a05b60d32": "2026-12-12T04:20:56.435714+00:00",
     "eb8a3e639854": "2026-12-15T19:01:01.300587+00:00",
     "eb97149c79e3": "2026-12-11T13:41:00.557014+00:00",
@@ -5642,6 +5654,7 @@
     "f46833bff2c0": "2026-12-13T16:50:57.471397+00:00",
     "f46abdf0264b": "2026-12-15T16:01:22.819037+00:00",
     "f4760892ae7e": "2026-12-13T16:50:57.471397+00:00",
+    "f47d58e8f32d": "2026-12-16T01:07:06.442604+00:00",
     "f498e907d2ac": "2026-12-09T09:10:58.481307+00:00",
     "f4a25a28c84b": "2026-12-13T02:51:22.422444+00:00",
     "f4cdee06c5fa": "2026-12-13T13:50:59.400157+00:00",
