@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://news.manzill.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/archive/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/sitemap/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/2026/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://news.manzill.com/2026/12/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -58,6 +58,12 @@
     <loc>https://news.manzill.com/2026/07/</loc>
     <lastmod>2026-07-31</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/2026/12/18/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>never</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1064,13 +1070,31 @@
   </url>
   <url>
     <loc>https://news.manzill.com/breaking/archive/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://news.manzill.com/breaking/6b64e040948b/</loc>
+    <lastmod>2026-12-17T18:15:00+00:00</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/716df52ec4a6/</loc>
+    <lastmod>2026-12-17T13:01:06+00:00</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/b632c2e044f1/</loc>
+    <lastmod>2026-12-17T07:27:04+00:00</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://news.manzill.com/breaking/0c8beb20d993/</loc>
-    <lastmod>2026-12-17T06:00:59+00:00</lastmod>
+    <lastmod>2026-12-17T12:21:23+00:00</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.7</priority>
   </url>
