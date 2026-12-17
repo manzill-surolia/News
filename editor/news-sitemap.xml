@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/editor/20261217/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T07:00:00+05:30</news:publication_date>
+      <news:title>मुनाफ़े की भट्ठी में जलती मज़दूर की ज़िंदगी</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/editor/20261216/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-16T07:00:00+05:30</news:publication_date>
       <news:title>जयपुर के रिंग रोड पर मौत का सफ़र और एसीबी के आँकड़े</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261215/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T07:00:00+05:30</news:publication_date>
-      <news:title>सवाई मानसिंह अस्पताल में खून के नमूनों की जानलेवा अदला-बदली</news:title>
     </news:news>
   </url>
 </urlset>
