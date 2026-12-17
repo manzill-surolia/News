@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-17T18:31:06.152383+05:30</lastmod>
+    <lastmod>2026-12-17T23:45:00.268793+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-17T13:01:06.152383+00:00</news:publication_date>
-      <news:title>राजस्थान हाई कोर्ट ने बिना प्रक्रिया के घर ध्वंस रोकने के आदेश से राज्य की कार्यवाही पर सवाल</news:title>
+      <news:publication_date>2026-12-17T18:15:00.268793+00:00</news:publication_date>
+      <news:title>विधानसभा में आदिवासी जमीन हड़पने के आरोपों पर हंगामा, अधिकारी पर सवाल</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/6b64e040948b/</loc>
+    <lastmod>2026-12-17T23:45:00.268793+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T18:15:00.268793+00:00</news:publication_date>
+      <news:title>विधानसभा में आदिवासी जमीन हड़पने के आरोपों पर हंगामा, अधिकारी पर सवाल</news:title>
     </news:news>
   </url>
   <url>
@@ -83,30 +95,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T19:01:01.300587+00:00</news:publication_date>
       <news:title>कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते तीन कर्मचारियों को गिरफ्तार किया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/ac93f510a474/</loc>
-    <lastmod>2026-12-15T21:31:22.819037+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T16:01:22.819037+00:00</news:publication_date>
-      <news:title>भ्रष्टाचार निरोधक ब्यूरो ने ग्राम विकास अधिकारी और दलालों को रिश्वतखोरी के आरोप में गिरफ्तार किया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/82118f513c14/</loc>
-    <lastmod>2026-12-15T18:31:12.315760+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T13:01:12.315760+00:00</news:publication_date>
-      <news:title>उदयपुर में शराब के बाद दोस्त द्वारा चाकू से हत्या, पुलिस की जांच में अस्पष्टता</news:title>
     </news:news>
   </url>
 </urlset>
