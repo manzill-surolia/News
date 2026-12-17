@@ -438,7 +438,7 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     ("… तक जयपुर ब्रेकिंग की मुख्य खबर रही" note, og:image = `config.DEFAULT_OG_IMAGE`, because
     `breaking/og.png` is overwritten and a 300 KB copy per story would bloat the repo). Render
     `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
-    title `<headline> | जयपुर ब्रेकिंग` (`STORY_TITLE_SUFFIX`, ≤ 60). The live page links it
+    title `<headline> | ब्रेकिंग, 7 दिसंबर 2026` (dated from the story's start, ≤ 60; since 17 Dec 2026 — two stories on the same event, 7 and 9 Dec, clipped to one identical title and failed the SEO guard). The live page links it
     ("स्थायी लिंक"); `RENDER_VERSION` 14.
   - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
     + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate

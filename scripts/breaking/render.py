@@ -240,12 +240,15 @@ STORY_TITLE_SUFFIX = " | जयपुर ब्रेकिंग"
 
 def page_title(headline: str, day: datetime | None = None, *,
                story: bool = False) -> str:
-    """Live: the fixed LIVE_TITLE. A story's own page: "<headline> | जयपुर ब्रेकिंग"
-    — one page per story, so no date, and the headline keeps the room. A dated
-    page: "<headline> | ब्रेकिंग, 6 दिसंबर 2026" (the date keeps a story that led
-    on several days from giving those pages one shared title). At most
-    TITLE_MAX code points."""
-    if story:
+    """Live: the fixed LIVE_TITLE. A dated page: "<headline> | ब्रेकिंग, 6 दिसंबर
+    2026" (the date keeps a story that led on several days from giving those
+    pages one shared title). A story's own page: the same, dated from when the
+    story began — a follow-up of an earlier event is a new story with nearly the
+    same headline, and once clipped to fit, the two titles were identical (7 and
+    9 Dec 2026: Google sees duplicate titles). Without a date (never the case
+    for a rendered story): "<headline> | जयपुर ब्रेकिंग". At most TITLE_MAX
+    code points."""
+    if story and day is None:
         return clip_words(headline, TITLE_MAX - len(STORY_TITLE_SUFFIX)) + STORY_TITLE_SUFFIX
     if day is None:
         return LIVE_TITLE

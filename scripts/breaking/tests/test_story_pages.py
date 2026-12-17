@@ -83,8 +83,18 @@ class StoryPageRenderTest(unittest.TestCase):
         self.assertNotIn('http-equiv="refresh"', html)
         self.assertIn('"@type": "NewsArticle"', html)
         title = TITLE_RE.search(html).group(1)
-        self.assertTrue(title.endswith(" | जयपुर ब्रेकिंग"), title)
+        began = render.parse_iso(story_state()["lead"]["story_started_at"])
+        self.assertTrue(title.endswith(f" | ब्रेकिंग, {render.hindi_date(began)}"), title)
         self.assertLessEqual(len(title), render.TITLE_MAX)
+
+    def test_two_stories_with_the_same_clipped_headline_get_different_titles(self):
+        base = "जोधपुर डिस्कॉम के तकनीकी सहायक पर 20 हजार रुपये की रिश्वत लेने का मामला"
+        first = render.page_title(base + " एसीबी ने दर्ज किया",
+                                  render.parse_iso("2026-12-07T10:35:35+00:00"), story=True)
+        second = render.page_title(base + ", एसीबी की बड़ी कार्रवाई",
+                                   render.parse_iso("2026-12-09T18:11:03+00:00"), story=True)
+        self.assertNotEqual(first, second)
+        self.assertLessEqual(max(len(first), len(second)), render.TITLE_MAX)
 
     def test_it_is_dated_from_when_the_story_began(self):
         state = story_state()
