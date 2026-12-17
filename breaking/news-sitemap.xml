@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-16T21:19:41.580460+05:30</lastmod>
+    <lastmod>2026-12-17T11:30:59.179905+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-16T15:49:41.580460+00:00</news:publication_date>
-      <news:title>कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते तीन कर्मचारियों को गिरफ्तार किया</news:title>
+      <news:publication_date>2026-12-17T06:00:59.179905+00:00</news:publication_date>
+      <news:title>ग्राम पंचायत सेवापुरा में कचरा डंपिंग यार्ड बंद करने की मांग पर रातभर धरना जारी</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/0c8beb20d993/</loc>
+    <lastmod>2026-12-17T11:30:59.179905+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T06:00:59.179905+00:00</news:publication_date>
+      <news:title>ग्राम पंचायत सेवापुरा में कचरा डंपिंग यार्ड बंद करने की मांग पर रातभर धरना जारी</news:title>
     </news:news>
   </url>
   <url>
@@ -71,18 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-15T13:01:12.315760+00:00</news:publication_date>
       <news:title>उदयपुर में शराब के बाद दोस्त द्वारा चाकू से हत्या, पुलिस की जांच में अस्पष्टता</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/23f1c87ad200/</loc>
-    <lastmod>2026-12-15T10:31:35.901798+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T05:01:35.901798+00:00</news:publication_date>
-      <news:title>राजस्थान हाईकोर्ट ने एक्स‑एसओजी अधिकारी को 2 करोड़ रुपये की रिश्वत मामले में जमानत दी, अभियोजन की मंजूरी अभी लंबित</news:title>
     </news:news>
   </url>
 </urlset>
