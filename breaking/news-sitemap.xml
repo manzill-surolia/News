@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-17T17:51:23.157223+05:30</lastmod>
+    <lastmod>2026-12-17T18:31:06.152383+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-17T12:21:23.157223+00:00</news:publication_date>
-      <news:title>ग्राम पंचायत सेवापुरा में कचरा डंपिंग यार्ड बंद करने की मांग पर धरना जारी, प्रशासन की प्रतिक्रिया पर सवाल</news:title>
+      <news:publication_date>2026-12-17T13:01:06.152383+00:00</news:publication_date>
+      <news:title>राजस्थान हाई कोर्ट ने बिना प्रक्रिया के घर ध्वंस रोकने के आदेश से राज्य की कार्यवाही पर सवाल</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/716df52ec4a6/</loc>
+    <lastmod>2026-12-17T18:31:06.152383+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-17T13:01:06.152383+00:00</news:publication_date>
+      <news:title>राजस्थान हाई कोर्ट ने बिना प्रक्रिया के घर ध्वंस रोकने के आदेश से राज्य की कार्यवाही पर सवाल</news:title>
     </news:news>
   </url>
   <url>
