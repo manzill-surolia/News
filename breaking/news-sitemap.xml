@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-17T23:45:00.268793+05:30</lastmod>
+    <lastmod>2026-12-18T11:31:07.487550+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-17T18:15:00.268793+00:00</news:publication_date>
-      <news:title>विधानसभा में आदिवासी जमीन हड़पने के आरोपों पर हंगामा, अधिकारी पर सवाल</news:title>
+      <news:publication_date>2026-12-18T06:01:07.487550+00:00</news:publication_date>
+      <news:title>राजस्थान एजीटीएफ ने जयपुर के पास टोल से एकता कपूर के ऑफिस फायरिंग के आरोपी को गिरफ्तार किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/bd99c932de5f/</loc>
+    <lastmod>2026-12-18T11:31:07.487550+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-18T06:01:07.487550+00:00</news:publication_date>
+      <news:title>राजस्थान एजीटीएफ ने जयपुर के पास टोल से एकता कपूर के ऑफिस फायरिंग के आरोपी को गिरफ्तार किया</news:title>
     </news:news>
   </url>
   <url>
@@ -71,30 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-16T06:10:56.075315+00:00</news:publication_date>
       <news:title>एसीबी ने महिला सब-इंस्पेक्टर पर दहेज घूस के आरोप में एफआईआर दर्ज, राहत की मांग पर सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/f583ef326bae/</loc>
-    <lastmod>2026-12-16T08:41:02.823289+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-16T03:11:02.823289+00:00</news:publication_date>
-      <news:title>नगर निगम ने उदयपुर में खुदाई के बाद सड़कों और जल-सीवर लाइनों की मरम्मत न करने पर कंपनी को नोटिस जारी किया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/5c68d79e769a/</loc>
-    <lastmod>2026-12-16T21:19:41.580460+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-15T19:01:01.300587+00:00</news:publication_date>
-      <news:title>कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते तीन कर्मचारियों को गिरफ्तार किया</news:title>
     </news:news>
   </url>
 </urlset>
