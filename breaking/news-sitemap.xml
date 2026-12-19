@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-19T11:31:31.675486+05:30</lastmod>
+    <lastmod>2026-12-19T16:07:06.914592+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-19T06:01:31.675486+00:00</news:publication_date>
-      <news:title>राजस्थान एजीटीएफ ने जयपुर के पास टोल से एकता कपूर के ऑफिस के बाहर फायरिंग करने वाले शूटर को गिरफ्तार किया</news:title>
+      <news:publication_date>2026-12-19T10:37:06.914592+00:00</news:publication_date>
+      <news:title>राजस्थान में सांसद हनुमान बेनीवाल के खिलाफ पुलिस के दुर्व्यवहार के आरोप में एफआईआर दर्ज</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/8e4012080c3c/</loc>
+    <lastmod>2026-12-19T16:07:06.914592+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-19T10:37:06.914592+00:00</news:publication_date>
+      <news:title>राजस्थान में सांसद हनुमान बेनीवाल के खिलाफ पुलिस के दुर्व्यवहार के आरोप में एफआईआर दर्ज</news:title>
     </news:news>
   </url>
   <url>
