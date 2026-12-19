@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T06:01:31.675486+00:00",
+  "checked_at": "2026-12-19T09:47:27.913945+00:00",
   "feed_hash": "72c7c5ec683d5989",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 8,
+      "fail": 9,
       "last_ok": "2026-12-19T06:01:31.675853+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 952,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 11,
+      "fail": 12,
       "last_ok": "2026-12-19T06:01:31.675853+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1203,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 12,
+      "fail": 13,
       "last_ok": "2026-12-19T06:01:31.675853+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1202,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 10,
+      "fail": 11,
       "last_ok": "2026-12-19T06:01:31.675853+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 950,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -196,11 +196,11 @@
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 11,
+      "fail": 12,
       "last_ok": "2026-12-19T06:01:31.675853+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1203,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -564,8 +564,20 @@
       "when": ""
     }
   ],
-  "render_version": "14",
+  "render_version": "15",
   "run_log": [
+    {
+      "at": "2026-12-19T09:47:27.913945+00:00",
+      "calls": 0,
+      "lead": "राजस्थान एजीटीएफ ने जयपुर के पास टोल से एकता कपूर के ऑफिस के बाहर फायरिंग करने वाले शूटर…",
+      "lead_id": "dab1cb3d07e5",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 133,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2026-12-19T06:01:31.675486+00:00",
       "calls": 4,
@@ -1679,32 +1691,6 @@
       },
       "tried": [
         "Udaipur: छात्र समस्याओं को लेकर एबीवीपी का प्रदर्शन, बॉम बैठक का घेराव"
-      ]
-    },
-    {
-      "at": "2026-12-12T07:20:54.185898+00:00",
-      "calls": 4,
-      "lead": "राजस्थान विधानसभा ने महिला आरक्षण‑परिसीमन बिल पारित किया, कांग्रेस ने सरकार से जवाबदेही…",
-      "lead_id": "cadf63b762fe",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [
-        {
-          "reason": "write-up asserts an uncited number (11)",
-          "sentence": "राजस्थान विधानसभा ने 11‑12 दिसंबर 2026 को ध्वनि मत से महिला आरक्षण और परिसीमन विधेयक पारित किए.",
-          "stage": "writer"
-        }
-      ],
-      "seconds": 178,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "महिला आरक्षण और परिसीमन बिल पारित होने के बाद गरमाई राजनीति, कांग्रेस ने उठाए सवाल"
       ]
     }
   ],
