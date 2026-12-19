@@ -62,13 +62,15 @@ class SiteTest(unittest.TestCase):
 
     def test_header_section_nav(self):
         """Same red-header row as News and /breaking: the "पुरानी संपादकीयें" dropdown,
-        then जयपुर न्यूज़ and ब्रेकिंग; no ← होम, no old picker."""
+        then ब्रेकिंग; no जयपुर न्यूज़ tab (the breadcrumb links home), no ← होम,
+        no old picker."""
         for html in (render.editorial_page(self.eds[0], self.eds), render.home_page(self.eds)):
             self.assertEqual(html.count('class="sec-nav"'), 1)
             self.assertIn('<select class="sec-pick" data-src="/editor/editions.json"', html)
             nav = html[html.index('class="sec-nav"'):html.index("</nav>", html.index('class="sec-nav"'))]
-            self.assertLess(nav.index("sec-pick"), nav.index('href="/"'))
-            self.assertLess(nav.index('href="/"'), nav.index('href="/breaking/"'))
+            self.assertLess(nav.index("sec-pick"), nav.index('href="/breaking/"'))
+            self.assertNotIn('href="/"', nav)
+            self.assertIn('<a href="/">जयपुर न्यूज़</a>', html)
             self.assertNotIn('href="/editor/">', nav)
             for gone in ("← होम", "edition-picker", "aria-current"):
                 self.assertNotIn(gone, html)

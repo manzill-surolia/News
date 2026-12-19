@@ -166,14 +166,42 @@ class ChatTest(unittest.TestCase):
         self.assertEqual([c[2] for c in transport.calls],
                          ["json_schema", "json_object"])
 
-    def test_a_failed_generation_does_not_burn_another_key_immediately(self):
-        """400 json_validate_failed means the model ran and the window is
-        spent; retrying at once just earns a 429."""
+    FAILED = '{"error":{"code":"json_validate_failed","failed_generation":""}}'
+
+    def test_a_failed_generation_moves_to_the_next_model(self):
+        """400 json_validate_failed means the model ran and its window is
+        spent, so the same model is not asked again — but Groq meters each
+        model separately, so the next one in the chain answers at once. Until
+        19 Dec 2026 this gave up, and ~29 of 34 editor passes ended in the
+        keyword heuristic picking the lead."""
         client, transport = self.client([
-            {"raise": HttpError(400, '{"error":{"code":"json_validate_failed"}}')},
+            {"raise": HttpError(400, self.FAILED)},
+            {"ok": {"headline": "दूसरे मॉडल से"}},
         ])
+        self.assertEqual(self.call(client), {"headline": "दूसरे मॉडल से"})
+        self.assertEqual([c[1] for c in transport.calls],
+                         ["openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+        self.assertIsNotNone(client._last_spend)
+
+    def test_the_last_model_is_tried_once_without_json_mode(self):
+        client, transport = self.client([
+            {"raise": HttpError(400, self.FAILED)},
+            {"raise": HttpError(400, self.FAILED)},
+            {"raise": HttpError(400, self.FAILED)},
+            {"ok": {"headline": "बिना JSON मोड"}},
+        ])
+        self.assertEqual(self.call(client), {"headline": "बिना JSON मोड"})
+        self.assertEqual([(c[1], c[2], c[3]) for c in transport.calls], [
+            ("openai/gpt-oss-120b", "json_object", True),
+            ("openai/gpt-oss-20b", "json_object", True),
+            ("qwen/qwen3.8-27b", "json_object", False),
+            ("qwen/qwen3.8-27b", None, False),
+        ])
+
+    def test_every_model_failing_gives_up(self):
+        client, transport = self.client([{"raise": HttpError(400, self.FAILED)}] * 6)
         self.assertIsNone(self.call(client))
-        self.assertEqual(len(transport.calls), 1)
+        self.assertEqual(len(transport.calls), 4)
 
 
 class ParseTest(unittest.TestCase):

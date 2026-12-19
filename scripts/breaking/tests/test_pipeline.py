@@ -171,6 +171,36 @@ class SelectionTest(unittest.TestCase):
                  "भास्कर", 1, url="https://ex/c2"),
         ]
 
+    def _police_arrest(self):
+        return [
+            item("राजस्थान एजीटीएफ ने जयपुर के पास टोल से फायरिंग करने वाले शूटर "
+                 "को गिरफ्तार किया, पुलिस हिरासत में भेजा", "भास्कर", 1,
+                 url="https://ex/a1"),
+            item("जयपुर पुलिस ने फायरिंग के आरोपी को पकड़ा, गोली चलाने की बात कबूली",
+                 "पत्रिका", 1, url="https://ex/a2"),
+        ]
+
+    def test_the_fallback_never_leads_with_a_police_arrest(self):
+        """18-19 Dec 2026: the editor pass failed and the keyword fallback led
+        two days with an arrest — the state doing its job."""
+        r = self.runner()
+        items = self._police_arrest()
+        self.assertIsNone(r.choose(items, new_keys={i.key for i in items}))
+
+    def test_the_fallback_passes_over_a_police_arrest(self):
+        r = self.runner()
+        items = self._police_arrest() + self._fresh_corruption()
+        chosen = r.choose(items, new_keys={i.key for i in items})
+        self.assertIsNotNone(chosen)
+        self.assertIn("भ्रष्टाचार", chosen[0].lead.title)
+
+    def test_the_fallback_skips_the_running_story_when_excluded(self):
+        r = self.runner()
+        items = self._fresh_corruption()
+        current = clustering.build(items)
+        self.assertIsNotNone(r._heuristic(current))
+        self.assertIsNone(r._heuristic(current, exclude=lambda c: True))
+
     def test_a_stale_story_yields_to_a_fresh_accountability_story(self):
         r = self.runner()
         rally, corr = self._stale_rally(), self._fresh_corruption()

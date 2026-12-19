@@ -107,8 +107,9 @@ To decide, answer in JSON:
   beat            one or two words, your own, for the kind of failure
   severity        0-10, how badly it indicts public power
   why             one short clause naming who failed
-  groups          partition every index above into events — same incident in
-                  either language is one group
+  groups          only the indices that report the SAME incident as another
+                  index (either language), e.g. [[0,7],[3,12]]; [] if none —
+                  every index you leave out stays its own event
   continues_lead  true if this is the CURRENT LEAD still developing
   lead_trending   is the CURRENT LEAD still trending? true or false
   trending_reason one short clause on why
@@ -351,8 +352,8 @@ def editor_user(candidates, current_headline: str = "", *, tags=None,
     tail = ("Which of these is against the system — the government, the police, "
             "the administration, a public contractor? If several are, lead with "
             "the one most actively happening, and shortlist up to two more. If "
-            "none is, look again before you answer -1. Then partition every index "
-            "above into events.")
+            "none is, look again before you answer -1. Then group the indices that "
+            "report the same incident.")
     if current_headline:
         tail += (" Then set continues_lead: is the story you chose the CURRENT "
                  "LEAD still developing? And set lead_trending: is the CURRENT "

@@ -79,6 +79,8 @@ PAGE_SCALE_RE = re.compile(r"<!--PAGESCALE-->.*?<!--/PAGESCALE-->", re.S)
 # sectionNav (News pages); the editor imports section_nav from here. On a
 # /breaking page it sits, between <!--SECNAV--> anchors, last in the banner and
 # is refreshed on every published page like PAGESCALE (ensure_header).
+# Only News shows both other sections; /breaking and /editor show the third one
+# alone, because their breadcrumb title already links जयपुर न्यूज़.
 SECTIONS = (
     # id, home, tab label, tab class, dropdown label, "all" option, archive, editions list
     ("news", "/", "जयपुर न्यूज़", "", "पुराने अंक", "सभी अंक →",
@@ -105,6 +107,11 @@ def section_nav(current: str) -> str:
             items.insert(0, f'<select class="sec-pick" data-src="{src}" aria-label="{pick}">'
                             f'<option value="">{pick}</option>'
                             f'<option value="{archive}">{every}</option></select>')
+        elif sid == "news":
+            # No "जयपुर न्यूज़" tab on /breaking and /editor (owner, 19 Dec
+            # 2026): their title is the breadcrumb "जयपुर न्यूज़ / …", whose
+            # first half already links home.
+            continue
         else:
             items.append(f'<a class="sec-tab{cls}" href="{home}">{label}</a>')
     return (f'<nav class="sec-nav" aria-label="साइट नेविगेशन">{"".join(items)}</nav>'
