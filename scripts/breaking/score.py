@@ -30,7 +30,11 @@ _BY_BEAT: dict[str, dict[str, int]] = {
         "kickback": 22, "graft": 22, "acb": 22, "irregularit": 20, "collusion": 18,
     },
     "state_excess": {
-        "हिरासत": 24, "लॉकअप": 24, "लाठीचार्ज": 22, "ज्यादती": 22, "दमन": 20,
+        # "हिरासत" was here (24) until 19 Dec 2026: on the wire it mostly means
+        # routine remand — "पुलिस हिरासत में भेजा" — and it scored a police
+        # arrest as state excess. Custodial harm still scores: हिरासत is a
+        # _STATE_INSTRUMENT, so "हिरासत में मौत" pays out via _STATE_HARM.
+        "लॉकअप": 24, "लाठीचार्ज": 22, "ज्यादती": 22, "दमन": 20,
         "custodial": 26, "lockup": 22, "lathicharge": 22, "police excess": 24,
         "detained": 12, "crackdown": 14,
     },
@@ -488,6 +492,55 @@ def is_entertainment(cluster: Cluster) -> bool:
     return not any(matched_terms(t) - _SCREENING for t in titles)
 
 
+# The state doing its job. Rule 1 of the editor prompt — "the state doing its
+# job — raiding, arresting — does NOT lead" — enforced in code, because when
+# the editor pass fails the keyword heuristic picks the lead, and it read an
+# arrest as an accountability story: from 18 Dec 2026 the page led two days with
+# "राजस्थान एजीटीएफ ने … शूटर को गिरफ्तार किया".
+_ENFORCERS = (
+    "पुलिस", "एटीएस", "एजीटीएफ", "एसओजी", "एसटीएफ", "डीएसटी", "क्राइम ब्रांच",
+    "police", "ats", "agtf", "sog", "stf", "crime branch",
+)
+_ARREST = (
+    "गिरफ्तार", "गिरफ़्तार", "दबोच", "पकड़ा", "पकड़े", "पकड़ी", "हत्थे", "अरेस्ट",
+    "arrest", "nabbed", "held",
+)
+# Vocabulary an arrest story carries without any of it being against the state.
+_ROUTINE_ENFORCEMENT = frozenset({"detained", "crackdown", "probe", "inquiry",
+                                  "summons", "प्रदर्शन"})
+# Harm that is the state's own doing when a state instrument is named with it —
+# a death in custody stays this page's story even if an arrest follows.
+_STATE_ABUSE = ("मौत", "दम तोड़ा", "पिटाई", "पीटा", "बर्बरता", "प्रताड़ित",
+                "कुचला", "रौंदा")
+
+
+def is_enforcement_success(cluster: Cluster) -> bool:
+    """True when the story is the police (or ATS, AGTF, SOG…) arresting someone
+    and nothing in it is against the state. Such a story may never lead.
+
+    An ACB arrest of a bribe-taking clerk is not this: "रिश्वत", "एसीबी" are
+    accountability vocabulary, so the official is the story. Neither is a
+    custodial death or a protest over the arrest.
+    """
+    titles = [i.title for i in cluster.items]
+    if not titles:
+        return False
+    if not any(_names(t, _ENFORCERS) for t in titles):
+        return False
+    if not any(_names(t, _ARREST) for t in titles):
+        return False
+    for t in titles:
+        blob = normalize(t)
+        accountability = {term for term in _ACCOUNTABILITY
+                          if (normalize(term) if _MULTIWORD.search(term) else term)
+                          in blob}
+        if accountability - _ROUTINE_ENFORCEMENT:
+            return False
+        if _hits(blob, _STATE_ABUSE) and _hits(blob, _STATE_INSTRUMENT):
+            return False
+    return True
+
+
 def barred(cluster: Cluster) -> str | None:
     """Why this story may never lead, or None when it may.
 
@@ -501,6 +554,8 @@ def barred(cluster: Cluster) -> str | None:
         return "entertainment news"
     if is_out_of_state(cluster):
         return "another state's news"
+    if is_enforcement_success(cluster):
+        return "police success"
     return None
 
 

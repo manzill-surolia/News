@@ -121,7 +121,14 @@ MODEL_EXCLUDE = ("whisper", "embed", "tts", "guard", "vision", "distil",
 # partition of the slate. 2500 was headroom nobody used, and it was headroom
 # charged against the same 7000 TPM the candidate list has to fit inside. Spent
 # on candidates instead: see MAX_CANDIDATES.
-EDITOR_MAX_TOKENS = 1600
+#
+# 19 Dec 2026: back up to 2400. At 1600 gpt-oss-120b answered the editor pass
+# with json_validate_failed and an EMPTY failed_generation in ~29 of 34 runs
+# (13-19 Dec) — its reasoning used the room before any JSON came out — so the
+# keyword heuristic picked every lead. The answer was also made smaller:
+# `groups` now lists only the indices that share an incident, not a partition
+# of the whole slate. The tokens come out of MAX_CANDIDATES below.
+EDITOR_MAX_TOKENS = 2400
 WRITER_MAX_TOKENS = 4500
 TAIL_MAX_TOKENS = 2000
 EDITOR_TEMPERATURE = 0.2
@@ -181,11 +188,11 @@ HEURISTIC_FLOOR = 22
 # score (see cluster.rank_for_slate): the model is meant to read today's Jaipur
 # news and decide for itself, so coverage matters more than depth per item.
 # Sized against the free tier, not chosen round: EDITOR_SYSTEM (~1750 tokens)
-# + EDITOR_MAX_TOKENS (1600) + ~73 tokens per compact candidate line has to stay
-# under TPM_BUDGET. 44 lands near 6550 by util.estimate_tokens, which is
+# + EDITOR_MAX_TOKENS (2400) + ~73 tokens per compact candidate line has to stay
+# under TPM_BUDGET. 33 lands near 6550 by util.estimate_tokens, which is
 # deliberately pessimistic about Devanagari. Raising this means shortening the
 # prompt or the per-candidate line first — check with estimate_tokens.
-MAX_CANDIDATES = 44        # cluster headlines shown to the editor pass
+MAX_CANDIDATES = 33        # cluster headlines shown to the editor pass (44 until 19 Dec 2026, when EDITOR_MAX_TOKENS took 800 of its tokens)
 RECHECK_CANDIDATES = 30    # the second, unseen slate handed to the recheck pass
 MAX_EVIDENCE = 12          # source items handed to the writer pass
 TIMELINE_MAX = 14
@@ -375,7 +382,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "14"
+RENDER_VERSION = "15"
 
 # संबंधित खबरें — other dated pages with the same topic as the page's lead (see
 # related.py and topics.py), at most RELATED_LIMIT. When no other day shares the

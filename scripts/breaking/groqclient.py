@@ -225,7 +225,9 @@ class GroqClient:
                  f"(budget {config.TPM_BUDGET})")
         self._wait_for_gap(name)
 
-        for attempt in range(4):
+        # Six: a schema refusal, two model switches and the no-JSON-mode
+        # retry each take one, and key failover needs the rest.
+        for attempt in range(6):
             key = self._acquire(last_resort=attempt >= 2)
             if key is None:
                 self.log(f"  {name}: all keys exhausted")
@@ -331,11 +333,32 @@ class GroqClient:
                         payload.pop("reasoning_effort", None)
                     key.cooldown_until = 0
                     return "retry"
-            # Anything else 400 means the model ran and produced junk. Retrying
-            # right now buys a 429, so stop — and the tokens are gone, so the
-            # next pass owes the gap even though this call returned nothing.
+            # Anything else 400 means the model ran and produced junk, so its
+            # tokens are gone. Retrying the same model now buys a 429, but
+            # Groq meters each model separately, so the next model in the
+            # chain can answer at once. Until 19 Dec 2026 this gave up: from
+            # 13 Dec gpt-oss-120b answered the editor pass with
+            # json_validate_failed (empty failed_generation) in ~29 of 34
+            # runs, and the keyword heuristic picked the lead every time —
+            # which is how a police arrest led an accountability page.
             self._mark_spent()
             self.log(f"  {name}: 400 from Groq — {body[:200]}")
+            nxt = self._next_model(payload.get("model", ""))
+            if nxt:
+                self.log(f"  {name}: generation failed on {payload['model']} — "
+                         f"switching to {nxt}")
+                payload["model"] = nxt
+                if "gpt-oss" not in nxt:
+                    payload.pop("reasoning_effort", None)
+                key.cooldown_until = 0
+                return "retry"
+            # Last model of the chain: one try with no response_format at
+            # all, where Groq validates nothing and _parse finds the object.
+            if "response_format" in payload:
+                payload.pop("response_format")
+                self.log(f"  {name}: retrying {payload.get('model')} without JSON mode")
+                key.cooldown_until = 0
+                return "retry"
             return "give-up"
 
         if exc.status in (429, 413):

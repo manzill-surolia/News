@@ -86,6 +86,9 @@ function sectionNav(current = 'news') {
   for (const [id, home, label, cls, pick, every, archive, src] of SECTIONS) {
     if (id === current) {
       items.unshift(`<select class="sec-pick" data-src="${src}" aria-label="${pick}"><option value="">${pick}</option><option value="${archive}">${every}</option></select>`);
+    } else if (id === 'news') {
+      // No "जयपुर न्यूज़" tab on /breaking and /editor (owner, 19 Dec 2026): their breadcrumb title links home.
+      continue;
     } else {
       items.push(`<a class="sec-tab${cls}" href="${home}">${label}</a>`);
     }

@@ -449,7 +449,7 @@ class Runner:
         self.alternates = verdict.alternates
         return verdict.pick
 
-    def _heuristic(self, current: list):
+    def _heuristic(self, current: list, *, exclude=None):
         """The editorial line during a Groq outage, expressed as arithmetic.
 
         This is the only thing holding the line when no model answers, so it
@@ -459,7 +459,16 @@ class Runner:
         press release. Failing any of those, the page keeps its current story
         rather than reaching for a softer one.
         """
-        ranked = clustering.rank(current, score.score_cluster)
+        # `exclude` drops the running story once it is judged not trending, as
+        # the recheck does. Without it the heuristic re-picked a stale story:
+        # on 19 Dec 2026 the trend check said "no new reports" and the page
+        # stayed on the same arrest for a second day anyway.
+        ranked = [c for c in clustering.rank(current, score.score_cluster)
+                  if not (exclude and exclude(c))]
+        if not ranked:
+            self.log("  no editor answer and nothing but the running story — "
+                     "keeping it")
+            return None
         lead = ranked[0]
         heuristic = score.score_cluster(lead)
         beat = score.cluster_beat(lead)
@@ -591,7 +600,7 @@ class Runner:
             self.log("  select: nothing against the state in either pass — the "
                      "page stays on the story it is running")
             return None
-        return self._heuristic(current)
+        return self._heuristic(current, exclude=is_lead if not_trending else None)
 
     # ------------------------------------------------------------------ write
     def compose(self, lead_cluster, other_clusters, beat: str, why: str, *,

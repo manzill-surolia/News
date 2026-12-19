@@ -270,7 +270,10 @@ class OutOfStateBarTest(unittest.TestCase):
         for title in self.RAJASTHAN:
             with self.subTest(title=title):
                 self.assertFalse(score.is_out_of_state(_Clusters.of(title)))
-                self.assertIsNone(score.barred(_Clusters.of(title)))
+                # Not barred as another state's news; the police arrest in the
+                # list is barred as a police success (EnforcementSuccessBarTest).
+                self.assertNotEqual(score.barred(_Clusters.of(title)),
+                                    "another state's news")
 
     def test_one_rajasthan_headline_in_the_cluster_keeps_it_local(self):
         self.assertFalse(score.is_out_of_state(_Clusters.of(
@@ -296,3 +299,52 @@ class OutOfStateBarTest(unittest.TestCase):
     def test_government_pr_is_still_named_first(self):
         self.assertEqual(score.barred(_Clusters.of(GovernmentPRTest.BRICS)),
                          "government PR")
+
+
+class EnforcementSuccessBarTest(unittest.TestCase):
+    """The state doing its job — an arrest — never leads (19 Dec 2026: the
+    keyword fallback led two days with an AGTF arrest of a Mumbai shooter)."""
+
+    BARRED = (
+        ("एकता कपूर के ऑफिस पर फायरिंग करने वाला अरेस्ट: राजस्थान AGTF ने "
+         "जयपुर के पास टोल से पकड़ा",
+         "Ekta Kapoor Office Firing Case: एकता कपूर के ऑफिस पर फायरिंग करने "
+         "वाला आरोपी गिरफ्तार",
+         "बालाजी टेलीफिल्म्स के दफ्तर के बाहर फायरिंग, दोनों आरोपी पुलिस "
+         "हिरासत में भेजे गए"),
+        ("जयपुर में चेन स्नैचर को पुलिस ने पकड़ा",),
+        ("राजस्थान पुलिस की टीम ने मुंबई से ठगी के आरोपी को पकड़ा",),
+        ("SOG nabbed paper leak accused in Jaipur",),
+    )
+    ALLOWED = (
+        # The official is the story: corruption vocabulary.
+        ("कोटा इटावा पंचायत समिति में एसीबी ने 70 हजार रुपये की रिश्वत लेते "
+         "तीन कर्मचारियों को गिरफ्तार किया",),
+        # The state did the harm.
+        ("थाने में युवक की हिरासत में मौत, परिजनों का धरना; पुलिस ने दो को "
+         "गिरफ्तार किया",),
+        ("जयपुर में बेरोजगारों पर पुलिस का लाठीचार्ज, 20 गिरफ्तार",),
+        # The arrest is resisted.
+        ("पुलिस ने प्रदर्शनकारियों को गिरफ्तार किया, कांग्रेस का धरना जारी",),
+        # No enforcement agency arresting anyone.
+        ("जलदाय विभाग की लापरवाही से तीन दिन से पानी नहीं",),
+    )
+
+    def test_an_arrest_by_the_police_is_barred(self):
+        for titles in self.BARRED:
+            with self.subTest(titles=titles[0]):
+                cluster = _Clusters.of(*titles)
+                self.assertTrue(score.is_enforcement_success(cluster))
+                self.assertEqual(score.barred(cluster), "police success")
+
+    def test_an_arrest_that_is_against_the_state_is_not(self):
+        for titles in self.ALLOWED:
+            with self.subTest(titles=titles[0]):
+                self.assertFalse(score.is_enforcement_success(_Clusters.of(*titles)))
+
+    def test_remand_is_not_state_excess(self):
+        """"पुलिस हिरासत में भेजा" is routine remand, not custodial abuse."""
+        self.assertIsNone(score.beat_for("दोनों आरोपियों को 21 दिसंबर तक पुलिस "
+                                         "हिरासत में भेजा गया"))
+        self.assertEqual(score.beat_for("थाने में हिरासत में युवक की मौत"),
+                         "state_excess")

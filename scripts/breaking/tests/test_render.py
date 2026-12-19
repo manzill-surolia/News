@@ -72,7 +72,9 @@ class PageScaleTest(unittest.TestCase):
 
 class SectionNavTest(unittest.TestCase):
     """The site-wide red-header row: the section's "पुराने …" dropdown, then the
-    other two sections in the fixed order जयपुर न्यूज़ → ब्रेकिंग → संपादकीय."""
+    other sections in the fixed order जयपुर न्यूज़ → ब्रेकिंग → संपादकीय. Only News
+    shows two: /breaking and /editor drop the जयपुर न्यूज़ tab, which their
+    breadcrumb title already links (owner, 19 Dec 2026)."""
 
     ITEM_RE = re.compile(r'<select class="sec-pick" data-src="([^"]+)"[^>]*>|<a class="sec-tab[^"]*" href="([^"]+)">')
 
@@ -84,15 +86,15 @@ class SectionNavTest(unittest.TestCase):
         self.assertEqual(html.count('class="sec-nav"'), 1)
         self.assertEqual(html.count('href="/site-links.css"'), 1)
         self.assertEqual(html.count('src="/sec-nav.js"'), 1)
-        self.assertEqual(self.items(html), ["/breaking/archive/editions.json", "/", "/editor/"])
+        self.assertEqual(self.items(html), ["/breaking/archive/editions.json", "/editor/"])
         self.assertNotIn("aria-current", render.SECNAV_RE.search(html).group(0))
 
     def test_rows_of_all_three_sections(self):
         rows = {sid: self.items(render.section_nav(sid)) for sid in ("news", "breaking", "editor")}
         self.assertEqual(rows, {
             "news": ["/archive/editions.json", "/breaking/", "/editor/"],
-            "breaking": ["/breaking/archive/editions.json", "/", "/editor/"],
-            "editor": ["/editor/editions.json", "/", "/breaking/"],
+            "breaking": ["/breaking/archive/editions.json", "/editor/"],
+            "editor": ["/editor/editions.json", "/breaking/"],
         })
 
     def test_dropdown_offers_the_archive_without_javascript(self):

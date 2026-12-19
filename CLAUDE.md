@@ -282,9 +282,12 @@ Key pieces:
   `sitemap.xml` (it is still in `/sitemap/` and the dropdown).
 - **Header section nav** (owner's design, 6 Dec 2026: "consistency" across all three sections;
   minimum on mobile) — every red header ends with the same row: the section's own **"पुराने …"
-  dropdown** of past editions, then links to the **other two** sections in the fixed site order
+  dropdown** of past editions, then links to the other sections in the fixed site order
   जयपुर न्यूज़ → ब्रेकिंग → संपादकीय. The section you are in is named by the brand/label, so it
-  has no tab; nothing is `aria-current`.
+  has no tab; nothing is `aria-current`. **/breaking and /editor have no "जयपुर न्यूज़" tab**
+  (owner, 19 Dec 2026): their breadcrumb title already links home (`section_nav` skips `news`
+  unless it is the current section; `sectionNav` in `gen-daily.js` mirrors the rule). On phones
+  the breadcrumb is hidden, so there the way home is the footer's "होम".
   - **Title = breadcrumb back to News** (owner, 6 Dec 2026): /breaking's `.bn-label` reads
     **`<a href="/">जयपुर न्यूज़</a> / ब्रेकिंग`** (`render.banner_label`; "ब्रेकिंग" links to
     `/breaking/` on dated and archive pages, plain text on the live page), and /editor's brand is
@@ -295,8 +298,8 @@ Key pieces:
   | Section | Dropdown (`select.sec-pick`, `data-src`) | Then |
   |---|---|---|
   | News (`/`, daily, listing, `/sitemap/`) | पुराने अंक — `/archive/editions.json` | ब्रेकिंग · संपादकीय |
-  | /breaking (live, dated, archive) | पुरानी ब्रेकिंग — `/breaking/archive/editions.json` | जयपुर न्यूज़ · संपादकीय |
-  | /editor (all pages) | पुरानी संपादकीयें — `/editor/editions.json` | जयपुर न्यूज़ · ब्रेकिंग |
+  | /breaking (live, dated, archive) | पुरानी ब्रेकिंग — `/breaking/archive/editions.json` | संपादकीय |
+  | /editor (all pages) | पुरानी संपादकीयें — `/editor/editions.json` | ब्रेकिंग |
 
   - **Dropdown:** first option = the label, second = "सभी … →" (the archive page, so it works
     without JS); the editions are appended in the browser by **`/sec-nav.js`** (loaded `defer`
@@ -416,6 +419,19 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     in `state.json` `models`). Dec 2026: `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` were
     no longer listed (retired) and were dropped. `MODEL_EXCLUDE` keeps the "nothing preferred is
     live" fallback off speech/guard/vision models and Arabic-only `allam` (alphabetically first).
+  - **Editor pass failures (19 Dec 2026).** From 13 Dec `gpt-oss-120b` answered the editor pass
+    with `400 json_validate_failed` (empty `failed_generation`) in ~29 of 34 runs; the client then
+    gave up and the keyword heuristic (`pipeline._heuristic`) picked every lead — so a police
+    arrest of a Mumbai shooter led two days. Now: a generation failure moves to the next model of
+    the chain (Groq meters each model separately), and the last model gets one try without JSON
+    mode (`groqclient._triage`); `EDITOR_MAX_TOKENS` 2400 (was 1600; `MAX_CANDIDATES` 44 → 33 pays
+    for it); `groups` lists only same-incident indices. **To check a run:** its log should say
+    `editor: #N [beat/sev] …`, not `falling back to the heuristic pick`.
+  - **The fallback holds the prompt's rule 1 in code:** `score.is_enforcement_success` bars a
+    police/ATS/AGTF/SOG arrest with no accountability vocabulary (`barred` → "police success";
+    ACB bribery arrests, custodial deaths, lathi-charges and protests still lead); `"हिरासत"` no
+    longer scores `state_excess` by itself (routine remand); a running story judged not trending
+    is excluded from the heuristic pick, as from the recheck.
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
 - **Story pages — `breaking/<story_id>/`**, e.g. `/breaking/44bdde3064b7/` (7 Dec 2026; the pages
@@ -439,7 +455,7 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     `breaking/og.png` is overwritten and a 300 KB copy per story would bloat the repo). Render
     `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
     title `<headline> | ब्रेकिंग, 7 दिसंबर 2026` (dated from the story's start, ≤ 60; since 17 Dec 2026 — two stories on the same event, 7 and 9 Dec, clipped to one identical title and failed the SEO guard). The live page links it
-    ("स्थायी लिंक"); `RENDER_VERSION` 14.
+    ("स्थायी लिंक"); `RENDER_VERSION` 15 (19 Dec 2026: header without the जयपुर न्यूज़ tab).
   - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
     + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate
     content; `check_seo.py` counts duplicate titles only on self-canonical pages). The older
