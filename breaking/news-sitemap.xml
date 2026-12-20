@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-20T17:07:11.461208+05:30</lastmod>
+    <lastmod>2026-12-20T23:08:25.872453+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-20T11:37:11.461208+00:00</news:publication_date>
-      <news:title>कॉटपुती-कीशनगढ़ एक्सप्रेसवे पर किसानों का विरोध, सरकार से परियोजना रद्दी की मांग</news:title>
+      <news:publication_date>2026-12-20T17:38:25.872453+00:00</news:publication_date>
+      <news:title>पूर्व विधायक बलजीत यादव ने सरकार‑प्रशासन पर आरोप लगाए, हर मामले की जांच का वादा किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/323b497619d9/</loc>
+    <lastmod>2026-12-20T23:08:25.872453+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-20T17:38:25.872453+00:00</news:publication_date>
+      <news:title>पूर्व विधायक बलजीत यादव ने सरकार‑प्रशासन पर आरोप लगाए, हर मामले की जांच का वादा किया</news:title>
     </news:news>
   </url>
   <url>
