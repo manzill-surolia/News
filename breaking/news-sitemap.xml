@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-21T18:31:03.988002+05:30</lastmod>
+    <lastmod>2026-12-22T02:59:50.945727+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-21T13:01:03.988002+00:00</news:publication_date>
-      <news:title>राजस्थान एसीबी ने जोधपुर और बहरोड़ में अधिकारियों पर बड़े रिश्वत ट्रैप का खुलासा किया</news:title>
+      <news:publication_date>2026-12-21T21:29:50.945727+00:00</news:publication_date>
+      <news:title>राजस्थान हाईकोर्ट ने सभी 1,509 न्यायिक अधिकारियों की सुरक्षा में प्रशासनिक लापरवाही पर कठोर आदेश दिया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/215eac76e3b1/</loc>
+    <lastmod>2026-12-22T02:59:50.945727+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T21:29:50.945727+00:00</news:publication_date>
+      <news:title>राजस्थान हाईकोर्ट ने सभी 1,509 न्यायिक अधिकारियों की सुरक्षा में प्रशासनिक लापरवाही पर कठोर आदेश दिया</news:title>
     </news:news>
   </url>
   <url>
