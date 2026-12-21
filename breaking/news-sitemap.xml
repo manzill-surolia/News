@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-21T11:31:22.650499+05:30</lastmod>
+    <lastmod>2026-12-21T18:31:03.988002+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-21T06:01:22.650499+00:00</news:publication_date>
-      <news:title>जयपुर में सरकारी नौकरी के झांसे से 8.50 लाख रुपये की धोखाधड़ी, पुलिस की जांच में अटकाव</news:title>
+      <news:publication_date>2026-12-21T13:01:03.988002+00:00</news:publication_date>
+      <news:title>राजस्थान एसीबी ने जोधपुर और बहरोड़ में अधिकारियों पर बड़े रिश्वत ट्रैप का खुलासा किया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/b9b22c0f1c3a/</loc>
+    <lastmod>2026-12-21T18:31:03.988002+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-21T13:01:03.988002+00:00</news:publication_date>
+      <news:title>राजस्थान एसीबी ने जोधपुर और बहरोड़ में अधिकारियों पर बड़े रिश्वत ट्रैप का खुलासा किया</news:title>
     </news:news>
   </url>
   <url>
@@ -47,18 +59,6 @@
       </news:publication>
       <news:publication_date>2026-12-20T11:37:11.461208+00:00</news:publication_date>
       <news:title>कॉटपुती-कीशनगढ़ एक्सप्रेसवे पर किसानों का विरोध, सरकार से परियोजना रद्दी की मांग</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/8e4012080c3c/</loc>
-    <lastmod>2026-12-19T22:59:03.105387+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-19T10:37:06.914592+00:00</news:publication_date>
-      <news:title>जयपुर में हनुमान बेनीवाल पर पुलिस के खिलाफ गाली‑गलौज का आरोप, एफआईआर दर्ज</news:title>
     </news:news>
   </url>
 </urlset>
