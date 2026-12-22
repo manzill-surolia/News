@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-22T11:31:03.090863+05:30</lastmod>
+    <lastmod>2026-12-22T16:52:29.703256+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-22T06:01:03.090863+00:00</news:publication_date>
-      <news:title>सरकारी जमीन के 200 भूखंडों के पट्टे में फर्जीवाड़े का खुलासा, करोड़ों की हानि</news:title>
+      <news:publication_date>2026-12-22T11:22:29.703256+00:00</news:publication_date>
+      <news:title>करौली जिला प्रमुख चुनाव में बगावत के बाद जिला प्रमुख को निलंबित किया गया</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/96c23f8607ba/</loc>
+    <lastmod>2026-12-22T16:52:29.703256+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-22T11:22:29.703256+00:00</news:publication_date>
+      <news:title>करौली जिला प्रमुख चुनाव में बगावत के बाद जिला प्रमुख को निलंबित किया गया</news:title>
     </news:news>
   </url>
   <url>
