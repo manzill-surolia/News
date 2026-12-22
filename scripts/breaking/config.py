@@ -382,7 +382,7 @@ MAX_DROP_RATIO = 0.30      # >30% of generated items dropped -> reject the run
 # --------------------------------------------------------------------------- #
 # Bump to force every page to re-render after a template change even when the
 # story itself has not moved.
-RENDER_VERSION = "15"
+RENDER_VERSION = "16"
 
 # संबंधित खबरें — other dated pages with the same topic as the page's lead (see
 # related.py and topics.py), at most RELATED_LIMIT. When no other day shares the

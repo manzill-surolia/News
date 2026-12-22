@@ -5,6 +5,16 @@ is deliberate: the stylesheet the page structure was written against survives as
 *literal text in a file* (`templates/style.css`) rather than as a Python string
 that a reformat could perturb, and the templates stay openable in a browser.
 
+`templates/page.html` is the shared shell of the live page, every story page and
+every dated snapshot; `templates/archive_index.html` is the archive's. Their
+STYLE slot is filled from `templates/style.css`, the stylesheet the section
+structure was written against (a unit test asserts the two never drift).
+
+A token is replaced wherever it appears, comments included, so a template names
+a slot only at the one place its value belongs, and keeps its notes here rather
+than in a comment of its own: nothing sits between the doctype and `<html>` (see
+`drop_preamble`).
+
 Every value that came from a feed or from a model goes through `esc()`.
 """
 
@@ -151,9 +161,27 @@ def ensure_header(html: str) -> str:
 def ensure_shared_blocks(html: str) -> str:
     """The blocks every published page carries apart from its story: the page
     scale and the header section nav (with its stylesheet), the page's identity
-    (title, description, breadcrumb) and slash-terminated /breaking URLs."""
+    (title, description, breadcrumb) and slash-terminated /breaking URLs. A
+    page also starts at <html>, with no comment ahead of it."""
     return normalize_breaking_urls(
-        ensure_identity(ensure_header(ensure_page_scale(html))))
+        ensure_identity(ensure_header(ensure_page_scale(drop_preamble(html)))))
+
+
+# Until RENDER_VERSION 16 the page template opened with a maintainer comment, ahead
+# of <html>, that named the STYLE slot in a sentence; fill() replaced that mention
+# too, so every published page carried the whole stylesheet twice (22 Dec 2026):
+# 14.5 KB of comment ahead of <meta charset>, which HTML wants within the first
+# 1024 bytes, and ahead of the title and og: tags. Readers never saw it and search
+# engines skip comments, but each page was a quarter larger than its content.
+_PREAMBLE_RE = re.compile(
+    r"\A(<!DOCTYPE html>\n)(?:<!--(?:(?!-->).)*-->\s*)+(?=<html\b)", re.S | re.I)
+
+
+def drop_preamble(html: str) -> str:
+    """`html` with nothing between its doctype and <html>: a published page from
+    before RENDER_VERSION 16 loses the comment it carried there. Comments inside
+    the page are left alone."""
+    return _PREAMBLE_RE.sub(r"\1", html, count=1)
 
 
 # Every /breaking URL ends in "/" (config.BREAKING_URL): GitHub Pages answers the

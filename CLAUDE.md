@@ -455,7 +455,7 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     `breaking/og.png` is overwritten and a 300 KB copy per story would bloat the repo). Render
     `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
     title `<headline> | ब्रेकिंग, 7 दिसंबर 2026` (dated from the story's start, ≤ 60; since 17 Dec 2026 — two stories on the same event, 7 and 9 Dec, clipped to one identical title and failed the SEO guard). The live page links it
-    ("स्थायी लिंक"); `RENDER_VERSION` 15 (19 Dec 2026: header without the जयपुर न्यूज़ tab).
+    ("स्थायी लिंक"); `RENDER_VERSION` 16 (22 Dec 2026: nothing before `<html>`, see below).
   - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
     + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate
     content; `check_seo.py` counts duplicate titles only on self-canonical pages). The older
@@ -476,6 +476,16 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   bump `RENDER_VERSION` in `config.py`. **`templates/style.css` is a frozen contract**: every
   published page carries it byte-for-byte and `check_breaking_page.py --all` holds them to it,
   so new rules would fail ~130 pages; reuse existing classes / inline styles instead.
+- **A page starts `<!DOCTYPE html>` then `<html lang="hi">`: no comment before `<html>`, and a
+  template names each `{{SLOT}}` once** (22 Dec 2026). `render.fill()` replaces a token wherever
+  it appears, comments included. `page.html` used to open with a maintainer comment whose
+  sentence named `{{STYLE}}`, so 188 pages (live, story, dated) carried the whole stylesheet
+  twice: 14.5 KB of comment ahead of `<meta charset>` (at byte 14,611; HTML wants it in the first
+  1,024), the title and the `og:` tags, and 24% more HTML per page (2.7 MB in the repo). The
+  owner saw it in view-source. No ranking harm (comments are skipped), but template notes now
+  live in `render.py`'s docstring. `render.drop_preamble`, first in `ensure_shared_blocks`,
+  removes such a comment from a published page on `--refresh-pages`. Guards: the contract
+  (`contract.charset_is_early`), `check_seo.py`, and `PageStartTest` in `test_render.py`.
 - **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only four anchored blocks are ever rewritten
   (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
   (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
@@ -628,7 +638,8 @@ change to a generator, template or URL:** `python scripts/check_seo.py` (stdlib,
 files on disk). It fails on: a title over 60 code points or a duplicate title (among
 self-canonical pages: a noon snapshot that points at its story page shares its title); a description
 outside 110–160; a canonical that is missing, off-site, slash-less, dead or a chain; `og:url` ≠
-canonical; JSON-LD that does not parse; an internal `<a href>` that redirects (folder without
+canonical; JSON-LD that does not parse; `<meta charset>` not within the page's first 1,024 bytes
+(something sits before `<html>`; see "/breaking"); an internal `<a href>` that redirects (folder without
 `/`), is dead, or is `nofollow`; a sitemap `<loc>` / feed link that redirects, is dead or is not
 the page's canonical; a robots.txt sitemap that is missing. `noindex` pages and `backup/` are
 skipped. Proof it works: on the pre-fix `main` it reports 2,990 problems (2,287 redirecting
