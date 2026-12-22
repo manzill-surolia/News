@@ -15,6 +15,9 @@ It reads only files on disk (stdlib only, no network) and fails when:
     not resolve to a page on disk whose own canonical is itself (no chains);
   * og:url differs from the canonical;
   * a JSON-LD block does not parse;
+  * <meta charset> is not within the page's first 1024 bytes (the HTML rule;
+    a late one means something sits ahead of <html> — until 22 Dec 2026 every
+    /breaking page carried a 14 KB comment there, a second copy of its CSS);
   * an internal link is in the form GitHub Pages redirects (a folder without
     its "/"), points at nothing on disk, or carries rel=nofollow;
   * a sitemap <loc> or a feed <link> on this site redirects, is missing, or
@@ -42,6 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://news.manzill.com"
 TITLE_MAX = 60
 DESC_MIN, DESC_MAX = 110, 160
+CHARSET_WITHIN = 1024
 SKIP_DIRS = {".git", ".github", "backup", "scripts", "node_modules"}
 SITEMAPS = ("sitemap.xml", "news-sitemap.xml", "breaking/news-sitemap.xml",
             "editor/news-sitemap.xml")
@@ -57,6 +61,7 @@ _LDJSON_RE = re.compile(
     r"""<script\b[^>]*type\s*=\s*["']application/ld\+json["'][^>]*>(.*?)</script>""",
     re.S | re.I)
 _SCRIPT_RE = re.compile(r"<script\b[^>]*>.*?</script>", re.S | re.I)
+_CHARSET_RE = re.compile(rb"<meta\s+charset\b", re.I)
 _LOC_RE = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.S)
 _FEED_LINK_RE = re.compile(r"<link>\s*(.*?)\s*</link>|<link\b[^>]*href=\"([^\"]+)\"", re.S)
 
@@ -72,7 +77,9 @@ class Page:
         self.path = path
         rel = path.parent.relative_to(ROOT).as_posix()
         self.url = f"{SITE}/" if rel == "." else f"{SITE}/{rel}/"
-        self.html = path.read_text(encoding="utf-8", errors="replace")
+        raw = path.read_bytes()
+        self.html = raw.decode("utf-8", errors="replace")
+        self.charset_early = bool(_CHARSET_RE.search(raw[:CHARSET_WITHIN]))
         m = _TITLE_RE.search(self.html)
         self.title = html.unescape(m.group(1)).strip() if m else None
         self.meta = {}
@@ -138,6 +145,10 @@ def check(pages: list[Page]) -> dict[str, list[str]]:
     titles: dict[str, list[str]] = defaultdict(list)
 
     for p in live:
+        if not p.charset_early:
+            problems[f"<meta charset> not within the first {CHARSET_WITHIN} bytes"
+                     ].append(p.name)
+
         # Title and description.
         if not p.title:
             problems["missing <title>"].append(p.name)

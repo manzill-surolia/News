@@ -47,6 +47,12 @@ REQUIRED_HEADINGS = ["पूरी खबर", "घटनाक्रम", "म�
 _STYLE_RE = re.compile(r"<style>\n(.*?)\n[ ]*</style>", re.S)
 _LD_RE = re.compile(r'<script type="application/ld\+json">\n(.*?)\n[ ]*</script>', re.S)
 _TOKEN_RE = re.compile(r"\{\{[A-Z_]+\}\}")
+# HTML wants the encoding declared within a page's first 1024 bytes. On these
+# pages it is the first tag in <head>, so a late one means something was put
+# ahead of <html>: until 22 Dec 2026 a template comment carried a second copy of
+# the whole stylesheet there (see render.drop_preamble).
+CHARSET_WITHIN = 1024
+_CHARSET_RE = re.compile(rb"<meta\s+charset\b", re.I)
 _TL_INDEX_RE = re.compile(r'<li class="tl-item" style="--i:(\d+)"')
 _PLACEHOLDER_RE = re.compile(r"यहाँ .{0,40}आएगा|स्रोत का नाम|यहाँ पहला|यहाँ दूसरा")
 
@@ -111,6 +117,15 @@ def is_legacy(html: str) -> bool:
     return "<!--CHECKED-->" not in html
 
 
+_CHARSET_LATE = (f"<meta charset> is not within the first {CHARSET_WITHIN} bytes "
+                 "(something sits ahead of <html>)")
+
+
+def charset_is_early(html: str) -> bool:
+    """True when the page declares its encoding within its first 1024 bytes."""
+    return bool(_CHARSET_RE.search(html.encode("utf-8")[:CHARSET_WITHIN]))
+
+
 class Finding:
     def __init__(self, level: str, message: str):
         self.level, self.message = level, message
@@ -125,6 +140,8 @@ def check_legacy(html: str) -> list[Finding]:
                 for fragment, label in LEGACY_STRUCTURE if fragment not in html]
     if _TOKEN_RE.search(html):
         findings.append(Finding("FAIL", "unfilled template slots"))
+    if not charset_is_early(html):
+        findings.append(Finding("FAIL", _CHARSET_LATE))
     return findings
 
 
@@ -163,6 +180,8 @@ def check(html: str, *, mode: str = "live") -> list[Finding]:
             fail("the <style> block no longer matches templates/style.css")
 
     # --- head --------------------------------------------------------------
+    if not charset_is_early(html):
+        fail(_CHARSET_LATE)
     if 'name="robots"' not in html:
         fail("no robots meta")
     elif "noindex" in html:
