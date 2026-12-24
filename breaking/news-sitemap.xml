@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-24T18:31:01.673757+05:30</lastmod>
+    <lastmod>2026-12-25T00:56:14.409318+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T13:01:01.673757+00:00</news:publication_date>
-      <news:title>बड़ी चौपड़ पर हिंदूवादी संगठनों ने पुलिस से धक्का‑मुक्की के बाद जवाबदेही की माँग की</news:title>
+      <news:publication_date>2026-12-24T19:26:14.409318+00:00</news:publication_date>
+      <news:title>हिंदू संगठनों ने जयपुर में प्रदर्शन किया, युवकों की हत्या के आरोपियों के खिलाफ कार्रवाई की मांग</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/b588c502e498/</loc>
+    <lastmod>2026-12-25T00:56:14.409318+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T19:26:14.409318+00:00</news:publication_date>
+      <news:title>हिंदू संगठनों ने जयपुर में प्रदर्शन किया, युवकों की हत्या के आरोपियों के खिलाफ कार्रवाई की मांग</news:title>
     </news:news>
   </url>
   <url>
