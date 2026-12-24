@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-24T00:59:30.529915+05:30</lastmod>
+    <lastmod>2026-12-24T11:31:12.560420+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-23T19:29:30.529915+00:00</news:publication_date>
-      <news:title>भरतपुर में एसीबी ने एसएचओ और कांस्टेबल को 21 हजार की रिश्वत लेते रंगे हाथों गिरफ्तार किया</news:title>
+      <news:publication_date>2026-12-24T06:01:12.560420+00:00</news:publication_date>
+      <news:title>झालावाड़ में लिफ्ट दुर्घटना: 26 वर्षीय डॉक्टर की मौत, लापरवाही या तकनीकी दोष पर जांच जारी</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/ad78367247f5/</loc>
+    <lastmod>2026-12-24T11:31:12.560420+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T06:01:12.560420+00:00</news:publication_date>
+      <news:title>झालावाड़ में लिफ्ट दुर्घटना: 26 वर्षीय डॉक्टर की मौत, लापरवाही या तकनीकी दोष पर जांच जारी</news:title>
     </news:news>
   </url>
   <url>
@@ -71,30 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T11:22:29.703256+00:00</news:publication_date>
       <news:title>करौली जिला प्रमुख चुनाव में बगावत के बाद जिला प्रमुख को निलंबित किया गया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/8074a9b2a201/</loc>
-    <lastmod>2026-12-22T11:31:03.090863+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T06:01:03.090863+00:00</news:publication_date>
-      <news:title>सरकारी जमीन के 200 भूखंडों के पट्टे में फर्जीवाड़े का खुलासा, करोड़ों की हानि</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/215eac76e3b1/</loc>
-    <lastmod>2026-12-22T02:59:50.945727+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-21T21:29:50.945727+00:00</news:publication_date>
-      <news:title>राजस्थान हाईकोर्ट ने सभी 1,509 न्यायिक अधिकारियों की सुरक्षा में प्रशासनिक लापरवाही पर कठोर आदेश दिया</news:title>
     </news:news>
   </url>
 </urlset>
