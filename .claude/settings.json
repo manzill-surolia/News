@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/check_seo.py *)",
+      "Bash(python3 scripts/check_seo.py *)",
+      "Bash(node --check *)",
+      "Bash(node --test scripts/timer/plan.test.mjs)",
+      "Bash(python -m unittest *)",
+      "Bash(python3 -m unittest *)",
+      "Bash(python scripts/check_breaking_page.py *)",
+      "Bash(python3 scripts/check_breaking_page.py *)",
+      "Bash(python scripts/check_breaking_health.py *)",
+      "Bash(python3 scripts/check_breaking_health.py *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Edit(/20[0-9][0-9]/**)",
+      "Edit(/breaking/**)",
+      "Edit(/editor/20*/**)",
+      "Edit(/editor/index.html)",
+      "Edit(/editor/archive/**)",
+      "Edit(/editor/about/**)",
+      "Edit(/editor/contact/**)",
+      "Edit(/editor/privacy/**)",
+      "Edit(/editor/terms/**)",
+      "Edit(/editor/*.xml)",
+      "Edit(/editor/editions.json)",
+      "Edit(/archive/**)",
+      "Edit(/sitemap/**)",
+      "Edit(/sitemap.xml)",
+      "Edit(/news-sitemap.xml)",
+      "Edit(/feed.xml)",
+      "Edit(/editions.xml)",
+      "Edit(/news.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-generated.mjs\"" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/syntax-check.mjs\"" }
+        ]
+      }
+    ]
+  }
+}
