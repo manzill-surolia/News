@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-24T11:31:12.560420+05:30</lastmod>
+    <lastmod>2026-12-24T18:31:01.673757+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T06:01:12.560420+00:00</news:publication_date>
-      <news:title>झालावाड़ में लिफ्ट दुर्घटना: 26 वर्षीय डॉक्टर की मौत, लापरवाही या तकनीकी दोष पर जांच जारी</news:title>
+      <news:publication_date>2026-12-24T13:01:01.673757+00:00</news:publication_date>
+      <news:title>बड़ी चौपड़ पर हिंदूवादी संगठनों ने पुलिस से धक्का‑मुक्की के बाद जवाबदेही की माँग की</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/8f1d59a37ccb/</loc>
+    <lastmod>2026-12-24T18:31:01.673757+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-24T13:01:01.673757+00:00</news:publication_date>
+      <news:title>बड़ी चौपड़ पर हिंदूवादी संगठनों ने पुलिस से धक्का‑मुक्की के बाद जवाबदेही की माँग की</news:title>
     </news:news>
   </url>
   <url>
@@ -71,18 +83,6 @@
       </news:publication>
       <news:publication_date>2026-12-22T19:50:29.988416+00:00</news:publication_date>
       <news:title>राज्य सरकार के ब्लैकलिस्टेड सोसायटी मंत्री पर 5 करोड़ की धोखाधड़ी का आरोप, गिरफ्तारी पर सवाल</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/96c23f8607ba/</loc>
-    <lastmod>2026-12-22T16:52:29.703256+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T11:22:29.703256+00:00</news:publication_date>
-      <news:title>करौली जिला प्रमुख चुनाव में बगावत के बाद जिला प्रमुख को निलंबित किया गया</news:title>
     </news:news>
   </url>
 </urlset>
