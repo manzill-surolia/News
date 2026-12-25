@@ -32,6 +32,12 @@ def mode_for(path: Path) -> str:
     return "archive" if len(parts) >= 3 and parts[-3].isdigit() else "live"
 
 
+def is_stub(path: Path) -> bool:
+    """An old story URL's noindex redirect (scripts/migrate_story_urls.py)."""
+    head = path.read_text(encoding="utf-8", errors="replace")[:1000]
+    return "noindex" in head and 'http-equiv="refresh"' in head
+
+
 def check_one(path: Path) -> bool:
     if not path.exists():
         print(f"{path}: missing")
@@ -59,7 +65,7 @@ def main(argv: list[str]) -> int:
         targets = ([live] if live.exists() else []) + \
                   sorted(config.BREAKING_DIR.glob("*/*/*/index.html")) + \
                   sorted(p for p in config.BREAKING_DIR.glob("*/index.html")
-                         if config.is_story_slug(p.parent.name))
+                         if config.is_story_slug(p.parent.name) and not is_stub(p))
     if not targets:
         print("nothing to check")
         return 0

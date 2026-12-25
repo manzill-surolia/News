@@ -72,8 +72,12 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
 - **Story URL since 25 Dec 2026: `breaking/YYYYMMDD/`**, the page's IST date
-  (`store.story_id_for`), like `/editor/YYYYMMDD/`. Pages from 7–25 Dec have a 12-hex code;
-  `config.STORY_ID_RE` accepts both (same pattern in `gen-daily.js`, `index.html`, `breaking.yml`).
+  (`store.story_id_for`), like `/editor/YYYYMMDD/`. From 7 to 25 Dec
+  every story that led (59, up to five a day) had a page at a 12-hex code. `scripts/migrate_story_urls.py`
+  (one-off, 25 Dec 2026) kept one per day at its date URL (the noon snapshot's story, since the
+  snapshot's canonical names it; random where there was none) and removed 40; all 59 code folders and
+  `story/<id>/` are noindex stubs to that day's page, which every scanner skips. `config.STORY_ID_RE`
+  still accepts a code (same pattern in `gen-daily.js`, `index.html`, `breaking.yml`).
   Where the notes below say "cluster id", they describe that older form.
 - **Story pages — `breaking/<story_id>/`** (7 Dec 2026; the pages
   Google can rank). **No `story/` in the URL** (owner, 7 Dec 2026): the id (`config.STORY_ID_RE`,

@@ -72,7 +72,7 @@ editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, n
 robots.txt                 Points at all three sitemaps (incl. breaking/news-sitemap.xml)
 breaking/                  /breaking output (Python pipeline — see "/breaking"): index.html (live),
                            archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png),
-                           YYYYMMDD/ (the day's one story; 12-hex folders = 7–25 Dec 2026), rss.xml,
+                           YYYYMMDD/ (the day's one story; 12-hex + story/ folders = old-URL stubs), rss.xml,
                            news-sitemap.xml, og.png, icon-512.png
 scripts/breaking/          The /breaking generator package (stdlib-only Python), templates/,
                            tests/, data/ (state.json, feeds.json, topics.json)
