@@ -1271,13 +1271,14 @@ function scanBreakingDays() {
 }
 
 // /breaking's story pages (breaking/<id>/index.html), newest story first. The
-// /breaking pipeline writes one for every story the hour it first leads, and keeps
+// /breaking pipeline writes one for each day's story when it first leads, and keeps
 // it up to date while the story leads (scripts/breaking: pipeline.write_story_page).
 // Each: { id, path: '/breaking/<id>/', headline, published, modified } with
 // the ISO times of its article:published_time (when the story began) and
-// article:modified_time (its last update). The id is 6-40 hex characters, so it
-// never matches archive/, a year folder or story/ (the old URLs' noindex stubs).
-const STORY_ID_RE = /^[0-9a-f]{6,40}$/;
+// article:modified_time (its last update). The id is the date the story began to
+// lead, YYYYMMDD (one story a day; a 12-hex code for 7-25 Dec 2026), so it never matches
+// archive/, a year folder or story/ (the first URLs' noindex stubs).
+const STORY_ID_RE = /^(?:20\d{6}|[0-9a-f]{12})$/;
 function scanBreakingStories() {
   const dir = BREAKING_DIR;
   if (!fs.existsSync(dir)) return [];

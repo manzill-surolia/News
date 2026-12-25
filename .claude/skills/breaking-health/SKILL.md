@@ -13,11 +13,13 @@ Question / focus: `$ARGUMENTS`
 2. Read `scripts/breaking/data/state.json`: `generated_at`, `lead.headline`, `lead.story_id`,
    `lead.story_started_at`, `checked_at`, and the last entries of `run_log` and `story_log`. Convert times to IST.
 3. `git log --since="3 days ago" --format="%h %ad %s" --date=iso -- breaking/index.html scripts/breaking/data/state.json`:
-   are the 11:30 and 18:30 IST runs committing?
+   is the 11:30 IST run committing? (18:30 is a retry; it steps aside when 11:30 worked.)
 4. Interpret it with `.claude/rules/breaking.md`:
    - A healthy run logs `editor: #N [beat/sev] …`. `falling back to the heuristic pick` means
      the AI editor pass failed (see "Editor pass failures").
    - "Nothing usable" is a success: it only refreshes the `अंतिम जाँच` stamp and keeps the story.
+   - There is one story a day: once one has begun today, later runs only add to its timeline
+     (`today already has its breaking story`). That is by design, not a stuck page.
    - A running story keeps the page while the AI judges it trending, and is overridden only after
      `LEAD_HARD_HOURS` with nothing new.
    - Run logs aren't in the repo. If they're needed, say which `breaking.yml` run to open

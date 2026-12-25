@@ -50,7 +50,7 @@ posts from 2026-05-26. The old domain serves redirect stubs (`/2026-12-05/` →
 - **Daily** — `editor.yml` (cron `30 1 * * *` = 07:00 IST; dispatch inputs `date`, `force`,
   `render_only`; a push touching `scripts/editor/**` re-renders without an AI call).
   - **No backup crons** (16 Dec 2026; there were three, 08:43, 10:53 and 13:41 IST): the timer
-    starts the 07:00 run on time, and the safety net below retries at 11:30, 18:30 and 19:00 IST.
+    starts the 07:00 run on time, and the safety net below retries at 11:30 and 19:00 IST.
   - **Safety net (7 Dec 2026, after 2, 6 and 7 Dec had no editorial):** `breaking.yml` and
     `fetch-news.yml` end with `scripts/editor/kick_if_missing.sh`, which starts `editor.yml` by
     `workflow_dispatch` (allowed with `GITHUB_TOKEN`; both workflows have `actions: write`) when,

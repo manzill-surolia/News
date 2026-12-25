@@ -38,18 +38,15 @@ SITE = "https://news.manzill.com"
 BREAKING_URL = f"{SITE}/breaking/"
 ARCHIVE_URL = f"{SITE}/breaking/archive/"
 
-# Every story that leads gets its own permanent page, breaking/<story_id>/,
-# written the hour it first leads and re-rendered while it leads (7 Dec 2026).
-# The id sits right under /breaking/ (owner, 7 Dec 2026: no "story/" in the URL);
-# it is 6-40 hex characters, so it never clashes with archive/ or a year folder.
-# The first two story pages lived under breaking/story/<id>/ for a day; those old
-# URLs are noindex stubs that send readers on (render.normalize_breaking_urls
-# rewrites any old link it finds).
-# Before, a story got a lasting URL only at the noon snapshot — which GitHub runs
-# hours late — and a story that led between two noons never got one, so Google had
-# nothing fresh to rank. `story_id` is the cluster id the story first led under; it
-# is carried through continuations (the cluster id itself drifts).
-STORY_ID_RE = re.compile(r"^[0-9a-f]{6,40}$")
+# One breaking story a day, on its own permanent page breaking/YYYYMMDD/ (owner,
+# 25 Dec 2026): `story_id` is the IST date the story began to lead (store.
+# story_id_for). A story that runs for days, or comes back, keeps its first URL
+# and its growing timeline; no second story starts on a date that has one
+# (store.day_taken). Until then (7-25 Dec 2026) the id was the story's 12-hex
+# cluster id and up to five stories led in a day; those pages stay valid here.
+# Eight digits never clash with archive/ or a year folder (breaking/YYYY/MM/DD/
+# is the noon snapshot, a copy whose canonical is the story's page).
+STORY_ID_RE = re.compile(r"^(?:20\d{6}|[0-9a-f]{12})$")
 # The site's brand card: a replaced story's page cannot keep pointing at
 # breaking/og.png, which by then shows the next story (and a 300 KB card per story
 # would add ~330 MB a year to the repository).
@@ -289,7 +286,7 @@ STORY_LOG_DAYS = 30
 # reading a day of Actions logs. check_breaking_health.py reads it, and calls a
 # story stuck when it has led this long while runs kept trying to replace it.
 RUN_LOG_MAX = 48
-STALE_ALERT_HOURS = 18
+STALE_ALERT_HOURS = 42     # one story a day: a lead is normally ~24h old at the next run
 
 # Skip the expensive writer pass when the feeds returned nothing new and the
 # current lead is still fresh.

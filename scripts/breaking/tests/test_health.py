@@ -28,7 +28,7 @@ class HealthTest(unittest.TestCase):
         return state
 
     def test_a_long_lead_that_keeps_failing_to_move_is_stuck(self):
-        state = self.state(30)
+        state = self.state(50)
         state["run_log"] = [run("kept", 1, rejections=["uncited number (000)"],
                                 tried=["x"]),
                             run("kept", 7, rejections=["uncited number (000)"],

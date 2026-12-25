@@ -18,7 +18,7 @@ name: Daily Jaipur Editorial
 on:
   schedule:
     # 01:30 UTC = 07:00 IST, daily. scripts/timer starts it on time; this cron is
-    # the fallback. Retries: breaking.yml (11:30, 18:30 IST) and fetch-news.yml
+    # the fallback. Retries: breaking.yml (11:30 IST) and fetch-news.yml
     # (19:00 IST) end with scripts/editor/kick_if_missing.sh, which starts this
     # workflow when the day's post is still missing. The three backup crons
     # (08:43, 10:53, 13:41 IST) were dropped on 16 Dec 2026 to save Actions minutes.
