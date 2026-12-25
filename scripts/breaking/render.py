@@ -867,7 +867,8 @@ def story_path(lead: dict | None) -> str:
 def render_page(state: dict, *, mode: str = "live", slug: str = "",
                 prev_slug: str = "", next_slug: str = "", days=None,
                 entries=None, link_story: bool = False,
-                replaced_at: datetime | None = None) -> str:
+                replaced_at: datetime | None = None,
+                continued: bool = False) -> str:
     """Render the live page, a story's own page or one dated snapshot from `state`.
 
     `days` is the published dated archive (syndicate.scan_archive), which feeds
@@ -877,8 +878,9 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     with just the live page and the archive.
 
     mode="story" is the lead's own page, breaking/<story_id>/: an article
-    dated from when the story began to lead. `replaced_at` renders it as a story
-    that has stopped leading (its last render, at the rollover). The live page
+    dated from when that page began. `replaced_at` renders it as a story that has
+    stopped leading (its last render, at the rollover), or with `continued` as
+    one that goes on at the next day's page. The live page
     links the story page (link_story is implied there when it has an id); a
     dated snapshot with `link_story` points its canonical at the story page and
     links it, so Google indexes the story once, on its own page.
@@ -904,7 +906,11 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         day_label = hindi_day_label(story_started)
         strip = date_strip(mode=mode, generated=generated)
         published = story_started
-        if replaced_at:
+        if replaced_at and continued:
+            note = ("यह पन्ना " + hindi_datetime(story_started) + " से " +
+                    hindi_datetime(replaced_at) + " तक का घटनाक्रम है — इसी खबर के "
+                    "आगे के अपडेट नए दिन के पन्ने पर हैं, लाइव पेज देखें।")
+        elif replaced_at:
             note = ("यह खबर " + hindi_datetime(story_started) + " से " +
                     hindi_datetime(replaced_at) + " तक जयपुर ब्रेकिंग की मुख्य खबर "
                     "रही — ताज़ा ब्रेकिंग के लिए लाइव पेज देखें।")

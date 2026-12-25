@@ -304,8 +304,7 @@ def retire_lead(state: dict, now: datetime | None = None) -> None:
     story_id, story_started = story_identity(lead)
     state.setdefault("story_log", []).insert(0, {
         "id": lead.get("id"),
-        # The story's page (breaking/<story_id>/): a story that comes back
-        # with its timeline recovered goes on with the same page.
+        # The story's last page (breaking/<story_id>/).
         "story_id": story_id,
         "story_started_at": story_started,
         "headline": lead.get("headline"),
@@ -346,8 +345,9 @@ def find_logged(state: dict, *, new_id: str | None = None, new_words=None,
 
 
 def story_identity(lead: dict | None) -> tuple[str, str]:
-    """(story_id, story_started_at) of a lead. A lead without a usable id is
-    the story of the day it began to lead."""
+    """(story_id, story_started_at) of a lead's page: its slug and when that
+    page began. (`started_at` is when the story itself began to lead.) A lead
+    without a usable id is the story of the day it began."""
     lead = lead or {}
     started = str(lead.get("story_started_at") or lead.get("started_at") or "")
     story_id = str(lead.get("story_id") or "")
@@ -364,13 +364,17 @@ def story_id_for(started: datetime | None) -> str:
 def day_taken(state: dict, now: datetime | None = None) -> bool:
     """True when today (IST) already has its one breaking story, so no other
     story may take the page until tomorrow; the running one may still develop."""
-    today = story_id_for(now or now_utc())
     lead = state.get("lead") or {}
     stories = [lead] if lead.get("headline") else []
     stories += state.get("story_log") or []
-    return any(today in (story.get("story_id"),
-                         story_id_for(parse_iso(story_identity(story)[1])))
-               for story in stories)
+    return any(is_todays_page(story, now) for story in stories)
+
+
+def is_todays_page(story: dict, now: datetime | None = None) -> bool:
+    """True when the story's current page is today's (IST)."""
+    today = story_id_for(now or now_utc())
+    return today in (story.get("story_id"),
+                     story_id_for(parse_iso(story_identity(story)[1])))
 
 
 def ensure_story_identity(lead: dict | None) -> None:

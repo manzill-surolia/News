@@ -218,6 +218,10 @@ def ladder_runner(tmp, stub, state=None):
     return stub.install(r)
 
 
+# A lead whose page is an earlier day's, so today's story is still to be decided.
+EARLIER_PAGE = {"story_id": "20261201", "story_started_at": "2026-12-01T06:01:00+00:00"}
+
+
 class AttemptLadderTest(unittest.TestCase):
     """The pick, then the rest of the shortlist, then hold."""
 
@@ -244,7 +248,10 @@ class AttemptLadderTest(unittest.TestCase):
             runner = self.runner(tmp, stub, state=support.sample_state(hours_ago=30))
             before = runner.state["lead"]["headline"]
             outcome = runner.run_live()
-            self.assertFalse(outcome.published)
+            # The same story, moved to today's URL (every day has its page).
+            self.assertIn("goes on at today's page", outcome.reason)
+            self.assertEqual(runner.state["lead"]["story_id"],
+                             store.story_id_for(runner.now))
             self.assertIn("uncited number", outcome.reason)
             self.assertEqual(runner.state["lead"]["headline"], before)
             self.assertEqual(runner.state["story_log"], [])
@@ -267,10 +274,10 @@ class AttemptLadderTest(unittest.TestCase):
             stub = Stub(editor=decide(index=3, shortlist=[3], severity=5,
                                       lead_trending=True))
             state = support.sample_state(hours_ago=0.5)     # a young lead
-            state["lead"]["severity"] = 7
+            state["lead"].update(severity=7, **EARLIER_PAGE)
             runner = self.runner(tmp, stub, state=state)
             before = dict(runner.state["lead"])
-            outcome = runner.run_live()
+            outcome = runner._run_live()
             self.assertFalse(outcome.published)
             self.assertNotIn("writer", stub.names)
             self.assertEqual(runner.state["lead"]["headline"], before["headline"])
@@ -280,10 +287,10 @@ class AttemptLadderTest(unittest.TestCase):
             stub = Stub(editor=decide(index=3, shortlist=[3, 4], severity=5,
                                       lead_trending=True))
             state = support.sample_state(hours_ago=0.5)
-            state["lead"]["severity"] = 7
+            state["lead"].update(severity=7, **EARLIER_PAGE)
             runner = self.runner(tmp, stub, state=state)
             runner.can_call = lambda: False
-            outcome = runner.run_live()
+            outcome = runner._run_live()
             self.assertFalse(outcome.published)
 
     def test_not_trending_and_nothing_else_holds_without_developing(self):
@@ -293,7 +300,7 @@ class AttemptLadderTest(unittest.TestCase):
             stub = Stub(editor=decline, recheck=decline)
             runner = self.runner(tmp, stub, state=support.sample_state(hours_ago=30))
             outcome = runner.run_live()
-            self.assertFalse(outcome.published)
+            self.assertIn("goes on at today's page", outcome.reason)
             self.assertIn("no longer trending", outcome.reason)
             self.assertNotIn("writer", stub.names)
 

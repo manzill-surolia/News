@@ -974,7 +974,6 @@ class RolloverBookkeepingTest(unittest.TestCase):
     while it was still the page."""
 
     def test_a_failed_rollover_does_not_retire_the_live_story(self):
-        import json
         import shutil
         with tempfile.TemporaryDirectory() as tmp:
             groq = Path(tmp) / "groq"
@@ -986,13 +985,16 @@ class RolloverBookkeepingTest(unittest.TestCase):
                                      offline_dir=str(support.FEEDS),
                                      groq_fixtures=str(groq), log=lambda *_: None)
             runner.state = support.sample_state(hours_ago=30)
-            before = json.dumps(runner.state["lead"], sort_keys=True)
+            before = dict(runner.state["lead"])
 
             outcome = runner.run_live()
 
-            self.assertFalse(outcome.published)
+            self.assertIn("goes on at today's page", outcome.reason)
             self.assertEqual(runner.state["story_log"], [])
-            self.assertEqual(json.dumps(runner.state["lead"], sort_keys=True), before)
+            # The same story untouched, but for its page: today's.
+            self.assertEqual(runner.state["lead"], {
+                **before, "story_id": store.story_id_for(runner.now),
+                "story_started_at": iso(runner.now)})
 
 
 class ComposeHistoryTest(unittest.TestCase):

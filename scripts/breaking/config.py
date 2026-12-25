@@ -39,10 +39,10 @@ BREAKING_URL = f"{SITE}/breaking/"
 ARCHIVE_URL = f"{SITE}/breaking/archive/"
 
 # One breaking story a day, on its own permanent page breaking/YYYYMMDD/ (owner,
-# 25 Dec 2026): `story_id` is the IST date the story began to lead (store.
-# story_id_for). A story that runs for days, or comes back, keeps its first URL
-# and its growing timeline; no second story starts on a date that has one
-# (store.day_taken). Until then (7-25 Dec 2026) the id was the story's 12-hex
+# 25 Dec 2026): `story_id` is the page's IST date (store.story_id_for). Every day
+# has its own page: a story still running the next day goes on, timeline and all,
+# at the new day's URL. No second story starts on a date that has one
+# (store.day_taken), but that day's story may keep developing. Until then (7-25 Dec 2026) the id was the story's 12-hex
 # cluster id and up to five stories led in a day; those pages stay valid here.
 # Eight digits never clash with archive/ or a year folder (breaking/YYYY/MM/DD/
 # is the noon snapshot, a copy whose canonical is the story's page).
