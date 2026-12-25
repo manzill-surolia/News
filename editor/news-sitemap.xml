@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/editor/20261225/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-25T07:00:00+05:30</news:publication_date>
+      <news:title>खाकी के साये में पनपता एनकाउंटर का बाज़ार</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/editor/20261224/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-24T07:00:00+05:30</news:publication_date>
       <news:title>मुख्य सचिव की व्यस्तता और अदालतों की बेबसी</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261223/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T07:00:00+05:30</news:publication_date>
-      <news:title>शुद्धता के नाम पर धीमा ज़हर और नोटों की चिकनाई</news:title>
     </news:news>
   </url>
 </urlset>
