@@ -110,12 +110,13 @@ class Runner:
         return f"{path.strip('/')}/index.html" if path else ""
 
     def write_story_page(self, state: dict, wrote: list[str], *,
-                         replaced_at=None) -> None:
+                         replaced_at=None, continued: bool = False) -> None:
         """Render the lead of `state` on its own page, breaking/<id>/.
 
         Written on every publish, so the page carries the growing timeline while
-        the story leads; written once more at the rollover (`replaced_at`), as a
-        story that has stopped leading. Held to the same contract as the live
+        the story leads; written once more when its day is over (`replaced_at`),
+        as a story that has stopped leading or, with `continued`, one that goes on
+        at the next day's page. Held to the same contract as the live
         page; a page that fails it is not written (and the publish stops)."""
         lead = state.get("lead") or {}
         relative = self.story_relative(lead)
@@ -123,7 +124,7 @@ class Runner:
             return
         html = render.render_page(state, mode="story", days=self.archive_days(),
                                   entries=self.archive_entries(),
-                                  replaced_at=replaced_at)
+                                  replaced_at=replaced_at, continued=continued)
         if not contract.report(contract.check(html, mode="story"), log=self.log):
             raise RuntimeError("the story page failed its contract check")
         self.write(relative, html, wrote)
@@ -701,17 +702,15 @@ class Runner:
             if stored:
                 self.log(f"  timeline: recovered {len(stored)} step(s) from the "
                          "retired arc for this story")
-            # A story that comes back with its timeline goes on on its own page
-            # (breaking/<story_id>/), not on a second copy of it. Any other
-            # story is today's: breaking/YYYYMMDD/.
-            own_page = bool(stored) and config.is_story_slug(arc.get("story_id"))
-            story_id = arc["story_id"] if own_page else store.story_id_for(self.now)
-            story_started = ((arc.get("story_started_at") or arc.get("led_from"))
-                             if own_page else None)
         else:
             stored = previous.get("developments") or []
-            story_id, story_started = store.story_identity(previous)
-            story_id = story_id or store.story_id_for(self.now)
+        # Every day has its own page, breaking/YYYYMMDD/ (owner, 25 Dec 2026): a
+        # story that develops within its day stays on its page; one that goes on
+        # the next day, or comes back, does so at the new day's URL.
+        if not rolled and store.is_todays_page(previous, self.now):
+            story_id, page_started = store.story_identity(previous)
+        else:
+            story_id, page_started = store.story_id_for(self.now), iso(self.now)
 
         fresh = []
         for entry in story["developments"]:
@@ -783,7 +782,7 @@ class Runner:
             "id": cluster_id,
             # The story's permanent page: breaking/<story_id>/.
             "story_id": story_id,
-            "story_started_at": story_started or started_at,
+            "story_started_at": page_started,
             "beat": beat,
             # Anything reaching build_lead has already passed the gate — the
             # editor said so, or the heuristic did. Stored so `continue_lead`
@@ -922,6 +921,8 @@ class Runner:
                 failure or "the writer pass produced nothing")
 
         previous_headline = lead.get("headline")
+        finished: list[str] = []
+        self.close_day_page(finished)
         # rolled=False on purpose: this IS the same story, so build_lead keeps
         # started_at and merges the new steps into the existing timeline instead
         # of starting a fresh arc.
@@ -932,13 +933,56 @@ class Runner:
         self.state["checked_at"] = iso(self.now)
         self.state["render_version"] = config.RENDER_VERSION
         store.prune_seen(self.state, self.now)
-        wrote = self.publish(
+        wrote = finished + self.publish(
             regenerate_og=self.state["lead"]["headline"] != previous_headline
             or not self.path("breaking", "og.png").exists())
         self._ledger("continued", "continued the running story")
         store.save(self.state, self.state_path)
         self.log(f"  continued: {self.state['lead']['headline']}")
         return Outcome(True, "continued the running story", wrote)
+
+    def close_day_page(self, wrote: list[str]) -> None:
+        """A story going on from an earlier day: render that day's page one last
+        time before the story moves to today's (its og:image stops following
+        og.png). Nothing to do while the story is on today's page."""
+        lead = self.state.get("lead") or {}
+        if (not lead.get("headline") or lead.get("general")
+                or store.is_todays_page(lead, self.now)):
+            return
+        store.ensure_story_identity(lead)
+        try:
+            self.write_story_page(self.state, wrote, replaced_at=self.now,
+                                  continued=True)
+        except RuntimeError as exc:
+            self.log(f"  the earlier day's page was left as it is ({exc})")
+
+    def carry_over(self, outcome: Outcome) -> Outcome:
+        """The day's run found no new story and nothing to add to the running
+        one: the same story goes on at today's URL, so every day has its page."""
+        old = self.state.get("lead") or {}
+        if not old.get("headline") or old.get("general"):
+            return outcome                 # no story, or one that must not lead
+        store.ensure_story_identity(old)
+        before = dict(self.state)
+        self.state["lead"] = {**old, "story_id": store.story_id_for(self.now),
+                              "story_started_at": iso(self.now)}
+        self.state["generated_at"] = self.state["checked_at"] = iso(self.now)
+        try:
+            wrote = self.publish(
+                regenerate_og=not self.path("breaking", "og.png").exists())
+        except RuntimeError as exc:
+            self.state.update(before)
+            self.log(f"  the running story could not move to today's page ({exc})")
+            return outcome
+        self.state["render_version"] = config.RENDER_VERSION
+        try:
+            self.write_story_page(before, wrote, replaced_at=self.now, continued=True)
+        except RuntimeError as exc:
+            self.log(f"  the earlier day's page was left as it is ({exc})")
+        store.save(self.state, self.state_path)
+        self.log(f"  same story, today's page: {old['headline']}")
+        return Outcome(True, f"the running story goes on at today's page ({outcome.reason})",
+                       wrote)
 
     def running_cluster(self, items: list[feeds.Item], lead: dict):
         """This run's new reporting on the stored lead, if any — see
@@ -986,6 +1030,13 @@ class Runner:
 
     # -------------------------------------------------------------------- run
     def run_live(self) -> Outcome:
+        """One run. Whatever it decides, the day ends up with its own page."""
+        outcome = self._run_live()
+        if store.day_taken(self.state, self.now):
+            return outcome
+        return self.carry_over(outcome)
+
+    def _run_live(self) -> Outcome:
         self.log(f"Groq keys: {groqclient.summarise_keys(self.groq.keys)}")
         items, summary = self.gather()
 
@@ -1008,7 +1059,7 @@ class Runner:
         self.log(f"  corpus: {len(items)} items ({new_count} new since last run)")
 
         quiet, why = store.is_quiet(self.state, items, now=self.now)
-        if quiet:
+        if quiet and store.day_taken(self.state, self.now):
             return self.keep_last_page(why)
 
         if store.day_taken(self.state, self.now):
@@ -1093,6 +1144,8 @@ class Runner:
                 except RuntimeError as exc:
                     self.log(f"  the outgoing story's page was left as it is ({exc})")
             store.retire_lead(self.state, self.now)
+        else:
+            self.close_day_page(finished)
 
         previous_headline = (self.state.get("lead") or {}).get("headline")
         self.state["lead"] = self.build_lead(

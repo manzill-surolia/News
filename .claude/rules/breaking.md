@@ -35,8 +35,10 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
 - **One story a day** (owner, 25 Dec 2026): the 11:30 IST run picks it, so it is live by noon; 18:30
   is a retry that steps aside when 11:30 succeeded (`keys` job). `store.day_taken` (a story began
   today, IST) sends any further run straight to `continue_lead`: it may only add to today's
-  timeline, never start a second story. A story still running the next day keeps the page, its
-  timeline and its first URL; that day then has no story page of its own. `STALE_ALERT_HOURS` = 42.
+  timeline, never start a second story. **Every day has its own page:** the next day is either a new
+  story or the same one at the new day's URL with its timeline (`build_lead`; `Runner.carry_over`
+  when the run found nothing new). The earlier day's page is rendered once more and says that the
+  updates go on at the new day's page (`close_day_page`). Only an out-of-state lead isn't carried. `STALE_ALERT_HOURS` = 42.
   (Twice a day from 16 Dec, hourly before.) —
   `scripts/build_breaking.py` ← `breaking.yml` (crons `0 6 * * *` and `0 13 * * *`, started on
   time by the timer; also on a push to `main` that changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
@@ -69,7 +71,7 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     is excluded from the heuristic pick, as from the recheck.
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
-- **Story URL since 25 Dec 2026: `breaking/YYYYMMDD/`**, the IST date the story began to lead
+- **Story URL since 25 Dec 2026: `breaking/YYYYMMDD/`**, the page's IST date
   (`store.story_id_for`), like `/editor/YYYYMMDD/`. Pages from 7–25 Dec have a 12-hex code;
   `config.STORY_ID_RE` accepts both (same pattern in `gen-daily.js`, `index.html`, `breaking.yml`).
   Where the notes below say "cluster id", they describe that older form.
@@ -82,10 +84,10 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   lasting URL only at the noon snapshot (which GitHub often runs hours late), and ~2 of the ~3
   stories a day never got one. Facebook/YouTube win on fresh news because every post is a
   permanent URL from minute one; this does the same.
-  - **Identity:** `lead.story_id` + `lead.story_started_at` (`pipeline.build_lead`): a new story
-    takes today's IST date; a continuation keeps the previous `story_id` (the cluster `id` drifts as
-    the cluster changes); a retired story that comes back (`store.recover_arc`, from
-    `story_log`, which logs both fields) goes on on its old page. A lead without a usable
+  - **Identity:** `lead.story_id` + `lead.story_started_at` (`pipeline.build_lead`): the page's
+    IST date and when that page began (`started_at` = when the story itself began). They stay while
+    the story develops within the day; the next day, or when a retired story comes back
+    (`store.recover_arc`), the story and its timeline go on under that day's id. A lead without a usable
     id gets the date it began (`store.ensure_story_identity`). `config.STORY_ID_RE` guards the path.
   - **Writes:** `Runner.write_story_page` on every publish (the timeline grows while it leads;
     og:image `/breaking/og.png?v=<id>`), and once more at the rollover with `replaced_at`
