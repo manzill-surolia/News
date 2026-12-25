@@ -162,28 +162,11 @@ class StoryPageRenderTest(unittest.TestCase):
         html = render.render_page(story_state(), mode="live")
         self.assertIn(f'href="/breaking/{SID}/">स्थायी लिंक</a>', html)
 
-    def test_a_noon_snapshot_points_its_canonical_at_the_story(self):
-        state = story_state()
-        dated = render.render_page(state, mode="archive", slug="2026/12/08",
-                                   link_story=True)
-        own = render.render_page(state, mode="story")
-        self.assertEqual(CANON_RE.search(dated).group(1), config.story_url(SID))
-        self.assertIn(f'<meta property="og:url" content="{config.story_url(SID)}">', dated)
-        self.assertIn(f'href="/breaking/{SID}/">पूरा घटनाक्रम</a>', dated)
-        self.assertEqual(TITLE_RE.search(dated).group(1), TITLE_RE.search(own).group(1))
-        self.assertEqual(contract.check(dated, mode="archive"), [])
-
-    def test_without_link_story_a_snapshot_stays_its_own_canonical(self):
-        html = render.render_page(story_state(), mode="archive", slug="2026/12/08")
-        self.assertEqual(CANON_RE.search(html).group(1),
-                         f"{config.SITE}/breaking/2026/12/08/")
-
     def test_fresh_renders_are_fixed_points_of_the_refresh(self):
         state = story_state()
         for html in (render.render_page(state, mode="story"),
                      render.render_page(state, mode="story", replaced_at=now_utc()),
-                     render.render_page(state, mode="archive", slug="2026/12/08",
-                                        link_story=True)):
+                     render.render_page(state, mode="archive", slug="20261208")):
             self.assertEqual(render.ensure_shared_blocks(html), html)
 
     def test_the_normaliser_adds_the_slash_to_a_story_url(self):
@@ -213,57 +196,47 @@ class StoryPageRenderTest(unittest.TestCase):
 
 
 class StoryDiscoveryTest(unittest.TestCase):
-    """The feeds, the news sitemap and the archive list story pages, and leave
-    out a dated page that points its canonical at one."""
+    """The feeds, the news sitemap and the archive list one page a day, and leave
+    out the redirects at the old addresses."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name) / "breaking"
-        state = story_state()
-        state["lead"]["story_started_at"] = iso(now_utc() - timedelta(hours=3))
-        self.state = state
-        self._write(SID, render.render_page(state, mode="story"))
-        # The old URL's stub (noindex) is not a story page.
-        self._write(f"story/{SID}", '<meta name="robots" content="noindex">')
-        self._write("2026/12/08", render.render_page(state, mode="archive",
-                                                     slug="2026/12/08", link_story=True))
-        self._write("2026/12/01", render.render_page(state, mode="archive",
-                                                     slug="2026/12/01"))
-
-    def tearDown(self):
-        self.tmp.cleanup()
+        self.state = story_state()
+        began = now_utc() - timedelta(minutes=1)
+        self.day = store.story_id_for(began)
+        self.state["lead"].update(story_id=self.day, story_started_at=iso(began))
+        self._write(self.day, render.render_page(self.state, mode="story"))
+        self._write("20261201", render.render_page(self.state, mode="archive",
+                                                   slug="20261201"))
+        stub = '<meta name="robots" content="noindex, follow">'
+        for old in (f"story/{CODE}", CODE, "2026/12/01", "20261130"):
+            self._write(old, stub)
 
     def _write(self, slug: str, html: str) -> None:
         path = self.root.joinpath(*slug.split("/"), "index.html")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(html, encoding="utf-8")
 
-    def test_scan_entries_has_the_story_and_the_self_canonical_day(self):
-        slugs = [e.slug for e in syndicate.scan_entries(self.root)]
-        self.assertIn(SID, slugs)
-        self.assertNotIn(f"story/{SID}", slugs)
-        self.assertIn("2026/12/01", slugs)
-        self.assertNotIn("2026/12/08", slugs)
-        # The footer and the dropdown still have every dated page.
-        self.assertEqual({d.slug for d in syndicate.scan_archive(self.root)},
-                         {"2026/12/08", "2026/12/01"})
+    def test_the_scan_has_the_day_pages_only(self):
+        days = syndicate.scan_archive(self.root)
+        self.assertEqual({d.slug for d in days}, {self.day, "20261201"})
 
     def test_feeds_and_news_sitemap_list_the_story_page(self):
-        entries = syndicate.scan_entries(self.root)
-        rss = syndicate.render_rss(self.state, entries)
-        sitemap = syndicate.render_news_sitemap(self.state, entries)
-        for text in (rss, sitemap):
-            self.assertIn(config.story_url(SID), text)
-            self.assertNotIn("/breaking/2026/12/08/", text)
+        days = syndicate.scan_archive(self.root)
+        rss = syndicate.render_rss(self.state, days)
+        for text in (rss, syndicate.render_news_sitemap(self.state, days)):
+            self.assertIn(config.story_url(self.day), text)
+            self.assertNotIn("/breaking/2026/12/01", text)
         # The live item is the story's own page, not a second copy of it.
         self.assertEqual(rss.count("<item>"), 2)
 
     def test_the_archive_index_links_the_story_page(self):
-        entries = syndicate.scan_entries(self.root)
-        html = render.render_archive_index([e.as_dict() for e in entries],
-                                           footer_days=syndicate.scan_archive(self.root))
-        self.assertIn(f'href="{config.story_url(SID)}"', html)
-        self.assertNotIn('href="https://news.manzill.com/breaking/2026/12/08/"', html)
+        html = render.render_archive_index(
+            [d.as_dict() for d in syndicate.scan_archive(self.root)])
+        self.assertIn(f'href="{config.story_url(self.day)}"', html)
+        self.assertNotIn("/breaking/2026/12/01", html)
 
 
 class StoryPipelineTest(unittest.TestCase):
@@ -295,6 +268,30 @@ class StoryPipelineTest(unittest.TestCase):
             # A second run the same day leaves the day's page where it is.
             self.assertFalse(runner.run_live().published)
             self.assertEqual(runner.state["lead"]["story_id"], today)
+
+    def test_a_publish_brings_every_listing_up_to_date(self):
+        """What the 12:00 job did until 25 Dec 2026: the day's page reaches the
+        archive, the dropdown, the feed and every footer in the same run, and
+        rebuilding them again (the 12:00 re-check) changes nothing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=Path(tmp) / "out",
+                                     offline_dir=str(support.FEEDS),
+                                     log=lambda *_: None)
+            runner.state = story_state()
+            breaking = Path(tmp) / "out" / "breaking"
+            runner.write_story_page(runner.state, [])          # yesterday's page
+            runner._run_live = lambda: runner.keep_last_page("nothing new")
+            today = store.story_id_for(runner.now)
+            self.assertTrue(runner.run_live().published)
+            for listing in ("index.html", "archive/index.html", "archive/editions.json",
+                            "rss.xml", "news-sitemap.xml", f"{today}/index.html"):
+                self.assertIn(f"/breaking/{today}/",
+                              (breaking / listing).read_text(encoding="utf-8"), listing)
+            self.assertFalse((breaking / today[:4]).exists())   # no noon copy
+            files = {p: p.read_bytes() for p in breaking.rglob("*") if p.is_file()}
+            runner.refresh_listings([])
+            self.assertEqual({p: p.read_bytes() for p in breaking.rglob("*")
+                              if p.is_file()}, files)
 
     def test_an_out_of_state_story_is_not_carried_to_a_new_day(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -354,6 +351,5 @@ class PageCheckerTest(unittest.TestCase):
         import check_breaking_page as checker
         b = Path("breaking")
         self.assertEqual(checker.mode_for(b / SID / "index.html"), "story")
-        self.assertEqual(checker.mode_for(b / "2026" / "12" / "08" / "index.html"), "archive")
         self.assertEqual(checker.mode_for(b / "index.html"), "live")
         self.assertEqual(checker.mode_for(b / "archive" / "index.html"), "live")

@@ -41,7 +41,6 @@ def empty_state() -> dict:
         "seen": {},
         "story_log": [],
         "feed_health": {},
-        "last_snapshot_date": None,
         "run_log": [],
     }
 

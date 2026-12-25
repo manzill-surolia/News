@@ -64,13 +64,10 @@ Parts of `scripts/gen-daily.js` that News, /breaking and /editor share — keep 
 - `buildSitemapPage` — the HTML sitemap `/sitemap/` (मुख्य पेज incl. /breaking + its archive,
   feeds + XML sitemaps, every year → month → day, newest first, then /breaking's month → day).
   `buildSitemap` (`sitemap.xml`) also lists `/breaking`, `/breaking/archive` and every
-  `breaking/YYYY/MM/DD` at their canonical URLs (**with the trailing slash**, like every URL on
-  the site — see "/breaking"); `scanBreakingDays()` = `scanEditions(BREAKING_DIR)`. A new /breaking snapshot
-  enters `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml`
-  has it at once). **Story pages** (`scanBreakingStories()`: `breaking/<id>/`, lastmod =
-  its `article:modified_time`) are listed too, and on `/sitemap/` under "ब्रेकिंग — खबरें"; a
-  dated page whose canonical points at its story page (`breakingSelfCanonical`) is left out of
-  `sitemap.xml` (it is still in `/sitemap/` and the dropdown).
+  `breaking/YYYYMMDD/` at their canonical URLs (**with the trailing slash**, like every URL on
+  the site — see "/breaking"), lastmod = the page's `article:modified_time`. `scanBreakingDays()`
+  lists them; the noindex redirects at the old addresses are never listed. A new day enters
+  `sitemap.xml` on the next full run (the noon job; breaking's own `news-sitemap.xml` has it at once).
 - **Header section nav** (owner's design, 6 Dec 2026: "consistency" across all three sections;
   minimum on mobile) — every red header ends with the same row: the section's own **"पुराने …"
   dropdown** of past editions, then links to the other sections in the fixed site order
@@ -89,14 +86,14 @@ Parts of `scripts/gen-daily.js` that News, /breaking and /editor share — keep 
   | Section | Dropdown (`select.sec-pick`, `data-src`) | Then |
   |---|---|---|
   | News (`/`, daily, listing, `/sitemap/`) | पुराने अंक — `/archive/editions.json` | ब्रेकिंग · संपादकीय |
-  | /breaking (live, dated, archive) | पुरानी ब्रेकिंग — `/breaking/archive/editions.json` | संपादकीय |
+  | /breaking (live, day pages, archive) | पुरानी ब्रेकिंग — `/breaking/archive/editions.json` | संपादकीय |
   | /editor (all pages) | पुरानी संपादकीयें — `/editor/editions.json` | ब्रेकिंग |
 
   - **Dropdown:** first option = the label, second = "सभी … →" (the archive page, so it works
     without JS); the editions are appended in the browser by **`/sec-nav.js`** (loaded `defer`
     right after the nav) from `[{url, label}]` JSON, newest first, Hindi dates — so a new day
     never rewrites old pages. Written by: `buildEditionsJson` in `rebuildSitePages` (News, noon
-    job), `render.editions_json` in `pipeline.build_archive_index` (/breaking, noon job),
+    job), `render.editions_json` in `pipeline.build_archive_index` (/breaking, 11:30 run),
     `editions_json` in `scripts/editor/render.py` (07:00 job). No edition is preselected.
   - **One markup, three copies — keep them identical** (parity is checked in verification):
     `sectionNav(section)` in `gen-daily.js` (inside the daily pages' day-nav markers after

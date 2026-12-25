@@ -1,8 +1,8 @@
-"""RSS feed, Google News sitemap, and discovery of the published archive days.
+"""RSS feed, Google News sitemap, and discovery of the published days.
 
-`scan_archive` reads the dated pages off disk rather than from state, so the
-archive index and the feeds cover every snapshot that exists — including the
-thirteen that were published before this generator was written and that state
+`scan_archive` reads the day pages (breaking/YYYYMMDD/) off disk rather than from
+state, so the archive index and the feeds cover every page that exists —
+including the ones published before this generator was written and that state
 knows nothing about.
 """
 
@@ -18,140 +18,89 @@ from .util import iso, now_utc, parse_iso, rfc822, strip_tags, truncate, xml_esc
 
 _H1_RE = re.compile(r"<h1>(.*?)</h1>", re.S)
 _DESC_RE = re.compile(r'<meta name="description" content="(.*?)"')
-_SLUG_RE = re.compile(r"^\d{4}/\d{2}/\d{2}$")
-_CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
+_SLUG_RE = re.compile(r"^20\d{6}$")
+_NOINDEX_RE = re.compile(r'<meta name="robots" content="[^"]*noindex')
 _PUBLISHED_RE = re.compile(r'<meta property="article:published_time" content="([^"]*)">')
 _MODIFIED_RE = re.compile(r'<meta property="article:modified_time" content="([^"]*)">')
 
-# Snapshots are taken at 12:00 IST, so that is the honest publication time for a
-# dated page when we have nothing more precise.
+# Until 6 Dec 2026 a day's page was a snapshot taken at 12:00 IST, so that is the
+# honest publication time for a page that carries nothing more precise.
 SNAPSHOT_HOUR = time(12, 0)
 
 
 @dataclass
 class ArchiveDay:
-    slug: str                      # "2026/08/02", or a story's "<story_id>"
+    slug: str                      # "20260802", the page's folder
     headline: str
     description: str
-    date: datetime                 # 12:00 IST of that day (a story: when it began)
-    canonical: str = ""            # the page's own rel=canonical, as published
+    date: datetime                 # when the day's story began, else 12:00 IST
     modified: datetime | None = None
 
     @property
     def url(self) -> str:
         return f"{config.SITE}/breaking/{self.slug}/"
 
-    @property
-    def is_story(self) -> bool:
-        return config.is_story_slug(self.slug)
-
-    @property
-    def self_canonical(self) -> bool:
-        """False for a dated page that points its canonical at its story's page
-        (from 7 Dec 2026): Google indexes the story page, so feeds, sitemaps and
-        the archive list that instead."""
-        return not self.canonical or self.canonical == self.url
-
-    @property
-    def link(self) -> str:
-        """The URL to link and list: the page's canonical."""
-        return self.canonical or self.url
-
     def as_dict(self) -> dict:
         return {"slug": self.slug, "headline": self.headline,
                 "description": self.description, "date": self.date,
-                "url": self.link}
+                "url": self.url}
 
 
 def snapshot_date(slug: str) -> datetime | None:
-    """12:00 IST on the day a "YYYY/MM/DD" slug names, or None if it names none."""
+    """12:00 IST on the day a "YYYYMMDD" slug names, or None if it names none."""
     if not _SLUG_RE.match(slug or ""):
         return None
     try:
-        year, month, day = (int(p) for p in slug.split("/"))
-        return datetime.combine(datetime(year, month, day), SNAPSHOT_HOUR,
+        return datetime.combine(datetime.strptime(slug, "%Y%m%d"), SNAPSHOT_HOUR,
                                 tzinfo=config.IST)
     except ValueError:
         return None
 
 
 def scan_archive(root=None) -> list[ArchiveDay]:
-    """Every breaking/YYYY/MM/DD/index.html on disk, newest first."""
+    """Every day's page on disk, breaking/YYYYMMDD/index.html, newest first.
+
+    What the archive, the header dropdown, the footer, the feeds, the news sitemap
+    and संबंधित खबरें all list. The old URLs' noindex redirects
+    (breaking/YYYY/MM/DD/, breaking/<code>/) are not pages and never appear."""
     root = root or config.BREAKING_DIR
     days: list[ArchiveDay] = []
     if not root.exists():
         return days
-
-    for path in sorted(root.glob("*/*/*/index.html")):
-        slug = "/".join(path.parent.relative_to(root).parts)
-        stamp = snapshot_date(slug)
-        if stamp is None:
-            continue
-
-        # errors="replace": one of the pre-existing frozen pages contains a
-        # stray control byte, and a decode error there must not take down the
-        # archive index for every other day.
+    for path in sorted(root.glob("*/index.html")):
+        slug = path.parent.name
+        noon = snapshot_date(slug)
+        if noon is None:
+            continue                       # archive/, an old code, a year folder
+        # errors="replace": one of the oldest pages contains a stray control
+        # byte, and a decode error there must not take down the archive index for
+        # every other day.
         # The <h1> and the meta description are HTML-escaped on the page
         # ("'" is &#x27;). They are decoded here, once, so an ArchiveDay holds
         # plain text like every other headline: each consumer escapes for its
         # own output, and reading the escaped form escaped it twice — the
         # archive card showed &#x27;सूर्या&#x27;.
         html = path.read_text(encoding="utf-8", errors="replace")
+        if _NOINDEX_RE.search(html):
+            continue
         match = _H1_RE.search(html)
-        headline = (unescape(strip_tags(match.group(1))) if match
-                    else f"{slug} की ब्रेकिंग खबर")
         desc = _DESC_RE.search(html)
-        canonical = _CANONICAL_RE.search(html)
-        days.append(ArchiveDay(slug=slug, headline=headline.strip(),
-                               description=unescape(strip_tags(desc.group(1)))
-                               if desc else "",
-                               date=stamp,
-                               canonical=canonical.group(1) if canonical else ""))
-
+        published = _PUBLISHED_RE.search(html)
+        modified = _MODIFIED_RE.search(html)
+        # A snapshot of a story that had led for days says when that story began,
+        # which is not this day: such a page is dated by its own day's noon.
+        began = parse_iso(published.group(1)) if published else None
+        if began is None or began.astimezone(config.IST).strftime("%Y%m%d") != slug:
+            began = noon
+        days.append(ArchiveDay(
+            slug=slug,
+            headline=(unescape(strip_tags(match.group(1))) if match
+                      else f"{slug} की ब्रेकिंग खबर").strip(),
+            description=unescape(strip_tags(desc.group(1))) if desc else "",
+            date=began,
+            modified=parse_iso(modified.group(1)) if modified else None))
     days.sort(key=lambda d: d.date, reverse=True)
     return days
-
-
-def scan_stories(root=None) -> list[ArchiveDay]:
-    """Every breaking/<story_id>/index.html on disk, newest first.
-
-    A story's date is when it began leading (article:published_time); its
-    `modified` is its last render (article:modified_time)."""
-    root = root or config.BREAKING_DIR
-    stories: list[ArchiveDay] = []
-    if not root.exists():
-        return stories
-    for path in sorted(root.glob("*/index.html")):
-        story_id = path.parent.name
-        if not config.is_story_slug(story_id):
-            continue                       # archive/, and the old story/ stubs' folder
-        html = path.read_text(encoding="utf-8", errors="replace")
-        match = _H1_RE.search(html)
-        published = _PUBLISHED_RE.search(html)
-        date = parse_iso(published.group(1)) if published else None
-        if not match or date is None:
-            continue
-        modified = _MODIFIED_RE.search(html)
-        desc = _DESC_RE.search(html)
-        canonical = _CANONICAL_RE.search(html)
-        stories.append(ArchiveDay(
-            slug=story_id,
-            headline=unescape(strip_tags(match.group(1))).strip(),
-            description=unescape(strip_tags(desc.group(1))) if desc else "",
-            date=date,
-            canonical=canonical.group(1) if canonical else "",
-            modified=parse_iso(modified.group(1)) if modified else None))
-    stories.sort(key=lambda d: d.date, reverse=True)
-    return stories
-
-
-def scan_entries(root=None) -> list[ArchiveDay]:
-    """What the archive, the feeds, the news sitemap and संबंधित खबरें list:
-    every story page, plus every dated page that is its own canonical (the
-    dated pages from before story pages existed). Newest first."""
-    entries = scan_stories(root) + [d for d in scan_archive(root) if d.self_canonical]
-    entries.sort(key=lambda d: d.date, reverse=True)
-    return entries
 
 
 # --------------------------------------------------------------------------- #
@@ -196,13 +145,11 @@ def render_rss(state: dict, days: list[ArchiveDay], *, limit: int = 30) -> str:
         ]
 
     for day in days[:limit]:
-        if not day.self_canonical:
-            continue
         lines += [
             "    <item>",
             f"      <title>{xml_esc(day.headline)}</title>",
-            f"      <link>{day.link}</link>",
-            f'      <guid isPermaLink="true">{day.link}</guid>',
+            f"      <link>{day.url}</link>",
+            f'      <guid isPermaLink="true">{day.url}</guid>',
             f"      <pubDate>{rfc822(day.date)}</pubDate>",
             f"      <description>{xml_esc(day.description or day.headline)}"
             "</description>",
@@ -224,7 +171,10 @@ def render_news_sitemap(state: dict, days: list[ArchiveDay], *,
     including it here is what gets a news sitemap ignored.
     """
     now = now or now_utc()
-    cutoff = now - timedelta(hours=48)
+    # Today's and yesterday's pages (IST). A plain 48 hours would drop the oldest
+    # one mid-day, and a rebuild of the listings would then never be a no-op.
+    cutoff = (now.astimezone(config.IST) - timedelta(days=1)).replace(
+        hour=0, minute=0, second=0, microsecond=0)
     lead = state.get("lead") or {}
     generated = parse_iso(state.get("generated_at")) or now
 
@@ -253,7 +203,7 @@ def render_news_sitemap(state: dict, days: list[ArchiveDay], *,
     if lead.get("headline"):
         lines += entry(config.BREAKING_URL, generated, lead["headline"])
     for day in days:
-        if day.date >= cutoff and day.self_canonical:
-            lines += entry(day.link, day.date, day.headline, day.modified)
+        if day.date >= cutoff:
+            lines += entry(day.url, day.date, day.headline, day.modified)
     lines += ["</urlset>", ""]
     return "\n".join(lines)

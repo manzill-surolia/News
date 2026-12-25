@@ -71,8 +71,8 @@ feed.xml                   RSS 2.0 headlines feed (all news.json items; refreshe
 editions.xml               RSS 2.0 daily-editions feed (one item per snapshot, newest 50)
 robots.txt                 Points at all three sitemaps (incl. breaking/news-sitemap.xml)
 breaking/                  /breaking output (Python pipeline — see "/breaking"): index.html (live),
-                           archive/, YYYY/MM/DD/ (frozen noon snapshots + og.png),
-                           YYYYMMDD/ (the day's one story; 12-hex + story/ folders = old-URL stubs), rss.xml,
+                           archive/, YYYYMMDD/ (the day's one page; YYYY/MM/DD/, 12-hex and story/
+                           folders = old-URL redirect stubs), rss.xml,
                            news-sitemap.xml, og.png, icon-512.png
 scripts/breaking/          The /breaking generator package (stdlib-only Python), templates/,
                            tests/, data/ (state.json, feeds.json, topics.json)
@@ -94,7 +94,7 @@ site.webmanifest, *.png, favicon.*, og-image.png   Brand assets (from gen-assets
   fetch-news.yml           Cron 13:30 UTC (= 19:00 IST): evening feed refresh (+ self-heal today's snapshot)
   daily-snapshot.yml       Cron 06:30 UTC (= noon IST): authoritative daily snapshot
   breaking.yml             Cron 06:00 UTC (11:30 IST; 13:00 UTC = retry if that failed): the day's /breaking story (Groq; secrets NEWSBREAKING1-3)
-  breaking-archive.yml     Cron 06:30 UTC: freeze /breaking as breaking/YYYY/MM/DD
+  breaking-archive.yml     06:30 UTC (timer): re-check /breaking's listings; commits only a difference
   breaking-checks.yml      PRs touching /breaking: unit tests, offline build, page contract
   editor.yml               Cron 01:30 UTC (= 07:00 IST): daily editorial (/editor)
   seo-checks.yml           Every PR: scripts/check_seo.py over the whole site (+ indexnow.js parses, editor tests)
@@ -110,7 +110,7 @@ Full detail: `.claude/rules/workflows.md`.
 - The **on-time timer** (Cloudflare Worker, `.claude/rules/timer.md`) starts the jobs by
   `workflow_dispatch`; GitHub's crons are only the fallback.
 - **Cadence: news twice a day, one breaking story a day (owner, 25 Dec 2026).** 07:00 IST editorial ·
-  11:30 /breaking · 12:00 noon snapshot (fetches news first) + /breaking archive · 18:30 /breaking retry ·
+  11:30 /breaking · 12:00 noon snapshot (fetches news first) + /breaking listings check · 18:30 /breaking retry ·
   19:00 news refresh.
 - **Every push to `main` costs a GitHub Pages build** (Actions minutes ran out on 16 Dec 2026):
   commit only when something changed, batch work into few PRs, and don't bring back hourly jobs.

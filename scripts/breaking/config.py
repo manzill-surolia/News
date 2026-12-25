@@ -44,8 +44,8 @@ ARCHIVE_URL = f"{SITE}/breaking/archive/"
 # at the new day's URL. No second story starts on a date that has one
 # (store.day_taken), but that day's story may keep developing. Until then (7-25 Dec 2026) the id was the story's 12-hex
 # cluster id and up to five stories led in a day; those pages stay valid here.
-# Eight digits never clash with archive/ or a year folder (breaking/YYYY/MM/DD/
-# is the noon snapshot, a copy whose canonical is the story's page).
+# Eight digits never clash with archive/ or a year folder (breaking/YYYY/MM/DD/, the
+# noon snapshots' address until 25 Dec 2026, now holds redirects to these pages).
 STORY_ID_RE = re.compile(r"^(?:20\d{6}|[0-9a-f]{12})$")
 # The site's brand card: a replaced story's page cannot keep pointing at
 # breaking/og.png, which by then shows the next story (and a 300 KB card per story

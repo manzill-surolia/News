@@ -21,7 +21,7 @@ from breaking.syndicate import ArchiveDay
 
 from . import support
 
-# The fixtures below reuse real dates (2026/10/01, …), and the real hand labels
+# The fixtures below reuse real dates (20261001, …), and the real hand labels
 # in data/topics.json would decide their topics. These tests are about the
 # picking rules, so every fixture is classified from its own text instead; the
 # hand labels have their own tests in test_topics.py.
@@ -47,23 +47,23 @@ def day(slug: str, headline: str, description: str = "") -> ArchiveDay:
                       date=syndicate.snapshot_date(slug))
 
 
-BRIBERY = day("2026/10/01",
+BRIBERY = day("20261001",
               "एसीबी ने पटवारी को 20 हजार रुपये की रिश्वत लेते रंगे हाथ गिरफ्तार किया",
               "भ्रष्टाचार निरोधक ब्यूरो ने ट्रैप कार्रवाई में पटवारी को पकड़ा।")
-BRIBERY_NEXT_DAY = day("2026/10/02",
+BRIBERY_NEXT_DAY = day("20261002",
                        "एसीबी ने पटवारी को 20 हजार रुपये की रिश्वत लेते रंगे हाथ "
                        "गिरफ्तार किया, जांच जारी",
                        "भ्रष्टाचार निरोधक ब्यूरो ने ट्रैप कार्रवाई में पटवारी को पकड़ा।")
-SCAM = day("2026/09/20", "जल जीवन मिशन घोटाले में पूर्व मंत्री पर भ्रष्टाचार का मुकदमा",
+SCAM = day("20260920", "जल जीवन मिशन घोटाले में पूर्व मंत्री पर भ्रष्टाचार का मुकदमा",
            "भ्रष्टाचार के आरोप में अभियोजन की मंजूरी दी गई।")
-WATERLOGGING = day("2026/09/15", "बारिश के बाद शहर में जलभराव, यातायात घंटों ठप",
+WATERLOGGING = day("20260915", "बारिश के बाद शहर में जलभराव, यातायात घंटों ठप",
                    "निचले इलाकों में पानी भर गया।")
-ASSEMBLY = day("2026/09/10", "विधानसभा में बजट पर बहस, विपक्ष का बहिर्गमन",
+ASSEMBLY = day("20260910", "विधानसभा में बजट पर बहस, विपक्ष का बहिर्गमन",
                "सदन में शिक्षा बजट पर चर्चा हुई।")
-LATIN = day("2026/09/30", "ACB ने तहसीलदार को रिश्वत लेते रंगे हाथ गिरफ्तार किया",
+LATIN = day("20260930", "ACB ने तहसीलदार को रिश्वत लेते रंगे हाथ गिरफ्तार किया",
             "भ्रष्टाचार निरोधक ब्यूरो ने ट्रैप कार्रवाई की।")
-SAME_STORY = day("2026/10/05", LEAD["headline"], LEAD["analysis"][:200])
-LATER = day("2026/11/01", "एसीबी ने सहायक अभियंता को रिश्वत लेते रंगे हाथ गिरफ्तार किया",
+SAME_STORY = day("20261005", LEAD["headline"], LEAD["analysis"][:200])
+LATER = day("20261101", "एसीबी ने सहायक अभियंता को रिश्वत लेते रंगे हाथ गिरफ्तार किया",
             "भ्रष्टाचार निरोधक ब्यूरो ने ट्रैप कार्रवाई की।")
 
 ALL = [LATER, SAME_STORY, BRIBERY_NEXT_DAY, BRIBERY, LATIN, SCAM, WATERLOGGING,
@@ -93,8 +93,8 @@ class PickTest(unittest.TestCase):
         # "लापरवाही"; under the old beat rule both were "negligence".
         hospital = {"headline": "सरकारी अस्पताल में प्रसूता की मौत, लापरवाही का आरोप",
                     "analysis": ""}
-        canteen = day("2026/08/14", "स्कूल के कैंटीन में छात्र की मौत, लापरवाही का आरोप")
-        maternal = day("2026/08/10", "अस्पताल में प्रसूति के बाद माँ की मृत्यु")
+        canteen = day("20260814", "स्कूल के कैंटीन में छात्र की मौत, लापरवाही का आरोप")
+        maternal = day("20260810", "अस्पताल में प्रसूति के बाद माँ की मृत्यु")
         topic, cards = related.pick(hospital, [canteen, maternal])
         self.assertEqual(topic, "health")
         self.assertEqual(urls(cards), [maternal.url])
@@ -120,7 +120,7 @@ class PickTest(unittest.TestCase):
         self.assertNotIn(LATIN.url, picked(LEAD, ALL))
 
     def test_a_dated_page_links_both_ways_but_never_itself(self):
-        found = picked(LEAD, ALL, page_slug="2026/10/02")
+        found = picked(LEAD, ALL, page_slug="20261002")
         self.assertNotIn(BRIBERY_NEXT_DAY.url, found)   # itself
         self.assertIn(LATER.url, found)                 # a later case
         self.assertIn(BRIBERY.url, found)               # an earlier one
@@ -129,14 +129,14 @@ class PickTest(unittest.TestCase):
         # The pre-generator pages all carry one template description; it must
         # not decide a topic or make unrelated stories look alike.
         template = "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में। दिन की प्रमुख खबर।"
-        roof = day("2026/07/25", "वन विभाग की इमारत की छत गिरने से 11 घायल", template)
-        metro = day("2026/07/26", "मेट्रो फेज-2 का निर्माण शुरू, लागत बढ़ी", template)
+        roof = day("20260725", "वन विभाग की इमारत की छत गिरने से 11 घायल", template)
+        metro = day("20260726", "मेट्रो फेज-2 का निर्माण शुरू, लागत बढ़ी", template)
         lead = {"headline": "राजसमंद में डॉक्टर पर रिश्वत का मामला, एसीबी ने पकड़ा",
                 "analysis": template}
         self.assertEqual(picked(lead, [roof, metro, BRIBERY]), [BRIBERY.url])
 
     def test_entities_from_a_published_page_are_read_as_text(self):
-        quoted = day("2026/10/03", "एसीबी का &quot;ट्रैप&quot;: पटवारी रिश्वत लेते "
+        quoted = day("20261003", "एसीबी का &quot;ट्रैप&quot;: पटवारी रिश्वत लेते "
                                    "रंगे हाथ गिरफ्तार", BRIBERY.description)
         topic, cards = related.pick(LEAD, [quoted])
         self.assertIn('"ट्रैप"', cards[0]["title"])
@@ -159,7 +159,7 @@ class PickTest(unittest.TestCase):
         stories = ["मेट्रो फेज-2 का काम शुरू", "बिजली कटौती से गांव परेशान",
                    "फ्लाइट छह घंटे लेट", "जेडीए ने अतिक्रमण हटाया",
                    "पानी की पाइपलाइन फटी", "रोडवेज बस स्टॉप बंद", "सड़क धंसी"]
-        unrelated = [day(f"2026/08/{n:02d}", story)
+        unrelated = [day(f"202608{n:02d}", story)
                      for n, story in enumerate(stories, start=1)]
         topic, cards = related.pick(LEAD, unrelated)
         self.assertIsNone(topic)
@@ -203,7 +203,7 @@ class RenderRelatedTest(unittest.TestCase):
         return re.search(r"<!--RELATED-->(.*?)<!--/RELATED-->", html, re.S).group(1)
 
     def test_the_section_is_on_both_pages_with_its_topic(self):
-        for mode, slug in (("live", ""), ("archive", "2026/10/20")):
+        for mode, slug in (("live", ""), ("archive", "20261020")):
             with self.subTest(mode=mode):
                 html = render.render_page(self.state, mode=mode, slug=slug, days=ALL)
                 section = self.section(html)
@@ -285,31 +285,31 @@ class SitemapTest(unittest.TestCase):
                 self.assertNotIn(f'href="/breaking/{entry.slug}/"', footer)
 
     def test_a_month_lists_its_days_newest_first(self):
-        october = [d for d in ALL if d.slug.startswith("2026/10/")]
+        october = [d for d in ALL if d.slug.startswith("202610")]
         footer = self.footer(render.render_page(self.state, mode="live",
                                                 days=ALL[1:]))
         self.assertEqual(MONTH_LABEL_RE.findall(footer),
                          ["अक्टूबर 2026"])
-        self.assertEqual(re.findall(r'href="/breaking/2026/10/(\d\d)/"', footer),
+        self.assertEqual(re.findall(r'href="/breaking/202610(\d\d)/"', footer),
                          sorted((d.slug[-2:] for d in october), reverse=True))
 
     def test_only_the_newest_seven_days_are_linked(self):
         # "सितंबर 2026 — 30 · 29 · 28 · 27 · 26 · 25 · 24": a full month shows
         # its newest SITEMAP_DAYS days, newest first; the rest are a click away
         # through the archive link.
-        september = [day(f"2026/09/{d:02d}", f"खबर {d}") for d in range(1, 31)]
-        for slug in ("", "2026/09/25", "2026/09/03"):
+        september = [day(f"202609{d:02d}", f"खबर {d}") for d in range(1, 31)]
+        for slug in ("", "20260925", "20260903"):
             with self.subTest(month_of=slug or "live"):
                 block = render.sitemap_html(september, month_of=slug, year=2026)
                 self.assertEqual(MONTH_LABEL_RE.findall(block), ["सितंबर 2026"])
-                self.assertEqual(re.findall(r'href="/breaking/2026/09/(\d\d)/"', block),
+                self.assertEqual(re.findall(r'href="/breaking/202609(\d\d)/"', block),
                                  ["30", "29", "28", "27", "26", "25", "24"])
         self.assertEqual(config.SITEMAP_DAYS, 7)
 
     def test_a_short_month_lists_all_its_days(self):
-        november = [day(f"2026/11/{d:02d}", f"खबर {d}") for d in range(1, 4)]
+        november = [day(f"202611{d:02d}", f"खबर {d}") for d in range(1, 4)]
         block = render.sitemap_html(november, year=2026)
-        self.assertEqual(re.findall(r'href="/breaking/2026/11/(\d\d)/"', block),
+        self.assertEqual(re.findall(r'href="/breaking/202611(\d\d)/"', block),
                          ["03", "02", "01"])
 
     def test_the_copyright_line_is_free_to_wrap(self):
@@ -321,7 +321,7 @@ class SitemapTest(unittest.TestCase):
         self.assertIn("&copy; 2026 जयपुर न्यूज़", block)
 
     def test_a_dated_page_lists_its_own_month(self):
-        html = render.render_page(self.state, mode="archive", slug="2026/10/02",
+        html = render.render_page(self.state, mode="archive", slug="20261002",
                                   days=ALL)
         footer = self.footer(html)
         self.assertEqual(MONTH_LABEL_RE.findall(footer),
@@ -338,7 +338,7 @@ class SitemapTest(unittest.TestCase):
         # days (पुरानी ब्रेकिंग), then the disclaimer and the © line.
         footer = self.footer(render.render_page(self.state, mode="live", days=ALL))
         block = re.search(r"<!--SITEMAP-->(.*?)<!--/SITEMAP-->", footer, re.S).group(1)
-        first_day = block.index('href="/breaking/2026/')
+        first_day = block.index('href="/breaking/2026')
         for before in ('href="/breaking/rss.xml"', ">पुरानी ब्रेकिंग<"):
             self.assertLess(block.index(before), first_day, before)
         for after in (">अस्वीकरण व संपर्क<", "संकलित", "&copy;", "X.com/Manzill"):
@@ -348,19 +348,19 @@ class SitemapTest(unittest.TestCase):
         self.assertEqual(footer.count('href="/breaking/rss.xml"'), 1)
 
     def test_a_snapshot_lists_itself_before_it_is_on_disk(self):
-        html = render.render_page(self.state, mode="archive", slug="2026/11/02",
+        html = render.render_page(self.state, mode="archive", slug="20261102",
                                   days=ALL)
-        self.assertIn('href="/breaking/2026/11/02/"', self.footer(html))
+        self.assertIn('href="/breaking/20261102/"', self.footer(html))
 
     def test_a_long_running_story_is_filed_under_the_snapshot_day(self):
         # generated_at is weeks earlier than the snapshot, as when one story
         # has held the page; the snapshot still belongs to its own month.
         self.state["generated_at"] = "2026-09-01T06:00:00+00:00"
-        html = render.render_page(self.state, mode="archive", slug="2026/11/02",
+        html = render.render_page(self.state, mode="archive", slug="20261102",
                                   days=[])
         november = re.search(r"<strong[^>]*>नवंबर 2026</strong>(.*?)</p>",
                              self.footer(html), re.S).group(1)
-        self.assertIn('href="/breaking/2026/11/02/"', november)
+        self.assertIn('href="/breaking/20261102/"', november)
 
     def test_three_headed_blocks_under_a_faint_rule(self):
         # Same look as the news.manzill.com footer: a rule above, then three
@@ -395,7 +395,7 @@ class RefreshSitemapTest(unittest.TestCase):
 
     def test_only_the_sitemap_block_changes(self):
         updated = render.refresh_sitemap(self.html, [BRIBERY, LATER])
-        self.assertIn('href="/breaking/2026/11/01/"', updated)
+        self.assertIn('href="/breaking/20261101/"', updated)
         strip = lambda h: re.sub(r"<!--SITEMAP-->.*?<!--/SITEMAP-->", "", h,
                                  flags=re.S)
         self.assertEqual(strip(updated), strip(self.html))
@@ -470,8 +470,8 @@ class DatedPageBlocksTest(unittest.TestCase):
                                           month_of=slug)
 
     def test_a_published_page_gains_both_blocks_and_keeps_the_rest(self):
-        before = self.page("2026/10/08")
-        after = self.refresh(before, "2026/10/08")
+        before = self.page("20261008")
+        after = self.refresh(before, "20261008")
         self.assertIn(">संबंधित खबरें<", after)
         self.assertIn(">साइट मैप<", after)
         self.assertLess(after.index("<!--RELATED-->"), after.index("</main>"))
@@ -496,28 +496,28 @@ class DatedPageBlocksTest(unittest.TestCase):
         self.assertEqual(contract.latin_leaks(after), contract.latin_leaks(before))
 
     def test_refreshing_twice_changes_nothing(self):
-        once = self.refresh(self.page("2026/10/08"), "2026/10/08")
-        self.assertEqual(self.refresh(once, "2026/10/08"), once)
+        once = self.refresh(self.page("20261008"), "20261008")
+        self.assertEqual(self.refresh(once, "20261008"), once)
 
     def test_a_later_day_reaches_an_earlier_page(self):
-        once = self.refresh(self.page("2026/10/08"), "2026/10/08", days=ALL[1:])
+        once = self.refresh(self.page("20261008"), "20261008", days=ALL[1:])
         self.assertNotIn(LATER.url, once)
-        again = self.refresh(once, "2026/10/08", days=ALL)
+        again = self.refresh(once, "20261008", days=ALL)
         self.assertIn(LATER.url, again)
 
     def test_a_pre_generator_page_still_passes_its_skeleton_check(self):
-        after = self.refresh(self.page("2026/07/21"), "2026/07/21")
+        after = self.refresh(self.page("20260721"), "20260721")
         self.assertIn(">संबंधित खबरें<", after)
         self.assertEqual([str(f) for f in contract.check_legacy(after)], [])
 
     def test_a_page_with_nowhere_to_put_them_is_left_alone(self):
-        self.assertIsNone(self.refresh("<html><body></body></html>", "2026/10/08"))
+        self.assertIsNone(self.refresh("<html><body></body></html>", "20261008"))
 
     def test_every_published_page_gains_the_page_scale_once_in_its_head(self):
         # A generator page and a pre-generator one, as published before the
         # block existed: it lands on its own line just before </head>, once,
         # and a second refresh keeps it once.
-        for slug in ("2026/10/08", "2026/07/21"):
+        for slug in ("20261008", "20260721"):
             with self.subTest(slug=slug):
                 before = re.sub(r"\n[ ]*<!--PAGESCALE-->.*?<!--/PAGESCALE-->", "",
                                 self.page(slug), flags=re.S)
@@ -528,12 +528,17 @@ class DatedPageBlocksTest(unittest.TestCase):
                 self.assertEqual(self.refresh(once, slug).count("<!--PAGESCALE-->"), 1)
 
     def test_a_stale_page_scale_block_is_replaced(self):
-        once = self.refresh(self.page("2026/10/08"), "2026/10/08")
+        once = self.refresh(self.page("20261008"), "20261008")
         stale = once.replace(render.PAGE_SCALE_HTML,
                              "<!--PAGESCALE--><script>old()</script><!--/PAGESCALE-->")
-        again = self.refresh(stale, "2026/10/08")
+        again = self.refresh(stale, "20261008")
         self.assertNotIn("old()", again)
         self.assertEqual(again, once)
+
+
+# The footer shows the newest month, and the running story's own page (dated around
+# now) is one of the days: a day later than it is what these tests can look for.
+NEWEST = day("20991101", LATER.headline, LATER.description)
 
 
 class PipelineSitemapTest(unittest.TestCase):
@@ -557,11 +562,11 @@ class PipelineSitemapTest(unittest.TestCase):
             runner = self.runner(tmp)
             runner.publish(regenerate_og=False)
             live = root / "breaking" / "index.html"
-            self.assertNotIn("/breaking/2026/11/01", live.read_text(encoding="utf-8"))
+            self.assertNotIn("/breaking/20991101", live.read_text(encoding="utf-8"))
 
-            self.snapshot(root, LATER)
+            self.snapshot(root, NEWEST)
             runner.keep_last_page("test")
-            self.assertIn('href="/breaking/2026/11/01/"',
+            self.assertIn('href="/breaking/20991101/"',
                           live.read_text(encoding="utf-8"))
 
     def test_a_template_change_reaches_a_kept_page(self):
@@ -569,7 +574,7 @@ class PipelineSitemapTest(unittest.TestCase):
         # finds nothing new: the bumped RENDER_VERSION re-renders it anyway.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.snapshot(root, BRIBERY)
+            self.snapshot(root, NEWEST)
             live = root / "breaking" / "index.html"
             live.parent.mkdir(parents=True, exist_ok=True)
             old = render.render_page(support.sample_state(), mode="live")
@@ -581,7 +586,7 @@ class PipelineSitemapTest(unittest.TestCase):
             runner.keep_last_page("test")
             html = live.read_text(encoding="utf-8")
             self.assertIn("<!--RELATED-->", html)
-            self.assertIn('href="/breaking/2026/10/01/"', html)
+            self.assertIn('href="/breaking/20991101/"', html)
             self.assertEqual(runner.state["render_version"], config.RENDER_VERSION)
 
     def test_a_kept_page_on_the_current_template_is_only_stamped(self):

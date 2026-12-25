@@ -134,7 +134,7 @@ def section_nav_html() -> str:
 
 
 def editions_json(days) -> str:
-    """breaking/archive/editions.json: the dated pages for the header dropdown,
+    """breaking/archive/editions.json: the day pages for the header dropdown,
     newest first (`days` as syndicate.scan_archive gives them)."""
     return json.dumps([{"url": f"/breaking/{d.slug}/", "label": hindi_date(d.date)}
                        for d in days], ensure_ascii=False, indent=0) + "\n"
@@ -191,12 +191,12 @@ def drop_preamble(html: str) -> str:
 # carry the slash-less form outside the anchored blocks too (canonical, og:url,
 # JSON-LD, rel=prev, the archive button), so every refresh adds the slash wherever
 # a quoted value or a text node ends in a bare /breaking, /breaking/archive or
-# /breaking/YYYY/MM/DD (or a story's /breaking/YYYYMMDD). A file below them (rss.xml, og.png) never matches: the URL
+# /breaking/YYYYMMDD. A file below them (rss.xml, og.png) never matches: the URL
 # must end right at the quote or "<". Run last, after the old-markup cleanups
 # (which match the old slash-less links), and idempotent.
 _SLASHLESS_BREAKING_RE = re.compile(
     r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking"""
-    r"""(?:/archive|/\d{4}/\d{2}/\d{2}|/20\d{6}|/[0-9a-f]{12})?)(?=["'<])""")
+    r"""(?:/archive|/20\d{6}|/[0-9a-f]{12})?)(?=["'<])""")
 
 
 def normalize_breaking_urls(html: str) -> str:
@@ -331,12 +331,6 @@ def ensure_identity(html: str) -> str:
     tail = canon.group(1).removeprefix(config.SITE).rstrip("/")
     day = syndicate.snapshot_date(tail.removeprefix("/breaking/")) \
         if tail.startswith("/breaking/") else None
-    story = day is None and config.is_story_slug(tail.removeprefix("/breaking/"))
-    if story:
-        # A story's page — or a dated snapshot pointing its canonical at one,
-        # which carries the same identity: dated from when the story began.
-        began = _PUBLISHED_META.search(html)
-        day = parse_iso(unescape(began.group(2))) if began else None
     live = tail == "/breaking"
     if not (live or day or tail == "/breaking/archive"):
         return html
@@ -348,7 +342,7 @@ def ensure_identity(html: str) -> str:
     headline = " ".join(unescape(_TAG_RE.sub("", h1.group(1))).split())
     old = _DESC_META.search(html)
     old_desc = unescape(old.group(2)) if old else ""
-    title = esc(page_title(headline, day, story=story))
+    title = esc(page_title(headline, day))
     desc = esc(LIVE_DESCRIPTION if live else page_description(old_desc, headline))
     html = _TITLE_RE.sub(lambda _m: f"<title>{title}</title>", html, count=1)
     for pat in _TITLE_METAS:
@@ -673,8 +667,8 @@ def sitemap_html(days, *, current: dict | None = None, month_of: str = "",
     links: list[str] = []
     for slug, (date, headline) in sorted(entries.items(),
                                          key=lambda kv: kv[0], reverse=True):
-        # Slugs are YYYY/MM/DD, so the first seven characters are the month.
-        if month_of and slug[:7] != month_of[:7]:
+        # Slugs are YYYYMMDD, so the first six characters are the month.
+        if month_of and slug[:6] != month_of[:6]:
             continue
         ist = to_ist(date)
         label = f"{HINDI_MONTHS[ist.month - 1]} {ist.year}"
@@ -835,15 +829,9 @@ def date_strip(*, mode: str, generated: datetime) -> str:
 
 def livebar_actions(mode: str, story_path: str = "") -> str:
     """The live bar's buttons. `story_path` is the story's own page
-    (/breaking/<id>/): the live page links it as the story's permanent
-    link, and a dated page that points its canonical there links it too."""
+    (/breaking/YYYYMMDD/), which the live page links as its permanent link."""
     latest = '<a class="refresh-btn" href="/breaking/">&#8635; ताज़ा ख़बर</a>'
-    if mode == "story":
-        return latest
-    if mode == "archive":
-        if story_path:
-            return (f'<a class="refresh-btn" href="{esc(story_path)}">पूरा घटनाक्रम</a> '
-                    + latest)
+    if mode != "live":
         return latest
     button = ('<button class="refresh-btn" type="button" onclick="location.reload()" '
               'aria-label="रिफ्रेश">&#8635; रिफ्रेश</button>')
@@ -866,24 +854,22 @@ def story_path(lead: dict | None) -> str:
 
 def render_page(state: dict, *, mode: str = "live", slug: str = "",
                 prev_slug: str = "", next_slug: str = "", days=None,
-                entries=None, link_story: bool = False,
                 replaced_at: datetime | None = None,
                 continued: bool = False) -> str:
-    """Render the live page, a story's own page or one dated snapshot from `state`.
+    """Render the live page or a day's own page from `state`.
 
-    `days` is the published dated archive (syndicate.scan_archive), which feeds
-    the footer sitemap; `entries` (syndicate.scan_entries: story pages and
-    self-canonical dated pages) feeds संबंधित खबरें, and defaults to `days`.
-    Without them both still render, the first as an empty note and the second
-    with just the live page and the archive.
+    `days` is every day's page (syndicate.scan_archive), which feeds the footer
+    and संबंधित खबरें. Without it both still render, the first with just the live
+    page and the archive and the second as an empty note.
 
-    mode="story" is the lead's own page, breaking/<story_id>/: an article
+    mode="story" is the lead's own page, breaking/YYYYMMDD/: an article
     dated from when that page began. `replaced_at` renders it as a story that has
     stopped leading (its last render, at the rollover), or with `continued` as
-    one that goes on at the next day's page. The live page
-    links the story page (link_story is implied there when it has an id); a
-    dated snapshot with `link_story` points its canonical at the story page and
-    links it, so Google indexes the story once, on its own page.
+    one that goes on at the next day's page. The live page links it.
+
+    mode="archive" is the noon snapshot the pages up to 6 Dec 2026 were rendered
+    as. Nothing publishes one any more; it stays because those pages are still
+    live, and the tests hold today's refresh to their shape.
     """
     lead = state.get("lead") or {}
     generated = parse_iso(state.get("generated_at")) or now_utc()
@@ -892,7 +878,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     own_path = story_path(lead)
     story_started = (parse_iso(store.story_identity(lead)[1])
                      or parse_iso(lead.get("started_at")) or generated)
-    link_story = bool(own_path) and (link_story or mode == "live")
+    link_story = bool(own_path) and mode == "live"
     published = parse_iso(lead.get("started_at")) or generated
 
     if mode == "story":
@@ -926,12 +912,6 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         strip = date_strip(mode=mode, generated=generated)
         note = ("यह पन्ना " + hindi_datetime(generated) +
                 " की स्थिति है — बाद के अपडेट इसमें शामिल नहीं हैं।")
-        if link_story:
-            # The story's own page is the one Google should index; this noon
-            # snapshot is a copy of it, so it says so (canonical) and links it.
-            canonical = f"{config.SITE}{own_path}"
-            title_day = story_started
-            published = story_started
     else:
         canonical = config.BREAKING_URL
         og_image = f"{config.SITE}/breaking/og.png"
@@ -942,9 +922,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
         note = "इसी खबर का सिलसिला — नवीनतम अपडेट सबसे ऊपर।"
 
     headline = lead.get("headline") or "ब्रेकिंग जयपुर न्यूज़"
-    title = page_title(headline, title_day,
-                       story=mode == "story" or (mode == "archive" and link_story))
-    ld_mode = "story" if (mode == "story" or (mode == "archive" and link_story)) else mode
+    title = page_title(headline, title_day, story=mode == "story")
     description = (LIVE_DESCRIPTION if mode == "live" else
                    page_description(lead.get("analysis") or
                                     "जयपुर, राजस्थान की ताज़ा ब्रेकिंग खबरें हिंदी में।",
@@ -972,9 +950,9 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
     own_slug = (slug if mode == "archive" else
                 own_path.strip("/").removeprefix("breaking/") if mode == "story" else "")
     related_topic, related_cards = related.pick(
-        lead, list(entries) if entries is not None else days, page_slug=own_slug)
+        lead, days, page_slug=own_slug)
     sitemap_month = (slug if mode == "archive" else
-                     to_ist(story_started).strftime("%Y/%m/%d") if mode == "story" else "")
+                     to_ist(story_started).strftime("%Y%m%d") if mode == "story" else "")
 
     slots = {
         "STYLE": _style(),
@@ -986,7 +964,7 @@ def render_page(state: dict, *, mode: str = "live", slug: str = "",
             modified=generated,
             prev_url=f"{config.SITE}/breaking/{prev_slug}/" if prev_slug else "",
             next_url=f"{config.SITE}/breaking/{next_slug}/" if next_slug else ""),
-        "LDJSON": build_jsonld(lead, mode=ld_mode, canonical=canonical,
+        "LDJSON": build_jsonld(lead, mode=mode, canonical=canonical,
                                og_image=og_image, timeline=timeline,
                                generated=generated, day_label=day_label),
         "BANNER_LABEL": banner,
@@ -1034,11 +1012,9 @@ def refresh_checked(html: str, checked: datetime, generated: datetime) -> str | 
     return CHECKED_RE.sub(f"<!--CHECKED-->{inner}<!--/CHECKED-->", html, count=1)
 
 
-def render_archive_index(days: list[dict], *, footer_days=None) -> str:
+def render_archive_index(days: list[dict]) -> str:
     """`days` is [{slug, headline, date (datetime), url}], newest first: every
-    story page and every self-canonical dated page (syndicate.scan_entries).
-    `footer_days` (the dated pages, syndicate.scan_archive) fill the footer's
-    month of days; they default to `days`."""
+    day's page (syndicate.scan_archive)."""
     months: list[str] = []
     current = None
     cards: list[str] = []
@@ -1098,7 +1074,7 @@ def render_archive_index(days: list[dict], *, footer_days=None) -> str:
         "TOTAL": str(len(days)),
         "MONTHS": "\n".join(months) or
                   '      <p class="empty-note">अभी कोई सहेजा हुआ पन्ना नहीं है।</p>',
-        "SITEMAP": sitemap_html(days if footer_days is None else footer_days,
+        "SITEMAP": sitemap_html(days,
                                 year=to_ist(newest).year),
     }
     return fill(_template("archive_index.html"), slots)

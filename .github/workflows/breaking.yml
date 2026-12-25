@@ -17,8 +17,8 @@ name: Breaking News Update
 on:
   schedule:
     # One story, one full run a day (owner, 25 Dec 2026; was twice a day, and hourly
-    # until 16 Dec). 06:00 UTC = 11:30 IST, so the story is live by noon and the
-    # 12:00 snapshot (breaking-archive.yml) holds it. 13:00 UTC = 18:30 IST is the
+    # until 16 Dec). 06:00 UTC = 11:30 IST, so the story is live by noon; the same
+    # run updates the archive, feeds and footers. 13:00 UTC = 18:30 IST is the
     # retry: it does a full run only if none has succeeded since 11:30. scripts/timer
     # starts both on time, these crons are the fallback, and the `keys` job makes
     # every extra run step aside.
@@ -64,7 +64,7 @@ permissions:
   actions: write   # scripts/editor/kick_if_missing.sh starts editor.yml
 
 concurrency:
-  # Shared with breaking-archive.yml so the hourly run and the daily snapshot
+  # Shared with breaking-archive.yml so the daily run and the listings re-check
   # serialise instead of racing for the same files.
   group: breaking
   cancel-in-progress: false
@@ -177,11 +177,13 @@ jobs:
           BREAKING_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: python scripts/build_breaking.py
 
-      - name: Validate the rendered page
+      - name: Validate every page
+        # The run also refreshes संबंधित खबरें and the footer on the other days'
+        # pages, so all of them are re-checked before anything is committed.
         if: ${{ github.event.inputs.probe_feeds != 'true' && github.event.inputs.dry_run != 'true' }}
         env:
           BREAKING_CONTRACT_MODE: ${{ github.event.inputs.contract_mode || 'strict' }}
-        run: python scripts/check_breaking_page.py breaking/index.html
+        run: python scripts/check_breaking_page.py --all
 
       - name: Upload the dry-run preview
         if: ${{ github.event.inputs.dry_run == 'true' }}
@@ -222,7 +224,7 @@ jobs:
       - name: Tell Bing about a new story (IndexNow)
         # Only when this run published (state.json's generated_at moved) — a run
         # that just refreshes the checked stamp has nothing new to announce. Sends
-        # the live page and the story's own page (breaking/<story_id>/).
+        # the live page, the archive and the story's own page (breaking/<story_id>/).
         # Warn-only: scripts/indexnow.js always exits 0.
         if: ${{ steps.commit.outputs.pushed == 'true' }}
         run: |
@@ -230,7 +232,7 @@ jobs:
             sid=$(node -e "const s=require('./scripts/breaking/data/state.json'); process.stdout.write(String((s.lead || {}).story_id || ''))" || true)
             story=""
             if [[ "$sid" =~ ^(20[0-9]{6}|[0-9a-f]{12})$ ]]; then story="/breaking/$sid/"; fi
-            node scripts/indexnow.js /breaking/ $story
+            node scripts/indexnow.js /breaking/ /breaking/archive/ $story
           else
             echo "No new story this run — nothing to submit."
           fi

@@ -31,7 +31,7 @@ links, 260 long titles, 139 redirecting sitemap URLs, 137 redirecting canonicals
   never hand-edit generated pages.
 - **IndexNow** (`scripts/indexnow.js`, key file at the root): Bing, Yandex, Seznam and Naver get
   new pages the moment they are pushed. Warn-only (always exits 0). Called after the push by
-  `breaking.yml` (`/breaking/`, only when `state.json`'s `generated_at` moved = a new story),
-  `breaking-archive.yml` (the new dated page + archive), `editor.yml` (the new post + /editor/ +
+  `breaking.yml` (`/breaking/`, its archive and the day's page, only when `state.json`'s
+  `generated_at` moved = a new story), `editor.yml` (the new post + /editor/ +
   archive; nothing on a re-render) and `daily-snapshot.yml` (home, archive + pages the commit
   added). Google does not use IndexNow — it reads the sitemaps; Search Console is manual.
