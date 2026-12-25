@@ -32,7 +32,12 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   or element (not `rss.xml`/`og.png`), so frozen pages heal on `--refresh-pages`. The archive's
   day cards are followed links (`rel=""`, they were `nofollow`). Old `www.manzill.com/breaking…`
   stubs (Manzill repo) should point at the slash URLs.
-- **Twice a day** (11:30 + 18:30 IST; hourly until 16 Dec 2026, see "How it updates") —
+- **One story a day** (owner, 25 Dec 2026): the 11:30 IST run picks it, so it is live by noon; 18:30
+  is a retry that steps aside when 11:30 succeeded (`keys` job). `store.day_taken` (a story began
+  today, IST) sends any further run straight to `continue_lead`: it may only add to today's
+  timeline, never start a second story. A story still running the next day keeps the page, its
+  timeline and its first URL; that day then has no story page of its own. `STALE_ALERT_HOURS` = 42.
+  (Twice a day from 16 Dec, hourly before.) —
   `scripts/build_breaking.py` ← `breaking.yml` (crons `0 6 * * *` and `0 13 * * *`, started on
   time by the timer; also on a push to `main` that changes the generator). Fetches the Jaipur feeds in `data/feeds.json`, asks Groq to pick the
   story that most badly indicts government/police/administration and write it in Hindi,
@@ -64,21 +69,24 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     is excluded from the heuristic pick, as from the recheck.
   - Opens one issue "/breaking is stuck on one story" (`check_breaking_health.py`, closed when the
     page moves on) and one "/breaking is frozen — the update workflow is failing" (re-commented).
-- **Story pages — `breaking/<story_id>/`**, e.g. `/breaking/44bdde3064b7/` (7 Dec 2026; the pages
-  Google can rank). **No `story/` in the URL** (owner, 7 Dec 2026): the id (6–40 hex, `config.STORY_ID_RE`,
+- **Story URL since 25 Dec 2026: `breaking/YYYYMMDD/`**, the IST date the story began to lead
+  (`store.story_id_for`), like `/editor/YYYYMMDD/`. Pages from 7–25 Dec have a 12-hex code;
+  `config.STORY_ID_RE` accepts both (same pattern in `gen-daily.js`, `index.html`, `breaking.yml`).
+  Where the notes below say "cluster id", they describe that older form.
+- **Story pages — `breaking/<story_id>/`** (7 Dec 2026; the pages
+  Google can rank). **No `story/` in the URL** (owner, 7 Dec 2026): the id (`config.STORY_ID_RE`,
   `config.is_story_slug`) sits right under `/breaking/` and can't clash with `archive/` or a year
   folder. The first two pages lived at `/breaking/story/<id>/` for a day; those folders now hold
-  noindex meta-refresh stubs (scanners skip them: `story` isn't hex), and
-  `render.normalize_breaking_urls` rewrites any old `/breaking/story/<id>/` link it meets. Every
+  noindex meta-refresh stubs (scanners skip them: `story` isn't an id). Every
   story that leads gets its own permanent page **the hour it first leads**; before, a story got a
   lasting URL only at the noon snapshot (which GitHub often runs hours late), and ~2 of the ~3
   stories a day never got one. Facebook/YouTube win on fresh news because every post is a
   permanent URL from minute one; this does the same.
   - **Identity:** `lead.story_id` + `lead.story_started_at` (`pipeline.build_lead`): a new story
-    takes its cluster id; a continuation keeps the previous `story_id` (the cluster `id` drifts as
+    takes today's IST date; a continuation keeps the previous `story_id` (the cluster `id` drifts as
     the cluster changes); a retired story that comes back (`store.recover_arc`, from
-    `story_log`, which logs both fields) goes on on its old page. A lead from before story pages
-    gets `story_id = id` (`store.ensure_story_identity`). `config.STORY_ID_RE` guards the path.
+    `story_log`, which logs both fields) goes on on its old page. A lead without a usable
+    id gets the date it began (`store.ensure_story_identity`). `config.STORY_ID_RE` guards the path.
   - **Writes:** `Runner.write_story_page` on every publish (the timeline grows while it leads;
     og:image `/breaking/og.png?v=<id>`), and once more at the rollover with `replaced_at`
     ("… तक जयपुर ब्रेकिंग की मुख्य खबर रही" note, og:image = `config.DEFAULT_OG_IMAGE`, because

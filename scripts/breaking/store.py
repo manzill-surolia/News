@@ -346,20 +346,40 @@ def find_logged(state: dict, *, new_id: str | None = None, new_words=None,
 
 
 def story_identity(lead: dict | None) -> tuple[str, str]:
-    """(story_id, story_started_at) of a lead. A lead stored before story pages
-    existed (7 Dec 2026) is its own story: its id and its started_at."""
+    """(story_id, story_started_at) of a lead. A lead without a usable id is
+    the story of the day it began to lead."""
     lead = lead or {}
-    return (str(lead.get("story_id") or lead.get("id") or ""),
-            str(lead.get("story_started_at") or lead.get("started_at") or ""))
+    started = str(lead.get("story_started_at") or lead.get("started_at") or "")
+    story_id = str(lead.get("story_id") or "")
+    if not config.is_story_slug(story_id):
+        story_id = story_id_for(parse_iso(started))
+    return story_id, started
+
+
+def story_id_for(started: datetime | None) -> str:
+    """A story's page slug: the IST date it began to lead, YYYYMMDD ("" if unknown)."""
+    return started.astimezone(config.IST).strftime("%Y%m%d") if started else ""
+
+
+def day_taken(state: dict, now: datetime | None = None) -> bool:
+    """True when today (IST) already has its one breaking story, so no other
+    story may take the page until tomorrow; the running one may still develop."""
+    today = story_id_for(now or now_utc())
+    lead = state.get("lead") or {}
+    stories = [lead] if lead.get("headline") else []
+    stories += state.get("story_log") or []
+    return any(today in (story.get("story_id"),
+                         story_id_for(parse_iso(story_identity(story)[1])))
+               for story in stories)
 
 
 def ensure_story_identity(lead: dict | None) -> None:
-    """Give a lead stored before story pages existed its story_id/started_at."""
+    """Give a lead stored without a usable id its story_id/started_at."""
     if not lead or not lead.get("headline"):
         return
     story_id, started = story_identity(lead)
     if story_id:
-        lead.setdefault("story_id", story_id)
+        lead["story_id"] = story_id
     if started:
         lead.setdefault("story_started_at", started)
 

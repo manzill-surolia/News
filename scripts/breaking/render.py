@@ -191,25 +191,16 @@ def drop_preamble(html: str) -> str:
 # carry the slash-less form outside the anchored blocks too (canonical, og:url,
 # JSON-LD, rel=prev, the archive button), so every refresh adds the slash wherever
 # a quoted value or a text node ends in a bare /breaking, /breaking/archive or
-# /breaking/YYYY/MM/DD. A file below them (rss.xml, og.png) never matches: the URL
+# /breaking/YYYY/MM/DD (or a story's /breaking/YYYYMMDD). A file below them (rss.xml, og.png) never matches: the URL
 # must end right at the quote or "<". Run last, after the old-markup cleanups
 # (which match the old slash-less links), and idempotent.
 _SLASHLESS_BREAKING_RE = re.compile(
     r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking"""
-    r"""(?:/archive|/\d{4}/\d{2}/\d{2}|/[0-9a-f]{6,40})?)(?=["'<])""")
-
-
-# A story page's first URL, breaking/story/<id>/ (7 Dec 2026, for a day), is now
-# breaking/<id>/ (config.story_url). Any link still carrying the old form is
-# rewritten; the old folders hold only noindex stubs that send readers on.
-_OLD_STORY_URL_RE = re.compile(
-    r"""(?<=["'>])((?:https://news\.manzill\.com)?/breaking)/story/([0-9a-f]{6,40})/?(?=["'<])""")
+    r"""(?:/archive|/\d{4}/\d{2}/\d{2}|/20\d{6}|/[0-9a-f]{12})?)(?=["'<])""")
 
 
 def normalize_breaking_urls(html: str) -> str:
-    """`html` with every /breaking URL in its canonical form: a story page's old
-    /breaking/story/<id>/ is /breaking/<id>/, and a slash-less URL gains its "/"."""
-    html = _OLD_STORY_URL_RE.sub(r"\1/\2/", html)
+    """`html` with every slash-less /breaking URL given its "/"."""
     return _SLASHLESS_BREAKING_RE.sub(r"\1/", html)
 
 

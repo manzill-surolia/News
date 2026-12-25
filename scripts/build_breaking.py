@@ -30,11 +30,12 @@ from __future__ import annotations
 import argparse
 import sys
 import tempfile
+from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from breaking import config, pipeline  # noqa: E402
+from breaking import config, pipeline, store  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "breaking" / "tests" / "fixtures"
 
@@ -67,6 +68,13 @@ def main(argv: list[str]) -> int:
                              groq_fixtures=groq_fixtures)
     if args.probe_feeds:
         return runner.probe()
+
+    if args.offline and out_root and store.day_taken(runner.state, runner.now):
+        # The repo's state already has today's one story, so the build would stop
+        # there. Build tomorrow's first run instead: the whole pipeline runs
+        # (the fixture feeds are dated relative to runner.now).
+        runner.now += timedelta(days=1)
+        print("Offline: today has its story - building as tomorrow's first run")
 
     if dry_run:
         # A dry run must start from the live page, or the keep-last-page path

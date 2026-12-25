@@ -12,6 +12,11 @@ paths:
 
 ## How it updates (data flow)
 
+**One breaking story a day (owner, 25 Dec 2026).** `breaking.yml` does one full run, at 11:30 IST.
+Its `keys` job makes every later scheduled or timer-started run step aside once one has succeeded
+since 06:00 UTC, so the 18:30 slot is only a retry and the timer needed no change. `force: true`,
+`dry_run`, `probe_feeds` and a push that changes the generator go ahead. See `.claude/rules/breaking.md`.
+
 **Who starts the jobs:** the **on-time timer** (see below) by `workflow_dispatch`, because GitHub
 runs only a fraction of this repo's crons. The crons stay as the fallback.
 
@@ -27,7 +32,7 @@ Pages build, so commit only when something changed**; don't bring back hourly jo
 | 01:30 / 07:00 | `editor.yml` |
 | 06:00 / 11:30 | `breaking.yml` (the noon /breaking snapshot then holds a fresh story) |
 | 06:30 / 12:00 | `daily-snapshot.yml` (**fetches news first**) + `breaking-archive.yml` |
-| 13:00 / 18:30 | `breaking.yml` |
+| 13:00 / 18:30 | `breaking.yml` **retry**: steps aside (~10 s) when a run succeeded since 11:30 |
 | 13:30 / 19:00 | `fetch-news.yml` |
 
 - **`fetch-news.yml`** — cron `30 13 * * *` (also on push to `main` that touches the
@@ -37,8 +42,7 @@ Pages build, so commit only when something changed**; don't bring back hourly jo
   page if the noon run missed it, otherwise a no-op). **Commits `chore: refresh news feed` only
   when `news.json` or a dated page changed** — `feed.xml` / homepage-pick changes alone are not
   pushed (they ride along with the next commit). A scheduled run steps aside when the timer
-  already started this workflow in the last 90 min (`gate` step); `breaking.yml`'s `keys` job does
-  the same.
+  already started this workflow in the last 90 min (`gate` step).
 - **`daily-snapshot.yml`** — cron `30 6 * * *` = 12:00 IST (+ manual dispatch). The
   authoritative `gen-daily.js` run, **after its own `fetch-news.js`** (the noon fetch; a failed
   fetch is non-fatal and snapshots the last `news.json`): writes today's snapshot and rebuilds all listing

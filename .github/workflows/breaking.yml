@@ -1,6 +1,7 @@
 name: Breaking News Update
 
-# Regenerates news.manzill.com/breaking twice a day (11:30 and 18:30 IST): pulls the Jaipur feeds, uses
+# Publishes the day's one breaking story on news.manzill.com/breaking (11:30 IST, live by
+# noon; 18:30 IST is a backup that steps aside when 11:30 worked): pulls the Jaipur feeds, uses
 # Groq to pick the story that most badly indicts government/police/administration
 # and to write it up in Hindi, validates every generated claim against its
 # sources, and commits the page plus rss.xml and news-sitemap.xml.
@@ -15,12 +16,12 @@ name: Breaking News Update
 
 on:
   schedule:
-    # Twice a day (owner, 16 Dec 2026; was hourly + every 3 h by the timer, which
-    # with its Pages builds used up the account's free Actions minutes):
-    # 06:00 UTC = 11:30 IST, so the 12:00 snapshot (breaking-archive.yml) holds a
-    # fresh story, and 13:00 UTC = 18:30 IST. scripts/timer starts both on time;
-    # these crons are the fallback, and the `keys` job makes a late scheduled run
-    # step aside when the slot already ran.
+    # One story, one full run a day (owner, 25 Dec 2026; was twice a day, and hourly
+    # until 16 Dec). 06:00 UTC = 11:30 IST, so the story is live by noon and the
+    # 12:00 snapshot (breaking-archive.yml) holds it. 13:00 UTC = 18:30 IST is the
+    # retry: it does a full run only if none has succeeded since 11:30. scripts/timer
+    # starts both on time, these crons are the fallback, and the `keys` job makes
+    # every extra run step aside.
     - cron: "0 6 * * *"
     - cron: "0 13 * * *"
   # A merge that changes the generator runs it once straight away, so a fix
@@ -38,6 +39,11 @@ on:
     inputs:
       dry_run:
         description: "Build to a temp dir and upload it as an artifact; commit nothing"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+      force:
+        description: "Run even if today's run already succeeded (adds to today's story, never starts a second one)"
         type: choice
         options: ["false", "true"]
         default: "false"
@@ -67,8 +73,10 @@ jobs:
   keys:
     # Gate: no key, no run. Secrets cannot be read in a job-level `if`, so this
     # job turns "is NEWSBREAKING1 set?" into an output the update job can test.
-    # Also: a scheduled run steps aside when this workflow already started (not
-    # by a push) in the last 90 minutes — the timer's run of the same slot.
+    # Also: one full run a day. A scheduled or timer-started (workflow_dispatch)
+    # run steps aside once a run (other than a push) has succeeded since the last
+    # 06:00 UTC = 11:30 IST. `force`, `dry_run` and `probe_feeds` go ahead, and so
+    # does a push that changes the generator.
     runs-on: ubuntu-latest
     timeout-minutes: 2
     outputs:
@@ -79,13 +87,16 @@ jobs:
           KEY1: ${{ secrets.NEWSBREAKING1 }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EVENT: ${{ github.event_name }}
+          MANUAL: ${{ github.event.inputs.force == 'true' || github.event.inputs.dry_run == 'true' || github.event.inputs.probe_feeds == 'true' }}
         run: |
-          if [ "$EVENT" = "schedule" ]; then
-            since=$(date -u -d '-90 minutes' +%Y-%m-%dT%H:%M:%SZ)
-            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/breaking.yml/runs?created=%3E%3D$since&per_page=10" \
+          if [ "$EVENT" != "push" ] && [ "$MANUAL" != "true" ]; then
+            now=$((10#$(date -u +%H%M)))
+            day=today; [ "$now" -lt 600 ] && day=yesterday
+            since=$(date -u -d "$day 06:00" +%Y-%m-%dT%H:%M:%SZ)
+            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/breaking.yml/runs?status=success&created=%3E%3D$since&per_page=20" \
               --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"push\")] | length") || ran=0
             if [ "$ran" -gt 0 ]; then
-              echo "::notice::This slot already ran — the scheduled run steps aside."
+              echo "::notice::Today's breaking story is already published (a run succeeded since $since) — this run steps aside."
               echo "ok=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -218,7 +229,7 @@ jobs:
           if git diff HEAD~1 HEAD -- scripts/breaking/data/state.json | grep -q '^+  "generated_at"'; then
             sid=$(node -e "const s=require('./scripts/breaking/data/state.json'); process.stdout.write(String((s.lead || {}).story_id || ''))" || true)
             story=""
-            if [[ "$sid" =~ ^[0-9a-f]{6,40}$ ]]; then story="/breaking/$sid/"; fi
+            if [[ "$sid" =~ ^(20[0-9]{6}|[0-9a-f]{12})$ ]]; then story="/breaking/$sid/"; fi
             node scripts/indexnow.js /breaking/ $story
           else
             echo "No new story this run — nothing to submit."
@@ -250,7 +261,7 @@ jobs:
           cat /tmp/health.txt
           if [ -z "$NUM" ]; then
             {
-              echo "The twice-daily run keeps the same story up while its attempts to replace it fail. Run: $RUN_URL"
+              echo "The daily run keeps the same story up while its attempts to replace it fail. Run: $RUN_URL"
               echo
               echo '```'
               cat /tmp/health.txt
@@ -263,7 +274,7 @@ jobs:
 
       - name: Start today's editorial if it is missing
         # GitHub drops most of editor.yml's scheduled runs; this is a retry at
-        # 11:30 and 18:30 IST. Warn-only (the script always exits 0).
+        # 11:30 IST (fetch-news.yml has the evening one). Warn-only (the script always exits 0).
         if: ${{ always() && github.ref == 'refs/heads/main' && github.event.inputs.dry_run != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

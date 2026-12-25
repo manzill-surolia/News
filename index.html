@@ -655,7 +655,7 @@ section.feed { margin-bottom: 36px; }
         // in the same commit): a lasting URL that the reader can share. Else /breaking/.
         const sid = String(j.lead.story_id || '');
         const a = document.getElementById('breaking-link');
-        if (a) a.href = /^[0-9a-f]{6,40}$/.test(sid) ? BREAKING_STORY_URL + sid + '/'
+        if (a) a.href = /^(?:20\d{6}|[0-9a-f]{12})$/.test(sid) ? BREAKING_STORY_URL + sid + '/'
           : BREAKING_PAGE_URL + (v ? '?v=' + v : '');
         // Freshness stamp from /breaking's own clock, not news.json's.
         const upd = document.getElementById('breaking-updated');

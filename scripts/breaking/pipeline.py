@@ -702,15 +702,16 @@ class Runner:
                 self.log(f"  timeline: recovered {len(stored)} step(s) from the "
                          "retired arc for this story")
             # A story that comes back with its timeline goes on on its own page
-            # (breaking/<story_id>/), not on a second copy of it.
-            story_id = ((arc.get("story_id") or arc.get("id")) if stored
-                        else cluster_id)
+            # (breaking/<story_id>/), not on a second copy of it. Any other
+            # story is today's: breaking/YYYYMMDD/.
+            own_page = bool(stored) and config.is_story_slug(arc.get("story_id"))
+            story_id = arc["story_id"] if own_page else store.story_id_for(self.now)
             story_started = ((arc.get("story_started_at") or arc.get("led_from"))
-                             if stored else None)
+                             if own_page else None)
         else:
             stored = previous.get("developments") or []
             story_id, story_started = store.story_identity(previous)
-            story_id = story_id or cluster_id
+            story_id = story_id or store.story_id_for(self.now)
 
         fresh = []
         for entry in story["developments"]:
@@ -1009,6 +1010,14 @@ class Runner:
         quiet, why = store.is_quiet(self.state, items, now=self.now)
         if quiet:
             return self.keep_last_page(why)
+
+        if store.day_taken(self.state, self.now):
+            # One breaking story a day (owner, 25 Dec 2026): today's is already
+            # published, so a further run (a manual one, or a merge that changes
+            # the generator) only adds new steps to its timeline.
+            self.log("  today already has its breaking story — only developing it")
+            self.state["feed_hash"] = store.feed_hash(items)
+            return self.continue_lead(items)
 
         chosen = self.choose(items, new_keys=new_keys)
         if chosen is None:

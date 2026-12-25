@@ -1,5 +1,6 @@
-"""Story pages: every story that leads gets its own permanent page,
-breaking/<story_id>/, the hour it first leads (7 Dec 2026; no "story/" in the URL).
+"""Story pages: the day's one breaking story gets its own permanent page,
+breaking/YYYYMMDD/, when it first leads (one a day since 25 Dec 2026; until then
+every story that led had a page at breaking/<12-hex id>/).
 
 Before, a story got a lasting URL only at the noon snapshot, and a story that led
 between two noons never got one, so Google had nothing fresh to rank.
@@ -20,7 +21,9 @@ from breaking.util import iso, now_utc
 from . import support
 from .test_pipeline import item, story
 
-SID = "a1b2c3d4e5f6"
+BEGAN = now_utc() - timedelta(hours=30)
+SID = store.story_id_for(BEGAN)
+CODE = "a1b2c3d4e5f6"          # a page's id between 7 and 25 Dec 2026
 TITLE_RE = re.compile(r"<title>(.*?)</title>")
 CANON_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
 
@@ -28,7 +31,7 @@ CANON_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
 def story_state(**lead) -> dict:
     state = support.sample_state(hours_ago=2)
     state["lead"].update({"id": "0f0f0f0f0f0f", "story_id": SID,
-                          "story_started_at": iso(now_utc() - timedelta(hours=30))})
+                          "story_started_at": iso(BEGAN)})
     state["lead"].update(lead)
     return state
 
@@ -46,33 +49,77 @@ class StoryIdentityTest(unittest.TestCase):
             self.evidence, [], cluster_id=cluster_id, beat="corruption",
             severity=6, rolled=rolled, words=set(words))
 
-    def test_a_new_story_is_its_own_story(self):
+    def test_a_new_story_is_the_story_of_its_day(self):
         lead = self.build("aaaaaaaaaaaa", rolled=True)
-        self.assertEqual(lead["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(lead["story_id"], store.story_id_for(self.runner.now))
         self.assertEqual(lead["story_started_at"], lead["started_at"])
 
-    def test_a_continuation_keeps_the_page_when_the_cluster_id_drifts(self):
+    def yesterdays(self, **extra) -> dict:
         first = self.build("aaaaaaaaaaaa", rolled=True)
+        first.update({"story_id": SID, "story_started_at": iso(BEGAN),
+                      "started_at": iso(BEGAN), **extra})
         self.runner.state["lead"] = first
+        return first
+
+    def test_a_continuation_keeps_its_first_page_the_next_day(self):
+        first = self.yesterdays()
         later = self.build("bbbbbbbbbbbb", rolled=False)
         self.assertEqual(later["id"], "bbbbbbbbbbbb")
-        self.assertEqual(later["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(later["story_id"], SID)
         self.assertEqual(later["story_started_at"], first["story_started_at"])
 
     def test_a_story_that_comes_back_goes_on_on_its_own_page(self):
-        first = self.build("aaaaaaaaaaaa", rolled=True)
-        self.runner.state["lead"] = first
+        first = self.yesterdays()
         store.retire_lead(self.runner.state, now_utc())
-        self.assertEqual(self.runner.state["story_log"][0]["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(self.runner.state["story_log"][0]["story_id"], SID)
         back = self.build("cccccccccccc", rolled=True)
-        self.assertEqual(back["story_id"], "aaaaaaaaaaaa")
+        self.assertEqual(back["story_id"], SID)
         self.assertEqual(back["story_started_at"], first["story_started_at"])
 
-    def test_a_lead_from_before_story_pages_is_its_own_story(self):
+    def test_a_story_back_without_a_page_is_todays_story(self):
+        self.yesterdays()
+        store.retire_lead(self.runner.state, now_utc())
+        self.runner.state["story_log"][0]["story_id"] = ""
+        back = self.build("cccccccccccc", rolled=True)
+        self.assertEqual(back["story_id"], store.story_id_for(self.runner.now))
+        self.assertEqual(back["story_started_at"], back["started_at"])
+
+    def test_a_running_story_with_a_code_page_keeps_it(self):
+        self.yesterdays(story_id=CODE)
+        self.assertEqual(self.build("bbbbbbbbbbbb", rolled=False)["story_id"], CODE)
+
+    def test_a_lead_without_an_id_is_the_story_of_the_day_it_began(self):
         lead = {"id": "ad32f7ca8927", "headline": "x", "started_at": "2026-12-07T08:00:04+00:00"}
         store.ensure_story_identity(lead)
-        self.assertEqual(lead["story_id"], "ad32f7ca8927")
+        self.assertEqual(lead["story_id"], "20261207")
         self.assertEqual(lead["story_started_at"], "2026-12-07T08:00:04+00:00")
+
+
+class OneStoryADayTest(unittest.TestCase):
+    """Owner, 25 Dec 2026: one breaking story a day; it may keep developing."""
+
+    NOON = render.parse_iso("2026-12-26T06:30:00+00:00")
+
+    def taken(self, lead=None, log=()):
+        return store.day_taken({"lead": lead, "story_log": list(log)}, self.NOON)
+
+    def test_the_day_is_the_ist_date(self):
+        self.assertEqual(store.story_id_for(render.parse_iso("2026-12-25T18:29:59+00:00")), "20261225")
+        self.assertEqual(store.story_id_for(render.parse_iso("2026-12-25T18:30:00+00:00")), "20261226")
+        self.assertEqual(store.story_id_for(None), "")
+
+    def test_a_story_that_began_today_takes_the_day(self):
+        for story_id in ("20261226", CODE):
+            entry = {"headline": "x", "story_id": story_id,
+                     "story_started_at": "2026-12-26T06:01:00+00:00"}
+            self.assertTrue(self.taken(entry), story_id)
+            self.assertTrue(self.taken(None, [entry]), story_id)
+
+    def test_yesterdays_story_leaves_the_day_free(self):
+        entry = {"headline": "x", "story_id": "20261225",
+                 "story_started_at": "2026-12-25T06:01:00+00:00"}
+        self.assertFalse(self.taken(entry, [entry]))
+        self.assertFalse(self.taken())
 
 
 class StoryPageRenderTest(unittest.TestCase):
@@ -144,15 +191,7 @@ class StoryPageRenderTest(unittest.TestCase):
             render.normalize_breaking_urls(f'<a href="/breaking/{SID}">x</a>'),
             f'<a href="/breaking/{SID}/">x</a>')
 
-    def test_the_normaliser_moves_an_old_story_url(self):
-        """The first story pages lived at /breaking/story/<id>/ for a day (7 Dec
-        2026); any link still carrying that form gets the current URL."""
-        for old in (f'/breaking/story/{SID}/', f'/breaking/story/{SID}',
-                    f'https://news.manzill.com/breaking/story/{SID}/'):
-            new = old.replace("/story/", "/").rstrip("/") + "/"
-            for html in (f'<a href="{old}">x</a>', f"<loc>{old}</loc>"):
-                self.assertEqual(render.normalize_breaking_urls(html),
-                                 html.replace(old, new))
+    def test_the_normaliser_leaves_a_card_url_alone(self):
         # og:image keeps its query; a file below /breaking is never touched.
         img = f'<meta property="og:image" content="/breaking/og.png?v={SID}">'
         self.assertEqual(render.normalize_breaking_urls(img), img)
@@ -161,11 +200,13 @@ class StoryPageRenderTest(unittest.TestCase):
         self.assertEqual(config.story_url(SID), f"https://news.manzill.com/breaking/{SID}/")
         self.assertEqual(render.story_path(story_state()["lead"]), f"/breaking/{SID}/")
         self.assertTrue(config.is_story_slug(SID))
-        for not_a_story in ("archive", "story", "2026", "2026/12/08", ""):
+        self.assertTrue(config.is_story_slug(CODE))
+        for not_a_story in ("archive", "story", "2026", "2026/12/08", "2026120", ""):
             self.assertFalse(config.is_story_slug(not_a_story), not_a_story)
 
     def test_a_lead_without_a_usable_id_has_no_story_page(self):
-        state = story_state(story_id="../../etc", id="../../etc")
+        state = story_state(story_id="../../etc", id="../../etc",
+                            story_started_at="", started_at="")
         self.assertEqual(render.story_path(state["lead"]), "")
         with self.assertRaises(ValueError):
             render.render_page(state, mode="story")
@@ -226,6 +267,19 @@ class StoryDiscoveryTest(unittest.TestCase):
 
 
 class StoryPipelineTest(unittest.TestCase):
+    def test_a_second_story_never_takes_a_day_that_has_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = pipeline.Runner(out_root=Path(tmp) / "out",
+                                     offline_dir=str(support.FEEDS),
+                                     groq_fixtures=str(support.GROQ),
+                                     log=lambda *_: None)
+            today = store.story_id_for(runner.now)
+            runner.state = story_state(story_id=today, story_started_at=iso(runner.now))
+            runner.state["lead"]["headline"] = "बिल्कुल अलग पुरानी खबर का शीर्षक यहाँ"
+            runner.run_live()
+            self.assertEqual(runner.state["lead"]["story_id"], today)
+            self.assertEqual(runner.state.get("story_log") or [], [])
+
     def test_a_publish_writes_the_story_page_and_a_rollover_freezes_it(self):
         with tempfile.TemporaryDirectory() as tmp:
             runner = pipeline.Runner(out_root=Path(tmp) / "out",
