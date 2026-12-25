@@ -21,7 +21,7 @@ itself (`workflow_dispatch`) through the GitHub REST API.
   retries stay with `kick_if_missing.sh`. (Until 16 Dec 2026 it was gap-based — news hourly,
   /breaking every 3 h — with a minutes budget; both were removed with the twice-a-day cadence.)
 - **GitHub's crons stay as the fallback.** A late scheduled run must not redo the noon snapshot
-  with evening news. So `daily-snapshot.yml` and `breaking-archive.yml` start with a `gate` job: a
+  with evening news. So `daily-snapshot.yml` starts with a `gate` job: a
   **scheduled** run steps aside once a run has succeeded since the last 06:20 UTC.
   `workflow_dispatch` runs always go ahead.
 - **Secret `GH_TOKEN`** is a fine-grained token for this repo only, with **Actions: Read and

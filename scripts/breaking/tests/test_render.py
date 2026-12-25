@@ -21,7 +21,7 @@ class StyleContractTest(unittest.TestCase):
     """The stylesheet the section structure was written against must not drift."""
 
     def test_template_style_matches_the_frozen_archive_page(self):
-        frozen = config.BREAKING_DIR / "2026" / "08" / "02" / "index.html"
+        frozen = config.BREAKING_DIR / "20260802" / "index.html"
         self.assertTrue(frozen.exists(), "the frozen reference page is missing")
         published = STYLE_RE.search(
             frozen.read_text(encoding="utf-8")).group(1)
@@ -54,7 +54,7 @@ class PageStartTest(unittest.TestCase):
     def pages(self):
         state = support.sample_state()
         yield "live", render.render_page(state, mode="live")
-        yield "archive", render.render_page(state, mode="archive", slug="2026/10/08")
+        yield "archive", render.render_page(state, mode="archive", slug="20261008")
         story = support.sample_state()
         story["lead"].update({"story_id": "a1b2c3d4e5f6",
                               "story_started_at": iso(now_utc() - timedelta(hours=30))})
@@ -126,7 +126,7 @@ class PageScaleTest(unittest.TestCase):
         self.assertIn(render.PAGE_SCALE_HTML, self.HEAD_RE.search(html).group(1))
 
     def test_live_and_archive_pages_carry_it(self):
-        for mode, slug in (("live", ""), ("archive", "2026/10/08")):
+        for mode, slug in (("live", ""), ("archive", "20261008")):
             with self.subTest(mode=mode):
                 self.assert_in_head_once(
                     render.render_page(support.sample_state(), mode=mode, slug=slug))
@@ -182,12 +182,12 @@ class SectionNavTest(unittest.TestCase):
 
     def test_every_page_kind_carries_the_row(self):
         for html in (render.render_page(support.sample_state(), mode="live"),
-                     render.render_page(support.sample_state(), mode="archive", slug="2026/10/08"),
+                     render.render_page(support.sample_state(), mode="archive", slug="20261008"),
                      render.render_archive_index([])):
             self.assert_breaking_row(html)
 
     def test_the_banner_drops_the_pills_the_row_replaced(self):
-        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        html = render.render_page(support.sample_state(), mode="archive", slug="20261008")
         banner = re.search(r'<header class="breaking-banner">.*?</header>', html, re.S).group(0)
         self.assertNotIn('class="archive-link"', banner)
         older = html.replace("</span>\n        </span>",
@@ -199,11 +199,11 @@ class SectionNavTest(unittest.TestCase):
 
     def test_fresh_render_is_a_fixed_point_of_ensure_header(self):
         for mode in ("live", "archive"):
-            html = render.render_page(support.sample_state(), mode=mode, slug="2026/10/08")
+            html = render.render_page(support.sample_state(), mode=mode, slug="20261008")
             self.assertEqual(render.ensure_shared_blocks(html), html)
 
     def test_older_page_with_a_date_strip_gets_it_last_in_the_banner(self):
-        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        html = render.render_page(support.sample_state(), mode="archive", slug="20261008")
         older = (render.SECNAV_RE.sub("", html).replace("\n        \n", "\n")
                  .replace('    <link rel="stylesheet" href="/site-links.css">\n', ""))
         self.assertNotIn("sec-nav", older)
@@ -225,7 +225,7 @@ class SectionNavTest(unittest.TestCase):
         self.assertEqual(render.ensure_header(added), added)
 
     def test_the_dated_page_refresh_adds_it(self):
-        html = render.render_page(support.sample_state(), mode="archive", slug="2026/10/08")
+        html = render.render_page(support.sample_state(), mode="archive", slug="20261008")
         older = render.SECNAV_RE.sub("", html)
         refreshed = render.refresh_page_blocks(older, related_cards=[], days=[],
                                                month_of="2026-10")
@@ -235,10 +235,10 @@ class SectionNavTest(unittest.TestCase):
         from breaking import syndicate
         days = [syndicate.ArchiveDay(slug=s, headline="h", description="d",
                                      date=syndicate.snapshot_date(s))
-                for s in ("2026/12/05", "2026/12/04")]
+                for s in ("20261205", "20261204")]
         self.assertEqual(json.loads(render.editions_json(days)), [
-            {"url": "/breaking/2026/12/05/", "label": "5 दिसंबर 2026"},
-            {"url": "/breaking/2026/12/04/", "label": "4 दिसंबर 2026"}])
+            {"url": "/breaking/20261205/", "label": "5 दिसंबर 2026"},
+            {"url": "/breaking/20261204/", "label": "4 दिसंबर 2026"}])
 
 
 class RenderTest(unittest.TestCase):
@@ -252,20 +252,20 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(fails, [])
 
     def test_archive_page_passes_the_contract(self):
-        html = render.render_page(self.state, mode="archive", slug="2026/08/04")
+        html = render.render_page(self.state, mode="archive", slug="20260804")
         fails = [str(f) for f in contract.check(html, mode="archive")
                  if f.level == "FAIL"]
         self.assertEqual(fails, [])
 
     def test_no_template_slots_survive(self):
-        for mode, slug in (("live", ""), ("archive", "2026/08/04")):
+        for mode, slug in (("live", ""), ("archive", "20260804")):
             with self.subTest(mode=mode):
                 html = render.render_page(self.state, mode=mode, slug=slug)
                 self.assertEqual(render.unfilled(html), [])
 
     def test_archive_page_is_self_referential_and_static(self):
-        html = render.render_page(self.state, mode="archive", slug="2026/08/04")
-        url = f"{config.SITE}/breaking/2026/08/04/"
+        html = render.render_page(self.state, mode="archive", slug="20260804")
+        url = f"{config.SITE}/breaking/20260804/"
         self.assertIn(f'<link rel="canonical" href="{url}">', html)
         self.assertIn(f'content="{url}"', html)
         # A frozen page that reloads forever is churn for the reader and a bad
@@ -455,8 +455,8 @@ class ContractTest(unittest.TestCase):
 
     def test_frozen_snapshots_are_structurally_intact(self):
         """The 13 published snapshots are load-bearing history; keep them valid."""
-        pages = sorted(config.BREAKING_DIR.glob("*/*/*/index.html"))
-        self.assertGreaterEqual(len(pages), 13)
+        pages = sorted(config.BREAKING_DIR.glob("20[0-9][0-9][0-9][0-9][0-9][0-9]/index.html"))
+        self.assertGreaterEqual(len(pages), 154)
         for page in pages:
             with self.subTest(page=str(page)):
                 html = page.read_text(encoding="utf-8", errors="replace")
@@ -465,7 +465,7 @@ class ContractTest(unittest.TestCase):
 
     def test_the_two_newest_frozen_pages_match_the_preserved_stylesheet(self):
         """style.css is the stylesheet as last emitted, so these must match."""
-        for slug in ("2026/08/01", "2026/08/02"):
+        for slug in ("20260801", "20260802"):
             with self.subTest(slug=slug):
                 page = config.BREAKING_DIR / slug / "index.html"
                 published = STYLE_RE.search(
@@ -477,11 +477,8 @@ class ContractTest(unittest.TestCase):
 
 class ArchiveIndexTest(unittest.TestCase):
     def test_index_lists_every_snapshot_on_disk(self):
-        # What the pipeline lists (pipeline.build_archive_index): story pages and
-        # self-canonical dated pages. A noon snapshot whose canonical is its story
-        # page is reached through that story page instead.
         from breaking import syndicate
-        days = syndicate.scan_entries(config.BREAKING_DIR)
+        days = syndicate.scan_archive(config.BREAKING_DIR)
         html = render.render_archive_index([d.as_dict() for d in days])
         self.assertEqual(render.unfilled(html), [])
         for day in days:
@@ -496,7 +493,7 @@ class ArchiveIndexTest(unittest.TestCase):
         """The archive is how Google reaches every dated page: its day links
         must not be nofollow (Ahrefs: 135 pages with one followed link)."""
         from breaking import syndicate
-        days = syndicate.scan_entries(config.BREAKING_DIR)
+        days = syndicate.scan_archive(config.BREAKING_DIR)
         html = render.render_archive_index([d.as_dict() for d in days])
         for day in days[:5]:
             self.assertIn(f'<a href="{day.url}">', html)
@@ -540,30 +537,30 @@ class BreakingUrlTest(unittest.TestCase):
     Pages, and Google does not index a page whose canonical redirects."""
 
     SLASHLESS = re.compile(
-        r'(?:news\.manzill\.com)?/breaking(?:/archive|/\d{4}/\d{2}/\d{2})?["\'<]')
+        r'(?:news\.manzill\.com)?/breaking(?:/archive|/20\d{6})?["\'<]')
 
     def test_rendered_pages_carry_no_slashless_url(self):
         state = support.sample_state()
-        for mode, slug in (("live", ""), ("archive", "2026/08/04")):
+        for mode, slug in (("live", ""), ("archive", "20260804")):
             with self.subTest(mode=mode):
                 html = render.render_page(state, mode=mode, slug=slug,
-                                          prev_slug="2026/08/03")
+                                          prev_slug="20260803")
                 self.assertEqual(self.SLASHLESS.findall(html), [])
 
     def test_the_normaliser_adds_the_slash_once(self):
-        old = ('<link rel="canonical" href="https://news.manzill.com/breaking/2026/08/04">'
+        old = ('<link rel="canonical" href="https://news.manzill.com/breaking/20260804">'
                '<a href="/breaking">x</a><a href="/breaking/archive">y</a>'
                '"url": "https://news.manzill.com/breaking"')
         new = render.normalize_breaking_urls(old)
         self.assertEqual(self.SLASHLESS.findall(new), [])
-        self.assertIn('href="https://news.manzill.com/breaking/2026/08/04/"', new)
+        self.assertIn('href="https://news.manzill.com/breaking/20260804/"', new)
         self.assertIn('href="/breaking/"', new)
         self.assertIn('href="/breaking/archive/"', new)
         self.assertEqual(render.normalize_breaking_urls(new), new)
 
     def test_the_normaliser_leaves_files_and_other_sites_alone(self):
         keep = ('<a href="/breaking/rss.xml">r</a>'
-                '<meta content="https://news.manzill.com/breaking/2026/08/04/og.png">'
+                '<meta content="https://news.manzill.com/breaking/20260804/og.png">'
                 '<link href="/breaking/icon-512.png">'
                 '<a href="https://example.com/news/breaking-story">e</a>'
                 '<p>ब्रेकिंग /breakingnews</p>')

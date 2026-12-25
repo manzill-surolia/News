@@ -88,8 +88,8 @@ class RealArchiveTest(unittest.TestCase):
                             self.days, page_slug=slug)
 
     def test_related_days_share_the_page_topic(self):
-        for slug in ("2026/08/09", "2026/09/14", "2026/10/03", "2026/10/15",
-                     "2026/11/07"):
+        for slug in ("20260809", "20260914", "20261003", "20261015",
+                     "20261107"):
             with self.subTest(slug=slug):
                 topic, cards = self.pick(slug)
                 self.assertEqual(topic, self.labels[slug])

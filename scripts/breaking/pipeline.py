@@ -83,26 +83,17 @@ class Runner:
         wrote.append(relative)
 
     def archive_days(self) -> list:
-        """The published dated pages, for संबंधित खबरें and the footer sitemap.
+        """Every day's page, for संबंधित खबरें, the archive and the footer.
 
         A run redirected with --out (a dry run, the offline preview) starts from
-        a tree with no snapshots in it; it reads the repo's archive instead, the
-        same way it reads the repo's state, so the preview shows what the real
-        page would link to.
+        a tree with no pages in it; it reads the repo's instead, the same way it
+        reads the repo's state, so the preview shows what the real page would
+        link to.
         """
         days = syndicate.scan_archive(self.path("breaking"))
         if not days and self.out != config.ROOT:
             days = syndicate.scan_archive(config.BREAKING_DIR)
         return days
-
-    def archive_entries(self) -> list:
-        """Story pages and self-canonical dated pages (syndicate.scan_entries),
-        for संबंधित खबरें, the archive index and the feeds; read from the repo
-        when a redirected run has none, like archive_days."""
-        entries = syndicate.scan_entries(self.path("breaking"))
-        if not entries and self.out != config.ROOT:
-            entries = syndicate.scan_entries(config.BREAKING_DIR)
-        return entries
 
     def story_relative(self, lead: dict | None) -> str:
         """breaking/<story_id>/index.html for a lead, or "" without an id."""
@@ -123,36 +114,16 @@ class Runner:
         if not relative or not lead.get("headline"):
             return
         html = render.render_page(state, mode="story", days=self.archive_days(),
-                                  entries=self.archive_entries(),
                                   replaced_at=replaced_at, continued=continued)
         if not contract.report(contract.check(html, mode="story"), log=self.log):
             raise RuntimeError("the story page failed its contract check")
         self.write(relative, html, wrote)
 
-    def refresh_story_pages(self, wrote: list[str]) -> None:
-        """The story pages' संबंधित खबरें and footer, as refresh_dated_pages does
-        for the dated pages: only those blocks change, only pages that changed
-        are written."""
-        days = syndicate.scan_archive(self.path("breaking"))
-        entries = syndicate.scan_entries(self.path("breaking"))
-        for story in syndicate.scan_stories(self.path("breaking")):
-            path = self.path("breaking", *story.slug.split("/"), "index.html")
-            html = path.read_text(encoding="utf-8", errors="replace")
-            topic, cards = related.pick({"headline": story.headline,
-                                         "analysis": story.description},
-                                        entries, page_slug=story.slug)
-            updated = render.refresh_page_blocks(
-                html, related_cards=cards, related_topic=topic, days=days,
-                month_of=story.date.astimezone(config.IST).strftime("%Y/%m/%d"))
-            if updated is not None and updated != html:
-                path.write_text(updated, encoding="utf-8")
-                wrote.append(f"breaking/{story.slug}/index.html")
-
     def refresh_live_sitemap(self, wrote: list[str]) -> None:
         """Bring the live page's footer sitemap up to date without re-rendering.
 
-        A story can keep the page for days, and the daily snapshot adds a dated
-        page under it each noon; this keeps the sitemap listing every one.
+        The live page is rendered before the day's own page is written, so its
+        footer would lack today's link without this.
         """
         path = self.path("breaking", "index.html")
         if not path.exists():
@@ -168,24 +139,23 @@ class Runner:
                 wrote.append("breaking/index.html")
 
     def refresh_dated_pages(self, wrote: list[str]) -> None:
-        """Bring every dated page's संबंधित खबरें and sitemap up to date.
+        """Bring every day page's संबंधित खबरें and footer up to date.
 
-        A dated page links to related days on both sides of it, so a follow-up
+        A page links to related days on both sides of it, so a follow-up
         published today belongs on the page of the case it follows; and its
-        sitemap lists its own month, which fills in day by day. Only those two
+        footer lists its own month, which fills in day by day. Only those
         anchored blocks are rewritten (render.refresh_page_blocks), and only
         pages whose blocks actually changed are written, so a quiet day touches
         nothing. Each page is read as its own lead: its headline and its meta
         description, the same text the live page compares with.
         """
         days = syndicate.scan_archive(self.path("breaking"))
-        entries = syndicate.scan_entries(self.path("breaking"))
         for day in days:
-            path = self.path("breaking", *day.slug.split("/"), "index.html")
+            path = self.path("breaking", day.slug, "index.html")
             html = path.read_text(encoding="utf-8", errors="replace")
             topic, cards = related.pick({"headline": day.headline,
                                          "analysis": day.description},
-                                        entries, page_slug=day.slug)
+                                        days, page_slug=day.slug)
             updated = render.refresh_page_blocks(html, related_cards=cards,
                                                  related_topic=topic,
                                                  days=days, month_of=day.slug)
@@ -816,8 +786,7 @@ class Runner:
         # news sitemap written below list it.
         self.write_story_page(self.state, wrote)
         html = render.render_page(self.state, mode="live",
-                                  days=self.archive_days(),
-                                  entries=self.archive_entries())
+                                  days=self.archive_days())
         findings = contract.check(html, mode="live")
         if not contract.report(findings, log=self.log):
             raise RuntimeError("the rendered page failed its contract check")
@@ -845,7 +814,7 @@ class Runner:
         return wrote
 
     def emit_feeds(self, wrote: list[str]) -> None:
-        days = syndicate.scan_entries(self.path("breaking"))
+        days = syndicate.scan_archive(self.path("breaking"))
         self.write("breaking/rss.xml",
                    syndicate.render_rss(self.state, days), wrote)
         self.write("breaking/news-sitemap.xml",
@@ -1031,10 +1000,16 @@ class Runner:
     # -------------------------------------------------------------------- run
     def run_live(self) -> Outcome:
         """One run. Whatever it decides, the day ends up with its own page."""
+        # A preview starts from an empty tree and shows the repo's archive
+        # (archive_days); its one new page is no archive to rebuild listings from.
+        preview = self.out != config.ROOT and not syndicate.scan_archive(
+            self.path("breaking"))
         outcome = self._run_live()
-        if store.day_taken(self.state, self.now):
-            return outcome
-        return self.carry_over(outcome)
+        if not store.day_taken(self.state, self.now):
+            outcome = self.carry_over(outcome)
+        if outcome.published and not preview:
+            self.refresh_listings(outcome.wrote)
+        return outcome
 
     def _run_live(self) -> Outcome:
         self.log(f"Groq keys: {groqclient.summarise_keys(self.groq.keys)}")
@@ -1169,74 +1144,25 @@ class Runner:
         self.log(f"  published: {self.state['lead']['headline']}")
         return Outcome(True, "published", wrote)
 
-    # ---------------------------------------------------------------- archive
-    def run_snapshot(self, slug: str = "") -> Outcome:
-        lead = self.state.get("lead") or {}
-        if not lead.get("headline"):
-            return Outcome(False, "no story in state to snapshot", [])
-
-        ist_today = self.now.astimezone(config.IST)
-        slug = slug or ist_today.strftime("%Y/%m/%d")
-        target = self.path("breaking", *slug.split("/"), "index.html")
-
-        days = syndicate.scan_archive(self.path("breaking"))
-        slugs = [d.slug for d in days]
-        position = slugs.index(slug) if slug in slugs else None
-        # scan_archive is newest-first, so the *next* entry is the older day.
-        prev_slug = slugs[position + 1] if position is not None and position + 1 < len(slugs) else (slugs[0] if slug not in slugs and slugs else "")
-        next_slug = slugs[position - 1] if position not in (None, 0) else ""
-
-        wrote: list[str] = []
-        # From 7 Dec 2026 the story's own page is the one indexed: make sure it
-        # exists, then point this noon copy's canonical at it.
-        store.ensure_story_identity(lead)
-        story = self.story_relative(lead)
-        if story and not self.path(*story.split("/")).exists():
-            self.write_story_page(self.state, wrote)
-        html = render.render_page(self.state, mode="archive", slug=slug,
-                                  prev_slug=prev_slug, next_slug=next_slug,
-                                  days=self.archive_days(),
-                                  entries=self.archive_entries(),
-                                  link_story=bool(story))
-        if not contract.report(contract.check(html, mode="archive"), log=self.log):
-            raise RuntimeError("the snapshot failed its contract check")
-
-        relative = f"breaking/{slug}/index.html"
-        existed = target.exists()
-        self.write(relative, html, wrote)
-        self.log(f"  {'replaced' if existed else 'published'} {relative}")
-
-        card = self.path("breaking", *slug.split("/"), "og.png")
-        live_card = self.path("breaking", "og.png")
-        if live_card.exists():
-            card.parent.mkdir(parents=True, exist_ok=True)
-            card.write_bytes(live_card.read_bytes())
-            wrote.append(f"breaking/{slug}/og.png")
-
-        self.state["last_snapshot_date"] = ist_today.strftime("%Y-%m-%d")
+    # --------------------------------------------------------------- listings
+    def refresh_listings(self, wrote: list[str]) -> None:
+        """Everything that lists the day pages: the feeds, the archive with its
+        dropdown, every page's संबंधित खबरें and footer, and the live page's
+        footer. Run after a publish, once the day's page is on disk (the noon
+        job did this until 25 Dec 2026). With nothing new it writes the same
+        bytes again."""
         self.emit_feeds(wrote)
-        wrote.extend(self.build_archive_index())
-        # Today's page now exists: link it from the other dated pages it is
-        # related to, from its month's sitemaps, and from the live page.
+        self.build_archive_index(wrote)
         self.refresh_dated_pages(wrote)
-        self.refresh_story_pages(wrote)
         self.refresh_live_sitemap(wrote)
-        store.save(self.state, self.state_path)
-        return Outcome(True, f"snapshot {slug}", wrote)
 
-    def build_archive_index(self) -> list[str]:
+    def build_archive_index(self, wrote: list[str]) -> None:
         days = syndicate.scan_archive(self.path("breaking"))
-        entries = syndicate.scan_entries(self.path("breaking"))
-        wrote: list[str] = []
         self.write("breaking/archive/index.html",
-                   render.render_archive_index([d.as_dict() for d in entries],
-                                               footer_days=days), wrote)
+                   render.render_archive_index([d.as_dict() for d in days]), wrote)
         # The banner's "पुरानी ब्रेकिंग" dropdown (render.section_nav) reads this.
         self.write("breaking/archive/editions.json", render.editions_json(days), wrote)
-        self.log(f"  archive index: {len(entries)} page(s) "
-                 f"({len(entries) - len([d for d in entries if not d.is_story])} "
-                 f"story page(s))")
-        return wrote
+        self.log(f"  archive index: {len(days)} day page(s)")
 
 
 def load_fixture_state(path: str | Path) -> dict:

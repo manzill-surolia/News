@@ -16,14 +16,14 @@ paths:
 ## /breaking — live breaking page (Python pipeline)
 
 Moved from the Manzill repo (`www.manzill.com/breaking`) in Dec 2026 with its code, tests,
-state and 132 dated pages (from 2026/07/21); every `www.manzill.com/breaking…` URL in the
+state and 132 dated pages (from 21 Jul 2026); every `www.manzill.com/breaking…` URL in the
 frozen output and in `state.json` was rewritten to `news.manzill.com/breaking…`. Old URLs on
 www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there needs maintaining.
 
 - **Layout is fixed by the package:** `scripts/breaking/config.py` derives `ROOT` (repo root),
   `BREAKING_DIR = ROOT/breaking`, `STATE_PATH = scripts/breaking/data/state.json`. `SITE` is
   `https://news.manzill.com`; every absolute URL comes from it. **Every URL ends in `/`**
-  (`/breaking/`, `/breaking/archive/`, `/breaking/YYYY/MM/DD/`) — tests pin that shape.
+  (`/breaking/`, `/breaking/archive/`, `/breaking/YYYYMMDD/`) — tests pin that shape.
   **Why (7 Dec 2026):** until then they had no slash; GitHub Pages 301s a folder URL without its
   slash, so every canonical, sitemap `<loc>`, feed link and internal link was a redirect and
   Google indexed **no** /breaking page (0 impressions; Ahrefs: 136 "3XX redirect" issues,
@@ -78,6 +78,12 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   snapshot's canonical names it; random where there was none) and removed 40; all 59 code folders and
   `story/<id>/` are noindex stubs to that day's page, which every scanner skips. `config.STORY_ID_RE`
   still accepts a code (same pattern in `gen-daily.js`, `index.html`, `breaking.yml`).
+  **Noon copies are gone too** (same day): until then a 12:00 job froze the live page at
+  `breaking/YYYY/MM/DD/` (153 of them). `scripts/migrate_dated_urls.py` (one-off) moved the 135 days
+  without a date page (21 Jul - 6 Dec, share card `og.png` included) to `breaking/YYYYMMDD/` and
+  removed the 18 copies of 8-25 Dec; every old address is a noindex stub. So `/breaking` has **one
+  page a day at one address format**. Pages up to 6 Dec are those snapshots (`mode="archive"` in
+  `render.py`, kept only for the tests); the 13 oldest predate the pipeline (`contract.is_legacy`).
   Where the notes below say "cluster id", they describe that older form.
 - **Story pages — `breaking/<story_id>/`** (7 Dec 2026; the pages
   Google can rank). **No `story/` in the URL** (owner, 7 Dec 2026): the id (`config.STORY_ID_RE`,
@@ -100,21 +106,17 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
     `mode="story"`: NewsArticle, `datePublished` = story start, no refresh, contract-checked;
     title `<headline> | ब्रेकिंग, 7 दिसंबर 2026` (dated from the story's start, ≤ 60; since 17 Dec 2026 — two stories on the same event, 7 and 9 Dec, clipped to one identical title and failed the SEO guard). The live page links it
     ("स्थायी लिंक"); `RENDER_VERSION` 16 (22 Dec 2026: nothing before `<html>`, see below).
-  - **Noon snapshots from 7 Dec 2026 on** (`run_snapshot` renders them with `link_story`) point their canonical
-    + og:url at the story page and carry "पूरा घटनाक्रम" → it (same story, so no duplicate
-    content; `check_seo.py` counts duplicate titles only on self-canonical pages). The older
-    dated pages are unchanged and stay their own canonical.
-  - **Discovery:** `syndicate.scan_entries` = story pages + self-canonical dated pages, used by
-    `rss.xml`, `news-sitemap.xml`, the archive index and संबंधित खबरें; `scan_archive` (every
-    dated page) still feeds the footer and the dropdown. `breaking.yml`'s IndexNow step sends
-    `/breaking/` + the story page; `sitemap.xml` lists every story page (see the generator).
-  - `--refresh-pages` also refreshes story pages (`refresh_story_pages`); `check_breaking_page.py
-    --all` checks them in `story` mode. Tests: `scripts/breaking/tests/test_story_pages.py`.
-- **Daily** — `scripts/build_breaking_archive.py` ← `breaking-archive.yml` (`30 6 * * *` = noon
-  IST). Freezes the live page as `breaking/YYYY/MM/DD/index.html` (rendered from `state.json`,
-  with its own canonical/NewsArticle markup) + copies `og.png`, rebuilds `breaking/archive/`,
-  `rss.xml`, `news-sitemap.xml`, and refreshes the anchored blocks on every dated page. Both
-  breaking workflows share the `breaking` concurrency group and rebase-retry their push; they
+  - **Discovery:** `syndicate.scan_archive` = every day's page (`breaking/YYYYMMDD/`, noindex stubs
+    skipped), the one list behind `rss.xml`, `news-sitemap.xml` (today's and yesterday's pages), the
+    archive index, the dropdown, the footer and संबंधित खबरें. `breaking.yml`'s IndexNow step sends
+    `/breaking/`, the archive and the story page; `sitemap.xml` lists every day (`scanBreakingDays`).
+  - `check_breaking_page.py --all` checks every day's page in `story` mode (legacy ones by their
+    skeleton). Tests: `scripts/breaking/tests/test_story_pages.py`.
+- **Listings** — `Runner.refresh_listings`, called by `run_live` after a publish: `rss.xml`,
+  `news-sitemap.xml`, `breaking/archive/` + `editions.json`, and the anchored blocks on every page.
+  `scripts/build_breaking_archive.py` runs the same by hand, and `breaking-archive.yml` at 12:00 IST as a
+  re-check (started by the timer; no cron) that commits only if something differs, normally nothing.
+  Both breaking workflows share the `breaking` concurrency group and rebase-retry their push; they
   only write under `breaking/` + `state.json`, so they never conflict with the Node jobs.
 - **Never hand-edit `breaking/index.html`** — change `scripts/breaking/templates/page.html` and
   bump `RENDER_VERSION` in `config.py`. **`templates/style.css` is a frozen contract**: every
@@ -130,8 +132,8 @@ www.manzill.com are noindex redirect stubs (Manzill repo), so nothing there need
   live in `render.py`'s docstring. `render.drop_preamble`, first in `ensure_shared_blocks`,
   removes such a comment from a published page on `--refresh-pages`. Guards: the contract
   (`contract.charset_is_early`), `check_seo.py`, and `PageStartTest` in `test_render.py`.
-- **Frozen dated pages** (`breaking/YYYY/MM/DD/`): only four anchored blocks are ever rewritten
-  (by the daily job or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
+- **Past days' pages** (`breaking/YYYYMMDD/`) are frozen: only four anchored blocks are ever rewritten
+  (by the daily run or `build_breaking_archive.py --refresh-pages`): `<!--RELATED-->`
   (संबंधित खबरें, same-topic days; topics in `topics.py`, hand labels in `data/topics.json`,
   which are authoritative), `<!--SITEMAP-->` (the whole footer, `render.sitemap_html`, the same
   three headed blocks as News — साइट मैप: pages │ फ़ीड · पुरानी ब्रेकिंग: the month's 7 newest

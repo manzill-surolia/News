@@ -30,8 +30,8 @@ Pages build, so commit only when something changed**; don't bring back hourly jo
 | UTC / IST | Job |
 |---|---|
 | 01:30 / 07:00 | `editor.yml` |
-| 06:00 / 11:30 | `breaking.yml` (the noon /breaking snapshot then holds a fresh story) |
-| 06:30 / 12:00 | `daily-snapshot.yml` (**fetches news first**) + `breaking-archive.yml` |
+| 06:00 / 11:30 | `breaking.yml` (the day's story page + every /breaking listing) |
+| 06:30 / 12:00 | `daily-snapshot.yml` (**fetches news first**) + `breaking-archive.yml` (re-checks the listings; normally no commit) |
 | 13:00 / 18:30 | `breaking.yml` **retry**: steps aside (~10 s) when a run succeeded since 11:30 |
 | 13:30 / 19:00 | `fetch-news.yml` |
 

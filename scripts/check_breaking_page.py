@@ -6,7 +6,7 @@ again here against a file on disk. Used in CI so a hand-edit or a bad merge
 cannot quietly ship a page with an unstyled section or a leftover template slot.
 
     python scripts/check_breaking_page.py breaking/index.html
-    python scripts/check_breaking_page.py breaking/2026/08/04/index.html
+    python scripts/check_breaking_page.py breaking/20260804/index.html
     python scripts/check_breaking_page.py --all
 
 Exits 1 when a page has FAIL-level findings, unless BREAKING_CONTRACT_MODE=warn.
@@ -24,16 +24,12 @@ from breaking import config, contract  # noqa: E402
 
 
 def mode_for(path: Path) -> str:
-    """A page under breaking/YYYY/MM/DD is a frozen snapshot, one in
-    breaking/<story_id> a story's own page; anything else is live."""
-    parts = path.parent.parts
-    if parts and config.is_story_slug(parts[-1]):
-        return "story"
-    return "archive" if len(parts) >= 3 and parts[-3].isdigit() else "live"
+    """breaking/YYYYMMDD is a day's own page; anything else is live."""
+    return "story" if config.is_story_slug(path.parent.name) else "live"
 
 
 def is_stub(path: Path) -> bool:
-    """An old story URL's noindex redirect (scripts/migrate_story_urls.py)."""
+    """An old URL's noindex redirect (scripts/migrate_story_urls.py)."""
     head = path.read_text(encoding="utf-8", errors="replace")[:1000]
     return "noindex" in head and 'http-equiv="refresh"' in head
 
@@ -56,14 +52,13 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("pages", nargs="*", help="page paths to check")
     parser.add_argument("--all", action="store_true",
-                        help="check the live page, every dated snapshot and every story page")
+                        help="check the live page and every day's page")
     args = parser.parse_args(argv[1:])
 
     targets = [Path(p) for p in args.pages]
     if args.all or not targets:
         live = config.BREAKING_DIR / "index.html"
         targets = ([live] if live.exists() else []) + \
-                  sorted(config.BREAKING_DIR.glob("*/*/*/index.html")) + \
                   sorted(p for p in config.BREAKING_DIR.glob("*/index.html")
                          if config.is_story_slug(p.parent.name) and not is_stub(p))
     if not targets:

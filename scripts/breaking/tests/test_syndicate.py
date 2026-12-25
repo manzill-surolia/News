@@ -22,25 +22,39 @@ class ArchiveScanTest(unittest.TestCase):
     def test_every_published_snapshot_is_found(self):
         self.assertGreaterEqual(len(self.days), 13)
         slugs = {d.slug for d in self.days}
-        self.assertIn("2026/08/02", slugs)
-        self.assertIn("2026/07/21", slugs)
+        self.assertIn("20260802", slugs)
+        self.assertIn("20260721", slugs)
 
     def test_headlines_are_read_off_the_pages(self):
-        day = next(d for d in self.days if d.slug == "2026/08/02")
+        day = next(d for d in self.days if d.slug == "20260802")
         self.assertIn("वन विभाग", day.headline)
 
     def test_days_are_newest_first(self):
         stamps = [d.date for d in self.days]
         self.assertEqual(stamps, sorted(stamps, reverse=True))
 
-    def test_snapshots_are_dated_at_noon_ist(self):
+    def test_every_page_is_dated_on_its_own_day(self):
+        """A noon snapshot of a story that had led for days carries that story's
+        start; the page still belongs to the day in its address."""
         for day in self.days:
-            self.assertEqual(day.date.astimezone(config.IST).hour, 12)
+            self.assertEqual(day.date.astimezone(config.IST).strftime("%Y%m%d"), day.slug)
+        oldest = next(d for d in self.days if d.slug == "20260721")   # has no time
+        self.assertEqual(oldest.date.astimezone(config.IST).hour, 12)
+
+    def test_one_page_a_day_and_no_old_address(self):
+        slugs = [d.slug for d in self.days]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for old in config.BREAKING_DIR.glob("*/*/*/index.html"):
+            html = old.read_text(encoding="utf-8")
+            target = "/breaking/" + "".join(old.parts[-4:-1]) + "/"
+            self.assertIn("noindex", html, old)
+            self.assertIn(f'content="0; url={target}"', html, old)
+            self.assertTrue((config.ROOT / target.strip("/") / "index.html").exists(), old)
 
     def test_a_page_with_a_stray_control_byte_does_not_break_the_scan(self):
         """One frozen page carries a control byte; a decode error there must not
         take down the archive index for every other day."""
-        self.assertTrue(any(d.slug == "2026/07/21" for d in self.days))
+        self.assertTrue(any(d.slug == "20260721" for d in self.days))
 
 
 class ArchiveTextIsDecodedOnceTest(unittest.TestCase):
@@ -57,7 +71,7 @@ class ArchiveTextIsDecodedOnceTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         root = Path(self.tmp.name)
-        page = root / "2026" / "11" / "17" / "index.html"
+        page = root / "20261117" / "index.html"
         page.parent.mkdir(parents=True)
         page.write_text(
             f'<head><meta name="description" content="{self.H1}"></head>'
@@ -116,7 +130,7 @@ class RssTest(unittest.TestCase):
         self.assertEqual(first.findtext("title"), self.state["lead"]["headline"])
 
     def test_item_count_is_bounded(self):
-        many = [syndicate.ArchiveDay(f"2026/01/{d:02d}", f"खबर {d}", "",
+        many = [syndicate.ArchiveDay(f"202601{d:02d}", f"खबर {d}", "",
                                      datetime(2026, 1, d, 12, tzinfo=config.IST))
                 for d in range(1, 29)] * 3
         root = ET.fromstring(syndicate.render_rss(self.state, many, limit=30))
@@ -145,15 +159,29 @@ class NewsSitemapTest(unittest.TestCase):
     def test_only_the_last_48_hours_are_listed(self):
         """Google ignores a news sitemap that carries older articles."""
         days = [
-            syndicate.ArchiveDay("2026/08/03", "आज", "",
+            syndicate.ArchiveDay("20260803", "आज", "",
                                  self.now.astimezone(config.IST)),
-            syndicate.ArchiveDay("2026/07/01", "बहुत पुराना", "",
+            syndicate.ArchiveDay("20260701", "बहुत पुराना", "",
                                  (self.now - timedelta(days=33)).astimezone(config.IST)),
         ]
         xml, root = self.sitemap(days)
-        self.assertIn("2026/08/03", xml)
-        self.assertNotIn("2026/07/01", xml)
+        self.assertIn("20260803", xml)
+        self.assertNotIn("20260701", xml)
         self.assertLessEqual(len(root.findall(f".//{SITEMAP_NS}url")), 3)
+
+    def test_the_list_is_the_same_all_day(self):
+        """Today's and yesterday's pages, whatever the hour: a rebuild at noon must
+        not differ from the 11:30 run's (it would cost a commit and a build)."""
+        def at(day, hour):
+            return datetime(2026, 12, day, hour, 30, tzinfo=config.IST)
+        days = [syndicate.ArchiveDay(f"202612{d}", f"खबर {d}", "", at(d, 11))
+                for d in (24, 23, 22)]
+        lists = {syndicate.render_news_sitemap(self.state, days, now=at(24, h))
+                 for h in (0, 11, 12, 23)}
+        self.assertEqual(len(lists), 1)
+        xml = lists.pop()
+        self.assertIn("/breaking/20261223/", xml)
+        self.assertNotIn("/breaking/20261222/", xml)
 
     def test_every_url_carries_a_publication_block(self):
         _, root = self.sitemap(syndicate.scan_archive(config.BREAKING_DIR))
