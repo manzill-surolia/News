@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-25T18:22:01.991737+05:30</lastmod>
+    <lastmod>2026-12-26T11:31:03.775203+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-25T12:52:01.991737+00:00</news:publication_date>
-      <news:title>जयपुर में चौमूं के किसानों के आंदोलन में प्रशासनिक तैयारी पर सवाल उठे</news:title>
+      <news:publication_date>2026-12-26T06:01:03.775203+00:00</news:publication_date>
+      <news:title>राजस्थान में साइबर हमले से 100 से अधिक सरकारी वेबसाइटें बंद, ई‑फाइलिंग पर असर</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/20261226/</loc>
+    <lastmod>2026-12-26T11:31:03.775203+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-26T06:01:03.775203+00:00</news:publication_date>
+      <news:title>राजस्थान में साइबर हमले से 100 से अधिक सरकारी वेबसाइटें बंद, ई‑फाइलिंग पर असर</news:title>
     </news:news>
   </url>
   <url>
@@ -23,18 +35,6 @@
       </news:publication>
       <news:publication_date>2026-12-25T06:01:02.748643+00:00</news:publication_date>
       <news:title>जयपुर में चौमूं के किसानों के आंदोलन में प्रशासनिक तैयारी पर सवाल उठे</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/20261224/</loc>
-    <lastmod>2026-12-24T11:31:12.560420+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T06:01:12.560420+00:00</news:publication_date>
-      <news:title>झालावाड़ में लिफ्ट दुर्घटना: 26 वर्षीय डॉक्टर की मौत, लापरवाही या तकनीकी दोष पर जांच जारी</news:title>
     </news:news>
   </url>
 </urlset>
