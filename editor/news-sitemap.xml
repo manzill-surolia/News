@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/editor/20261230/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T07:00:00+05:30</news:publication_date>
+      <news:title>आंगनबाड़ी की मामूली नौकरी पर रिश्वतखोरी की दीमक</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/editor/20261229/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T07:00:00+05:30</news:publication_date>
       <news:title>मासूमियत की नीलामी पर 450 जीबी का सन्नाटा</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261228/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T07:00:00+05:30</news:publication_date>
-      <news:title>गुलाबी नगर में विदेशी दरिंदगी और हमारी अंधी मेहमाननवाज़ी</news:title>
     </news:news>
   </url>
 </urlset>
