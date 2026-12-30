@@ -3,14 +3,26 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2026-12-29T11:31:03.364091+05:30</lastmod>
+    <lastmod>2026-12-30T11:31:02.307645+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2026-12-29T06:01:03.364091+00:00</news:publication_date>
-      <news:title>राजस्थान कांग्रेस के प्रदेशाध्यक्ष डोटासरा पर रमेश मीणा ने 1,000 करोड़ का घोटाला और टिकट बिक्री का आरोप लगाया</news:title>
+      <news:publication_date>2026-12-30T06:01:02.307645+00:00</news:publication_date>
+      <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/20261230/</loc>
+    <lastmod>2026-12-30T11:31:02.307645+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-30T06:01:02.307645+00:00</news:publication_date>
+      <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
     </news:news>
   </url>
   <url>
@@ -23,18 +35,6 @@
       </news:publication>
       <news:publication_date>2026-12-29T06:01:03.364091+00:00</news:publication_date>
       <news:title>राजस्थान कांग्रेस के प्रदेशाध्यक्ष डोटासरा पर रमेश मीणा ने 1,000 करोड़ का घोटाला और टिकट बिक्री का आरोप लगाया</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/20261228/</loc>
-    <lastmod>2026-12-28T11:31:08.199987+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-28T06:01:08.199987+00:00</news:publication_date>
-      <news:title>जयपुर में मतदान से इनकार पर पुलिस ने घर में घुसकर पाँच लोगों को मारपीट की</news:title>
     </news:news>
   </url>
 </urlset>
