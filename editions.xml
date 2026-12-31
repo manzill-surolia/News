@@ -6,7 +6,14 @@
     <atom:link href="https://news.manzill.com/editions.xml" rel="self" type="application/rss+xml"/>
     <description>जयपुर न्यूज़ का रोज़ाना दोपहर 12 बजे प्रकाशित दैनिक अंक — स्थायी संग्रह।</description>
     <language>hi</language>
-    <lastBuildDate>Thu, 31 Dec 2026 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>राजस्थान में आतिशबाजी के साथ साल 2027 | 1 जनवरी 2027</title>
+      <link>https://news.manzill.com/2027/01/01/</link>
+      <guid isPermaLink="true">https://news.manzill.com/2027/01/01/</guid>
+      <pubDate>Fri, 01 Jan 2027 06:30:00 GMT</pubDate>
+      <description>1 जनवरी 2027 की मुख्य खबरें: राजस्थान में आतिशबाजी के साथ साल 2027 का वेलकम: विधायक और पूर्व विधायक ने जमकर किया डांस; नागौर में न्यू ईय... · पुणे पब…</description>
+    </item>
     <item>
       <title>राजस्थान: देवली में ठेकेदार भाइयों | 31 दिसंबर 2026</title>
       <link>https://news.manzill.com/2026/12/31/</link>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://news.manzill.com/2026/11/13/</guid>
       <pubDate>Fri, 13 Nov 2026 06:30:00 GMT</pubDate>
       <description>13 नवंबर 2026 की मुख्य खबरें: राजस्थान हाईकोर्ट का बड़ा फैसला: चुनाव घोषित होने के बाद मतदाता सूची में नहीं हो सकता कोई बदलाव, आयोग की अपील · जयपुर-दिल्ली…</description>
-    </item>
-    <item>
-      <title>राजस्थान में एयर और ट्रेन कनेक्टिविटी होगी | 12 नवंबर 2026</title>
-      <link>https://news.manzill.com/2026/11/12/</link>
-      <guid isPermaLink="true">https://news.manzill.com/2026/11/12/</guid>
-      <pubDate>Thu, 12 Nov 2026 06:30:00 GMT</pubDate>
-      <description>12 नवंबर 2026 की मुख्य खबरें: राजस्थान में एयर और ट्रेन कनेक्टिविटी होगी मजबूत, 10 हेलीपैड और 85 स्टेशनों पर चल रहा है विकास कार्य · राजस्थान में 1600 करोड़…</description>
     </item>
   </channel>
 </rss>
