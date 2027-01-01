@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T06:01:01.137982+00:00",
+  "checked_at": "2027-01-01T06:01:37.910490+00:00",
   "feed_hash": "0783ed9b4d7a27ab",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 9,
+      "fail": 10,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 982,
-      "streak": 0
+      "streak": 1
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 12,
+      "fail": 13,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1233,
-      "streak": 0
+      "streak": 1
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 13,
+      "fail": 14,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1232,
-      "streak": 0
+      "streak": 1
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 11,
+      "fail": 12,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 980,
-      "streak": 0
+      "streak": 1
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -188,19 +188,19 @@
     },
     "hi-police": {
       "disabled_until": null,
-      "fail": 7,
+      "fail": 8,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1230,
-      "streak": 0
+      "streak": 1
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 12,
+      "fail": 13,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1233,
-      "streak": 0
+      "streak": 1
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -283,7 +283,7 @@
       "streak": 22
     }
   },
-  "generated_at": "2026-12-31T06:01:01.137982+00:00",
+  "generated_at": "2027-01-01T06:01:37.910490+00:00",
   "last_snapshot_date": "2026-12-25",
   "lead": {
     "accountability_questions": [
@@ -359,8 +359,8 @@
       }
     ],
     "started_at": "2026-12-30T06:01:02.307645+00:00",
-    "story_id": "20261231",
-    "story_started_at": "2026-12-31T06:01:01.137982+00:00",
+    "story_id": "20270101",
+    "story_started_at": "2027-01-01T06:01:37.910490+00:00",
     "what_next": "आगे के सुनवाई की तिथि और एसीबी की विस्तृत रिपोर्ट पर नज़र रखें, जो अगले सप्ताह जारी होने की संभावना है।",
     "words": [
       "acb",
@@ -434,6 +434,18 @@
   ],
   "render_version": "16",
   "run_log": [
+    {
+      "at": "2027-01-01T06:01:37.910490+00:00",
+      "calls": 0,
+      "lead": "दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस",
+      "lead_id": "bb61dc010da5",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 139,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2026-12-31T06:01:01.137982+00:00",
       "calls": 4,
@@ -1571,26 +1583,6 @@
       },
       "tried": [
         "नागौर नगर परिषद का वरिष्ठ लिपिक पांच हजार रुपये की रिश्वत लेते गिरफ्तार"
-      ]
-    },
-    {
-      "at": "2026-12-15T16:01:22.819037+00:00",
-      "calls": 4,
-      "lead": "भ्रष्टाचार निरोधक ब्यूरो ने ग्राम विकास अधिकारी और दलालों को रिश्वतखोरी के आरोप में…",
-      "lead_id": "ac93f510a474",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 170,
-      "trend": {
-        "ai": null,
-        "code": false,
-        "final": false,
-        "hours_led": 3.0,
-        "why": "no AI verdict — code check: no new reports since the page last published"
-      },
-      "tried": [
-        "झालावाड़ न्यूजः एसीबी ने की कार्रवाई, ग्राम विकास अधिकारी, रोजगार सहायक और दलाल रिश्वत…"
       ]
     }
   ],
