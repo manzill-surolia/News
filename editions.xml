@@ -6,7 +6,14 @@
     <atom:link href="https://news.manzill.com/editions.xml" rel="self" type="application/rss+xml"/>
     <description>जयपुर न्यूज़ का रोज़ाना दोपहर 12 बजे प्रकाशित दैनिक अंक — स्थायी संग्रह।</description>
     <language>hi</language>
-    <lastBuildDate>Fri, 01 Jan 2027 06:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 06:30:00 GMT</lastBuildDate>
+    <item>
+      <title>राजस्थान भाजपा अध्यक्ष मदन राठौड़ को बड़ा | 2 जनवरी 2027</title>
+      <link>https://news.manzill.com/2027/01/02/</link>
+      <guid isPermaLink="true">https://news.manzill.com/2027/01/02/</guid>
+      <pubDate>Sat, 02 Jan 2027 06:30:00 GMT</pubDate>
+      <description>2 जनवरी 2027 की मुख्य खबरें: राजस्थान भाजपा अध्यक्ष मदन राठौड़ को बड़ा झटका: 38 साल पुराने केस में फिर चलेगा मुकदमा, हाई कोर्ट का आदेश · गहलोत ने राजस्थान…</description>
+    </item>
     <item>
       <title>राजस्थान-साल के पहले दिन कड़ाके की ठंड, पारा | 1 जनवरी 2027</title>
       <link>https://news.manzill.com/2027/01/01/</link>
@@ -349,13 +356,6 @@
       <guid isPermaLink="true">https://news.manzill.com/2026/11/14/</guid>
       <pubDate>Sat, 14 Nov 2026 06:30:00 GMT</pubDate>
       <description>14 नवंबर 2026 की मुख्य खबरें: चित्तौड़गढ़ स्टेशन पर 10 मिनट रुकेगी स्पेशल ट्रेन: 20 डिब्बों के साथ उधना से जयपुर पहुंचेगी, जानें शेड्यूल - Chittorgarh News…</description>
-    </item>
-    <item>
-      <title>राजस्थान हाईकोर्ट का बड़ा फैसला: चुनाव | 13 नवंबर 2026</title>
-      <link>https://news.manzill.com/2026/11/13/</link>
-      <guid isPermaLink="true">https://news.manzill.com/2026/11/13/</guid>
-      <pubDate>Fri, 13 Nov 2026 06:30:00 GMT</pubDate>
-      <description>13 नवंबर 2026 की मुख्य खबरें: राजस्थान हाईकोर्ट का बड़ा फैसला: चुनाव घोषित होने के बाद मतदाता सूची में नहीं हो सकता कोई बदलाव, आयोग की अपील · जयपुर-दिल्ली…</description>
     </item>
   </channel>
 </rss>
