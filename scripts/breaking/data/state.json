@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T06:01:37.910490+00:00",
+  "checked_at": "2027-01-02T06:00:53.807856+00:00",
   "feed_hash": "0783ed9b4d7a27ab",
   "feed_health": {
     "abp-raj": {
@@ -116,11 +116,11 @@
     },
     "hi-assembly": {
       "disabled_until": null,
-      "fail": 10,
+      "fail": 11,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "HTTP 503",
+      "note": "HTTP 429",
       "ok": 982,
-      "streak": 1
+      "streak": 2
     },
     "hi-broad": {
       "disabled_until": null,
@@ -140,11 +140,11 @@
     },
     "hi-corruption": {
       "disabled_until": null,
-      "fail": 13,
+      "fail": 14,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "HTTP 503",
+      "note": "HTTP 429",
       "ok": 1233,
-      "streak": 1
+      "streak": 2
     },
     "hi-court": {
       "disabled_until": null,
@@ -164,19 +164,19 @@
     },
     "hi-negligence": {
       "disabled_until": null,
-      "fail": 14,
+      "fail": 15,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
       "note": "HTTP 503",
       "ok": 1232,
-      "streak": 1
+      "streak": 2
     },
     "hi-opposition": {
       "disabled_until": null,
-      "fail": 12,
+      "fail": 13,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
       "note": "HTTP 503",
       "ok": 980,
-      "streak": 1
+      "streak": 2
     },
     "hi-oversight": {
       "disabled_until": null,
@@ -188,19 +188,19 @@
     },
     "hi-police": {
       "disabled_until": null,
-      "fail": 8,
+      "fail": 9,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
       "note": "HTTP 503",
       "ok": 1230,
-      "streak": 1
+      "streak": 2
     },
     "hi-protest": {
       "disabled_until": null,
-      "fail": 13,
+      "fail": 14,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "HTTP 503",
+      "note": "HTTP 429",
       "ok": 1233,
-      "streak": 1
+      "streak": 2
     },
     "hi-rajasthan": {
       "disabled_until": null,
@@ -220,11 +220,11 @@
     },
     "hi-tender": {
       "disabled_until": null,
-      "fail": 3,
+      "fail": 4,
       "last_ok": "2026-12-31T06:01:01.138345+00:00",
-      "note": "",
+      "note": "HTTP 503",
       "ok": 1233,
-      "streak": 0
+      "streak": 1
     },
     "ie-jaipur": {
       "disabled_until": "2026-12-31T06:01:02.308064+00:00",
@@ -283,7 +283,7 @@
       "streak": 22
     }
   },
-  "generated_at": "2027-01-01T06:01:37.910490+00:00",
+  "generated_at": "2027-01-02T06:00:53.807856+00:00",
   "last_snapshot_date": "2026-12-25",
   "lead": {
     "accountability_questions": [
@@ -359,8 +359,8 @@
       }
     ],
     "started_at": "2026-12-30T06:01:02.307645+00:00",
-    "story_id": "20270101",
-    "story_started_at": "2027-01-01T06:01:37.910490+00:00",
+    "story_id": "20270102",
+    "story_started_at": "2027-01-02T06:00:53.807856+00:00",
     "what_next": "आगे के सुनवाई की तिथि और एसीबी की विस्तृत रिपोर्ट पर नज़र रखें, जो अगले सप्ताह जारी होने की संभावना है।",
     "words": [
       "acb",
@@ -434,6 +434,18 @@
   ],
   "render_version": "16",
   "run_log": [
+    {
+      "at": "2027-01-02T06:00:53.807856+00:00",
+      "calls": 0,
+      "lead": "दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस",
+      "lead_id": "bb61dc010da5",
+      "outcome": "kept",
+      "reason": "every core feed failed",
+      "rejections": [],
+      "seconds": 128,
+      "trend": null,
+      "tried": []
+    },
     {
       "at": "2027-01-01T06:01:37.910490+00:00",
       "calls": 0,
@@ -1563,26 +1575,6 @@
       },
       "tried": [
         "Nagaur : नागौर नगर परिषद का वरिष्ठ लिपिक रिश्वत लेते गिरफ्तार, एसीबी ने रंगे हाथों पकड़ा"
-      ]
-    },
-    {
-      "at": "2026-12-15T19:01:01.300587+00:00",
-      "calls": 3,
-      "lead": "नागौर नगर परिषद के वरिष्ठ लिपिक पर एसीबी ने पाँच हजार रुपये की रिश्वत लेते गिरफ्तार किया",
-      "lead_id": "5c68d79e769a",
-      "outcome": "published",
-      "reason": "rolled over",
-      "rejections": [],
-      "seconds": 110,
-      "trend": {
-        "ai": null,
-        "code": true,
-        "final": true,
-        "hours_led": 3.0,
-        "why": "no AI verdict — code check: new development: पकड़ा"
-      },
-      "tried": [
-        "नागौर नगर परिषद का वरिष्ठ लिपिक पांच हजार रुपये की रिश्वत लेते गिरफ्तार"
       ]
     }
   ],

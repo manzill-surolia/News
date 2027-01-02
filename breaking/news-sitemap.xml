@@ -3,13 +3,25 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
     <loc>https://news.manzill.com/breaking/</loc>
-    <lastmod>2027-01-01T11:31:37.910490+05:30</lastmod>
+    <lastmod>2027-01-02T11:30:53.807856+05:30</lastmod>
     <news:news>
       <news:publication>
         <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
         <news:language>hi</news:language>
       </news:publication>
-      <news:publication_date>2027-01-01T06:01:37.910490+00:00</news:publication_date>
+      <news:publication_date>2027-01-02T06:00:53.807856+00:00</news:publication_date>
+      <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.manzill.com/breaking/20270102/</loc>
+    <lastmod>2027-01-02T11:30:53.807856+05:30</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T06:00:53.807856+00:00</news:publication_date>
       <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
     </news:news>
   </url>
@@ -22,18 +34,6 @@
         <news:language>hi</news:language>
       </news:publication>
       <news:publication_date>2027-01-01T06:01:37.910490+00:00</news:publication_date>
-      <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/breaking/20261231/</loc>
-    <lastmod>2026-12-31T11:31:01.137982+05:30</lastmod>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T06:01:01.137982+00:00</news:publication_date>
       <news:title>दौसा में पटवारी पर दो लाख रुपये की रिश्वत मांगने का मामला, एसीबी ने दर्ज किया केस</news:title>
     </news:news>
   </url>
