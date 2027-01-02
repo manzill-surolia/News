@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.manzill.com/editor/20270102/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
+        <news:language>hi</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T07:00:00+05:30</news:publication_date>
+      <news:title>फ़र्ज़ी ऐप, एक करोड़ की ठगी और रिटायरमेंट की राख</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.manzill.com/editor/20270101/</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2027-01-01T07:00:00+05:30</news:publication_date>
       <news:title>गुलाबी नगरी में शिक्षकों का आठ साल का वनवास</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.manzill.com/editor/20261231/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>जयपुर न्यूज़ | Jaipur News</news:name>
-        <news:language>hi</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-31T07:00:00+05:30</news:publication_date>
-      <news:title>कागजों पर ज़िंदा लाशें: दिल्ली-मुंबई एक्सप्रेसवे का खूनी सफर</news:title>
     </news:news>
   </url>
 </urlset>
